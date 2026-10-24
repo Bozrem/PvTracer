@@ -8,13 +8,13 @@
   "parameters": {
     "VSET_START": 1.675,
     "VSET_STEP": 1.6448,
-    "VCELL_TARGET": 4.000,
+    "VCELL_TARGET": 4.0,
     "ICELL_TARGET": 0.017
   },
   "requirements": [
     "DYN-02"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Adjacent sweep step (86.7 mV nominal step on cell voltage) from 4.0867V to 4.000V.",
     "Bands are +-0.5 mV terminal voltage and +-0.05% FS current (10 uA for 20 mA FS).",
@@ -29,7 +29,7 @@
       "kind": "settling",
       "file": "settling_t.dat",
       "vector": "v_cell",
-      "target": 4.000,
+      "target": 4.0,
       "band": 0.0005,
       "step_at": 0.002,
       "end": 0.005,
@@ -46,7 +46,7 @@
       "file": "settling_t.dat",
       "vector": "i_cell",
       "target": 0.017,
-      "band": 1.0e-05,
+      "band": 1e-05,
       "step_at": 0.002,
       "end": 0.005,
       "unit": "s",

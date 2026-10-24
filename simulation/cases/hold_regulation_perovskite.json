@@ -19,7 +19,7 @@
     "ACC-03",
     "ACC-07"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Hold mode regulation evaluated at +100 mV lower compliance boundary.",
     "Photocurrent stepped across 1%, 10%, 50%, 100% of stated maximum (3.0 mA).",

@@ -18,7 +18,7 @@
     "ACC-04",
     "ACC-07"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Evaluates -10 mV endpoint regulation across 1%, 10%, 50%, 100% of IFS (20.0 mA).",
     "Checks >= 50 mV compliance reserve at lowest voltage / highest current point.",
@@ -81,7 +81,7 @@
       "at": 0.0155,
       "unit": "V",
       "operator": "ge",
-      "limit": 0.050
+      "limit": 0.05
     }
   ],
   "timeout_s": 60

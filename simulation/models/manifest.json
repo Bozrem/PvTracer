@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "scope": "Model provenance and documented limitations. Hashes identify the local bytes; they do not validate model accuracy or simulator compatibility.",
+  "models": [
+    {
+      "name": "OPAx333",
+      "local_file": "OPAx333.LIB",
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+      "version": "TI PSpice model Final 1.3; archive SBOC084 (Rev. G listing)",
+      "source_url": "https://www.ti.com/lit/zip/sboc084",
+      "source_archive": "sboc084.zip",
+      "source_archive_sha256": "bdd9f4f26b7bf3b3c40004b1fe050f923195dcef3ee8023d2408b0a22e36bc7b",
+      "source_archive_bytes": 30984,
+      "archive_entry": "OPAx333.LIB",
+      "subcircuit": "OPAx333",
+      "pin_order": "IN+ IN- VCC VEE OUT",
+      "limitations": [
+        "Vendor macro-model; as-is and subject to change without notice.",
+        "Coverage is not proof of powered-off behavior, package-level coupling, or accuracy under all operating conditions.",
+        "No independent validation against the selected orderable device has been recorded."
+      ]
+    },
+    {
+      "name": "OPA2310",
+      "local_file": "OPA2310.lib",
+      "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+      "version": "TI PSpice model Rev. B; file header dated 2024-02-26",
+      "source_url": "https://www.ti.com/lit/zip/sbomc62c",
+      "source_archive": "sbomc62c.zip",
+      "source_archive_sha256": "f8f5b30b0a471fded60f1a21b6cec42193ff6298c7a8f02363a23e836aca0cee",
+      "source_archive_bytes": 55432,
+      "archive_entry": "OPA2310.lib",
+      "subcircuit": "OPA2310",
+      "pin_order": "IN+ IN- VCC VEE OUT",
+      "limitations": [
+        "The related TINA container uses OUT VCC IN+ IN- VEE pin order, unlike this PSpice include, and is not used by current cases.",
+        "Applicability to a selected family variant, package coupling, powered-off leakage, and all operating corners are unverified."
+      ]
+    },
+    {
+      "name": "INA190A4",
+      "local_file": "ina190a4.lib",
+      "sha256": "6b0d7c865ffad5c8fa95b1a9f6e7b2e3eb6c29c6f7adee78bce73f7025b8cf38",
+      "version": "TI model Final 1.10; file header dated 2019-06-03",
+      "source_url": "https://www.ti.com/lit/zip/sbombb0",
+      "source_archive": "sbombb0.zip",
+      "source_archive_sha256": "f8da42af53528b128047275289fec24a2a8f6bf5c6f4b323c3bc4580b09493dc",
+      "source_archive_bytes": 30693,
+      "archive_entry": "ina190a4.lib",
+      "subcircuit": "INA190A4",
+      "pin_order": "IN+ IN- OUT REF ENABLE VS GND",
+      "limitations": [
+        "Vendor usage notes exclude temperature effects.",
+        "Vendor usage notes caution about agreement below 5 V supply and at larger output swings.",
+        "A channel simulation using this model failed with a timestep error; that result is invalid rather than a demonstrated hardware failure."
+      ]
+    },
+    {
+      "name": "DMN2024",
+      "local_file": "dmn2024.lib",
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+      "version": "File labels model v1.0J, last revised 2018-06-27",
+      "source_url": "https://www.diodes.com/part/view/DMN2024UFDF",
+      "source_archive": null,
+      "source_archive_sha256": null,
+      "source_archive_bytes": null,
+      "archive_entry": null,
+      "subcircuit": "DMN2024",
+      "pin_order": "D G S",
+      "provenance_status": "The manufacturer lists a SPICE model, but retrieval returned HTTP 403 in the prior audit. The exact upstream archive and byte-for-byte provenance of this local file are unverified.",
+      "limitations": [
+        "Do not treat the model as establishing the fabricated switch selection.",
+        "Linear-mode safe operating area and self-heating are not established."
+      ]
+    }
+  ]
+}

@@ -21,7 +21,7 @@
     "SIM-04",
     "ACC-01"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Worst-case harness parasitics: 1.2 ohm round-trip force loop, 2 ohm sense leads, 2 uH, 500 pF.",
     "Tests Kelvin sense immunity to force-path cable drops at stated maximum current."

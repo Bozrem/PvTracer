@@ -134,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
             for path in args.results:
                 data = json.loads(path.read_text())
                 results.extend(data["results"] if "results" in data else [data])
-            print(json.dumps(coverage(results, ROOT.parent / "PvTracerSpecRev5.md"), indent=2))
+            print(json.dumps(coverage(results, ROOT.parent / "docs" / "specification.md"), indent=2))
             return 0
         if args.command == "audit":
             from .schematic import audit_schematic
@@ -180,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         status = "INVALID" if any(r["status"] == "INVALID" for r in results) else (
             "FAIL" if any(r["status"] == "FAIL" for r in results) else "PASS")
         campaign = {"schema_version": 1, "status": status, "qualification_status": "NOT_ASSESSED",
-                    "results": results, "coverage": coverage(results, ROOT.parent / "PvTracerSpecRev5.md")}
+                    "results": results, "coverage": coverage(results, ROOT.parent / "docs" / "specification.md")}
         (campaign_dir / "campaign.json").write_text(json.dumps(campaign, indent=2, allow_nan=False) + "\n")
         print(f"Campaign: {campaign_dir / 'campaign.json'}\nQualification: NOT_ASSESSED")
         return 0 if status == "PASS" else 1

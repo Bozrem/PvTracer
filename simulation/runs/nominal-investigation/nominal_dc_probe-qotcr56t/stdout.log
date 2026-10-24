@@ -1,691 +1,0 @@
-Note: gnd in a subcircuit is not set to 0 automatically
-
-Note: Compatibility modes selected: ps a
-
-
-Circuit: * screening adapter: pvtracer-perovskite
-
-Reducing trtol to 1 for xspice 'A' devices
-Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
-
-Using SPARSE 1.3 as Direct Linear Solver
-
-Initial Transient Solution
---------------------------
-
-Node                                   Voltage
-----                                   -------
-cell_n                                    0.25
-cell_p                                 1.44919
-dut_plus                               1.44919
-vcomp                                     0.25
-command_v                                 1.16
-vbias                                     0.25
-3v3                                        3.3
-sweep_en                                     0
-vset                                   1.87261
-force_p_cell                           1.44919
-sense_p_cell                           1.44919
-force_p                                1.44919
-x_harness.fp_int1                      1.44919
-x_harness.fp_int2                      1.44919
-x_harness.fp_int3                      1.44919
-x_harness.fm_int1                         0.25
-x_harness.fm_int2                         0.25
-x_harness.fm_int3                         0.25
-x_harness.sp_int1                      1.44919
-x_harness.sp_int2                      1.44919
-sense_p                                1.44919
-x_harness.sm_int1                         0.25
-x_harness.sm_int2                         0.25
-sense_n                                   0.25
-source                                0.249998
-drain                                  1.44919
-x_channel.drain_mos                    1.44919
-x_channel.x_q100.1                     1.44919
-x_channel.x_q100.2                   0.0337655
-x_channel.x_q100.3                    0.249998
-gate                                 0.0338115
-x_channel.x_q100.12                   -1.41543
-x_channel.x_q100.14                          0
-x_channel.x_q100.13               -7.34958e-05
-x_channel.x_q100.15                   -1.41535
-gate_inj                             0.0337132
-x_channel.diff_p                      0.438372
-x_channel.diff_n                      0.425868
-vmeas                                 0.479764
-x_channel.x_u100a.n3126023           0.0728791
-x_channel.x_u100a.n3126031           0.0359069
-x_channel.x_u100a.n3116503             10.9636
-x_channel.x_u100a.n3116515             -10.526
-x_channel.x_u100a.n2987785                 3.3
-x_channel.x_u100a.n2987763           0.0354001
-x_channel.x_u100a.n2987801         3.54356e-08
-x_channel.x_u100a.mid                0.0354001
-x_channel.x_u100a.n2987135           0.0354001
-x_channel.x_u100a.n2987159           0.0354001
-x_channel.x_u100a.n2987205           0.0354001
-x_channel.x_u100a.n2987225           0.0354001
-x_channel.x_u100a.n3128929           0.0318601
-x_channel.x_u100a.n3128939           0.0353999
-x_channel.x_u100a.n2987301           0.0354001
-x_channel.x_u100a.n2987319           0.0354001
-x_channel.x_u100a.n2987363            0.446704
-x_channel.x_u100a.n2987427             3.25637
-x_channel.x_u100a.n2987423           0.0408637
-x_channel.x_u100a.n2987487           0.0354001
-x_channel.x_u100a.n2987493           0.0354001
-x_channel.x_u100a.sw_ol_opax333       0.0354001
-x_channel.x_u100a.vimon              0.0359437
-x_channel.x_u100a.n3130359           0.0381205
-x_channel.x_u100a.n3130349           0.0354036
-x_channel.x_u100a.vout_s              0.479762
-x_channel.x_u100a.n2987051            0.437883
-x_channel.x_u100a.clamp               0.446704
-x_channel.x_u100a.n32898091            8.82611
-x_channel.x_u100a.n3116655             5.12815
-x_channel.x_u100a.n3116665           0.0354647
-x_channel.x_u100a.n3330020             0.57764
-x_channel.x_u100a.n3330030            0.504836
-x_channel.x_u100a.n3108917            0.442058
-x_channel.x_u100a.n3108949            0.439767
-x_channel.x_u100a.vclp                0.508705
-x_channel.x_u100a.n3202153             5.11604
-x_channel.x_u100a.n3342059             3.96807
-x_channel.x_u100a.n3108913            0.444388
-x_channel.x_u100a.n3236820            0.038295
-x_channel.x_u100a.n3236810           0.0339071
-x_channel.x_u100a.n3330557             1.39433
-x_channel.x_u100a.n3330567            0.505645
-x_channel.x_u100a.n3331119            0.536678
-x_channel.x_u100a.n3109045            0.508708
-x_channel.x_u100a.n33449121            5.08567
-x_channel.x_u100a.n3355872           0.0359069
-x_channel.x_u100a.n3355880           0.0359029
-x_channel.x_u100a.n3369111           0.0353983
-x_channel.x_u100a.n3369121           0.0353993
-x_channel.x_u100a.esdp                0.438372
-x_channel.x_u100a.esdn                0.425868
-x_channel.x_u100a.n2987553            0.479764
-x_channel.x_u100a.n3116457            0.508708
-x_channel.x_u100a.cl_clamp            0.508708
-x_channel.x_u100a.claw_clamp          0.508708
-x_channel.x_u100a.n3116675            -1183.22
-x_channel.x_u100a.vcc_b                    3.3
-x_channel.x_u100a.vee_b            3.54002e-08
-x_channel.x_u100a.n2986957            0.439375
-x_channel.x_u100a.n2986949            0.438369
-x_channel.x_u100a.n2986947           0.0364057
-x_channel.x_u100a.vcc_clp              3.25637
-x_channel.x_u100a.vee_clp            0.0408637
-x_channel.x_u100a.n2987687            -10.3913
-x_channel.x_u100a.n2987683            -10.3913
-x_channel.x_u100a.n2987711             11.4087
-x_channel.x_u100a.n2987719             11.4087
-x_channel.x_u100a.n2987623            0.479764
-x_channel.x_u100a.n3344856             5.16753
-x_channel.x_u100a.vsense              0.446704
-x_channel.x_u100a.n3116685             5.11616
-x_channel.x_u100a.n2986975           0.0339071
-x_channel.x_u100a.n2986981            0.437883
-x_channel.x_u100a.n2986977            0.439375
-x_channel.x_u100a.n2986973           0.0353993
-x_channel.x_u100a.n3344868             5.12866
-x_channel.x_u100a.n2986935            0.438372
-x_channel.x_u100a.n2987013            0.425868
-x_channel.x_u100a.n2987017                 3.4
-x_channel.x_u100a.n2987029                -0.1
-x_channel.x_u100a.n2987037            0.437883
-x_channel.x_u100a.n2987061             1.23691
-x_channel.x_u100a.n3116957             5.13179
-x_channel.x_u100a.n2987123           0.0354001
-x_channel.x_u100a.n2987157           0.0354001
-x_channel.x_u100a.n2987201              5.0354
-x_channel.x_u100a.n2987203           0.0354001
-x_channel.x_u100a.n2987231           0.0354001
-x_channel.x_u100a.n2987243             -9.9411
-x_channel.x_u100a.n2987295             169.035
-x_channel.x_u100a.n2987299           0.0354001
-x_channel.x_u100a.n2987325           0.0354001
-x_channel.x_u100a.n2987337            -188.965
-x_channel.x_u100a.n2987391             3.25637
-x_channel.x_u100a.n2987395           0.0408637
-x_channel.x_u100a.v11                0.0354001
-x_channel.x_u100a.v12                0.0354001
-x_channel.x_u100a.n2987499           0.0354001
-x_channel.x_u100a.n2987541           0.0359437
-x_channel.x_u100a.n2987675             11.4087
-x_channel.x_u100a.n2987655            -10.3913
-x_channel.x_u100a.x_u10.gvo+_int1               0
-x_channel.x_u100a.x_u10.gvo-_int1               0
-x_channel.x_u100a.x_u11.gvo+_int1               0
-x_channel.x_u100a.x_u11.gvo-_int1               0
-x_channel.x_u100a.x_u12.gvo+_int1               0
-x_channel.x_u100a.x_u12.gvo-_int1               0
-x_channel.x_u100a.x_u16.gsw+_int1               0
-x_channel.x_u100a.x_u18.g1_int1     4.36237e-05
-x_channel.x_u100a.x_u18.g1_int2     0.000543517
-x_channel.x_u100a.x_u19.g1_int1     4.08637e-05
-x_channel.x_u100a.x_u19.g1_int2    -0.000543517
-x_channel.x_u100a.x_u22.g1_int1     1.05151e-18
-x_channel.x_u100a.x_u23.g1_int1     1.05151e-18
-x_channel.x_u100a.x_u26.g1_int1     5.43517e-07
-x_channel.x_u100a.x_u27.g1_int1               0
-x_channel.x_u100a.x_u30.g1_int1     1.20152e-06
-x_channel.x_u100a.x_u31.g1_int1       0.0429661
-x_channel.x_u100a.x_u32.g1_int1          5.0964
-x_channel.x_u100a.x_u35.g1_int1    -1.05151e-18
-x_channel.x_u100a.x_u36.3                    0
-x_channel.x_u100a.x_u36.5                    0
-x_channel.x_u100a.x_u37.3                    0
-x_channel.x_u100a.x_u37.5                    0
-x_channel.x_u100a.x_u38.5                    0
-x_channel.x_u100a.x_u4.e1_int1       -3.04e-06
-x_channel.x_u100a.x_u6.g1_int1        0.402483
-x_channel.cv_plus                     0.478649
-x_channel.cv_minus                    0.683497
-servo_out                            0.0337132
-x_channel.x_u100b.n3126023           0.0766247
-x_channel.x_u100b.n3126031           0.0360902
-x_channel.x_u100b.n3116503             981.405
-x_channel.x_u100b.n3116515             979.444
-x_channel.x_u100b.n2987785                 3.3
-x_channel.x_u100b.n2987763           0.0354001
-x_channel.x_u100b.n2987801         3.54356e-08
-x_channel.x_u100b.mid                0.0354001
-x_channel.x_u100b.n2987135           0.0354001
-x_channel.x_u100b.n2987159           0.0434728
-x_channel.x_u100b.n2987205           0.0354001
-x_channel.x_u100b.n2987225           0.0354001
-x_channel.x_u100b.n3128929           0.0318601
-x_channel.x_u100b.n3128939           0.0353999
-x_channel.x_u100b.n2987301           0.0354001
-x_channel.x_u100b.n2987319           0.0354001
-x_channel.x_u100b.n2987363            -5.11117
-x_channel.x_u100b.n2987427             3.25974
-x_channel.x_u100b.n2987423           0.0417859
-x_channel.x_u100b.n2987487           0.0354001
-x_channel.x_u100b.n2987493           0.0354001
-x_channel.x_u100b.sw_ol_opax333       0.0354001
-x_channel.x_u100b.vimon             -0.0855759
-x_channel.x_u100b.n3130359           0.0381205
-x_channel.x_u100b.n3130349           0.0354036
-x_channel.x_u100b.vout_s             0.0337132
-x_channel.x_u100b.n2987051            0.478527
-x_channel.x_u100b.clamp               -5.11117
-x_channel.x_u100b.n32898091           -389.112
-x_channel.x_u100b.n3116655            -46.3709
-x_channel.x_u100b.n3116665           0.0348124
-x_channel.x_u100b.n3330020            -6.79644
-x_channel.x_u100b.n3330030            -5.35447
-x_channel.x_u100b.n3108917            -5.07634
-x_channel.x_u100b.n3108949            -5.05932
-x_channel.x_u100b.vclp                  2.6902
-x_channel.x_u100b.n3202153             -46.394
-x_channel.x_u100b.n3342059            -35.4761
-x_channel.x_u100b.n3108913            -5.09375
-x_channel.x_u100b.n3236820            0.038295
-x_channel.x_u100b.n3236810           0.0339071
-x_channel.x_u100b.n3330557            -15.5672
-x_channel.x_u100b.n3330567            -5.36118
-x_channel.x_u100b.n3331119            -5.71731
-x_channel.x_u100b.n3109045            -5.38251
-x_channel.x_u100b.n33449121           -46.4513
-x_channel.x_u100b.n3355872           0.0360902
-x_channel.x_u100b.n3355880           0.0360865
-x_channel.x_u100b.n3369111           0.0353983
-x_channel.x_u100b.n3369121           0.0353993
-x_channel.x_u100b.esdp                0.478649
-x_channel.x_u100b.esdn                0.683497
-x_channel.x_u100b.n2987553           0.0337132
-x_channel.x_u100b.n3116457             2.69017
-x_channel.x_u100b.cl_clamp             2.69017
-x_channel.x_u100b.claw_clamp           2.69017
-x_channel.x_u100b.n3116675              109730
-x_channel.x_u100b.vcc_b                    3.3
-x_channel.x_u100b.vee_b            3.54002e-08
-x_channel.x_u100b.n2986957            0.480019
-x_channel.x_u100b.n2986949            0.478646
-x_channel.x_u100b.n2986947            0.036773
-x_channel.x_u100b.vcc_clp              3.25974
-x_channel.x_u100b.vee_clp            0.0417859
-x_channel.x_u100b.n2987687             -8.2098
-x_channel.x_u100b.n2987683             -8.2098
-x_channel.x_u100b.n2987711             13.5902
-x_channel.x_u100b.n2987719             13.5902
-x_channel.x_u100b.n2987623           0.0337132
-x_channel.x_u100b.n3344856            -46.3071
-x_channel.x_u100b.vsense              -5.11117
-x_channel.x_u100b.n3116685             -46.395
-x_channel.x_u100b.n2986975           0.0339071
-x_channel.x_u100b.n2986981            0.478527
-x_channel.x_u100b.n2986977            0.480019
-x_channel.x_u100b.n2986973           0.0353993
-x_channel.x_u100b.n3344868            -46.3755
-x_channel.x_u100b.n2986935            0.478649
-x_channel.x_u100b.n2987013            0.683497
-x_channel.x_u100b.n2987017                 3.4
-x_channel.x_u100b.n2987029                -0.1
-x_channel.x_u100b.n2987037            0.478527
-x_channel.x_u100b.n2987061            -20.4616
-x_channel.x_u100b.n3116957            -46.3641
-x_channel.x_u100b.n2987123           0.0354001
-x_channel.x_u100b.n2987157           0.0434728
-x_channel.x_u100b.n2987201              5.0354
-x_channel.x_u100b.n2987203           0.0354001
-x_channel.x_u100b.n2987231           0.0354001
-x_channel.x_u100b.n2987243             -9.9411
-x_channel.x_u100b.n2987295             169.035
-x_channel.x_u100b.n2987299           0.0354001
-x_channel.x_u100b.n2987325           0.0354001
-x_channel.x_u100b.n2987337            -188.965
-x_channel.x_u100b.n2987391             3.25974
-x_channel.x_u100b.n2987395           0.0417859
-x_channel.x_u100b.v11                0.0354001
-x_channel.x_u100b.v12                0.0354001
-x_channel.x_u100b.n2987499           0.0354001
-x_channel.x_u100b.n2987541          -0.0855758
-x_channel.x_u100b.n2987675             13.5902
-x_channel.x_u100b.n2987655             -8.2098
-x_channel.x_u100b.x_u10.gvo+_int1               0
-x_channel.x_u100b.x_u10.gvo-_int1      0.00807268
-x_channel.x_u100b.x_u11.gvo+_int1               0
-x_channel.x_u100b.x_u11.gvo-_int1               0
-x_channel.x_u100b.x_u12.gvo+_int1               0
-x_channel.x_u100b.x_u12.gvo-_int1               0
-x_channel.x_u100b.x_u16.gsw+_int1               0
-x_channel.x_u100b.x_u18.g1_int1     4.02571e-05
-x_channel.x_u100b.x_u18.g1_int2       -0.120976
-x_channel.x_u100b.x_u19.g1_int1     4.17859e-05
-x_channel.x_u100b.x_u19.g1_int2        0.120976
-x_channel.x_u100b.x_u22.g1_int1    -1.05151e-18
-x_channel.x_u100b.x_u23.g1_int1    -1.05151e-18
-x_channel.x_u100b.x_u26.g1_int1               0
-x_channel.x_u100b.x_u27.g1_int1     0.000120976
-x_channel.x_u100b.x_u30.g1_int1     -2.0497e-05
-x_channel.x_u100b.x_u31.g1_int1          -0.325
-x_channel.x_u100b.x_u32.g1_int1        -46.3996
-x_channel.x_u100b.x_u35.g1_int1     -0.00807268
-x_channel.x_u100b.x_u36.3                    0
-x_channel.x_u100b.x_u36.5                    0
-x_channel.x_u100b.x_u37.3                    0
-x_channel.x_u100b.x_u37.5                    0
-x_channel.x_u100b.x_u38.5                    0
-x_channel.x_u100b.x_u4.e1_int1       -3.04e-06
-x_channel.x_u100b.x_u6.g1_int1        0.443127
-x_ina190.in+_amp                      0.249993
-x_ina190.n09127                       0.249993
-x_ina190.in-_amp                          0.25
-x_ina190.opa_in-                      0.248996
-x_ina190.n08975                           0.25
-x_ina190.n04900                       -1.44919
-x_ina190.in-_cm_x                         0.25
-x_ina190.cmrr_out                  2.29174e-07
-x_ina190.n02038                        1.44918
-x_ina190.opa_in+                      0.249993
-x_ina190.n11561                    2.28972e-07
-imeas                                0.0482751
-x_ina190.cm_in                         1.44919
-x_ina190.x_u6.45                       298.035
-x_ina190.mid                         0.0353937
-x_ina190.x_u6.46                      -341.965
-x_ina190.x_u6.39                       14.0354
-x_ina190.x_u6.40                      -20.0646
-x_ina190.x_u6.38                      -5.01135
-x_ina190.x_u6.vclp                   0.0353483
-x_ina190.x_u6.44                      -5.01135
-x_ina190.x_u6.37                      -5.01135
-x_ina190.x_u6.36                       2.98285
-x_ina190.x_u6.43                       2.98285
-x_ina190.x_u6.35                       2.98285
-x_ina190.x_u6.27                     0.0482749
-x_ina190.x_u6.outx                   0.0482749
-x_ina190.x_u6.67                          -0.1
-x_ina190.x_u6.vee_b                3.53938e-08
-x_ina190.x_u6.68                           3.4
-x_ina190.x_u6.vcc_b                        3.3
-x_ina190.x_u6.xi_q.g1_int1               1e-08
-x_ina190.cntrl                       0.0353937
-x_ina190.x_u6.75                      0.249993
-x_ina190.x_u6.30                      0.249993
-x_ina190.x_u6.esdn                    0.248996
-x_ina190.x_u6.esdp                    0.249993
-x_ina190.x_u6.19                     0.0345549
-x_ina190.x_u6.xu4.4                  0.0353769
-x_ina190.x_u6.xu4.5                  0.0353969
-x_ina190.x_u6.xu4.6                  0.0353969
-x_ina190.x_u6.xu4.7                  0.0369191
-x_ina190.x_u6.20                     0.0353512
-x_ina190.x_u6.xu3.4                  0.0353937
-x_ina190.x_u6.xu3.5                  0.0353937
-x_ina190.x_u6.xu3.6                  0.0353937
-x_ina190.x_u6.xu3.7                  0.0352757
-x_ina190.x_u6.21                     0.0353551
-x_ina190.x_u6.xu2.4                  0.0353937
-x_ina190.x_u6.xu2.5                   0.035394
-x_ina190.x_u6.xu2.6                   0.035394
-x_ina190.x_u6.xu2.7                  0.0462756
-x_ina190.x_u6.clamp                  0.0353483
-x_ina190.x_u6.xu1.xvccs_lim_2_a0.g1_int1     3.53537e-23
-x_ina190.x_u6.xu1.4_a0               0.0353936
-x_ina190.x_u6.xu1.xvccs_lim_1_a0.g1_int1    -5.71995e-22
-x_ina190.x_u6.23                      0.249158
-x_ina190.x_u6.22                      0.248996
-x_ina190.x_u6.vsense                 0.0353483
-x_ina190.x_u6.xu1.4_a2               0.0353483
-x_ina190.x_u6.xu1.out2               0.0353483
-x_ina190.x_u6.xu1.5_a2               0.0353483
-x_ina190.x_u6.xu1.out3               0.0353483
-x_ina190.x_u6.xu1.4_a4               0.0353483
-x_ina190.x_u6.xu1.out4               0.0353483
-x_ina190.x_u6.xu1.5_a4               0.0353483
-x_ina190.x_u6.claw_clamp             0.0353483
-x_ina190.x_u6.cl_clamp               0.0353483
-x_ina190.x_u6.24                     0.0353937
-x_ina190.x_u6.xu1.g_aol_zo_int1    -2.22458e-11
-x_ina190.x_u6.xu1.outz1              0.0353937
-x_ina190.x_u6.xu1.gvccs1_1_int1     9.65349e-24
-x_ina190.x_u6.26                     0.0353937
-x_ina190.x_u6.xu1.outz2              0.0353937
-x_ina190.x_u6.xu1.net2               0.0353937
-x_ina190.x_u6.xu1.5_2                0.0353937
-x_ina190.x_u6.xu1.outz3              0.0353937
-x_ina190.x_u6.xu1.net3               0.0353937
-x_ina190.x_u6.xu1.5_3                0.0353937
-x_ina190.x_u6.xu1.outz4              0.0353937
-x_ina190.x_u6.xu1.net4               0.0353937
-x_ina190.x_u6.xu1.5_4                0.0353937
-x_ina190.x_u6.xu1.2_5                0.0353937
-x_ina190.x_u6.xu1.5_5                0.0353937
-x_ina190.x_u6.xu1.xvcvs_lim_1.g1_int1    -4.10984e-09
-x_ina190.x_u6.31                     0.0353937
-x_ina190.x_u6.32                     0.0353937
-x_ina190.x_u6.33                     0.0353937
-x_ina190.x_u6.34                     0.0353937
-x_ina190.x_u6.xi_nn.7                 0.836142
-x_ina190.x_u6.xi_nn.8                 0.836142
-x_ina190.x_u6.xi_nn.3              3.14986e-24
-x_ina190.x_u6.xi_nn.6             -6.29343e-24
-x_ina190.x_u6.xi_nn.4             -6.29343e-24
-x_ina190.x_u6.xi_nn.5                        0
-x_ina190.x_u6.xi_np.7                 0.836142
-x_ina190.x_u6.xi_np.8                 0.836142
-x_ina190.x_u6.xi_np.3              3.14986e-24
-x_ina190.x_u6.xi_np.6             -6.29343e-24
-x_ina190.x_u6.xi_np.4             -6.29343e-24
-x_ina190.x_u6.xi_np.5                        0
-x_ina190.x_u6.xe_n.7                  0.836142
-x_ina190.x_u6.xe_n.8                  0.836142
-x_ina190.x_u6.xe_n.3               8.16429e-25
-x_ina190.x_u6.xe_n.6              -1.63123e-24
-x_ina190.x_u6.xe_n.4              -1.63123e-24
-x_ina190.x_u6.xe_n.5                         0
-x_ina190.x_u6.xiqpos.g1_int1                 0
-x_ina190.x_u6.vimon                   0.035193
-x_ina190.x_u6.xiqneg.g1_int1       2.00728e-07
-x_ina190.x_u6.41                     0.0353937
-x_ina190.x_u6.xcl_amp.gvo+_int1               0
-x_ina190.x_u6.42                     0.0353937
-x_ina190.x_u6.xcl_amp.gvo-_int1               0
-x_ina190.x_u6.48                     0.0353937
-x_ina190.x_u6.xgr_amp.gvo+_int1               0
-x_ina190.x_u6.47                     0.0353483
-x_ina190.x_u6.49                     0.0353937
-x_ina190.x_u6.xgr_amp.gvo-_int1               0
-x_ina190.x_u6.50                     0.0353937
-x_ina190.x_u6.51                     0.0353937
-x_ina190.x_u6.xgr_src.g1_int1     -1.53146e-18
-x_ina190.x_u6.52                     0.0353937
-x_ina190.x_u6.53                     0.0353937
-x_ina190.x_u6.xcl_src.g1_int1     -1.53146e-18
-x_ina190.x_u6.54                       3.28994
-x_ina190.x_u6.xclawp.g1_int1       1.00588e-05
-x_ina190.x_u6.xclawp.g1_int2       0.000200728
-x_ina190.x_u6.55                    0.00557854
-x_ina190.x_u6.xclawn.g1_int1       5.57851e-06
-x_ina190.x_u6.xclawn.g1_int2       0.000200728
-x_ina190.x_u6.56                       3.28994
-x_ina190.x_u6.57                    0.00557854
-x_ina190.x_u6.vcc_clp                  3.28994
-x_ina190.x_u6.vee_clp               0.00557854
-x_ina190.x_u6.58                     0.0353937
-x_ina190.x_u6.xclaw_amp.gvo+_int1               0
-x_ina190.x_u6.vout_s                 0.0482749
-x_ina190.x_u6.59                     0.0353937
-x_ina190.x_u6.xclaw_amp.gvo-_int1               0
-x_ina190.x_u6.60                     0.0353937
-x_ina190.x_u6.61                     0.0353937
-x_ina190.x_u6.xclaw_src.g1_int1     1.53146e-18
-x_ina190.x_u6.sw_ol                  0.0353937
-x_ina190.x_u6.62                     0.0353937
-x_ina190.x_u6.xol_sense.gsw+_int1               0
-x_ina190.x_u6.63                      0.035193
-x_ina190.x_u6.64                     0.0482749
-x_ina190.x_u6.65                     0.0353483
-x_ina190.x_u6.66                      0.249158
-x_ina190.x_u6.xvcm_clamp.g1_int1        0.213764
-x_ina190.x_u6.69                      0.249158
-x_ina190.x_u6.70                     0.0353937
-x_ina190.x_u6.71                   3.54292e-08
-x_ina190.x_u6.72                           3.3
-x_ina190.x_u6.73                      0.249154
-x_ina190.x_u6.74                      0.249154
-x_ina190.x_u6.xcontrol.nvcm           0.249495
-x_ina190.x_u6.xcontrol.e1_int1        0.249495
-x_ina190.x_u6.xcontrol.ndv              41.999
-x_ina190.x_u6.xcontrol.e2_int1          41.999
-x_ina190.x_u6.xcontrol.nvccmax               1
-x_ina190.x_u6.xcontrol.evccmax_int1               1
-x_ina190.x_u6.xcontrol.nvccmin               1
-x_ina190.x_u6.xcontrol.evccmin_int1               1
-x_ina190.x_u6.xcontrol.nvcmmax               1
-x_ina190.x_u6.xcontrol.evcmmax_int1               1
-x_ina190.x_u6.xcontrol.nvcmmin               1
-x_ina190.x_u6.xcontrol.evcmmin_int1               1
-x_ina190.x_u6.xcontrol.vindiffmax               1
-x_ina190.x_u6.xcontrol.evindiffmax_int1               1
-x_ina190.x_u6.xcontrol.nthr               1.65
-x_ina190.x_u6.xcontrol.ethr_int1            1.65
-x_ina190.x_u6.xcontrol.nen                   1
-x_ina190.x_u6.xcontrol.een_int1               1
-x_ina190.x_u6.xcontrol.n1                   10
-x_ina190.x_u6.xcontrol.ecntrl_int1              10
-x_ina190.x_u6.xcontrol.n2              1.37697
-x_ina190.x_u6.xcontrol.n3                   10
-x_ina190.x_u6.xcontrol.nr                    5
-x_ina190.x_u6.xcontrol.ecomp_int1               0
-x_ina190.in+_cm_x                     0.249993
-x_ina190.x_u4.g1_int1             -3.08314e-24
-x_ina190.x_u5.g1_int1             -3.08314e-24
-reported_v                            0.164259
-e_vread_int1                          0.164259
-reported_i                        -0.000334089
-e_iread_int1                      -0.000334089
-be_iread#branch                              0
-be_vread#branch                              0
-b.x_ina190.x_u5.bg1#branch                   0
-b.x_ina190.x_u4.bg1#branch                   0
-b.x_ina190.x_u6.xcontrol.becomp#branch               0
-b.x_ina190.x_u6.xcontrol.becntrl#branch               0
-b.x_ina190.x_u6.xcontrol.been#branch               0
-b.x_ina190.x_u6.xcontrol.bethr#branch               0
-b.x_ina190.x_u6.xcontrol.bevindiffmax#branch               0
-b.x_ina190.x_u6.xcontrol.bevcmmin#branch               0
-b.x_ina190.x_u6.xcontrol.bevcmmax#branch               0
-b.x_ina190.x_u6.xcontrol.bevccmin#branch               0
-b.x_ina190.x_u6.xcontrol.bevccmax#branch               0
-b.x_ina190.x_u6.xcontrol.be2#branch               0
-b.x_ina190.x_u6.xcontrol.be1#branch               0
-b.x_ina190.x_u6.xvcm_clamp.bg1#branch               0
-b.x_ina190.x_u6.xol_sense.bgsw+#branch               0
-b.x_ina190.x_u6.xclaw_src.bg1#branch               0
-b.x_ina190.x_u6.xclaw_amp.bgvo-#branch               0
-b.x_ina190.x_u6.xclaw_amp.bgvo+#branch               0
-b.x_ina190.x_u6.xclawn.bg1#branch               0
-b.x_ina190.x_u6.xclawp.bg1#branch               0
-b.x_ina190.x_u6.xcl_src.bg1#branch               0
-b.x_ina190.x_u6.xgr_src.bg1#branch               0
-b.x_ina190.x_u6.xgr_amp.bgvo-#branch               0
-b.x_ina190.x_u6.xgr_amp.bgvo+#branch               0
-b.x_ina190.x_u6.xcl_amp.bgvo-#branch               0
-b.x_ina190.x_u6.xcl_amp.bgvo+#branch               0
-b.x_ina190.x_u6.xiqneg.bg1#branch               0
-b.x_ina190.x_u6.xiqpos.bg1#branch               0
-b.x_ina190.x_u6.xu1.xvcvs_lim_1.bg1#branch               0
-b.x_ina190.x_u6.xu1.bgvccs1_1#branch               0
-b.x_ina190.x_u6.xu1.bg_aol_zo#branch               0
-b.x_ina190.x_u6.xu1.xvccs_lim_1_a0.bg1#branch               0
-b.x_ina190.x_u6.xu1.xvccs_lim_2_a0.bg1#branch               0
-b.x_ina190.x_u6.xi_q.bg1#branch               0
-b.x_channel.x_u100b.x_u6.bg1#branch               0
-b.x_channel.x_u100b.x_u4.be1#branch               0
-b.x_channel.x_u100b.x_u35.bg1#branch               0
-b.x_channel.x_u100b.x_u32.bg1#branch               0
-b.x_channel.x_u100b.x_u31.bg1#branch               0
-b.x_channel.x_u100b.x_u30.bg1#branch               0
-b.x_channel.x_u100b.x_u27.bg1#branch               0
-b.x_channel.x_u100b.x_u26.bg1#branch               0
-b.x_channel.x_u100b.x_u23.bg1#branch               0
-b.x_channel.x_u100b.x_u22.bg1#branch               0
-b.x_channel.x_u100b.x_u19.bg1#branch               0
-b.x_channel.x_u100b.x_u18.bg1#branch               0
-b.x_channel.x_u100b.x_u16.bgsw+#branch               0
-b.x_channel.x_u100b.x_u12.bgvo-#branch               0
-b.x_channel.x_u100b.x_u12.bgvo+#branch               0
-b.x_channel.x_u100b.x_u11.bgvo-#branch               0
-b.x_channel.x_u100b.x_u11.bgvo+#branch               0
-b.x_channel.x_u100b.x_u10.bgvo-#branch               0
-b.x_channel.x_u100b.x_u10.bgvo+#branch               0
-b.x_channel.x_u100a.x_u6.bg1#branch               0
-b.x_channel.x_u100a.x_u4.be1#branch               0
-b.x_channel.x_u100a.x_u35.bg1#branch               0
-b.x_channel.x_u100a.x_u32.bg1#branch               0
-b.x_channel.x_u100a.x_u31.bg1#branch               0
-b.x_channel.x_u100a.x_u30.bg1#branch               0
-b.x_channel.x_u100a.x_u27.bg1#branch               0
-b.x_channel.x_u100a.x_u26.bg1#branch               0
-b.x_channel.x_u100a.x_u23.bg1#branch               0
-b.x_channel.x_u100a.x_u22.bg1#branch               0
-b.x_channel.x_u100a.x_u19.bg1#branch               0
-b.x_channel.x_u100a.x_u18.bg1#branch               0
-b.x_channel.x_u100a.x_u16.bgsw+#branch               0
-b.x_channel.x_u100a.x_u12.bgvo-#branch               0
-b.x_channel.x_u100a.x_u12.bgvo+#branch               0
-b.x_channel.x_u100a.x_u11.bgvo-#branch               0
-b.x_channel.x_u100a.x_u11.bgvo+#branch               0
-b.x_channel.x_u100a.x_u10.bgvo-#branch               0
-b.x_channel.x_u100a.x_u10.bgvo+#branch               0
-v.x_channel.x_q100.vfb#branch      8.21797e-09
-h.x_ina190.x_u6.h1#branch         -3.92845e-14
-v.x_ina190.x_u6.v4#branch         -2.00728e-07
-h.x_ina190.x_u6.h3#branch         -3.53938e-14
-v.x_ina190.x_u6.v12#branch        -2.95343e-09
-h.x_ina190.x_u6.h2#branch         -3.53937e-14
-v.x_ina190.x_u6.v11#branch         5.05676e-09
-h.x_channel.x_u100b.x_h3.h_h3#branch    -3.51452e-14
-v.x_channel.x_u100b.x_h3.vh_h3#branch     6.20858e-09
-h.x_channel.x_u100b.x_h2.h_h2#branch     -3.5655e-14
-v.x_channel.x_u100b.x_h2.vh_h2#branch     -3.7435e-08
-h.x_channel.x_u100b.x_h1.h_h1#branch    -1.17341e-09
-v.x_channel.x_u100b.x_h1.vh_h1#branch    -0.000120976
-h.x_channel.x_u100a.x_h3.h_h3#branch    -3.54034e-14
-v.x_channel.x_u100a.x_h3.vh_h3#branch     2.16972e-08
-h.x_channel.x_u100a.x_h2.h_h2#branch    -3.53969e-14
-v.x_channel.x_u100a.x_h2.vh_h2#branch    -2.19464e-08
-h.x_channel.x_u100a.x_h1.h_h1#branch    -1.66739e-11
-v.x_channel.x_u100a.x_h1.vh_h1#branch     5.43518e-07
-l.x_ina190.l_l1#branch             2.28972e-07
-l.x_harness.l_lead_fm#branch      -1.66817e-06
-l.x_harness.l_lead_fp#branch       5.08321e-09
-e_iread#branch                               0
-e_vread#branch                               0
-e.x_ina190.e_e4#branch                       0
-e.x_ina190.e_e1#branch                       0
-e.x_ina190.e_e6#branch                       0
-e.x_ina190.x_u6.xcontrol.ecomp#branch     3.53949e-26
-e.x_ina190.x_u6.xcontrol.ecntrl#branch     -0.00229948
-e.x_ina190.x_u6.xcontrol.een#branch               0
-e.x_ina190.x_u6.xcontrol.ethr#branch               0
-e.x_ina190.x_u6.xcontrol.evindiffmax#branch               0
-e.x_ina190.x_u6.xcontrol.evcmmin#branch               0
-e.x_ina190.x_u6.xcontrol.evcmmax#branch               0
-e.x_ina190.x_u6.xcontrol.evccmin#branch               0
-e.x_ina190.x_u6.xcontrol.evccmax#branch               0
-e.x_ina190.x_u6.xcontrol.e2#branch               0
-e.x_ina190.x_u6.xcontrol.e1#branch               0
-e.x_ina190.x_u6.e1#branch         -3.52063e-13
-e.x_ina190.x_u6.e4#branch          2.86461e-12
-e.x_ina190.x_u6.e5#branch          2.19071e-13
-e.x_ina190.x_u6.xe_n.e3#branch     7.31917e-13
-e.x_ina190.x_u6.xe_n.e2#branch    -4.07888e-33
-e.x_ina190.x_u6.xe_n.e1#branch    -6.52817e-33
-e.x_ina190.x_u6.xi_np.e2#branch    -1.57367e-32
-e.x_ina190.x_u6.xi_np.e1#branch    -2.51863e-32
-e.x_ina190.x_u6.xi_nn.e2#branch    -1.57367e-32
-e.x_ina190.x_u6.xi_nn.e1#branch    -2.51863e-32
-e.x_ina190.e_e3#branch                       0
-e.x_ina190.e_e5#branch                       0
-e.x_ina190.e_e2#branch                       0
-e.x_ina190.e_e8#branch            -2.00716e-07
-e.x_ina190.e_e9#branch             1.14162e-11
-e.x_channel.x_u100b.x_u4.e1#branch    -1.88725e-12
-e.x_channel.x_u100b.x_u38.e3#branch     7.18873e-11
-e.x_channel.x_u100b.x_u37.e1#branch               0
-e.x_channel.x_u100b.x_u36.e1#branch               0
-e.x_channel.x_u100b.e_e4#branch     3.27367e-07
-e.x_channel.x_u100b.e_e3#branch    -8.29396e-11
-e.x_channel.x_u100b.e_e1#branch     2.74307e-08
-e.x_channel.x_u100a.x_u4.e1#branch    -1.72758e-12
-e.x_channel.x_u100a.x_u38.e3#branch     7.17276e-11
-e.x_channel.x_u100a.x_u37.e1#branch               0
-e.x_channel.x_u100a.x_u36.e1#branch               0
-e.x_channel.x_u100a.e_e4#branch     -2.8034e-08
-e.x_channel.x_u100a.e_e3#branch    -2.24612e-08
-e.x_channel.x_u100a.e_e1#branch     1.44449e-07
-e.x_channel.x_q100.egd#branch      0.000146983
-v.x_ina190.x_u6.xcontrol.vref#branch               0
-v.x_ina190.x_u6.v_os#branch       -7.31917e-13
-v.x_ina190.x_u6.vcm_max#branch     -3.3646e-12
-v.x_ina190.x_u6.vcm_min#branch     1.35394e-13
-v.x_ina190.x_u6.v_orp#branch                 0
-v.x_ina190.x_u6.v_orn#branch                 0
-v.x_ina190.x_u6.v_iscn#branch         2.01e-11
-v.x_ina190.x_u6.v_iscp#branch         -1.4e-11
-v.x_ina190.x_u6.v_grn#branch          3.42e-10
-v.x_ina190.x_u6.v_grp#branch         -2.98e-10
-v.x_ina190.v_v1#branch             3.34678e-13
-v.x_channel.v_test#branch         -2.09169e-06
-v.x_channel.x_u100b.v_v_orp#branch               0
-v.x_channel.x_u100b.v_v_orn#branch               0
-v.x_channel.x_u100b.v_v_iscp#branch          -5e-12
-v.x_channel.x_u100b.v_v_iscn#branch      9.9765e-12
-v.x_channel.x_u100b.v_v_grp#branch       -1.69e-10
-v.x_channel.x_u100b.v_v_grn#branch        1.89e-10
-v.x_channel.x_u100b.v_vcm_min#branch       1.354e-13
-v.x_channel.x_u100b.v_vcm_max#branch     -3.3646e-12
-v.x_channel.x_u100a.v_v_orp#branch               0
-v.x_channel.x_u100a.v_v_orn#branch               0
-v.x_channel.x_u100a.v_v_iscp#branch          -5e-12
-v.x_channel.x_u100a.v_v_iscn#branch      9.9765e-12
-v.x_channel.x_u100a.v_v_grp#branch       -1.69e-10
-v.x_channel.x_u100a.v_v_grn#branch        1.89e-10
-v.x_channel.x_u100a.v_vcm_min#branch       1.354e-13
-v.x_channel.x_u100a.v_vcm_max#branch     -3.3646e-12
-v.x_channel.v_am#branch           -5.39302e-09
-v_isense#branch                    2.02569e-06
-v_ishunt#branch                   -5.08175e-09
-v_set#branch                      -0.000118911
-v_sweep_en#branch                            0
-v_3v3#branch                      -3.46856e-05
-v_bias#branch                      1.96192e-06
-v_command#branch                             0
-v_vcomp#branch                    -3.76745e-06
-v_truth#branch                     2.02061e-06
-a.x_ina190.x_u6.xclawn.ag1#branch_1_0               0
-a.x_ina190.x_u6.xclawp.ag1#branch_1_0               0
-a.x_channel.x_u100b.x_u19.ag1#branch_1_0               0
-a.x_channel.x_u100b.x_u18.ag1#branch_1_0               0
-a.x_channel.x_u100a.x_u19.ag1#branch_1_0               0
-a.x_channel.x_u100a.x_u18.ag1#branch_1_0               0
-
- Reference value :  0.00000e+00 Reference value :  1.70174e-03 Reference value :  1.87033e-03 Reference value :  2.03396e-03 Reference value :  2.19906e-03 Reference value :  2.36417e-03 Reference value :  2.52889e-03 Reference value :  2.69426e-03 Reference value :  2.87079e-03 Reference value :  3.03697e-03 Reference value :  3.20239e-03 Reference value :  3.36765e-03 Reference value :  3.53340e-03 Reference value :  3.70467e-03 Reference value :  3.87756e-03 Reference value :  4.04352e-03 Reference value :  4.20875e-03 Reference value :  4.37456e-03 Reference value :  4.54241e-03 Reference value :  4.71279e-03 Reference value :  4.86980e-03 Reference value :  5.03723e-03 Reference value :  5.20411e-03 Reference value :  5.35645e-03 Reference value :  5.52898e-03 Reference value :  5.69484e-03 Reference value :  5.86323e-03 Reference value :  6.04024e-03 Reference value :  6.20636e-03 Reference value :  6.37416e-03 Reference value :  6.54203e-03 Reference value :  6.71686e-03 Reference value :  6.88248e-03 Reference value :  7.05075e-03 Reference value :  7.21928e-03 Reference value :  7.39385e-03 Reference value :  7.55888e-03 Reference value :  7.72497e-03 Reference value :  7.89199e-03 Reference value :  8.03857e-03 Reference value :  8.20600e-03 Reference value :  8.37643e-03 Reference value :  8.54878e-03 Reference value :  8.71393e-03 Reference value :  8.87922e-03 Reference value :  9.04482e-03 Reference value :  9.21178e-03 Reference value :  9.37776e-03 Reference value :  9.54671e-03 Reference value :  9.71828e-03 Reference value :  9.88589e-03 Reference value :  1.00520e-02 Reference value :  1.02224e-02 Reference value :  1.03969e-02 Reference value :  1.05626e-02 Reference value :  1.07283e-02 Reference value :  1.08946e-02 Reference value :  1.10613e-02 Reference value :  1.12312e-02 Reference value :  1.14043e-02 Reference value :  1.15692e-02 Reference value :  1.17355e-02 Reference value :  1.18863e-02 Reference value :  1.20413e-02 Reference value :  1.21943e-02 Reference value :  1.23552e-02 Reference value :  1.24993e-02 Reference value :  1.26582e-02 Reference value :  1.28100e-02 Reference value :  1.29608e-02 Reference value :  1.31149e-02 Reference value :  1.32635e-02 Reference value :  1.34159e-02 Reference value :  1.35769e-02 Reference value :  1.37382e-02 Reference value :  1.38935e-02 Reference value :  1.40612e-02 Reference value :  1.42168e-02

@@ -17,7 +17,7 @@
     "REG-03",
     "DYN-03"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Tests zero-light condition for 5 ms followed by return of illumination (3.0 mA).",
     "Verifies terminal voltage >= -20 mV throughout transition.",
@@ -37,7 +37,7 @@
       "end": 0.025,
       "unit": "V",
       "operator": "ge",
-      "limit": -0.020
+      "limit": -0.02
     },
     {
       "id": "reg03_recovery_settling",
@@ -46,12 +46,12 @@
       "scale": "time",
       "vector": "v_cell",
       "target": 0.8,
-      "band": 0.020,
+      "band": 0.02,
       "step_at": 0.005,
       "end": 0.025,
       "unit": "s",
       "operator": "le",
-      "limit": 0.010
+      "limit": 0.01
     }
   ],
   "timeout_s": 60

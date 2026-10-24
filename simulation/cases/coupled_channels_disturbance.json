@@ -9,7 +9,7 @@
     "DYN-04",
     "VER-03"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Two-channel integrated circuit: Perovskite channel holding at 0.800V, Tandem channel stepping 0 <-> 17 mA.",
     "Shared VCOMP booster, shared VBIAS, and 10 mOhm PCB ground impedance.",

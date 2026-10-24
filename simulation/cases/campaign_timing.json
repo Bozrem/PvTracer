@@ -9,7 +9,7 @@
   "requirements": [
     "ACQ-05"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Fast-operation envelope campaign timing on Perovskite channel.",
     "Positioning <= 10 ms (t=10 to 20 ms), sweep acquisition <= 100 ms (t=20 to 120 ms), return to hold <= 10 ms (t=120 to 130 ms).",
@@ -24,10 +24,10 @@
       "kind": "value",
       "file": "campaign_timing.dat",
       "vector": "v_cell",
-      "at": 0.020,
+      "at": 0.02,
       "unit": "V",
       "operator": "ge",
-      "limit": 1.00,
+      "limit": 1.0,
       "requirements": [
         "ACQ-05"
       ]
@@ -37,10 +37,10 @@
       "kind": "value",
       "file": "campaign_timing.dat",
       "vector": "v_cell",
-      "at": 0.120,
+      "at": 0.12,
       "unit": "V",
       "operator": "le",
-      "limit": 0.050,
+      "limit": 0.05,
       "requirements": [
         "ACQ-05"
       ]
@@ -50,11 +50,11 @@
       "kind": "delta",
       "file": "campaign_timing.dat",
       "vector": "v_cell",
-      "at": 0.130,
+      "at": 0.13,
       "baseline_at": 0.009,
       "unit": "V",
       "operator": "abs_le",
-      "limit": 0.010,
+      "limit": 0.01,
       "requirements": [
         "ACQ-05"
       ]

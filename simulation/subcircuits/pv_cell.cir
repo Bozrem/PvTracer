@@ -1,5 +1,5 @@
 * PvTracer Single-Diode Solar Cell Subcircuits
-* Target parameters derived from cell-ranges.json and PvTracerPlanRev4.md
+* Target parameters derived from cell-ranges.json and docs/specification.md
 
 * 1. Generic Parameterized Cell
 .subckt PV_CELL_GENERIC PLUS MINUS PARAMS: IPH=3m VOC=1.2 CJ=100n RS=0.5 RSH=100k N_CELLS=1

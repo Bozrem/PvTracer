@@ -8,7 +8,7 @@
     "ENV-05",
     "VER-01"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Screens 1 nF, 100 nF, and 10 uF terminal capacitance corners under step transient.",
     "Observes reverse floor compliance (>= -20 mV) and maximum voltage limits (<= 5.5 V)."
@@ -28,7 +28,7 @@
       "end": 0.003,
       "unit": "V",
       "operator": "ge",
-      "limit": -0.020,
+      "limit": -0.02,
       "requirements": [
         "ENV-05",
         "VER-01"
@@ -43,7 +43,7 @@
       "end": 0.003,
       "unit": "V",
       "operator": "le",
-      "limit": 5.500,
+      "limit": 5.5,
       "requirements": [
         "ENV-05",
         "VER-01"
@@ -58,7 +58,7 @@
       "end": 0.003,
       "unit": "V",
       "operator": "ge",
-      "limit": -0.020,
+      "limit": -0.02,
       "requirements": [
         "ENV-05",
         "VER-01"
@@ -73,7 +73,7 @@
       "end": 0.003,
       "unit": "V",
       "operator": "le",
-      "limit": 5.500,
+      "limit": 5.5,
       "requirements": [
         "ENV-05",
         "VER-01"
@@ -88,7 +88,7 @@
       "end": 0.003,
       "unit": "V",
       "operator": "ge",
-      "limit": -0.020,
+      "limit": -0.02,
       "requirements": [
         "ENV-05",
         "VER-01"
@@ -103,7 +103,7 @@
       "end": 0.003,
       "unit": "V",
       "operator": "le",
-      "limit": 5.500,
+      "limit": 5.5,
       "requirements": [
         "ENV-05",
         "VER-01"

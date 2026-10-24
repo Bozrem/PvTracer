@@ -10,7 +10,7 @@
     "DYN-01",
     "ARCH-02"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "VCOMP booster loop stability evaluated at nominal 3.3V supply and 27 C.",
     "Middlebrook AC injection at op-amp inverting input node FB_INJ."

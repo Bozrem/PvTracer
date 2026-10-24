@@ -7,7 +7,7 @@
   "requirements": [
     "SIM-07"
   ],
-  "qualification": true,
+  "qualification": false,
   "expected_status": "FAIL",
   "limitations": [
     "Deliberately injects an unachievable acceptance limit to verify runner failure reporting.",

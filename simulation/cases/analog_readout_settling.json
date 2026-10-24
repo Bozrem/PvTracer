@@ -9,7 +9,7 @@
     "ACQ-03",
     "ARCH-07"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "TMUX1108 switch (RON=3 ohm, CD=13 pF) full-range step from 0.1V to 2.400V.",
     "OPA2310 buffer driving dedicated 20 ohm / 1 nF RC filter.",

@@ -22,7 +22,7 @@
     "SIM-05",
     "ACC-06"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Evaluates DC node bias and pin voltages under +/- 1 nA adverse injection at DIFF_P, DIFF_N, CV_PLUS, CV_MINUS.",
     "Requires high-Z node voltages to stay strictly within normal operating limits without saturation."

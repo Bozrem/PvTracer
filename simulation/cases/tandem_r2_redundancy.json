@@ -6,8 +6,8 @@
   "deck": "cases/decks/tandem_r2_redundancy.cir",
   "profile": "tandem",
   "parameters": {
-    "VOC_MAX": 5.20,
-    "RFB_PAR_FAULT": 1e15,
+    "VOC_MAX": 5.2,
+    "RFB_PAR_FAULT": 1000000000000000.0,
     "R_FORCE_LEAD": 0.25,
     "R_CONN": 0.025,
     "L_LEAD": 5e-08,
@@ -19,7 +19,7 @@
     "ARCH-05",
     "SAFE-03"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Tests single open on R210 (parallel 348k branch) with cell at max stated Voc (5.20 V).",
     "Verifies amplifier inputs and output remain within 3.3V supply rating without overstress."

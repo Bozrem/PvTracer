@@ -1,4 +1,0 @@
-doAnalyses: TRAN:  Timestep too small; time = 0.000157846, timestep = 2.5e-18: trouble with node "v.x_chan_p.x_q100.vfb#branch"
-
-
-tran simulation(s) aborted

@@ -1,3 +1,0 @@
-Warning from checkvalid: vector i(v_am) is not available or has zero length.
-Error: RHS "i(v_am)" invalid
-Error: no such vector i_sink

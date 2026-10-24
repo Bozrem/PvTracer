@@ -1,4 +1,0 @@
-* ngspice initialization file for PvTracer
-* Enable PSpice and LTspice compatibility modes
-set ngbehavior=psa
-set numdgt=7

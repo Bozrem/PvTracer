@@ -10,7 +10,7 @@
     "SIM-01",
     "ARCH-04"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Checks passive network scaling against nominal design parameters."
   ],
@@ -27,7 +27,7 @@
       "at": 0.0,
       "unit": "V",
       "operator": "ge",
-      "limit": 1.640
+      "limit": 1.64
     },
     {
       "id": "diff_gain_meas_max",
@@ -49,7 +49,7 @@
       "at": 0.0,
       "unit": "V",
       "operator": "abs_le",
-      "limit": 0.010
+      "limit": 0.01
     }
   ],
   "timeout_s": 30

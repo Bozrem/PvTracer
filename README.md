@@ -1,23 +1,20 @@
 # PvTracer
 
-PvTracer is a solar-cell IV measurement instrument. Each cell has its own voltage hold circuit and four-wire connection; one cell is swept while the others remain held. The next hardware milestone is a two-channel engineering board for perovskite and tandem cells, followed by an eight-channel instrument.
+PvTracer is a solar-cell current–voltage tracer designed to measure one cell while holding the others at controlled voltages. The current prototype is a two-channel engineering design for perovskite and tandem cells; the intended instrument has eight independent channels. The prototype has not demonstrated the current specification’s performance and is not flight qualified.
 
-Start with **[PvTracer specification, Rev 5](PvTracerSpecRev5.md)**. It defines the current design requirements, operating assumptions, calibration, simulation acceptance criteria, and hardware release gates. Publication of the spec does not mean the existing circuit passes it.
+## Start here
 
-The main commitments are:
+- [Current requirements and release gates](docs/specification.md)
+- [Architecture and implementation status](docs/architecture.md)
+- [Verification evidence and next work](docs/verification.md)
+- [Simulation development guide](simulation/README.md)
+- [Hardware files and schematic checks](hardware/README.md)
+- [User-stated cell limits](cell-ranges.json)
 
-- Independent voltage/current measurement and calibration, including commanded zero within ±5 mV and a −10 mV point.
-- A 60-point, 100 ms dynamic sweep, with explicit low-light and cell-charging limitations on preparation and campaign time.
-- Qualification across supply, temperature, harness, component, and cell-model bounds.
-- A two-channel integrated simulation with realistic sampling and shared-rail effects.
-- Separate gates for engineering fabrication, measured hardware correlation, and eight-channel/flight qualification.
+Run the software regression suite from the repository root with `python3 -m unittest discover -s simulation/tests -v`. The simulation tools also support focused screening and circuit diagnostics; see the [simulation guide](simulation/README.md) for prerequisites and commands. A passing software test or synthetic screening run validates the tool path only, not circuit performance.
 
-Useful project files:
+## Source of truth
 
-- [Simulation framework and development workflow](simulation/README.md).
-- [User-stated cell limits](cell-ranges.json).
-- [Current hardware files and historical A0 description](hardware/README.md).
-- [Rev 4 design rationale, superseded](PvTracerPlanRev4.md).
-- [Earlier simulation plan, superseded](PvTracerSimulationPlan.md).
+The current specification is authoritative for requirements and acceptance limits. The KiCad schematic defines current hardware topology, while `simulation/config/channels.json` holds nominal modeled channel values. `cell-ranges.json` records user-stated cell maxima, population provenance, and the zero target; it does not define circuit configuration.
 
-Simulation scripts and models live in `simulation/`; schematics and connectivity checks live in `hardware/`. Existing outputs are development evidence and must be requalified against Rev 5 before being used as release evidence.
+Removed plans, reviews, research notes, generated simulation runs, and prior evidence remain recoverable from Git commit `6e5eb7c` (the cleanup baseline). For example, inspect an earlier file with `git show 6e5eb7c:path/to/file`. The repository history is the archive; current documentation links only to active source and evidence.

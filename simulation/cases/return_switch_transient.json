@@ -12,7 +12,7 @@
     "ARCH-03",
     "DYN-03"
   ],
-  "qualification": true,
+  "qualification": false,
   "limitations": [
     "Fixed attainable setpoint corresponding to 0.800V cell target.",
     "Transitions Hold -> Sweep at t=2.0 ms and Sweep -> Hold at t=6.0 ms.",

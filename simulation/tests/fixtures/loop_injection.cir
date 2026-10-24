@@ -1,0 +1,20 @@
+* Analytical reference: inverting two-pole return path, 10 Hz and 1 kHz.
+E_GAIN raw 0 gate 0 -100
+R1 raw pole1 1k
+C1 pole1 0 15.9154943091895u
+E_BUFFER buffered 0 pole1 0 1
+R2 buffered out 1k
+C2 out 0 159.154943091895n
+V_TEST out gate DC 0 AC ${AMPLITUDE}
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=12
+ac dec 100 0.01 100000
+let t_loop = ${RETURN_SIGN} * v(out)/v(gate)
+let real_t = real(t_loop)
+let imag_t = imag(t_loop)
+wrdata loop.dat real_t imag_t
+quit
+.endc
+.end

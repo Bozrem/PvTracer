@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "sweep_compliance_tandem",
+  "suite": "compliance",
+  "description": "Tandem sweep compliance at -10 mV across 1%..100% IFS with compliance reserve verification (REG-02, ACC-04, ACC-07).",
+  "deck": "cases/decks/sweep_compliance_tandem.cir",
+  "profile": "tandem",
+  "parameters": {
+    "R_FORCE_LEAD": 0.25,
+    "R_CONN": 0.025,
+    "L_LEAD": 5e-08,
+    "C_LEAD": 2.5e-11,
+    "R_SENSE_LEAD": 0.25,
+    "R_SENSE_CONN": 0.025
+  },
+  "requirements": [
+    "REG-02",
+    "ACC-04",
+    "ACC-07"
+  ],
+  "qualification": true,
+  "limitations": [
+    "Evaluates -10 mV endpoint regulation across 1%, 10%, 50%, 100% of IFS (20.0 mA).",
+    "Checks >= 50 mV compliance reserve at lowest voltage / highest current point.",
+    "Limits evaluated with ACC-07 75% reserve."
+  ],
+  "required_outputs": [
+    "compliance.dat"
+  ],
+  "checks": [
+    {
+      "id": "reg02_endpoint_1pct",
+      "kind": "value",
+      "file": "compliance.dat",
+      "scale": "time",
+      "vector": "v_err",
+      "at": 0.0035,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00375
+    },
+    {
+      "id": "reg02_endpoint_10pct",
+      "kind": "value",
+      "file": "compliance.dat",
+      "scale": "time",
+      "vector": "v_err",
+      "at": 0.0075,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00375
+    },
+    {
+      "id": "reg02_endpoint_50pct",
+      "kind": "value",
+      "file": "compliance.dat",
+      "scale": "time",
+      "vector": "v_err",
+      "at": 0.0115,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00375
+    },
+    {
+      "id": "reg02_endpoint_100pct",
+      "kind": "value",
+      "file": "compliance.dat",
+      "scale": "time",
+      "vector": "v_err",
+      "at": 0.0155,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00375
+    },
+    {
+      "id": "reg02_compliance_reserve",
+      "kind": "value",
+      "file": "compliance.dat",
+      "scale": "time",
+      "vector": "v_reserve",
+      "at": 0.0155,
+      "unit": "V",
+      "operator": "ge",
+      "limit": 0.050
+    }
+  ],
+  "timeout_s": 60
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "trustworthy_outcomes_sim07",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020120Z-741b15a93a/trustworthy_outcomes_sim07-_feu0_95/netlist/cases/decks/trustworthy_outcomes.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020120Z-741b15a93a/trustworthy_outcomes_sim07-_feu0_95",
+  "dependencies": [
+    {
+      "sha256": "13ec502d141438972d3d0585e98249648bac30c64f7d3fefd9d66241fbc4da11",
+      "size_bytes": 435,
+      "snapshot": "inputs/cases/decks/trustworthy_outcomes.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/trustworthy_outcomes.cir"
+    },
+    {
+      "sha256": "066bc569a9afbba56a64c92c67bac4045d8cc65766ba074148171d6332f2a61e",
+      "size_bytes": 968,
+      "snapshot": "inputs/circuits/booster.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/booster.cir"
+    },
+    {
+      "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+      "size_bytes": 15278,
+      "snapshot": "inputs/models/OPA2310.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPA2310.lib"
+    }
+  ],
+  "elapsed_s": 0.036251,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-23T02:02:25Z",
+  "limitations": [
+    "Deliberately injects an unachievable acceptance limit to verify runner failure reporting.",
+    "Asserts that genuine requirement failures produce FAIL status and a nonzero exit status."
+  ],
+  "metrics": [
+    {
+      "file": "trustworthy_outcomes.dat",
+      "id": "vcomp_injected_failure_check",
+      "limit": 0.001,
+      "margin": -0.249250129,
+      "operator": "le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 0.250250129
+    }
+  ],
+  "qualification": true,
+  "reasons": [
+    "vcomp_injected_failure_check: measured 0.25025 V, requires le 0.001"
+  ],
+  "requirements": [
+    "SIM-07"
+  ],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020120Z-741b15a93a/trustworthy_outcomes_sim07-_feu0_95",
+  "schema_version": 1,
+  "started_at": "2026-10-23T02:02:25Z",
+  "status": "FAIL",
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

@@ -1,0 +1,81 @@
+{
+  "case_id": "circuit_identity_sim01",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020108Z-e8d848bd83/circuit_identity_sim01-y23s1q1g/netlist/cases/decks/circuit_identity.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020108Z-e8d848bd83/circuit_identity_sim01-y23s1q1g",
+  "dependencies": [
+    {
+      "sha256": "6a8c7d4126767b9268486d198d1210385978abe0c293eb4acbd8529ca3878779",
+      "size_bytes": 1044,
+      "snapshot": "inputs/cases/decks/circuit_identity.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/circuit_identity.cir"
+    },
+    {
+      "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+      "size_bytes": 1883,
+      "snapshot": "inputs/circuits/channel.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir"
+    },
+    {
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+      "size_bytes": 18881,
+      "snapshot": "inputs/models/OPAx333.LIB",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+    },
+    {
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+      "size_bytes": 1287,
+      "snapshot": "inputs/models/dmn2024.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+    }
+  ],
+  "elapsed_s": 0.10348,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-23T02:01:08Z",
+  "limitations": [
+    "Checks passive network scaling against nominal design parameters."
+  ],
+  "metrics": [
+    {
+      "file": "circuit_identity.dat",
+      "id": "diff_gain_meas",
+      "limit": 1.655,
+      "margin": -3.5279961999999996,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": -5.1829962
+    },
+    {
+      "file": "circuit_identity.dat",
+      "id": "shunt_drop",
+      "limit": 0.01,
+      "margin": 0.0009700000000000004,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": -0.00903
+    }
+  ],
+  "qualification": true,
+  "reasons": [
+    "diff_gain_meas: measured -5.183 V, requires abs_le 1.655"
+  ],
+  "requirements": [
+    "SIM-01",
+    "ARCH-04"
+  ],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020108Z-e8d848bd83/circuit_identity_sim01-y23s1q1g",
+  "schema_version": 1,
+  "started_at": "2026-10-23T02:01:08Z",
+  "status": "FAIL",
+  "timeout_s": 30.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

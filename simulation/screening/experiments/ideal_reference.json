@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "ideal_reference",
+  "adapter": "ideal",
+  "description": "Analytical static Norton reference with a unique adjacent zero-voltage bracket and finite-grid power sample.",
+  "source": {
+    "isc_a": 0.003,
+    "resistance_ohm": 400.0,
+    "capacitance_f": 0.0
+  },
+  "protocol": {
+    "initial_voltage_v": 0.0,
+    "commands_v": [
+      -1.0,
+      1.0
+    ],
+    "precondition_s": 0.2,
+    "point_period_s": 1.0,
+    "transition_s": 0.1,
+    "sample_offsets_s": [
+      0.1
+    ]
+  },
+  "conditions": [
+    {
+      "id": "room",
+      "temperature_c": 25,
+      "supply_v": 3.3,
+      "settle_s": 0.2,
+      "max_timestep_s": 0.05
+    }
+  ],
+  "limits": {
+    "voltage_readout_v": {
+      "absolute": 0.001,
+      "relative": 0.0
+    },
+    "current_readout_a": {
+      "absolute": 1e-05,
+      "relative": 0.0
+    },
+    "command_v": {
+      "absolute": 0.001,
+      "relative": 0.0
+    },
+    "isc_a": {
+      "absolute": 1e-10,
+      "relative": 0.0
+    },
+    "sampled_pmax_w": {
+      "absolute": 1e-10,
+      "relative": 0.0
+    }
+  }
+}

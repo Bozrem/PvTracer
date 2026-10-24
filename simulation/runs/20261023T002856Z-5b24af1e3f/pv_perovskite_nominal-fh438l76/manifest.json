@@ -1,0 +1,49 @@
+{
+  "case_id": "pv_perovskite_nominal",
+  "case_sha256": "37ae38429da472b71944d01901f1791ddbfb47834f4cee59a118dcf5a7a27891",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002856Z-5b24af1e3f/pv_perovskite_nominal-fh438l76/netlist/cases/decks/pv_perovskite.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002856Z-5b24af1e3f/pv_perovskite_nominal-fh438l76",
+  "dependencies": [
+    {
+      "sha256": "bb8aa79bf3cbd1124bd3e55d01425f4af2fc79bb357f2438c50ab91084de457e",
+      "size_bytes": 340,
+      "snapshot": "inputs/cases/decks/pv_perovskite.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/pv_perovskite.cir"
+    },
+    {
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+      "size_bytes": 1867,
+      "snapshot": "inputs/subcircuits/pv_cell.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir"
+    }
+  ],
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "launcher": null,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002856Z-5b24af1e3f/pv_perovskite_nominal-fh438l76",
+  "runnable_deck": "netlist/cases/decks/pv_perovskite.cir",
+  "runnable_files": [
+    {
+      "path": "netlist/cases/decks/pv_perovskite.cir",
+      "sha256": "e65f5829c18db764ce9b47ca1bd6b951bff30fdee37be98f52b0ef38a02179b5"
+    },
+    {
+      "path": "netlist/subcircuits/pv_cell.cir",
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b"
+    }
+  ],
+  "schema_version": 1,
+  "startup": {
+    "compatibility": "ngbehavior=psa",
+    "configuration_sha256": "d1ba6a6f50b40441667829ccd60277b041a83f051ede145c4a3a0431e7920036",
+    "mode": "-n"
+  },
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

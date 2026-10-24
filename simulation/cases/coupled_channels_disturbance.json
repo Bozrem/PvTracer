@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "coupled_channels_disturbance",
+  "suite": "coupled",
+  "description": "Two-channel integrated coupled disturbance: 0 <-> 17 mA step on Tandem aggressor with shared booster, VBIAS, and PCB ground impedance; victim Perovskite remote Kelvin disturbance <= 5 mV peak and <= 1 mV after 1 ms per DYN-04 and VER-03.",
+  "deck": "cases/decks/coupled_channels.cir",
+  "parameters": {},
+  "requirements": [
+    "DYN-04",
+    "VER-03"
+  ],
+  "qualification": true,
+  "limitations": [
+    "Two-channel integrated circuit: Perovskite channel holding at 0.800V, Tandem channel stepping 0 <-> 17 mA.",
+    "Shared VCOMP booster, shared VBIAS, and 10 mOhm PCB ground impedance.",
+    "Victim terminal voltage peak disturbance <= 5 mV and 1 ms residual <= 1 mV evaluated per DYN-04."
+  ],
+  "required_outputs": [
+    "coupled_channels.dat"
+  ],
+  "checks": [
+    {
+      "id": "step_residual_1ms",
+      "kind": "delta",
+      "file": "coupled_channels.dat",
+      "vector": "v_victim",
+      "at": 0.003,
+      "baseline_at": 0.00195,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.001,
+      "requirements": [
+        "DYN-04",
+        "VER-03"
+      ]
+    },
+    {
+      "id": "release_residual_1ms",
+      "kind": "delta",
+      "file": "coupled_channels.dat",
+      "vector": "v_victim",
+      "at": 0.007,
+      "baseline_at": 0.00595,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.001,
+      "requirements": [
+        "DYN-04",
+        "VER-03"
+      ]
+    }
+  ],
+  "timeout_s": 60
+}

@@ -1,0 +1,22 @@
+
+.include "simulation/models/OPAx333.LIB"
+.include "simulation/models/dmn2024.lib"
+.include "simulation/subcircuits/harness.cir"
+.include "simulation/circuits/channel.cir"
+
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SWEEP_EN SWEEP_EN 0 DC 0
+V_SET VSET 0 DC 0.250
+
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
+
+I_LEAK_DP X_CHANNEL.DIFF_P 0 DC 1e-9
+
+.control
+op
+print v(x_channel.diff_p)
+quit
+.endc
+.end

@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "status": "FAIL",
+  "qualification_status": "NOT_ASSESSED",
+  "results": [
+    {
+      "schema_version": 1,
+      "case_id": "analog_readout_settling",
+      "qualification": true,
+      "requirements": [
+        "ACQ-03"
+      ],
+      "limitations": [
+        "TMUX1108 switch (RON=3 ohm, CD=13 pF) full-range step from 0.1V to 2.400V.",
+        "OPA2310 buffer driving dedicated 20 ohm / 1 nF RC filter.",
+        "ADS8866 16-bit SAR 16 pF switched-capacitor sampling kickback over 7.1 us acquisition window.",
+        "Budget <= 0.25 ADC LSB (9.77 uV for 2.560V VREF) residual acquisition error at the sampling instant."
+      ],
+      "status": "FAIL",
+      "metrics": [
+        {
+          "id": "residual_error_at_sampling",
+          "value": 0.000313599674,
+          "limit": 9.77e-06,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": -0.000303829674,
+          "status": "FAIL",
+          "file": "readout_settling.dat"
+        }
+      ],
+      "reasons": [
+        "residual_error_at_sampling: measured 0.0003136 V, requires abs_le 9.77e-06"
+      ],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013341Z-14f3d11551/analog_readout_settling-jsogrm82",
+      "started_at": "2026-10-23T01:33:41Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/analog_readout.cir",
+          "snapshot": "inputs/cases/decks/analog_readout.cir",
+          "sha256": "8044fce20f448d197f45de1976412e8a0d5b5bea17cb4e1cccfed5c6790c298d",
+          "size_bytes": 1438
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPA2310.lib",
+          "snapshot": "inputs/models/OPA2310.lib",
+          "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+          "size_bytes": 15278
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013341Z-14f3d11551/analog_readout_settling-jsogrm82/netlist/cases/decks/analog_readout.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013341Z-14f3d11551/analog_readout_settling-jsogrm82",
+      "returncode": 0,
+      "finished_at": "2026-10-23T01:33:41Z",
+      "elapsed_s": 0.111834
+    }
+  ],
+  "coverage": {
+    "schema_version": 1,
+    "spec_sha256": "42ac3502c95dd6ceb129e05eb6ec3d62d5addd634ae88bf384248639c9208415",
+    "qualification_status": "NOT_ASSESSED",
+    "note": "Test associations supply evidence only. Complete corner coverage and non-SPICE methods require separate acceptance.",
+    "requirements": {
+      "ACC-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-03": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "analog_readout_settling",
+            "status": "FAIL",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013341Z-14f3d11551/analog_readout_settling-jsogrm82"
+          }
+        ]
+      },
+      "ACQ-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      }
+    },
+    "unknown_requirement_ids": []
+  }
+}

@@ -1,0 +1,48 @@
+* Capacitance Corners (ENV-05, VER-01)
+* Screens cell capacitance envelope across 1 nF, 100 nF, and 10 uF corners
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013830Z-ba115a0232/capacitance_corners-9o755bme/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013830Z-ba115a0232/capacitance_corners-9o755bme/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013830Z-ba115a0232/capacitance_corners-9o755bme/netlist/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013830Z-ba115a0232/capacitance_corners-9o755bme/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013830Z-ba115a0232/capacitance_corners-9o755bme/netlist/circuits/channel.cir"
+
+.options method=gear reltol=1e-3
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SWEEP_EN SWEEP_EN 0 DC 3.3
+V_SET VSET 0 PULSE(1.675 1.6448 1m 20u 20u 10m 20m)
+
+X_CELL CP CM PV_CELL_TANDEM IPH=17m CJ=1n RS=0.5 RSH=200k
+X_HARN FP VCOMP SP SN CP CM CP CM HARNESS_KELVIN
+X_CHAN FP VCOMP SP SN VSET SWEEP_EN 3V3 VBIAS VM CV GI GATE SRC DR PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+
+.control
+set wr_vecnames
+set wr_singlescale
+
+* Corner 1: 1 nF
+alter c.x_cell.c_cell = 1n
+tran 20u 3m uic
+linearize
+let vcell_1n = v(CP) - v(CM)
+wrdata cap_1n.dat vcell_1n
+
+* Corner 2: 100 nF
+alter c.x_cell.c_cell = 100n
+tran 20u 3m uic
+linearize
+let vcell_100n = v(CP) - v(CM)
+wrdata cap_100n.dat vcell_100n
+
+* Corner 3: 10 uF
+alter c.x_cell.c_cell = 10u
+tran 20u 3m uic
+linearize
+let vcell_10u = v(CP) - v(CM)
+wrdata cap_10u.dat vcell_10u
+
+quit
+.endc
+.end

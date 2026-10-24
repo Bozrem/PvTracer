@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "hold_regulation_tandem",
+  "suite": "regulation",
+  "description": "Tandem powered hold regulation at +100 mV across 1%..100% Iph with worst-case harness (REG-01, ENV-04).",
+  "deck": "cases/decks/hold_regulation_tandem.cir",
+  "profile": "tandem",
+  "parameters": {
+    "R_FORCE_LEAD": 0.5,
+    "R_CONN": 0.1,
+    "L_LEAD": 2e-06,
+    "C_LEAD": 5e-10,
+    "R_SENSE_LEAD": 1.9,
+    "R_SENSE_CONN": 0.1
+  },
+  "requirements": [
+    "REG-01",
+    "ENV-04",
+    "ACC-03",
+    "ACC-07"
+  ],
+  "qualification": true,
+  "limitations": [
+    "Hold mode regulation evaluated at +100 mV lower compliance boundary.",
+    "Photocurrent stepped across 1%, 10%, 50%, 100% of stated maximum (17.0 mA).",
+    "Evaluated with ENV-04 worst-case harness parasitics."
+  ],
+  "required_outputs": [
+    "hold.dat"
+  ],
+  "checks": [
+    {
+      "id": "reg01_hold_1pct",
+      "kind": "value",
+      "file": "hold.dat",
+      "scale": "time",
+      "vector": "v_err",
+      "at": 0.0035,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.0039
+    },
+    {
+      "id": "reg01_hold_10pct",
+      "kind": "value",
+      "file": "hold.dat",
+      "scale": "time",
+      "vector": "v_err",
+      "at": 0.0075,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.0039
+    },
+    {
+      "id": "reg01_hold_50pct",
+      "kind": "value",
+      "file": "hold.dat",
+      "scale": "time",
+      "vector": "v_err",
+      "at": 0.0115,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.0039
+    },
+    {
+      "id": "reg01_hold_100pct",
+      "kind": "value",
+      "file": "hold.dat",
+      "scale": "time",
+      "vector": "v_err",
+      "at": 0.0155,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.0039
+    },
+    {
+      "id": "reg01_vds_100pct",
+      "kind": "value",
+      "file": "hold.dat",
+      "scale": "time",
+      "vector": "v_ds",
+      "at": 0.0155,
+      "unit": "V",
+      "operator": "ge",
+      "limit": 0.0
+    }
+  ],
+  "timeout_s": 60
+}

@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "qualification_status": "NOT_ASSESSED",
+  "results": [
+    {
+      "schema_version": 1,
+      "case_id": "capacitance_corners",
+      "qualification": true,
+      "requirements": [
+        "ENV-05",
+        "VER-01"
+      ],
+      "limitations": [
+        "Screens 1 nF, 100 nF, and 10 uF terminal capacitance corners under step transient.",
+        "Observes reverse floor compliance (>= -20 mV) and maximum voltage limits (<= 5.5 V)."
+      ],
+      "status": "PASS",
+      "metrics": [
+        {
+          "id": "vcell_1n_reverse_floor",
+          "value": 2.58740557,
+          "limit": -0.02,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 2.60740557,
+          "status": "PASS",
+          "file": "cap_1n.dat"
+        },
+        {
+          "id": "vcell_1n_max",
+          "value": 5.20330571,
+          "limit": 5.5,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.2966942899999996,
+          "status": "PASS",
+          "file": "cap_1n.dat"
+        },
+        {
+          "id": "vcell_100n_reverse_floor",
+          "value": 2.92333073,
+          "limit": -0.02,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 2.94333073,
+          "status": "PASS",
+          "file": "cap_100n.dat"
+        },
+        {
+          "id": "vcell_100n_max",
+          "value": 5.03142141,
+          "limit": 5.5,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.4685785899999999,
+          "status": "PASS",
+          "file": "cap_100n.dat"
+        },
+        {
+          "id": "vcell_10u_reverse_floor",
+          "value": 0.849830057,
+          "limit": -0.02,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 0.869830057,
+          "status": "PASS",
+          "file": "cap_10u.dat"
+        },
+        {
+          "id": "vcell_10u_max",
+          "value": 4.77624765,
+          "limit": 5.5,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.7237523499999998,
+          "status": "PASS",
+          "file": "cap_10u.dat"
+        }
+      ],
+      "reasons": [],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013435Z-a0fff8de45/capacitance_corners-90nwf55w",
+      "started_at": "2026-10-23T01:34:35Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/capacitance_corners.cir",
+          "snapshot": "inputs/cases/decks/capacitance_corners.cir",
+          "sha256": "b3de3d7a7e5802334cf2a8c3051d11df6e68ecbeca6cf19f4919390be808e3c7",
+          "size_bytes": 1271
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir",
+          "snapshot": "inputs/circuits/channel.cir",
+          "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+          "size_bytes": 1883
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB",
+          "snapshot": "inputs/models/OPAx333.LIB",
+          "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+          "size_bytes": 18881
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib",
+          "snapshot": "inputs/models/dmn2024.lib",
+          "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+          "size_bytes": 1287
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir",
+          "snapshot": "inputs/subcircuits/harness.cir",
+          "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+          "size_bytes": 1550
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir",
+          "snapshot": "inputs/subcircuits/pv_cell.cir",
+          "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+          "size_bytes": 1867
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013435Z-a0fff8de45/capacitance_corners-90nwf55w/netlist/cases/decks/capacitance_corners.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013435Z-a0fff8de45/capacitance_corners-90nwf55w",
+      "returncode": 0,
+      "finished_at": "2026-10-23T01:34:42Z",
+      "elapsed_s": 6.930076
+    }
+  ],
+  "coverage": {
+    "schema_version": 1,
+    "spec_sha256": "42ac3502c95dd6ceb129e05eb6ec3d62d5addd634ae88bf384248639c9208415",
+    "qualification_status": "NOT_ASSESSED",
+    "note": "Test associations supply evidence only. Complete corner coverage and non-SPICE methods require separate acceptance.",
+    "requirements": {
+      "ACC-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-05": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "capacitance_corners",
+            "status": "PASS",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013435Z-a0fff8de45/capacitance_corners-90nwf55w"
+          }
+        ]
+      },
+      "PCB-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-01": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "capacitance_corners",
+            "status": "PASS",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013435Z-a0fff8de45/capacitance_corners-90nwf55w"
+          }
+        ]
+      },
+      "VER-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      }
+    },
+    "unknown_requirement_ids": []
+  }
+}

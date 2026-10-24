@@ -1,0 +1,97 @@
+{
+  "case_id": "channel_t_transient_settling",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/channel_t_transient_settling-uedh1lm6/netlist/cases/decks/channel_t_settling.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/channel_t_transient_settling-uedh1lm6",
+  "dependencies": [
+    {
+      "sha256": "5537c41742de8c8fdbb6ae90966d0d2c954815ebce5dafd9f69a91252e1603e7",
+      "size_bytes": 1096,
+      "snapshot": "inputs/cases/decks/channel_t_settling.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/channel_t_settling.cir"
+    },
+    {
+      "sha256": "f8a0636b8841e49240754b4dbc4dceeb1b5d04315ef6a00d91cc2976d34a343b",
+      "size_bytes": 1927,
+      "snapshot": "inputs/circuits/channel.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir"
+    },
+    {
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+      "size_bytes": 18881,
+      "snapshot": "inputs/models/OPAx333.LIB",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+    },
+    {
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+      "size_bytes": 1287,
+      "snapshot": "inputs/models/dmn2024.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+    },
+    {
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+      "size_bytes": 1550,
+      "snapshot": "inputs/subcircuits/harness.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+    },
+    {
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+      "size_bytes": 1867,
+      "snapshot": "inputs/subcircuits/pv_cell.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir"
+    }
+  ],
+  "elapsed_s": 2.403349,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-24T01:00:16Z",
+  "limitations": [
+    "Adjacent sweep step (86.7 mV nominal step on cell voltage) from 4.0867V to 4.000V.",
+    "Bands are +-0.5 mV terminal voltage and +-0.05% FS current (10 uA for 20 mA FS).",
+    "Settling horizon evaluated over 1.0 ms following DAC step at t=2.0 ms."
+  ],
+  "metrics": [
+    {
+      "file": "settling_t.dat",
+      "id": "voltage_settling",
+      "limit": 0.001,
+      "margin": -0.002,
+      "operator": "le",
+      "status": "FAIL",
+      "unit": "s",
+      "value": 0.003
+    },
+    {
+      "file": "settling_t.dat",
+      "id": "current_settling",
+      "limit": 0.001,
+      "margin": -0.002,
+      "operator": "le",
+      "status": "FAIL",
+      "unit": "s",
+      "value": 0.003
+    }
+  ],
+  "qualification": true,
+  "reasons": [
+    "voltage_settling: measured 0.003 s, requires le 0.001",
+    "voltage_settling: output did not settle by the end of the measured window",
+    "current_settling: measured 0.003 s, requires le 0.001",
+    "current_settling: output did not settle by the end of the measured window"
+  ],
+  "requirements": [
+    "DYN-02"
+  ],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/channel_t_transient_settling-uedh1lm6",
+  "schema_version": 1,
+  "started_at": "2026-10-24T01:00:13Z",
+  "status": "FAIL",
+  "timeout_s": 12.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

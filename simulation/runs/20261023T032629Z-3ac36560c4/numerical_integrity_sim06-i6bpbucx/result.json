@@ -1,0 +1,113 @@
+{
+  "case_id": "numerical_integrity_sim06",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/numerical_integrity_sim06-i6bpbucx/netlist/cases/decks/numerical_integrity.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/numerical_integrity_sim06-i6bpbucx",
+  "dependencies": [
+    {
+      "sha256": "a808357fc398aea18b0ac67efb1a533e197f53ec631d7ab9a22518ca696f2d59",
+      "size_bytes": 728,
+      "snapshot": "inputs/cases/decks/numerical_integrity.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/numerical_integrity.cir"
+    },
+    {
+      "sha256": "066bc569a9afbba56a64c92c67bac4045d8cc65766ba074148171d6332f2a61e",
+      "size_bytes": 968,
+      "snapshot": "inputs/circuits/booster.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/booster.cir"
+    },
+    {
+      "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+      "size_bytes": 15278,
+      "snapshot": "inputs/models/OPA2310.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPA2310.lib"
+    }
+  ],
+  "elapsed_s": 1.298382,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-23T03:26:37Z",
+  "limitations": [
+    "Compares baseline (reltol=1e-3, dt=2us) to tightened (reltol=1e-4, dt=1us) transient runs.",
+    "Asserts scalar metrics change by <5% of their respective acceptance limits and classifications do not change."
+  ],
+  "metrics": [
+    {
+      "file": "num_base.dat",
+      "id": "vcomp_base_min",
+      "limit": 0.2,
+      "margin": 0.045888139999999994,
+      "operator": "ge",
+      "status": "PASS",
+      "unit": "V",
+      "value": 0.24588814
+    },
+    {
+      "file": "num_base.dat",
+      "id": "vcomp_base_max",
+      "limit": 0.3,
+      "margin": 0.04554945299999996,
+      "operator": "le",
+      "status": "PASS",
+      "unit": "V",
+      "value": 0.254450547
+    },
+    {
+      "file": "num_tight.dat",
+      "id": "vcomp_tight_min",
+      "limit": 0.2,
+      "margin": 0.04552184599999998,
+      "operator": "ge",
+      "status": "PASS",
+      "unit": "V",
+      "value": 0.245521846
+    },
+    {
+      "file": "num_tight.dat",
+      "id": "vcomp_tight_max",
+      "limit": 0.3,
+      "margin": 0.045163905000000004,
+      "operator": "le",
+      "status": "PASS",
+      "unit": "V",
+      "value": 0.254836095
+    },
+    {
+      "file": "num_base.dat",
+      "id": "vcomp_base_step_delta",
+      "limit": 0.0125,
+      "margin": 0.011744646000000015,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": -0.0007553539999999859
+    },
+    {
+      "file": "num_tight.dat",
+      "id": "vcomp_tight_step_delta",
+      "limit": 0.0125,
+      "margin": 0.011774849000000021,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": -0.0007251509999999795
+    }
+  ],
+  "qualification": true,
+  "reasons": [],
+  "requirements": [
+    "SIM-06"
+  ],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/numerical_integrity_sim06-i6bpbucx",
+  "schema_version": 1,
+  "started_at": "2026-10-23T03:26:36Z",
+  "status": "PASS",
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

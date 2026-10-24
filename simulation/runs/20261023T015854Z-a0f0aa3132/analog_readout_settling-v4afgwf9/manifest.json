@@ -1,0 +1,54 @@
+{
+  "case_id": "analog_readout_settling",
+  "case_sha256": "81cbd8ca584dd1a45c4ff80e9edac77a839c4e28e200829837ee1fd348a2c6de",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/analog_readout_settling-v4afgwf9/netlist/cases/decks/analog_readout.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/analog_readout_settling-v4afgwf9",
+  "dependencies": [
+    {
+      "sha256": "8044fce20f448d197f45de1976412e8a0d5b5bea17cb4e1cccfed5c6790c298d",
+      "size_bytes": 1438,
+      "snapshot": "inputs/cases/decks/analog_readout.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/analog_readout.cir"
+    },
+    {
+      "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+      "size_bytes": 15278,
+      "snapshot": "inputs/models/OPA2310.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPA2310.lib"
+    }
+  ],
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "framework_sha256": {
+    "measurements.py": "8ed3e000b33c402d5bc20415b10347279d88d769f297b3f27643753fa8350cbc",
+    "runner.py": "347468d4d533aba3ac90514f4bc824c4c8d815b85ec228ad997b0e04aed1f150"
+  },
+  "launcher": null,
+  "python_version": "3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/analog_readout_settling-v4afgwf9",
+  "runnable_deck": "netlist/cases/decks/analog_readout.cir",
+  "runnable_files": [
+    {
+      "path": "netlist/cases/decks/analog_readout.cir",
+      "sha256": "b045117db049de203449a7659c4211fce48cfb2d7a38c333257cfea8f73d7092"
+    },
+    {
+      "path": "netlist/models/OPA2310.lib",
+      "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece"
+    }
+  ],
+  "schema_version": 1,
+  "startup": {
+    "compatibility": "ngbehavior=psa",
+    "configuration_sha256": "d1ba6a6f50b40441667829ccd60277b041a83f051ede145c4a3a0431e7920036",
+    "mode": "-n"
+  },
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

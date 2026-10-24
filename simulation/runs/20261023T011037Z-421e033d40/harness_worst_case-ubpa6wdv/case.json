@@ -1,0 +1,86 @@
+{
+  "case_source": "cases/harness_worst_case.json",
+  "case_source_sha256": "1bd6ad0d3c31e1466ad349d5d74d8b2e305a86d9a6de3aa6edeecdf951f8522e",
+  "checks": [
+    {
+      "at": 0.0,
+      "file": "harness_worst.dat",
+      "id": "env04_vreadout_err",
+      "kind": "value",
+      "limit": 0.001,
+      "operator": "abs_le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_readout_err"
+    },
+    {
+      "at": 0.0,
+      "file": "harness_worst.dat",
+      "id": "env04_force_drop",
+      "kind": "value",
+      "limit": 0.05,
+      "operator": "abs_le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_drop_force"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "4d48a235622e3f6cc0e0ebde521ffb551f82a483a4d0ed6a36fe51ff09db3945"
+  },
+  "deck": "cases/decks/harness_worst_case.cir",
+  "description": "ENV-04 / SIM-04 worst-case harness corner (1.2 ohm force loop, 2 ohm sense leads, 2 uH, 500 pF).",
+  "id": "harness_worst_case",
+  "limitations": [
+    "Worst-case harness parasitics: 1.2 ohm round-trip force loop, 2 ohm sense leads, 2 uH, 500 pF.",
+    "Tests Kelvin sense immunity to force-path cable drops at stated maximum current."
+  ],
+  "parameter_overrides": {
+    "C_LEAD": 5e-10,
+    "IFORCE_TEST": 0.003,
+    "L_LEAD": 2e-06,
+    "R_CONN": 0.1,
+    "R_FORCE_LEAD": 0.5,
+    "R_SENSE_CONN": 0.1,
+    "R_SENSE_LEAD": 1.9,
+    "VCELL_TEST": 0.8
+  },
+  "parameters": {
+    "CDIFF": 1e-10,
+    "CINT": 1e-08,
+    "CJ": 1e-06,
+    "C_LEAD": 5e-10,
+    "IFORCE_TEST": 0.003,
+    "IPH": 0.003,
+    "L_LEAD": 2e-06,
+    "RDIFF_IN": 499000,
+    "RFB": 698000,
+    "RFB_PAR": 1000000000000000.0,
+    "RGATE": 47,
+    "RGS": 100000,
+    "RINT": 10000,
+    "RMEAS_IN": 10000,
+    "RS": 0.5,
+    "RSH": 100000,
+    "RSHUNT": 3.01,
+    "RSW_PD": 100000,
+    "R_CONN": 0.1,
+    "R_FORCE_LEAD": 0.5,
+    "R_SENSE_CONN": 0.1,
+    "R_SENSE_LEAD": 1.9,
+    "VCELL_TEST": 0.8
+  },
+  "profile": "perovskite",
+  "qualification": true,
+  "required_outputs": [
+    "harness_worst.dat"
+  ],
+  "requirements": [
+    "ENV-04",
+    "SIM-04",
+    "ACC-01"
+  ],
+  "schema_version": 1,
+  "suite": "harness",
+  "timeout_s": 60
+}

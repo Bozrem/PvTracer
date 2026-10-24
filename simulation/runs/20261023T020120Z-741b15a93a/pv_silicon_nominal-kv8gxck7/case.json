@@ -1,0 +1,89 @@
+{
+  "case_source": "cases/pv_silicon_nominal.json",
+  "case_source_sha256": "7f5c9a144f944cac6eac17ab6f8221d30ddf26e2b753be4291ab9918c0884b04",
+  "checks": [
+    {
+      "file": "iv.dat",
+      "id": "isc",
+      "kind": "iv_isc",
+      "limit": 0.008415,
+      "operator": "ge",
+      "unit": "A",
+      "vector": "iout"
+    },
+    {
+      "file": "iv.dat",
+      "id": "voc",
+      "kind": "iv_voc",
+      "limit": 1.881,
+      "operator": "ge",
+      "unit": "V",
+      "vector": "iout"
+    },
+    {
+      "file": "iv.dat",
+      "id": "isc_upper",
+      "kind": "iv_isc",
+      "limit": 0.008585,
+      "operator": "le",
+      "unit": "A",
+      "vector": "iout"
+    },
+    {
+      "file": "iv.dat",
+      "id": "voc_upper",
+      "kind": "iv_voc",
+      "limit": 1.9189999999999998,
+      "operator": "le",
+      "unit": "V",
+      "vector": "iout"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "4d48a235622e3f6cc0e0ebde521ffb551f82a483a4d0ed6a36fe51ff09db3945"
+  },
+  "deck": "cases/decks/pv_silicon.cir",
+  "description": "Exploratory silicon single-diode IV sweep.",
+  "id": "pv_silicon_nominal",
+  "limitations": [
+    "Exploratory single-diode model; not measured-cell validation.",
+    "Does not qualify a Rev 5 requirement."
+  ],
+  "parameter_overrides": {
+    "V_START": -0.05,
+    "V_STEP": 0.005,
+    "V_STOP": 2.05
+  },
+  "parameters": {
+    "CDIFF": 1e-10,
+    "CINT": 1e-08,
+    "CJ": 1e-07,
+    "IPH": 0.0085,
+    "RDIFF_IN": 499000,
+    "RFB": 475000,
+    "RFB_PAR": 1000000000000000.0,
+    "RGATE": 47,
+    "RGS": 100000,
+    "RINT": 10000,
+    "RMEAS_IN": 10000,
+    "RS": 0.5,
+    "RSH": 100000,
+    "RSHUNT": 1.07,
+    "RSW_PD": 100000,
+    "V_START": -0.05,
+    "V_STEP": 0.005,
+    "V_STOP": 2.05
+  },
+  "profile": "silicon",
+  "qualification": false,
+  "required_outputs": [
+    "iv.dat"
+  ],
+  "requirements": [
+    "SIM-02",
+    "SIM-03"
+  ],
+  "schema_version": 1,
+  "suite": "subcircuits",
+  "timeout_s": 60
+}

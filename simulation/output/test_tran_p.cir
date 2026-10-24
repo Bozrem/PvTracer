@@ -1,0 +1,77 @@
+* Loop Stability Testbench for Channel_P_Perovskite
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+
+.options method=gear reltol=1e-3
+
+V_3V3_A    3V3_A    0 DC 3.3
+V_BIAS     VBIAS    0 DC 0.250
+V_COMP     VCOMP    0 DC 0.250
+V_SWEEP_EN SWEEP_EN 0 DC 3.3
+
+* Switch TS5A3159 active in SWEEP (pin 1 NO = GND_SWEEP = 0)
+* COM connects to NO (0V)
+.subckt TS5A3159 IN VDD GND NC COM NO
+S_NC COM NC IN GND SW_NC
+S_NO COM NO IN GND SW_NO
+.model SW_NC VSWITCH (VON=0.8 VOFF=1.4 RON=1.0 ROFF=100MEG)
+.model SW_NO VSWITCH (VON=1.4 VOFF=0.8 RON=1.0 ROFF=100MEG)
+.ends TS5A3159
+
+X_SW SWEEP_EN 3V3_A 0 VCOMP SOURCE_MOS 0 TS5A3159
+R_SW_PD SWEEP_EN 0 100k
+
+* PV Cell
+X_CELL CELL_P CELL_M PV_CELL_PEROVSKITE IPH=3.0m CJ=10u
+
+* Harness
+X_HARNESS
++ FORCE_P VCOMP SENSE_P SENSE_N
++ CELL_P  CELL_M CELL_P  CELL_M
++ HARNESS_KELVIN
+
+* Kelvin Shunt
+R_SHUNT FORCE_P DRAIN_MOS 3.01
+
+* Load MOSFET DMN2024
+X_Q1 DRAIN_MOS GATE_MOS SOURCE_MOS DMN2024
+R_GS GATE_MOS SOURCE_MOS 100k
+
+* Gate drive with Middlebrook AC loop break
+* L_break maintains DC operating point; C_inj injects AC
+R_GATE GATE_INJ GATE_MOS 47
+L_BREAK CV_OUT GATE_INJ 1G
+C_INJ   V_AC   GATE_INJ 1G
+V_TEST  V_AC   0 DC 0 AC 1.0
+
+* Diff-Amp (OPAx333)
+R_DP SENSE_P DIFF_P 499k
+R_BP VBIAS   DIFF_P 698k
+C_BP VBIAS   DIFF_P 100p
+
+R_DN SENSE_N DIFF_N 499k
+R_BN VMEAS   DIFF_N 698k
+C_BN VMEAS   DIFF_N 100p
+
+X_U_DIFF DIFF_P DIFF_N 3V3_A 0 VMEAS OPAx333
+
+* Error Amplifier / Integrator (OPAx333)
+V_SET_GEN VSET 0 DC 1.8590
+R_IN_P VMEAS   CV_PLUS  10k
+R_IN_N VSET    CV_MINUS 10k
+C_INT  CV_OUT  CV_MINUS 10n
+
+X_U_SERVO CV_PLUS CV_MINUS 3V3_A 0 CV_OUT OPAx333
+
+
+.control
+tran 10u 20m uic
+let v_cell = v(CELL_P) - v(CELL_M)
+let v_meas = v(VMEAS)
+let v_gate = v(GATE_MOS)
+print v_cell[2000] v_meas[2000] v_gate[2000]
+.endc
+
+.end

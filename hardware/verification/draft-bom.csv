@@ -1,0 +1,133 @@
+Reference,Value,Symbol,Footprint,Status
+C1,10u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C2,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C3,47u,C,Capacitor_SMD:C_1206_3216Metric,DRAFT - sourcing and physical footprint audit pending
+C4,22u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C5,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C6,1n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C7,10u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C8,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C9,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+J1,3V3 IN,Conn_01x02,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,DRAFT - sourcing and physical footprint audit pending
+J3,OBC I/O,Conn_02x10_Odd_Even,Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical,DRAFT - sourcing and physical footprint audit pending
+NT1,Net-Tie_2,Net-Tie_2,PvTracer:NetTie-2_SMD_Pad0.5mm,DRAFT - sourcing and physical footprint audit pending
+Q1,MMBT3904,MMBT3904,Package_TO_SOT_SMD:SOT-23,DRAFT - sourcing and physical footprint audit pending
+R1,0R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R2,0R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R3,1R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R4,90.0k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R5,10.0k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R6,2.40k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R7,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R8,2.2k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R9,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R12,1k (100R opt),R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R13,10.0k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R14,10.0k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R30,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R31,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R32,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R33,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R34,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R35,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R36,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R37,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R38,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R39,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R40,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+TP1,VBIAS,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+TP2,VREF_ADC,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+TP3,VCOMP,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+TP4,3V3_A,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+U1,OPA2310D,OPA2310D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,DRAFT - sourcing and physical footprint audit pending
+U8,OPA2310D,OPA2310D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,DRAFT - sourcing and physical footprint audit pending
+C10,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C11,10u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C12,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+J10,DAC MONITOR,Conn_01x03,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,DRAFT - sourcing and physical footprint audit pending
+R10,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R11,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+U2,AD5676R,AD5676RBRUZ,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,DRAFT - sourcing and physical footprint audit pending
+C20,1n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C21,1n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C22,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C23,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C24,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C25,1u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C26,1u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C27,1u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C28,1u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C29,22u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C30,22u,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R20,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R21,100R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R22,330R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R23,330R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R24,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R25,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R26,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R27,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R28,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+U3,TMUX1108,TMUX1108PWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,DRAFT - sourcing and physical footprint audit pending
+U4,TMUX1108,TMUX1108PWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,DRAFT - sourcing and physical footprint audit pending
+U5,OPA2310D,OPA2310D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,DRAFT - sourcing and physical footprint audit pending
+U6,ADS8866,ADS8866IDGS,Package_SO:MSOP-10_3x3mm_P0.5mm,DRAFT - sourcing and physical footprint audit pending
+U7,ADS8866,ADS8866IDGS,Package_SO:MSOP-10_3x3mm_P0.5mm,DRAFT - sourcing and physical footprint audit pending
+C100,10n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C101,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C102,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C103,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C104,100p,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C105,100p,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+J100,4W CELL,Conn_01x04,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,DRAFT - sourcing and physical footprint audit pending
+J101,DEBUG,Conn_01x06,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,DRAFT - sourcing and physical footprint audit pending
+JP101,GATE ARM,Conn_01x02,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,DRAFT - sourcing and physical footprint audit pending
+Q100,NMOS TBD,Q_NMOS_GSD,,DRAFT - sourcing and physical footprint audit pending
+R100,3.01R 0.1%,R_Shunt,PvTracer:R_Kelvin_0805_4Pad,DRAFT - sourcing and physical footprint audit pending
+R101,499k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R102,698k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R103,499k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R104,698k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R105,10k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R106,10k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R107,47R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R108,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R109,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R110,DNP (348k),R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R111,DNP (348k),R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+TP101,GATE_P,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+TP102,SOURCE_P,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+TP103,SENSE_P_P,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+TP104,SENSE_N_P,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+U100,OPA2333D,OPA2310D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,DRAFT - sourcing and physical footprint audit pending
+U101,INA190A4,INA190A4DDF,Package_TO_SOT_SMD:SOT-23-8,DRAFT - sourcing and physical footprint audit pending
+U102,TS5A3159DBV,TS5A3159DBV,Package_TO_SOT_SMD:SOT-23-6,DRAFT - sourcing and physical footprint audit pending
+C200,10n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C201,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C202,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C203,100n,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C204,100p,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+C205,100p,C,Capacitor_SMD:C_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+J200,4W CELL,Conn_01x04,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,DRAFT - sourcing and physical footprint audit pending
+J201,DEBUG,Conn_01x06,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,DRAFT - sourcing and physical footprint audit pending
+JP201,GATE ARM,Conn_01x02,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,DRAFT - sourcing and physical footprint audit pending
+Q200,NMOS TBD,Q_NMOS_GSD,,DRAFT - sourcing and physical footprint audit pending
+R200,0.511R 0.1%,R_Shunt,PvTracer:R_Kelvin_0805_4Pad,DRAFT - sourcing and physical footprint audit pending
+R201,499k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R202,348k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R203,499k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R204,348k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R205,10k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R206,10k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R207,47R,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R208,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R209,100k,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R210,348k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+R211,348k 0.1%,R,Resistor_SMD:R_0603_1608Metric,DRAFT - sourcing and physical footprint audit pending
+TP201,GATE_T,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+TP202,SOURCE_T,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+TP203,SENSE_P_T,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+TP204,SENSE_N_T,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,DRAFT - sourcing and physical footprint audit pending
+U200,OPA2333D,OPA2310D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,DRAFT - sourcing and physical footprint audit pending
+U201,INA190A4,INA190A4DDF,Package_TO_SOT_SMD:SOT-23-8,DRAFT - sourcing and physical footprint audit pending
+U202,TS5A3159DBV,TS5A3159DBV,Package_TO_SOT_SMD:SOT-23-6,DRAFT - sourcing and physical footprint audit pending

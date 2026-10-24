@@ -1,0 +1,110 @@
+{
+  "files": [
+    {
+      "path": "adapter.json",
+      "sha256": "2d91c6e03948df069970d68256f53ab1403c2c51c0621dcdcc87d5aee646c9bc"
+    },
+    {
+      "path": "conditions/room/generated/screening.cir",
+      "sha256": "36e24018ab5475f3eeff499ad43203586a2281689425236aa76238b7c9cfddbe"
+    },
+    {
+      "path": "conditions/room/schedule.json",
+      "sha256": "367f7e5bb60c186f782f840e3806a4eb7e85113ee0e72c560539b4a7121c089c"
+    },
+    {
+      "path": "conditions/room/screening_result.json",
+      "sha256": "92ecb1e1aa326c541769aa92235722a13e08ef082cb38d75fd6cca20517a2ead"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/case.json",
+      "sha256": "c1a7335e97b8e8eaae117690a0500fb1b502a4df647aa42828e1fc350a689edc"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/inputs/external/2f5741a8052d22d1/harness.cir",
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/inputs/external/5a1d507a7dcd9041/dmn2024.lib",
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/inputs/external/66ebc59885cec130/channel.cir",
+      "sha256": "f8a0636b8841e49240754b4dbc4dceeb1b5d04315ef6a00d91cc2976d34a343b"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/inputs/external/a3c2abd338b9c173/ina190a4.lib",
+      "sha256": "6b0d7c865ffad5c8fa95b1a9f6e7b2e3eb6c29c6f7adee78bce73f7025b8cf38"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/inputs/external/d44aee8059a89d15/OPAx333.LIB",
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/inputs/screening.cir",
+      "sha256": "36e24018ab5475f3eeff499ad43203586a2281689425236aa76238b7c9cfddbe"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/manifest.json",
+      "sha256": "5c485953d1f1dddb2448d792be4e67d83e24d8cb4b6c9060640adc1b58eedcfd"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/netlist/external/2f5741a8052d22d1/harness.cir",
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/netlist/external/5a1d507a7dcd9041/dmn2024.lib",
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/netlist/external/66ebc59885cec130/channel.cir",
+      "sha256": "f8a0636b8841e49240754b4dbc4dceeb1b5d04315ef6a00d91cc2976d34a343b"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/netlist/external/a3c2abd338b9c173/ina190a4.lib",
+      "sha256": "6b0d7c865ffad5c8fa95b1a9f6e7b2e3eb6c29c6f7adee78bce73f7025b8cf38"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/netlist/external/d44aee8059a89d15/OPAx333.LIB",
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/netlist/screening.cir",
+      "sha256": "b9cc51ce19c9fae5090107d30411428efaf9e7022e643d59edbbb234a8f0dc76"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/result.json",
+      "sha256": "30047bc313d9330b2146ac0f3453c4823cd9011a8493d37a5ee934253ffb0d08"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/stderr.log",
+      "sha256": "04f13cac6dc8eee8f5d2ef30e452d65bf43679eea0b7aafa3e0f908d2c5b6e16"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/stdout.log",
+      "sha256": "8c576579e204a68344783a57741911da6128ce50ece873f5f96be41304c1c3b1"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-qj9a9bwp/trace.dat",
+      "sha256": "0264c61f227c399373f6817faea4353174ee20465764a007e3d2cdc20b96bed4"
+    },
+    {
+      "path": "experiment.json",
+      "sha256": "5ed3faf2a33f9700e2a990eccb177eb402ce38d90bf88ffc153d2531af7b4e80"
+    },
+    {
+      "path": "screening.json",
+      "sha256": "bc729fd4f1b6161d12bf46ff21407aa352623258f388d9a8d1f08fe5de0f7d55"
+    },
+    {
+      "path": "submitted_experiment.json",
+      "sha256": "705ef44a1327ff90e25614012e58e3571beb67a5d2f90109f8ca16d2b8c48337"
+    },
+    {
+      "path": "submitted_source.json",
+      "sha256": "ee2853f0b2fb35d31317fde6deff533aa2b7a85e29bd90bd9891c43e3da7bf90"
+    }
+  ],
+  "note": "Integrity manifest, not a signed attestation; keep this archive in place.",
+  "schema_version": 1
+}

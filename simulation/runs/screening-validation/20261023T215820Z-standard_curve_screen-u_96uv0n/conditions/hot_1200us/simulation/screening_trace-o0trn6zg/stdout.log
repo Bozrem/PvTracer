@@ -1,0 +1,45 @@
+Note: gnd in a subcircuit is not set to 0 automatically
+
+Note: Compatibility modes selected: ps a
+
+
+Circuit: * screening adapter: slow
+
+Doing analysis at TEMP = 65.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+cell_n                                       0
+cell_p                                    1.16
+dut_plus                                  1.16
+vcomp                                        0
+command_v                                 1.16
+act_cmd_v                                 1.16
+actuator_p                                1.16
+e_act_int1                                1.16
+voltage_raw                            1.16008
+e_vraw_int1                            1.16008
+reported_v                             1.16008
+current_raw                          0.0001008
+e_iraw_int1                          0.0001008
+reported_i                           0.0001008
+be_iraw#branch                               0
+v_adapter_current#branch                0.0001
+be_vraw#branch                               0
+be_act#branch                                0
+e_iraw#branch                     -1.67481e-24
+e_vraw#branch                     -5.88435e-20
+e_act#branch                            0.0001
+v_return#branch                    6.03684e-20
+v_command#branch                  -6.25888e-20
+v_vcomp#branch                               0
+v_truth#branch                          0.0001
+
+
+No. of Data Rows : 22354
+ngspice-47 done

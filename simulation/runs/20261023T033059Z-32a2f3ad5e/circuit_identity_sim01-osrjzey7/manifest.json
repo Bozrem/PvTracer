@@ -1,0 +1,74 @@
+{
+  "case_id": "circuit_identity_sim01",
+  "case_sha256": "16aed9f97f3c3a7b2cb96d7d5038bbce3ead0fd72772b57cce79f5100faa900c",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T033059Z-32a2f3ad5e/circuit_identity_sim01-osrjzey7/netlist/cases/decks/circuit_identity.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T033059Z-32a2f3ad5e/circuit_identity_sim01-osrjzey7",
+  "dependencies": [
+    {
+      "sha256": "6a8c7d4126767b9268486d198d1210385978abe0c293eb4acbd8529ca3878779",
+      "size_bytes": 1044,
+      "snapshot": "inputs/cases/decks/circuit_identity.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/circuit_identity.cir"
+    },
+    {
+      "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+      "size_bytes": 1883,
+      "snapshot": "inputs/circuits/channel.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir"
+    },
+    {
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+      "size_bytes": 18881,
+      "snapshot": "inputs/models/OPAx333.LIB",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+    },
+    {
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+      "size_bytes": 1287,
+      "snapshot": "inputs/models/dmn2024.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+    }
+  ],
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "framework_sha256": {
+    "measurements.py": "8ed3e000b33c402d5bc20415b10347279d88d769f297b3f27643753fa8350cbc",
+    "runner.py": "4b2330c9cf4720f8c80200873c989bbe4ebb2b84406d168b9db2411baa204184"
+  },
+  "launcher": null,
+  "python_version": "3.9.6 (default, Dec  2 2025, 07:27:58) \n[Clang 17.0.0 (clang-1700.6.3.2)]",
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T033059Z-32a2f3ad5e/circuit_identity_sim01-osrjzey7",
+  "runnable_deck": "netlist/cases/decks/circuit_identity.cir",
+  "runnable_files": [
+    {
+      "path": "netlist/cases/decks/circuit_identity.cir",
+      "sha256": "2a1e06c322446e0259f75942bb15e834c590ac4188626ab7821b20d12eb50843"
+    },
+    {
+      "path": "netlist/circuits/channel.cir",
+      "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17"
+    },
+    {
+      "path": "netlist/models/OPAx333.LIB",
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6"
+    },
+    {
+      "path": "netlist/models/dmn2024.lib",
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2"
+    }
+  ],
+  "schema_version": 1,
+  "startup": {
+    "compatibility": "ngbehavior=psa",
+    "configuration_sha256": "d1ba6a6f50b40441667829ccd60277b041a83f051ede145c4a3a0431e7920036",
+    "mode": "-n"
+  },
+  "timeout_s": 30.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

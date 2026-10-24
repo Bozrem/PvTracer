@@ -1,0 +1,47 @@
+* Complete analog readout settling and ADC sampling kickback test (ACQ-03)
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/analog_readout_settling-yowpldkc/netlist/models/OPA2310.lib"
+
+.options method=gear reltol=1e-4
+V_3V3 3V3 0 DC 3.3
+V_REF VREF 0 DC 2.560
+
+* Full-range mux step: S1=0.100V (near zero), S2=2.400V (maximum valid full scale)
+V_S1 S1 0 DC 0.100
+V_S2 S2 0 DC 2.400
+
+* TMUX1108 behavioral model (RON=3 ohm, CD=13 pF, break-before-make 50 ns)
+S_MUX1 S1 D_MUX CTRL_S1 0 SW_MUX
+S_MUX2 S2 D_MUX CTRL_S2 0 SW_MUX
+.model SW_MUX VSWITCH (VON=1.5 VOFF=0.5 RON=3 ROFF=100G)
+C_D_MUX D_MUX 0 13p
+
+* Switch control: S1 opens at 1.00 us, S2 closes at 1.05 us
+V_CTRL1 CTRL_S1 0 PWL(0 3.3 1.00u 3.3 1.01u 0)
+V_CTRL2 CTRL_S2 0 PWL(0 0 1.05u 0 1.06u 3.3)
+
+* OPA2310 shared unity-gain buffer
+X_BUF D_MUX OUT_BUF 3V3 0 OUT_BUF OPA2310
+
+* ADS8866 input RC antialiasing/kickback filter: 20 ohm + 1 nF C0G
+R_FILT OUT_BUF ADC_IN 20
+C_FILT ADC_IN 0 1n
+
+* ADS8866 16-bit 100 kSPS SAR sampling switch and internal sampling cap (16 pF)
+* Acquisition phase starts at 5.0 us, sampling instant at 12.1 us (7.1 us window)
+S_SAMPLE ADC_IN SAMPLE_NODE CTRL_ACQ 0 SW_SAMP
+.model SW_SAMP VSWITCH (VON=1.5 VOFF=0.5 RON=50 ROFF=100G)
+C_SAMPLE SAMPLE_NODE 0 16p
+V_CTRL_ACQ CTRL_ACQ 0 PWL(0 0 5.0u 0 5.01u 3.3 12.1u 3.3 12.11u 0)
+
+.control
+tran 10n 20u uic
+linearize
+set wr_vecnames
+set wr_singlescale
+let v_adc = v(ADC_IN)
+let v_err = v_adc - 2.400
+let v_buf = v(OUT_BUF)
+wrdata readout_settling.dat v_adc v_err v_buf
+quit
+.endc
+.end

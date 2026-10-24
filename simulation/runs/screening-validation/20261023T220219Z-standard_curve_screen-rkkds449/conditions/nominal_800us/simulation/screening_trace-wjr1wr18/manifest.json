@@ -1,0 +1,94 @@
+{
+  "case_id": "screening_trace",
+  "case_sha256": "fbe93ea635f574ce9e9d6ea262efe24b06c1a6dbe66801866ed637210e5cf2ad",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T220219Z-standard_curve_screen-rkkds449/conditions/nominal_800us/simulation/screening_trace-wjr1wr18/netlist/screening.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T220219Z-standard_curve_screen-rkkds449/conditions/nominal_800us/simulation/screening_trace-wjr1wr18",
+  "dependencies": [
+    {
+      "sha256": "f8a0636b8841e49240754b4dbc4dceeb1b5d04315ef6a00d91cc2976d34a343b",
+      "size_bytes": 1927,
+      "snapshot": "inputs/external/66ebc59885cec130/channel.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir"
+    },
+    {
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+      "size_bytes": 18881,
+      "snapshot": "inputs/external/d44aee8059a89d15/OPAx333.LIB",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+    },
+    {
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+      "size_bytes": 1287,
+      "snapshot": "inputs/external/5a1d507a7dcd9041/dmn2024.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+    },
+    {
+      "sha256": "6b0d7c865ffad5c8fa95b1a9f6e7b2e3eb6c29c6f7adee78bce73f7025b8cf38",
+      "size_bytes": 18392,
+      "snapshot": "inputs/external/a3c2abd338b9c173/ina190a4.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/ina190a4.lib"
+    },
+    {
+      "sha256": "d8bd3c7d0681eec40b4b9253cdaba6bf1775e6bdb00e5a450a0e3a7d41096fdc",
+      "size_bytes": 9551,
+      "snapshot": "inputs/screening.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T220219Z-standard_curve_screen-rkkds449/conditions/nominal_800us/generated/screening.cir"
+    },
+    {
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+      "size_bytes": 1550,
+      "snapshot": "inputs/external/2f5741a8052d22d1/harness.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+    }
+  ],
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "framework_sha256": {
+    "measurements.py": "8ed3e000b33c402d5bc20415b10347279d88d769f297b3f27643753fa8350cbc",
+    "runner.py": "18886bfee73e9287dac2b9759caddbc1cd84bf45c97e7a9d65621392fdef79be"
+  },
+  "launcher": null,
+  "python_version": "3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T220219Z-standard_curve_screen-rkkds449/conditions/nominal_800us/simulation/screening_trace-wjr1wr18",
+  "runnable_deck": "netlist/screening.cir",
+  "runnable_files": [
+    {
+      "path": "netlist/external/2f5741a8052d22d1/harness.cir",
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0"
+    },
+    {
+      "path": "netlist/external/5a1d507a7dcd9041/dmn2024.lib",
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2"
+    },
+    {
+      "path": "netlist/external/66ebc59885cec130/channel.cir",
+      "sha256": "f8a0636b8841e49240754b4dbc4dceeb1b5d04315ef6a00d91cc2976d34a343b"
+    },
+    {
+      "path": "netlist/external/a3c2abd338b9c173/ina190a4.lib",
+      "sha256": "6b0d7c865ffad5c8fa95b1a9f6e7b2e3eb6c29c6f7adee78bce73f7025b8cf38"
+    },
+    {
+      "path": "netlist/external/d44aee8059a89d15/OPAx333.LIB",
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6"
+    },
+    {
+      "path": "netlist/screening.cir",
+      "sha256": "4bd2839ab71e293bbf36bc77b8fc12d04b3a70feca62c804f1c3bd45a59d68d8"
+    }
+  ],
+  "schema_version": 1,
+  "startup": {
+    "compatibility": "ngbehavior=psa",
+    "configuration_sha256": "d1ba6a6f50b40441667829ccd60277b041a83f051ede145c4a3a0431e7920036",
+    "mode": "-n"
+  },
+  "timeout_s": 10.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "channel_p_transient_settling",
+  "suite": "transient",
+  "description": "Channel P adjacent step response settling within 1.0 ms to +-0.5 mV terminal voltage and +-0.05% FS current per DYN-02.",
+  "deck": "cases/decks/channel_p_settling.cir",
+  "profile": "perovskite",
+  "parameters": {
+    "VSET_START": 1.397,
+    "VSET_STEP": 1.369,
+    "VCELL_TARGET": 0.800,
+    "ICELL_TARGET": 0.003
+  },
+  "requirements": [
+    "DYN-02"
+  ],
+  "qualification": true,
+  "limitations": [
+    "Adjacent sweep step (20 mV nominal step on cell voltage) from 0.820V to 0.800V.",
+    "Bands are +-0.5 mV terminal voltage and +-0.05% FS current (1.75 uA for 3.5 mA FS).",
+    "Settling horizon evaluated over 1.0 ms following DAC step at t=2.0 ms."
+  ],
+  "required_outputs": [
+    "settling_p.dat"
+  ],
+  "checks": [
+    {
+      "id": "voltage_settling",
+      "kind": "settling",
+      "file": "settling_p.dat",
+      "vector": "v_cell",
+      "target": 0.800,
+      "band": 0.0005,
+      "step_at": 0.002,
+      "end": 0.005,
+      "unit": "s",
+      "operator": "le",
+      "limit": 0.001,
+      "requirements": [
+        "DYN-02"
+      ]
+    },
+    {
+      "id": "current_settling",
+      "kind": "settling",
+      "file": "settling_p.dat",
+      "vector": "i_cell",
+      "target": 0.003,
+      "band": 1.75e-06,
+      "step_at": 0.002,
+      "end": 0.005,
+      "unit": "s",
+      "operator": "le",
+      "limit": 0.001,
+      "requirements": [
+        "DYN-02"
+      ]
+    }
+  ],
+  "timeout_s": 60
+}

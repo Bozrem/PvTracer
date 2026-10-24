@@ -1,0 +1,20 @@
+* Exploratory Kelvin harness drop and sense rejection check.
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002237Z-1a397df25e/harness_nominal-kvl92zat/netlist/subcircuits/harness.cir"
+R_TEST_LOAD CELL_P CELL_M 10.0
+X_HARNESS FP_BRD FM_BRD SP_BRD SM_BRD CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
+V_COMP FM_BRD 0 DC 0.25
+I_FORCE FM_BRD FP_BRD DC 0.017
+R_SENSE_LOAD_P SP_BRD 0 499000.0
+R_SENSE_LOAD_M SM_BRD 0 499000.0
+.control
+set wr_vecnames
+set wr_singlescale
+op
+let v_cell_true = v(CELL_P)-v(CELL_M)
+let v_2wire_brd = v(FP_BRD)-v(FM_BRD)
+let v_4wire_brd = v(SP_BRD)-v(SM_BRD)
+let err_2wire = v_2wire_brd-v_cell_true
+let err_4wire = v_4wire_brd-v_cell_true
+wrdata harness.dat v_cell_true v_2wire_brd v_4wire_brd err_2wire err_4wire
+.endc
+.end

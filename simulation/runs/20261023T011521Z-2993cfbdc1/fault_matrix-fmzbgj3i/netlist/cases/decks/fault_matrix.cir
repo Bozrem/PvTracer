@@ -1,0 +1,63 @@
+* Wiring and component fault matrix (SAFE-03)
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011521Z-2993cfbdc1/fault_matrix-fmzbgj3i/netlist/models/OPA2310.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011521Z-2993cfbdc1/fault_matrix-fmzbgj3i/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011521Z-2993cfbdc1/fault_matrix-fmzbgj3i/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011521Z-2993cfbdc1/fault_matrix-fmzbgj3i/netlist/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011521Z-2993cfbdc1/fault_matrix-fmzbgj3i/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011521Z-2993cfbdc1/fault_matrix-fmzbgj3i/netlist/circuits/channel.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011521Z-2993cfbdc1/fault_matrix-fmzbgj3i/netlist/circuits/booster.cir"
+.options method=gear reltol=5e-3 trtol=10 chgtol=1e-13 cmin=1e-14 rshunt=1e11
+
+V_3V3 VDD 0 DC 3.3
+R_RAIL VDD 3V3 1m
+V_BIAS VBIAS 0 DC 0.25
+X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER RBLEED=1000.0
+
+* Fault 1: Open Force lead (10 Meg in series with FORCE+ lead)
+X_CELL_1 CP_1 CM_1 PV_CELL_TANDEM IPH=17m CJ=100n RS=0.5 RSH=200k
+R_FAULT_FP FP_1 FP_BRD_1 10MEG
+X_HARN_1 FP_1 VCOMP SP_1 SN_1 CP_1 CM_1 CP_1 CM_1 HARNESS_KELVIN
+X_CHAN_1 FP_BRD_1 VCOMP SP_1 SN_1 VSET_1 0 3V3 VBIAS VM_1 CV_1 GI_1 GATE_1 SRC_1 DRAIN_1 PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+V_SET_1 VSET_1 0 DC 1.819
+
+* Fault 2: Open Sense lead (10 Meg in series with SENSE+ lead)
+X_CELL_2 CP_2 CM_2 PV_CELL_TANDEM IPH=17m CJ=100n RS=0.5 RSH=200k
+R_FAULT_SP SP_2 SP_BRD_2 10MEG
+X_HARN_2 FP_2 VCOMP SP_2 SN_2 CP_2 CM_2 CP_2 CM_2 HARNESS_KELVIN
+X_CHAN_2 FP_2 VCOMP SP_BRD_2 SN_2 VSET_2 0 3V3 VBIAS VM_2 CV_2 GI_2 GATE_2 SRC_2 DRAIN_2 PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+V_SET_2 VSET_2 0 DC 1.819
+
+* Fault 3: Open cell (IPH = 0)
+X_CELL_3 CP_3 CM_3 PV_CELL_TANDEM IPH=0 CJ=100n RS=0.5 RSH=200k
+X_HARN_3 FP_3 VCOMP SP_3 SN_3 CP_3 CM_3 CP_3 CM_3 HARNESS_KELVIN
+X_CHAN_3 FP_3 VCOMP SP_3 SN_3 VSET_3 0 3V3 VBIAS VM_3 CV_3 GI_3 GATE_3 SRC_3 DRAIN_3 PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+V_SET_3 VSET_3 0 DC 1.819
+
+* Fault 4: Shorted cell (1 mOhm across CP_4 and CM_4)
+X_CELL_4 CP_4 CM_4 PV_CELL_TANDEM IPH=17m CJ=100n RS=0.5 RSH=200k
+R_SHORT CP_4 CM_4 1m
+X_HARN_4 FP_4 VCOMP SP_4 SN_4 CP_4 CM_4 CP_4 CM_4 HARNESS_KELVIN
+X_CHAN_4 FP_4 VCOMP SP_4 SN_4 VSET_4 0 3V3 VBIAS VM_4 CV_4 GI_4 GATE_4 SRC_4 DRAIN_4 PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+V_SET_4 VSET_4 0 DC 1.819
+
+.control
+tran 20u 5m uic
+linearize
+set wr_vecnames
+set wr_singlescale
+let vcell_open_force = v(CP_1) - v(CM_1)
+let vcell_open_sense = v(CP_2) - v(CM_2)
+let vcell_open_cell = v(CP_3) - v(CM_3)
+let vcell_short_cell = v(CP_4) - v(CM_4)
+let vds_open_force = v(DRAIN_1) - v(SRC_1)
+let vds_open_sense = v(DRAIN_2) - v(SRC_2)
+let vgate_open_force = v(GATE_1) - v(SRC_1)
+let vgate_open_sense = v(GATE_2) - v(SRC_2)
+wrdata fault_matrix.dat vcell_open_force vcell_open_sense vcell_open_cell vcell_short_cell vds_open_force vds_open_sense vgate_open_force vgate_open_sense
+quit
+.endc
+.end

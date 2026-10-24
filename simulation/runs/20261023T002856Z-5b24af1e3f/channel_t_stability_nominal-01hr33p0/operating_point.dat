@@ -1,0 +1,2 @@
+ V(3v3)          v(ZERO)         v_cell_op       v_meas_op       v_gate_op       cell_error      meas_error      gate_error     
+ 3.30000000e+00  0.00000000e+00  1.69470227e+00  3.69048965e-01  2.29088796e-01 -2.30529773e+00 -1.27595103e+00 -7.20911204e-01 

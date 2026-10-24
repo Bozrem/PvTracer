@@ -1,0 +1,14 @@
+Note: gnd in a subcircuit is not set to 0 automatically
+
+Note: Compatibility modes selected: ps a
+
+
+Circuit: * campaign timing: positioning, sweep acquisition, and return to hold (acq-05)
+
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  6.57209e-04 Reference value :  2.36506e-03 Reference value :  3.46671e-03 Reference value :  4.60231e-03 Reference value :  5.74895e-03 Reference value :  6.93013e-03 Reference value :  8.06337e-03 Reference value :  9.12937e-03 Reference value :  1.00413e-02 Reference value :  1.23037e-02 Reference value :  1.30178e-02 Reference value :  1.36825e-02 Reference value :  1.44202e-02 Reference value :  1.51714e-02 Reference value :  1.58798e-02 Reference value :  1.66589e-02 Reference value :  1.73784e-02 Reference value :  1.80008e-02 Reference value :  1.87077e-02 Reference value :  1.94784e-02 Reference value :  2.01814e-02 Reference value :  2.07697e-02 Reference value :  2.13617e-02 Reference value :  2.20372e-02 Reference value :  2.26951e-02 Reference value :  2.33423e-02 Reference value :  2.39161e-02 Reference value :  2.44856e-02 Reference value :  2.50725e-02 Reference value :  2.56903e-02 Reference value :  2.62131e-02 Reference value :  2.68446e-02 Reference value :  2.73969e-02 Reference value :  2.79818e-02 Reference value :  2.85656e-02 Reference value :  2.89943e-02 Reference value :  2.94720e-02 Reference value :  3.00691e-02 Reference value :  3.07330e-02 Reference value :  3.12582e-02 Reference value :  3.18205e-02 Reference value :  3.23857e-02 Reference value :  3.29164e-02 Reference value :  3.34783e-02 Reference value :  3.39826e-02

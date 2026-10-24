@@ -1,0 +1,247 @@
+{
+  "case_id": "cal_tandem_nominal",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/cal_tandem_nominal-pv48egtk/netlist/cases/decks/cal_tandem.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/cal_tandem_nominal-pv48egtk",
+  "dependencies": [
+    {
+      "sha256": "281b0a1cf4b216791eaf6e09b565e7f9da9ac509b2e9c8c7aa58d5d956364573",
+      "size_bytes": 2633,
+      "snapshot": "inputs/cases/decks/cal_tandem.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/cal_tandem.cir"
+    },
+    {
+      "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+      "size_bytes": 1883,
+      "snapshot": "inputs/circuits/channel.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir"
+    },
+    {
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+      "size_bytes": 18881,
+      "snapshot": "inputs/models/OPAx333.LIB",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+    },
+    {
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+      "size_bytes": 1287,
+      "snapshot": "inputs/models/dmn2024.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+    },
+    {
+      "sha256": "6b0d7c865ffad5c8fa95b1a9f6e7b2e3eb6c29c6f7adee78bce73f7025b8cf38",
+      "size_bytes": 18392,
+      "snapshot": "inputs/models/ina190a4.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/ina190a4.lib"
+    },
+    {
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+      "size_bytes": 1550,
+      "snapshot": "inputs/subcircuits/harness.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+    }
+  ],
+  "elapsed_s": 68.72275,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-23T02:00:03Z",
+  "limitations": [
+    "Fixed two-point calibration applied at 0 and 80% FS per CAL-02.",
+    "Retained coefficients across points per CAL-03.",
+    "Evaluates ACC-01 through ACC-04 limits with ACC-07 75% simulation reserve."
+  ],
+  "metrics": [
+    {
+      "file": "cal_v.dat",
+      "id": "acc01_v_endpoint_neg",
+      "limit": 0.000765,
+      "margin": 0.0007364059113999999,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": 2.859408859999999e-05
+    },
+    {
+      "file": "cal_v.dat",
+      "id": "acc01_v_zero",
+      "limit": 0.00075,
+      "margin": 0.00075,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": 0.0
+    },
+    {
+      "file": "cal_v.dat",
+      "id": "acc01_v_5pct",
+      "limit": 0.0012,
+      "margin": 0.001052356641,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": -0.000147643359
+    },
+    {
+      "file": "cal_v.dat",
+      "id": "acc01_v_50pct",
+      "limit": 0.00525,
+      "margin": -0.006673586499999999,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": -0.0119235865
+    },
+    {
+      "file": "cal_v.dat",
+      "id": "acc01_v_80pct",
+      "limit": 0.00795,
+      "margin": 0.00795,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": 0.0
+    },
+    {
+      "file": "cal_v.dat",
+      "id": "acc01_v_100pct",
+      "limit": 0.00975,
+      "margin": 0.0096831756024,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": -6.68243976e-05
+    },
+    {
+      "file": "cal_i.dat",
+      "id": "acc02_i_zero",
+      "limit": 3e-05,
+      "margin": 2.9254623591474707e-05,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "A",
+      "value": -7.453764085252955e-07
+    },
+    {
+      "file": "cal_i.dat",
+      "id": "acc02_i_5pct",
+      "limit": 3.1875e-05,
+      "margin": 3.112965088421493e-05,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "A",
+      "value": -7.453491157850714e-07
+    },
+    {
+      "file": "cal_i.dat",
+      "id": "acc02_i_50pct",
+      "limit": 4.875e-05,
+      "margin": 4.800541224729497e-05,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "A",
+      "value": -7.445877527050324e-07
+    },
+    {
+      "file": "cal_i.dat",
+      "id": "acc02_i_80pct",
+      "limit": 6e-05,
+      "margin": 5.925579465115333e-05,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "A",
+      "value": -7.442053488466713e-07
+    },
+    {
+      "file": "cal_i.dat",
+      "id": "acc02_i_100pct",
+      "limit": 6.75e-05,
+      "margin": 6.675567685841206e-05,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "A",
+      "value": -7.443231415879388e-07
+    },
+    {
+      "file": "cal_cmd.dat",
+      "id": "acc03_cmd_zero",
+      "limit": 0.00375,
+      "margin": -2.99625,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 3.0
+    },
+    {
+      "file": "cal_cmd.dat",
+      "id": "acc03_cmd_50pct",
+      "limit": 0.00825,
+      "margin": 0.008249999999998668,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": -1.33226763e-15
+    },
+    {
+      "file": "cal_cmd.dat",
+      "id": "acc03_cmd_80pct",
+      "limit": 0.01095,
+      "margin": -1.78905,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": -1.8
+    },
+    {
+      "file": "cal_cmd.dat",
+      "id": "acc04_endpoint_neg",
+      "limit": 0.00375,
+      "margin": -3.00625,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 3.0100000000000002
+    },
+    {
+      "file": "cal_cmd.dat",
+      "id": "acc04_endpoint_zero",
+      "limit": 0.00375,
+      "margin": -2.99625,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 3.0
+    }
+  ],
+  "qualification": true,
+  "reasons": [
+    "acc01_v_50pct: measured -0.0119236 V, requires abs_le 0.00525",
+    "acc03_cmd_zero: measured 3 V, requires abs_le 0.00375",
+    "acc03_cmd_80pct: measured -1.8 V, requires abs_le 0.01095",
+    "acc04_endpoint_neg: measured 3.01 V, requires abs_le 0.00375",
+    "acc04_endpoint_zero: measured 3 V, requires abs_le 0.00375"
+  ],
+  "requirements": [
+    "CAL-01",
+    "CAL-02",
+    "CAL-03",
+    "CAL-04",
+    "ACC-01",
+    "ACC-02",
+    "ACC-03",
+    "ACC-04",
+    "ACC-07",
+    "ENV-01"
+  ],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/cal_tandem_nominal-pv48egtk",
+  "schema_version": 1,
+  "started_at": "2026-10-23T01:58:54Z",
+  "status": "FAIL",
+  "timeout_s": 90.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

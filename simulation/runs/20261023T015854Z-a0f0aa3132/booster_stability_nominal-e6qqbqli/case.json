@@ -1,0 +1,99 @@
+{
+  "case_source": "cases/booster_stability_nominal.json",
+  "case_source_sha256": "da1bd0088847ec6c24276e89e2f6011102958915e7bc4ac929668ea8bd4e9bce",
+  "checks": [
+    {
+      "file": "booster_stability_0ma.dat",
+      "id": "pm_0ma",
+      "imag_vector": "imag_t_0ma",
+      "kind": "phase_margin",
+      "limit": 60.0,
+      "operator": "ge",
+      "real_vector": "real_t_0ma",
+      "requirements": [
+        "DYN-01",
+        "ARCH-02"
+      ],
+      "unit": "deg"
+    },
+    {
+      "file": "booster_stability_0ma.dat",
+      "id": "crossover_0ma",
+      "imag_vector": "imag_t_0ma",
+      "kind": "crossover",
+      "limit": 1000.0,
+      "operator": "le",
+      "real_vector": "real_t_0ma",
+      "requirements": [
+        "DYN-01",
+        "ARCH-02"
+      ],
+      "unit": "Hz"
+    },
+    {
+      "file": "booster_stability_25ma.dat",
+      "id": "pm_25ma",
+      "imag_vector": "imag_t_25ma",
+      "kind": "phase_margin",
+      "limit": 60.0,
+      "operator": "ge",
+      "real_vector": "real_t_25ma",
+      "requirements": [
+        "DYN-01",
+        "ARCH-02"
+      ],
+      "unit": "deg"
+    },
+    {
+      "file": "booster_stability_25ma.dat",
+      "id": "crossover_25ma",
+      "imag_vector": "imag_t_25ma",
+      "kind": "crossover",
+      "limit": 1000.0,
+      "operator": "le",
+      "real_vector": "real_t_25ma",
+      "requirements": [
+        "DYN-01",
+        "ARCH-02"
+      ],
+      "unit": "Hz"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "4d48a235622e3f6cc0e0ebde521ffb551f82a483a4d0ed6a36fe51ff09db3945"
+  },
+  "deck": "cases/decks/booster_stability.cir",
+  "description": "VCOMP compliance booster loop stability under 0 mA and 25 mA load (DYN-01, ARCH-02).",
+  "id": "booster_stability_nominal",
+  "limitations": [
+    "VCOMP booster loop stability evaluated at nominal 3.3V supply and 27 C.",
+    "Middlebrook AC injection at op-amp inverting input node FB_INJ."
+  ],
+  "parameter_overrides": {},
+  "parameters": {
+    "C3_VALUE": 4.7e-05,
+    "C6_VALUE": 1e-09,
+    "C7_VALUE": 1e-05,
+    "C8_VALUE": 1e-07,
+    "R2_VALUE": 0.001,
+    "R9_VALUE": 100,
+    "R_BLEED": 1000,
+    "R_ESR3_VALUE": 0.005,
+    "R_ESR7_VALUE": 0.01,
+    "R_ESR8_VALUE": 0.05,
+    "VBIAS": 0.25
+  },
+  "profile": "booster",
+  "qualification": true,
+  "required_outputs": [
+    "booster_stability_0ma.dat",
+    "booster_stability_25ma.dat"
+  ],
+  "requirements": [
+    "DYN-01",
+    "ARCH-02"
+  ],
+  "schema_version": 1,
+  "suite": "stability",
+  "timeout_s": 60
+}

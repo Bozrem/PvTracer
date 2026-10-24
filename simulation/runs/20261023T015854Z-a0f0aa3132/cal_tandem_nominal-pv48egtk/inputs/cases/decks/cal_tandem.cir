@@ -1,0 +1,80 @@
+* Tandem Channel Calibration and Accuracy Test
+* Implements CAL-01..04, ACC-01..04, ACC-07, ENV-01 for Tandem channel
+
+.include "../../models/OPAx333.LIB"
+.include "../../models/dmn2024.lib"
+.include "../../models/ina190a4.lib"
+.include "../../subcircuits/harness.cir"
+.include "../../circuits/channel.cir"
+
+.options method=gear reltol=1e-3
+
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SWEEP_EN SWEEP_EN 0 DC 0
+V_SET VSET 0 DC 0.250
+
+V_ISHUNT CELL_P FORCE_P_CELL DC 0
+V_ISENSE CELL_P SENSE_P_CELL DC 0
+
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N FORCE_P_CELL CELL_M SENSE_P_CELL CELL_M HARNESS_KELVIN
++ R_FORCE_LEAD=${R_FORCE_LEAD} R_CONN=${R_CONN} L_LEAD=${L_LEAD} C_LEAD=${C_LEAD}
++ R_SENSE_LEAD=${R_SENSE_LEAD} R_SENSE_CONN=${R_SENSE_CONN}
+
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=${RSHUNT} RDIFF_IN=${RDIFF_IN} RFB=${RFB} RFB_PAR=${RFB_PAR} CDIFF=${CDIFF}
++ RMEAS_IN=${RMEAS_IN} RINT=${RINT} CINT=${CINT} RGATE=${RGATE} RGS=${RGS} RSW_PD=${RSW_PD} VAC_INJ=0
+
+X_INA190 FORCE_P DRAIN IMEAS VBIAS 3V3 3V3 0 INA190A4
+
+V_EXT CELL_P CELL_M DC 0.0
+I_CAL DRAIN 0 DC 0.0
+
+V_CMD VCMD_NODE 0 DC 0.0
+
+.control
+set wr_vecnames
+set wr_singlescale
+
+* 1. Voltage readout calibration sweep (Tandem FS = 6.00 V, 80% = 4.80 V)
+alter I_CAL = 0.0
+dc V_EXT -0.10 6.50 0.10
+
+let vcell = v(CELL_P) - v(CELL_M)
+let vmeas = v(VMEAS)
+* -0.10 is index 0, 0.00 V is index 1, 4.80 V (80% FS) is index 49
+let kv = (vcell[49] - vcell[1]) / (vmeas[49] - vmeas[1])
+let v_cal = vcell[1] + kv * (vmeas - vmeas[1])
+let v_err = v_cal - vcell
+wrdata cal_v.dat vcell vmeas v_cal v_err
+
+* 2. Current readout calibration sweep at 50% voltage FS (3.00 V)
+* Tandem current FS = 20 mA, 80% = 16 mA
+alter V_EXT = 3.00
+dc I_CAL 0 22.0m 1.0m
+
+let ishunt_true = i(V_ISHUNT)
+let isense_true = i(V_ISENSE)
+let icell_true = ishunt_true + isense_true
+let v_imeas = v(IMEAS)
+* 0 mA is index 0, 16 mA (80% FS) is index 16
+let ki = (ishunt_true[16] - ishunt_true[0]) / (v_imeas[16] - v_imeas[0])
+let ishunt_cal = ishunt_true[0] + ki * (v_imeas - v_imeas[0])
+let r_eff_fb = (${RFB} * ${RFB_PAR}) / (${RFB} + ${RFB_PAR})
+let isense_corr = (v(CELL_P) - 0.250) / (${RDIFF_IN} + r_eff_fb)
+let icell_readout = ishunt_cal + isense_corr
+let i_err = icell_readout - icell_true
+wrdata cal_i.dat icell_true ishunt_true isense_true v_imeas icell_readout i_err
+
+* 3. DAC command transfer function sweep
+dc V_CMD -0.10 6.50 0.10
+
+let vcmd = v(VCMD_NODE)
+let vcell_cmd = v(CELL_P) - v(CELL_M)
+let vcmd_err = vcell_cmd - vcmd
+wrdata cal_cmd.dat vcmd vcell_cmd vcmd_err
+
+quit
+.endc
+.end

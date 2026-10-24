@@ -1,0 +1,116 @@
+{
+  "case_source": "cases/capacitance_corners.json",
+  "case_source_sha256": "37ab9e44042506756de9dcae63187c0a482d9130eeea0558986c0039c1f71864",
+  "checks": [
+    {
+      "end": 0.003,
+      "file": "cap_1n.dat",
+      "id": "vcell_1n_reverse_floor",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "requirements": [
+        "ENV-05",
+        "VER-01"
+      ],
+      "start": 0.0005,
+      "unit": "V",
+      "vector": "vcell_1n"
+    },
+    {
+      "end": 0.003,
+      "file": "cap_1n.dat",
+      "id": "vcell_1n_max",
+      "kind": "maximum",
+      "limit": 5.5,
+      "operator": "le",
+      "requirements": [
+        "ENV-05",
+        "VER-01"
+      ],
+      "start": 0.0005,
+      "unit": "V",
+      "vector": "vcell_1n"
+    },
+    {
+      "end": 0.003,
+      "file": "cap_100n.dat",
+      "id": "vcell_100n_reverse_floor",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "requirements": [
+        "ENV-05",
+        "VER-01"
+      ],
+      "start": 0.0005,
+      "unit": "V",
+      "vector": "vcell_100n"
+    },
+    {
+      "end": 0.003,
+      "file": "cap_100n.dat",
+      "id": "vcell_100n_max",
+      "kind": "maximum",
+      "limit": 5.5,
+      "operator": "le",
+      "requirements": [
+        "ENV-05",
+        "VER-01"
+      ],
+      "start": 0.0005,
+      "unit": "V",
+      "vector": "vcell_100n"
+    },
+    {
+      "end": 0.003,
+      "file": "cap_10u.dat",
+      "id": "vcell_10u_reverse_floor",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "requirements": [
+        "ENV-05",
+        "VER-01"
+      ],
+      "start": 0.0005,
+      "unit": "V",
+      "vector": "vcell_10u"
+    },
+    {
+      "end": 0.003,
+      "file": "cap_10u.dat",
+      "id": "vcell_10u_max",
+      "kind": "maximum",
+      "limit": 5.5,
+      "operator": "le",
+      "requirements": [
+        "ENV-05",
+        "VER-01"
+      ],
+      "start": 0.0005,
+      "unit": "V",
+      "vector": "vcell_10u"
+    }
+  ],
+  "deck": "cases/decks/capacitance_corners.cir",
+  "description": "Cell model capacitance envelope screening across 1 nF, 100 nF, and 10 uF corners per ENV-05 and VER-01.",
+  "id": "capacitance_corners",
+  "limitations": [
+    "Screens 1 nF, 100 nF, and 10 uF terminal capacitance corners under step transient.",
+    "Observes reverse floor compliance (>= -20 mV) and maximum voltage limits (<= 5.5 V)."
+  ],
+  "qualification": true,
+  "required_outputs": [
+    "cap_1n.dat",
+    "cap_100n.dat",
+    "cap_10u.dat"
+  ],
+  "requirements": [
+    "ENV-05",
+    "VER-01"
+  ],
+  "schema_version": 1,
+  "suite": "corners",
+  "timeout_s": 60
+}

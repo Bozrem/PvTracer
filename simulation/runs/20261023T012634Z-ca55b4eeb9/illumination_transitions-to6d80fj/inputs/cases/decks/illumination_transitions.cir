@@ -1,0 +1,53 @@
+* Illumination transitions in hold and sweep (SAFE-04)
+.include "../../models/OPA2310.lib"
+.include "../../models/OPAx333.LIB"
+.include "../../models/dmn2024.lib"
+.include "../../subcircuits/harness.cir"
+.include "../../circuits/channel.cir"
+.include "../../circuits/booster.cir"
+.options method=gear reltol=5e-3 trtol=10 chgtol=1e-13 cmin=1e-14 rshunt=1e11
+
+V_3V3 VDD 0 DC ${V_SUPPLY}
+R_RAIL VDD 3V3 1m
+V_BIAS VBIAS 0 DC ${V_BIAS}
+X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER RBLEED=${R_BLEED}
+
+* Channel T (Tandem, hold mode): Fast 1 us and 1 ms light-dark-light transitions
+I_PH_T CM_T CP_T PWL(0 17m 1m 17m 1.001m 0 2m 0 2.001m 17m 4m 17m 5m 0 6m 0 7m 17m 10m 17m)
+C_CELL_T CP_T CM_T 100n
+R_SH_T CP_T CM_T 200k
+R_S_T CP_T CP_INT_T 0.5
+D_CELL_T CP_INT_T CM_T D_TANDEM
+.model D_TANDEM D (IS=1e-11 N=9.466)
+
+X_HARN_T FP_T VCOMP SP_T SN_T CP_T CM_T CP_T CM_T HARNESS_KELVIN
+X_CHAN_T FP_T VCOMP SP_T SN_T VSET_T 0 3V3 VBIAS VM_T CV_T GI_T GATE_T SRC_T DRAIN_T PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+V_SET_T VSET_T 0 DC 1.819
+
+* Channel P (Perovskite, sweep mode): Fast 1 us and 1 ms light-dark-light transitions
+I_PH_P CM_P CP_P PWL(0 3m 1m 3m 1.001m 0 2m 0 2.001m 3m 4m 3m 5m 0 6m 0 7m 3m 10m 3m)
+C_CELL_P CP_P CM_P 1u
+R_SH_P CP_P CM_P 100k
+R_S_P CP_P CP_INT_P 0.5
+D_CELL_P CP_INT_P CM_P D_PEROV
+.model D_PEROV D (IS=1e-14 N=1.757)
+
+X_HARN_P FP_P VCOMP SP_P SN_P CP_P CM_P CP_P CM_P HARNESS_KELVIN
+X_CHAN_P FP_P VCOMP SP_P SN_P VSET_P 3.3 3V3 VBIAS VM_P CV_P GI_P GATE_P SRC_P DRAIN_P PVTRACER_CHANNEL
++ RSHUNT=3.01 RDIFF_IN=499k RFB=698k RFB_PAR=1e15 CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+V_SET_P VSET_P 0 DC 0.810
+
+.control
+tran 20u 10m uic
+linearize
+set wr_vecnames
+set wr_singlescale
+let vcell_t = v(CP_T) - v(CM_T)
+let vcell_p = v(CP_P) - v(CM_P)
+let vds_t = v(DRAIN_T) - v(SRC_T)
+let vds_p = v(DRAIN_P) - v(SRC_P)
+wrdata illumination.dat vcell_t vcell_p vds_t vds_p
+quit
+.endc
+.end

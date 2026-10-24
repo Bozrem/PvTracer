@@ -1,0 +1,5680 @@
+(kicad_sch
+	(version 20260101)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid b5cb18a6-5812-4080-a2f5-f4f90c64292f)
+	(paper "A3")
+  (title_block (title "PV Tracer - 2 Channel Prototype") (date "2026-10-16") (rev "A0") (company "PerovSat") (comment 1 "Two channels - 100mA perovskite / 350mA tandem") (comment 2 "CONCEPT - NOT RELEASED FOR FABRICATION"))
+	(lib_symbols
+
+  (symbol "PvTracer:Net-Tie_2"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "NT"
+      (at 0 2.54 0)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Value" "Net-Tie_2"
+      (at 0 -2.54 0)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "PvTracer:NetTie-2_SMD_Pad0.5mm"
+      (at 0 -5.08 0)
+      (effects (font (size 1.27 1.27)))
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 0 -7.62 0)
+      (effects (font (size 1.27 1.27)))
+      (hide yes)
+    )
+    (property "Description" "Net tie, 2 pin"
+      (at 0 -10.16 0)
+      (effects (font (size 1.27 1.27)))
+      (hide yes)
+    )
+    (symbol "Net-Tie_2_0_1"
+      (circle (center 0 0) (radius 1.27)
+        (stroke (width 0.254) (type default))
+        (fill (type none))
+      )
+    )
+    (symbol "Net-Tie_2_1_1"
+      (pin passive line
+        (at -3.81 0 0)
+        (length 2.54)
+        (name "1"
+          (effects (font (size 1.27 1.27)))
+        )
+        (number "1"
+          (effects (font (size 1.27 1.27)))
+        )
+      )
+      (pin passive line
+        (at 3.81 0 180)
+        (length 2.54)
+        (name "2"
+          (effects (font (size 1.27 1.27)))
+        )
+        (number "2"
+          (effects (font (size 1.27 1.27)))
+        )
+      )
+    )
+  )
+
+  (symbol "PvTracer:TestPoint"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "TP"
+      (at 0 2.54 0)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Value" "TestPoint"
+      (at 0 -2.54 0)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm_OD2.0mm"
+      (at 0 -5.08 0)
+      (effects (font (size 1.27 1.27)))
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 0 -7.62 0)
+      (effects (font (size 1.27 1.27)))
+      (hide yes)
+    )
+    (property "Description" "Test Point pad"
+      (at 0 -10.16 0)
+      (effects (font (size 1.27 1.27)))
+      (hide yes)
+    )
+    (symbol "TestPoint_0_1"
+      (circle (center 0 0) (radius 1.27)
+        (stroke (width 0.254) (type default))
+        (fill (type none))
+      )
+    )
+    (symbol "TestPoint_1_1"
+      (pin passive line
+        (at 0 0 90)
+        (length 0)
+        (name "1"
+          (effects (font (size 1.27 1.27)))
+        )
+        (number "1"
+          (effects (font (size 1.27 1.27)))
+        )
+      )
+    )
+  )
+
+  (symbol "PvTracer:MMBT3904"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "Q"
+      (at 5.08 2.54 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Value" "MMBT3904"
+      (at 5.08 0 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 5.08 -2.54 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+      (hide yes)
+    )
+    (property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds30036.pdf"
+      (at 5.08 -5.08 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+      (hide yes)
+    )
+    (property "Description" "NPN general purpose transistor, 40V, 200mA, SOT-23"
+      (at 5.08 -7.62 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+      (hide yes)
+    )
+    (symbol "MMBT3904_0_1"
+      (polyline
+        (pts
+          (xy 0.635 1.27)
+          (xy 2.54 2.54)
+        )
+        (stroke (width 0.254) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy 0.635 -1.27)
+          (xy 2.54 -2.54)
+        )
+        (stroke (width 0.254) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy 0.635 1.905)
+          (xy 0.635 -1.905)
+        )
+        (stroke (width 0.508) (type default))
+        (fill (type none))
+      )
+    )
+    (symbol "MMBT3904_1_1"
+      (pin passive line
+        (at -5.08 0 0)
+        (length 5.715)
+        (name "B"
+          (effects (font (size 1.27 1.27)))
+        )
+        (number "1"
+          (effects (font (size 1.27 1.27)))
+        )
+      )
+      (pin passive line
+        (at 2.54 -7.62 90)
+        (length 5.08)
+        (name "E"
+          (effects (font (size 1.27 1.27)))
+        )
+        (number "2"
+          (effects (font (size 1.27 1.27)))
+        )
+      )
+      (pin passive line
+        (at 2.54 7.62 270)
+        (length 5.08)
+        (name "C"
+          (effects (font (size 1.27 1.27)))
+        )
+        (number "3"
+          (effects (font (size 1.27 1.27)))
+        )
+      )
+    )
+  )
+		(symbol "Connector_Generic:Conn_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "PvTracer:OPA2310D"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 2.54 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "OPA2310D"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at 0 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				(hide yes)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa310.pdf"
+				(at 0 -7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				(hide yes)
+			)
+			(property "Description" "OPA2310 dual RRIO fail-safe input op amp; SOIC-8 pin map verified against Rev H Table 5-3"
+				(at 0 -10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				(hide yes)
+			)
+			(symbol "OPA2310D_0_1"
+				(polyline
+					(pts
+						(xy -5.08 15.24) (xy 5.08 10.16) (xy -5.08 5.08) (xy -5.08 15.24)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 -5.08) (xy 5.08 -10.16) (xy -5.08 -15.24) (xy -5.08 -5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "OPA2310D_1_1"
+				(pin input line
+					(at -10.16 12.7 0)
+					(length 5.08)
+					(name "A+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 7.62 0)
+					(length 5.08)
+					(name "A-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 10.16 180)
+					(length 5.08)
+					(name "A_OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -7.62 0)
+					(length 5.08)
+					(name "B+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -12.7 0)
+					(length 5.08)
+					(name "B-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 -10.16 180)
+					(length 5.08)
+					(name "B_OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 22.86 270)
+					(length 5.08)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -22.86 90)
+					(length 5.08)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "Connector_Generic:Conn_02x10_Odd_Even"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 1.27 12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_02x10_Odd_Even"
+				(at 1.27 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_2x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_02x10_Odd_Even_1_1"
+				(rectangle
+					(start -1.27 11.43)
+					(end 3.81 -13.97)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 10.287)
+					(end 0 10.033)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -10.033)
+					(end 0 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -12.573)
+					(end 0 -12.827)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 10.287)
+					(end 2.54 10.033)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 7.747)
+					(end 2.54 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 5.207)
+					(end 2.54 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 2.667)
+					(end 2.54 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 0.127)
+					(end 2.54 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -2.413)
+					(end 2.54 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -4.953)
+					(end 2.54 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -7.493)
+					(end 2.54 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -10.033)
+					(end 2.54 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -12.573)
+					(end 2.54 -12.827)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 10.16 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 10.16 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 7.62 180)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 5.08 180)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "Pin_10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 3.81)
+					(name "Pin_12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -5.08 180)
+					(length 3.81)
+					(name "Pin_14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -7.62 180)
+					(length 3.81)
+					(name "Pin_16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 3.81)
+					(name "Pin_17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -10.16 180)
+					(length 3.81)
+					(name "Pin_18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -12.7 0)
+					(length 3.81)
+					(name "Pin_19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -12.7 180)
+					(length 3.81)
+					(name "Pin_20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 35.56 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cdbcb55b-3493-4999-9fba-b39cb69cd3bb")
+		(property "Reference" "J1"
+			(at 38.1 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3 IN"
+			(at 38.1 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 35.56 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 35.56 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b0e94a5-b0ef-4096-82a0-008c47e6c5a9")
+		)
+		(pin "2"
+			(uuid "fa9eeb92-fbef-4c64-ab71-bcd789a828f3")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 68.58 45.72 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9327396f-06be-4460-90d5-df508ec1b8e9")
+		(property "Reference" "R1"
+			(at 68.58 39.37 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 68.58 41.91 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 68.58 47.498 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 68.58 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 68.58 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f87e298c-460f-471d-9161-174ae115878c")
+		)
+		(pin "2"
+			(uuid "007934e9-7db5-4da5-9476-4f3df5ae1c8a")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 91.44 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4a9e1aba-8853-4c25-bf0a-cf631b01a25d")
+		(property "Reference" "C1"
+			(at 95.89 46.989999999999995 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "10u"
+			(at 95.89 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 92.405 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 91.44 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+    (property "Voltage" "10V" (at 91.44 48.26 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Dielectric" "X7R" (at 91.44 48.26 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+		(pin "1"
+			(uuid "1fc52790-0a50-40c0-8bde-8a70b40cde6c")
+		)
+		(pin "2"
+			(uuid "a036a9d1-54de-43a6-8531-c210e8192ddd")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 111.76 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "353b13f1-cb82-46de-9edb-5b0e86f6f723")
+		(property "Reference" "C2"
+			(at 116.21000000000001 46.989999999999995 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "100n"
+			(at 116.21000000000001 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 112.725 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 111.76 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+    (property "Voltage" "10V" (at 111.76 48.26 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Dielectric" "X7R" (at 111.76 48.26 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+		(pin "1"
+			(uuid "a105452b-2dbd-4a0c-8073-354f8da8fce7")
+		)
+		(pin "2"
+			(uuid "2d02aea8-7391-433c-8151-c4f7c5f7d73a")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PvTracer:OPA2310D")
+		(at 185.42 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ecd8e5be-34df-4e34-afee-2ce0073ef489")
+		(property "Reference" "U1"
+			(at 204.47 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "OPA2310D"
+			(at 204.47 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 185.42 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa310.pdf"
+			(at 185.42 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "OPA2310 dual RRIO fail-safe input op amp; SOIC-8 pin map verified against Rev H Table 5-3"
+			(at 185.42 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8040e4bd-d6d8-4de6-a199-13f5b91ca1fa")
+		)
+		(pin "2"
+			(uuid "f9c75504-ab2a-4902-9e13-3ca2f88da6c0")
+		)
+		(pin "3"
+			(uuid "29ac1539-094f-4c83-bcce-160bbb938917")
+		)
+		(pin "4"
+			(uuid "2de5393b-f2f7-4217-a14b-794656e15af1")
+		)
+		(pin "5"
+			(uuid "3e41ad7e-fc67-476c-bbfc-80e600de3bf2")
+		)
+		(pin "6"
+			(uuid "8da4fb23-6523-4e5d-abdf-ba95154524be")
+		)
+		(pin "7"
+			(uuid "9efa59c1-bd5b-4f4b-94f5-615b0f4c776b")
+		)
+		(pin "8"
+			(uuid "b45664b5-d444-42f7-91bb-7443e927f338")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 231.14 58.42 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ef12d941-9f81-4fa9-809e-3f62b9d15689")
+		(property "Reference" "R3"
+			(at 231.14 52.07 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1R"
+			(at 231.14 54.61 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 231.14 60.198 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 231.14 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1ef9dfcf-8c30-4081-adb6-819a292eb7d5")
+		)
+		(pin "2"
+			(uuid "c91f63b0-c7cb-4d4c-a3e6-9546f3a9a93a")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 260.35 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ec7c324b-1dbc-429f-a10e-eea62d4b0434")
+		(property "Reference" "C4"
+			(at 264.8 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "22u"
+			(at 264.8 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 261.315 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 260.35 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 260.35 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+    (property "Voltage" "10V" (at 260.35 68.58 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Dielectric" "X7R" (at 260.35 68.58 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+		(pin "1"
+			(uuid "03967005-d9c0-42e0-bc7a-505030436185")
+		)
+		(pin "2"
+			(uuid "0ccb4560-02f0-4287-95c1-5c176af1836d")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "829f962c-c5b2-4aee-b15e-25d2bf54fe52")
+		(property "Reference" "R4"
+			(at 154.31 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "90.0k"
+			(at 154.31 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 148.082 127 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "57283ad7-a65a-45b0-bfb4-8300b279531f")
+		)
+		(pin "2"
+			(uuid "a6810b9c-9758-4a7f-9783-5929df6964a0")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "feffcd92-7a5d-4806-8efc-cba9f347d95a")
+		(property "Reference" "R5"
+			(at 154.31 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "10.0k"
+			(at 154.31 151.13000000000002 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 148.082 149.86 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ffb13ce8-03ca-47e8-b69a-c1d80a94c590")
+		)
+		(pin "2"
+			(uuid "58d62d0c-aa48-499c-becf-4f1ce3b42e42")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 182.88 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a650ba82-6535-45df-aa13-0e52367b8af0")
+		(property "Reference" "C5"
+			(at 187.32999999999998 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "100n"
+			(at 187.32999999999998 143.51000000000002 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 183.845 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 182.88 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+    (property "Voltage" "10V" (at 182.88 142.24 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Dielectric" "X7R" (at 182.88 142.24 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+		(pin "1"
+			(uuid "97513420-132f-40fc-ac35-8a8a46673cfa")
+		)
+		(pin "2"
+			(uuid "1f368323-fae2-4c06-8309-9932b58a606a")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_02x10_Odd_Even")
+		(at 50.8 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d6f321db-840b-4834-8f3e-6098e57088ff")
+		(property "Reference" "J3"
+			(at 53.34 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "OBC I/O"
+			(at 53.34 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical"
+			(at 50.8 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 50.8 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0450731c-a92d-4fdf-8886-39d98c359771")
+		)
+		(pin "10"
+			(uuid "57a1a27b-c6e3-403c-89a5-84dcfa806b8a")
+		)
+		(pin "11"
+			(uuid "418471f1-941c-4e59-a9a1-370c29eb5244")
+		)
+		(pin "12"
+			(uuid "70015586-37f9-441c-b4bc-d40dbdf11140")
+		)
+		(pin "13"
+			(uuid "ee6bdad3-8d55-4ba5-b05a-5fca31432c70")
+		)
+		(pin "14"
+			(uuid "bcec6ba9-2185-4f75-991a-a36c7d112fe1")
+		)
+		(pin "15"
+			(uuid "2e24c35a-6f66-4650-9afa-6580857b7d2c")
+		)
+		(pin "16"
+			(uuid "2d5066b7-1e98-433e-985b-12d9a2a4f294")
+		)
+		(pin "17"
+			(uuid "dd3beffe-55bd-4793-80c8-9ecf377e719d")
+		)
+		(pin "18"
+			(uuid "4ffbfe14-8bd6-4bab-bcce-8bca4e90ed64")
+		)
+		(pin "19"
+			(uuid "72988999-c41c-4cc2-b17b-57e722d823aa")
+		)
+		(pin "2"
+			(uuid "9171f674-a272-43ef-96a0-9cad7fa1f8d6")
+		)
+		(pin "20"
+			(uuid "24352c3c-61f6-4e35-af71-e291a68ff65d")
+		)
+		(pin "3"
+			(uuid "b79fd5b6-cad6-49e3-957c-d2086244021e")
+		)
+		(pin "4"
+			(uuid "4e809f78-cd9d-45f5-aeb1-7bdadc6542b9")
+		)
+		(pin "5"
+			(uuid "9810831b-7c03-41f5-ac82-656729be7597")
+		)
+		(pin "6"
+			(uuid "00c2e1e3-4890-4fd0-842e-9417c7581398")
+		)
+		(pin "7"
+			(uuid "c2ace3c0-633d-4ccd-936d-5e2ae1d2bd91")
+		)
+		(pin "8"
+			(uuid "309b6340-7a44-48bf-a53e-e218504259ee")
+		)
+		(pin "9"
+			(uuid "334c2aed-78ad-4ec8-995e-a938acfc86b8")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 226.06 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9523c799-f56e-487b-938c-e989a14dd242")
+		(property "Reference" "#FLG01"
+			(at 226.06 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			 (hide yes))
+		)
+		(property "Value" "PWR_FLAG"
+			(at 226.06 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			 (hide yes))
+		)
+		(property "Footprint" ""
+			(at 226.06 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 226.06 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bff40901-e19c-4d4f-a9ed-62ee843983a3")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 246.38 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0a70932b-65dd-4cde-8f42-d7bbf8bcc6a1")
+		(property "Reference" "#FLG02"
+			(at 246.38 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			 (hide yes))
+		)
+		(property "Value" "PWR_FLAG"
+			(at 246.38 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			 (hide yes))
+		)
+		(property "Footprint" ""
+			(at 246.38 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 246.38 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aaa7ba7f-e239-47b5-ab67-bb5f718079f6")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 266.7 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a21fc309-1cbb-4bd3-a8f1-eee302db65a3")
+		(property "Reference" "#FLG03"
+			(at 266.7 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			 (hide yes))
+		)
+		(property "Value" "PWR_FLAG"
+			(at 266.7 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			 (hide yes))
+		)
+		(property "Footprint" ""
+			(at 266.7 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 266.7 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "60075974-35d0-463d-adff-1a8c9d7211b9")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9e9e5c61-0bf7-4a48-b9d5-961ef5020d28")
+		(property "Reference" "R6"
+			(at 220.35 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "2.40k"
+			(at 220.35 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 214.122 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eddcd018-be54-42e9-bfb7-abbef9803ad2")
+		)
+		(pin "2"
+			(uuid "42330534-75cd-476d-90d8-6597e1a08978")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "21d81163-881e-494d-a294-eed693501263")
+		(property "Reference" "R7"
+			(at 220.35 146.04999999999998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "100k"
+			(at 220.35 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 214.122 147.32 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "88e8e00b-5f70-4f9f-bf29-bb6624624d19")
+		)
+		(pin "2"
+			(uuid "93105aef-a50c-42ef-b0b5-c6fa7e2a0364")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "3V3_IN"
+		(at 30.480000000000004 48.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2c27f436-0f9d-4290-b2c0-7f4e76ece444")
+	)
+	(label "3V3_IN"
+		(at 64.77 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f9354cb5-8b5d-4a8d-b345-fdc60cbe12ed")
+	)
+	(label "REF_DRV"
+		(at 195.57999999999998 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ee8c2821-dbe5-4853-b300-abbd707f6b42")
+	)
+	(label "REF_FB"
+		(at 175.26 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f48b0d6a-87bf-40bb-a473-aa526ec8dbe0")
+	)
+	(label "BIAS_DIV"
+		(at 175.26 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dcba4703-f493-4bbc-a5a6-ba290ea98bbb")
+	)
+	(label "REF_DRV"
+		(at 227.32999999999998 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7cd006eb-261d-4d1f-bbff-a63fcfad3147")
+	)
+	(label "BIAS_DIV"
+		(at 149.86 130.81 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f46cf5fe-cc27-4699-b66f-e1b6ea8d09d3")
+	)
+	(label "BIAS_DIV"
+		(at 149.86 146.05 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "331325a9-646e-4c2d-b61d-98fedac5c90a")
+	)
+	(label "REF_DRV"
+		(at 215.9 118.11 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "74e54282-dec9-4a72-b9c9-2836efa55fb7")
+	)
+	(label "REF_FB"
+		(at 215.9 125.73 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "efe84afd-1ab6-4a29-8fa6-69df510cb0af")
+	)
+	(label "REF_FB"
+		(at 215.9 143.51 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "95364845-ae72-43c7-abb1-a291b5ecb52c")
+	)
+	(global_label "GND"
+		(at 30.480000000000004 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c7100c79-d0d5-43b9-b214-b146da5a15f2")
+	)
+	(global_label "3V3_A"
+		(at 72.39 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "acc8435a-cc36-4e65-afe4-062ae01e743a")
+	)
+	(global_label "3V3_A"
+		(at 91.44 44.449999999999996 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "32149115-c5a9-4594-8133-a47a5bbd5abc")
+	)
+	(global_label "GND"
+		(at 91.44 52.07 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "faab6a00-14ee-4e2b-91ff-85c357d26a9a")
+	)
+	(global_label "3V3_A"
+		(at 111.76 44.449999999999996 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7cd3a920-f31e-4faa-b016-64fb28ccfab6")
+	)
+	(global_label "GND"
+		(at 111.76 52.07 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2ea0f80a-2c48-4862-ba45-cbb7ee1b3c32")
+	)
+	(global_label "VREF_RAW"
+		(at 175.26 55.879999999999995 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4fa9bd68-078e-4c77-87d3-f82f1be61792")
+	)
+	(global_label "GND"
+		(at 185.42 91.44 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3b29b7b2-7a08-40b1-81f6-b6b3158a2c4d")
+	)
+	(global_label "VBIAS"
+		(at 175.26 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "796d60bc-c51e-4451-9d88-5eca59bfe18c")
+	)
+	(global_label "VBIAS"
+		(at 195.57999999999998 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "18c7ffa1-3061-4332-a9c8-d70d1d6ca55d")
+	)
+	(global_label "3V3_A"
+		(at 185.42 45.72 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "abfbe64d-019f-4498-bbb9-4396400939e1")
+	)
+	(global_label "VREF_ADC"
+		(at 234.95 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1b9a4d81-1a6b-45e2-b9fb-85033d662c8b")
+	)
+	(global_label "VREF_ADC"
+		(at 260.35 64.77 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "11c75040-e524-46d3-a165-23cc3095b209")
+	)
+	(global_label "GND"
+		(at 260.35 72.39 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f290e05e-0eb5-41de-b95b-0b31124eb070")
+	)
+	(global_label "VREF_RAW"
+		(at 149.86 123.19 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d2e23684-59b0-4630-ac8f-2fdd5d15e8d7")
+	)
+	(global_label "GND"
+		(at 149.86 153.67000000000002 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cb1b0f92-d007-4499-9587-5969db4ee1fd")
+	)
+	(global_label "3V3_A"
+		(at 182.88 138.43 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3d016690-80a7-4ea9-bfa3-9d779c1db6ec")
+	)
+	(global_label "GND"
+		(at 182.88 146.05 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "556f80ec-0d6f-4197-9905-01606cd343b9")
+	)
+	(global_label "GND"
+		(at 58.419999999999995 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6423dd4a-69e8-4c87-8031-3caf0888ec10")
+	)
+	(global_label "GND"
+		(at 58.419999999999995 139.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8ca49045-be0f-47ad-97cf-c11d530ae2fc")
+	)
+	(global_label "GND"
+		(at 58.419999999999995 142.23999999999998 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9e9db820-cc71-4988-b308-3375b48b45ea")
+	)
+	(global_label "GND"
+		(at 58.419999999999995 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d13ddeae-7462-4d9d-9ef7-6d61e8627009")
+	)
+	(global_label "ADC_SDO_V"
+		(at 45.72 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "791fdf6a-e9b4-4d36-8eaf-0207f23ce30e")
+	)
+	(global_label "GND"
+		(at 58.419999999999995 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4c288d02-5982-477a-a6e5-a58685fd8a5c")
+	)
+	(global_label "ADC_SDO_I"
+		(at 45.72 149.85999999999999 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d83bfdd6-0520-49f4-b46e-a2f2907edbee")
+	)
+	(global_label "GND"
+		(at 58.419999999999995 149.85999999999999 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "94ba3eb7-eb29-4030-9f99-f87fb71c01c6")
+	)
+	(global_label "GND"
+		(at 58.419999999999995 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f018c5cb-2d96-4a36-9f52-48f22eb6a2fe")
+	)
+	(global_label "3V3_A"
+		(at 226.06 127.0 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "27df83ff-5fec-4c20-a822-823d419f7fc4")
+	)
+	(global_label "GND"
+		(at 246.38 127.0 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "26d9f783-77c6-4c72-ae52-7e744c8ed258")
+	)
+	(global_label "VCOMP"
+		(at 266.7 127.0 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9e91462e-1429-4cc3-aed2-e444b2a1ac40")
+	)
+	(global_label "GND"
+		(at 215.9 151.13 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "16e29ee5-3480-40a5-837d-3051245aae5f")
+	)
+	(text "POWER, REFERENCES, COMPLIANCE BOOSTER AND OBC INTERFACE"
+		(exclude_from_sim no)
+		(at 25.4 17.78 0)
+		(effects
+			(font
+				(size 2.03 2.03)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "87e78568-f307-4b16-bcaf-55a5de615e96")
+	)
+	(text "J1: 3.3V input. On-board VCOMP booster (U8A + Q1) sources compliance current up to 25mA for sweeping."
+		(exclude_from_sim no)
+		(at 25.4 192 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ac9068b6-f0ab-4812-892d-65f756bee529")
+	)
+	(text "VCOMP is a power return rail; VBIAS is a quiet measurement offset. They are distinct nets."
+		(exclude_from_sim no)
+		(at 25.4 202 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c149a5c4-46a5-43dd-a038-671ab27bfbf3")
+	)
+	(text "U1A: VREF_ADC = 1.024 x VREF_RAW, nominal 2.560V; 1R isolates ADC reservoir capacitors."
+		(exclude_from_sim no)
+		(at 25.4 212 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c3a2f03c-51ce-4585-bc6e-56f03f2b17c5")
+	)
+	(text "U1B: VBIAS = 0.1 x VREF_RAW, nominal 0.250V. Validate both reference-buffer loops."
+		(exclude_from_sim no)
+		(at 25.4 222 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ab60bfc-9099-45b4-894b-bd365202cad3")
+	)
+	(text "Initial bench interface has no off-state I/O isolation or onboard eFuse. Sequence rails and external I/O."
+		(exclude_from_sim no)
+		(at 25.4 232 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9432b6b8-94e2-43e3-82f4-261c08607652")
+	)
+	(text "J3: OBC digital interface with 100R series protection resistors R30-R40. NT1 ties GND_SWEEP to GND at C3/C7/C8."
+		(exclude_from_sim no)
+		(at 25.4 242 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "100e5c08-9434-49b8-8c39-fce2cacc81ef")
+	)
+	
+	(symbol
+		(lib_id "PvTracer:OPA2310D")
+		(at 185.42 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ac00e8de-42f3-4a2f-babd-0af85d88a464")
+		(property "Reference" "U8"
+			(at 186.69 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "OPA2310D"
+			(at 186.69 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 185.42 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa310.pdf"
+			(at 185.42 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "OPA2310 dual RRIO op amp (VCOMP booster + VREF_DIV2 buffer)"
+			(at 185.42 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "3ad3faa6-d1e2-46d0-8839-a81413d3e0e3"))
+		(pin "2" (uuid "7978ef6e-3ad0-4546-aa1b-291cd3dbcd69"))
+		(pin "3" (uuid "f3ea6646-85b0-49b5-b2fc-a0ee33e44c40"))
+		(pin "4" (uuid "4f202722-6073-40e3-8c3d-38a7c7efad73"))
+		(pin "5" (uuid "4108d61e-f7dc-4d73-ad12-a81a1c19b490"))
+		(pin "6" (uuid "f811c661-85fa-4dd4-b6f3-4518e8dd6e26"))
+		(pin "7" (uuid "15345e64-07bf-42a0-9864-6b6db61b37de"))
+		(pin "8" (uuid "d3d5714b-8755-4edb-9506-2a7462fcff5c"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "U8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PvTracer:MMBT3904")
+		(at 220.98 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "468d142f-7877-4ea7-9aa8-a0fd5cf807dc")
+		(property "Reference" "Q1"
+			(at 222.25 93.97999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "MMBT3904"
+			(at 222.25 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 220.98 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds30036.pdf"
+			(at 220.98 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "NPN general purpose transistor, 40V, 200mA, SOT-23"
+			(at 220.98 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "c87d76fa-e01d-4218-b371-bc59297832e3"))
+		(pin "2" (uuid "edf2034e-6a12-4f33-bf4e-da72ae2e799c"))
+		(pin "3" (uuid "9a968a0d-2747-4de1-bbe0-2c57fdb34047"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 205.74 96.52 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "12370bf6-b313-4ecb-95f8-4a2ce164055d")
+		(property "Reference" "R9"
+			(at 207.01000000000002 93.97999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 207.01000000000002 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 205.74 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 205.74 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Resistor"
+			(at 205.74 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "17e9b645-816a-4fa0-ab44-48e5a59ab684"))
+		(pin "2" (uuid "e39cda50-bf22-4348-ae75-372660be9668"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 205.74 104.14 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c20f8360-e2f0-4def-89cf-8c5b4c499827")
+		(property "Reference" "C6"
+			(at 207.01000000000002 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "1n"
+			(at 207.01000000000002 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 205.74 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 205.74 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Capacitor"
+			(at 205.74 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "2652f4b2-7c98-4486-8546-f7e3d30aecbc"))
+		(pin "2" (uuid "02a13a04-100e-4e9a-b2cb-8639f2a229e5"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 233.68 104.14 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c30eec46-ceed-4221-bb49-4fbe2f14d245")
+		(property "Reference" "R2"
+			(at 234.95000000000002 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "0R"
+			(at 234.95000000000002 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 233.68 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 233.68 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Resistor"
+			(at 233.68 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "83d8e7db-f7a1-4f3a-a44f-cabe63a08b92"))
+		(pin "2" (uuid "6f4e4783-4f69-4b87-9cc8-7475d049b495"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 246.38 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c5531834-ef40-48a4-97ba-b6abefc8ae72")
+		(property "Reference" "R12"
+			(at 247.65 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "1k (100R opt)"
+			(at 247.65 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 246.38 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 246.38 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "VCOMP bleed resistor: 1k (250uA) default, 100R (2.5mA) fast sink opt"
+			(at 246.38 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "b7c03801-d531-4f20-b2be-422048269254"))
+		(pin "2" (uuid "f48ba58d-4c6c-4d50-a213-5ec2238bc436"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 254.0 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "be674acc-ff94-4501-92e4-3e7a1c4b0867")
+		(property "Reference" "C3"
+			(at 255.27 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "47u"
+			(at 255.27 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 254.0 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 254.0 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Capacitor"
+			(at 254.0 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "39a4f3a6-448e-4333-8372-c6be732d2723"))
+		(pin "2" (uuid "d3c4412c-947d-4d44-9181-74b8c50a1cf9"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 261.62 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b0534f44-d9a7-43b2-ab9d-08473a093c6a")
+		(property "Reference" "C7"
+			(at 262.89 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "10u"
+			(at 262.89 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 261.62 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 261.62 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Capacitor"
+			(at 261.62 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "712557ad-5a86-482a-846d-52c5a0ac57c5"))
+		(pin "2" (uuid "89438cda-e7b8-4a71-8cfb-a15150275656"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 269.24 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d83a35e9-b867-43ad-bd88-9307e56994d2")
+		(property "Reference" "C8"
+			(at 270.51 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100n"
+			(at 270.51 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 269.24 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 269.24 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Capacitor"
+			(at 269.24 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "0d01957e-42bc-4204-bb2c-d65762073ef1"))
+		(pin "2" (uuid "0bba2624-afa8-44c6-b286-995f7dacb7fa"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 165.1 114.3 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa4c42d3-7a88-4959-bed2-2a914b4da6ae")
+		(property "Reference" "R13"
+			(at 166.37 111.75999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "10.0k"
+			(at 166.37 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 165.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 165.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Resistor"
+			(at 165.1 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "062670b9-6994-43b7-9e03-944449a437b4"))
+		(pin "2" (uuid "e41841f4-153a-4227-a51a-9d139f383aff"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 168.91 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "159c392c-5ac2-497e-b142-967d9f10f0b0")
+		(property "Reference" "R14"
+			(at 170.18 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "10.0k"
+			(at 170.18 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 168.91 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 168.91 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Resistor"
+			(at 168.91 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "c905bdb7-479b-48f8-a01c-365bc6883ebf"))
+		(pin "2" (uuid "8f1b59e2-c2fc-4154-bfe3-94e6424e3fdd"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 195.58 133.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "513e9c1a-9877-476b-867c-3b8c83217ebb")
+		(property "Reference" "C9"
+			(at 196.85000000000002 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100n"
+			(at 196.85000000000002 133.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 195.58 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 195.58 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Capacitor"
+			(at 195.58 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "c2d7adc8-4a55-4807-8ab7-c97ad35b3495"))
+		(pin "2" (uuid "b93573c1-759e-49ce-a960-b5898f55ae0d"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 127.0 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bcf25b14-ba77-404e-acec-17d383054b20")
+		(property "Reference" "R8"
+			(at 128.27 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "2.2k"
+			(at 128.27 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 127.0 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 127.0 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Resistor"
+			(at 127.0 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "dfd4286e-01e4-4b26-90f9-37545518db5c"))
+		(pin "2" (uuid "f1e565bb-5746-4242-8df5-118eeb96e978"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PvTracer:Net-Tie_2")
+		(at 254.0 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "55fe0118-d275-4f44-8be7-036edba48f2e")
+		(property "Reference" "NT1"
+			(at 255.27 121.91999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "Net-Tie_2"
+			(at 255.27 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "PvTracer:NetTie-2_SMD_Pad0.5mm"
+			(at 254.0 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 254.0 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Net tie 2 pin"
+			(at 254.0 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "5b972e92-5d27-4e3b-b4b4-83b14801502d"))
+		(pin "2" (uuid "1ce68b05-de4d-4542-8064-63e52e4753b4"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "NT1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PvTracer:TestPoint")
+		(at 205.74 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f4038da1-0f7b-4da5-b8d5-ee125ccd0750")
+		(property "Reference" "TP1"
+			(at 207.01000000000002 76.19999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "VBIAS"
+			(at 207.01000000000002 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 205.74 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 205.74 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Test Point"
+			(at 205.74 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "d796fd4b-44ea-49c5-8f38-679ecac46bd9"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PvTracer:TestPoint")
+		(at 246.38 58.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "899dcc4d-aa70-4992-b2f5-2629b9eccb38")
+		(property "Reference" "TP2"
+			(at 247.65 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "VREF_ADC"
+			(at 247.65 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 246.38 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 246.38 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Test Point"
+			(at 246.38 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "27eafa46-0a9f-43e1-99f7-1e80c34cb7d6"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PvTracer:TestPoint")
+		(at 276.86 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a39c08fb-ae77-483e-aa0a-86804e2ec56c")
+		(property "Reference" "TP3"
+			(at 278.13 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "VCOMP"
+			(at 278.13 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 276.86 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 276.86 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Test Point"
+			(at 276.86 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "33bf0d4f-57f9-4ce7-b89e-7496f72bb8bd"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PvTracer:TestPoint")
+		(at 127.0 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5a1ace9c-d8bb-4e29-b9f4-053b8cf45536")
+		(property "Reference" "TP4"
+			(at 128.27 35.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "3V3_A"
+			(at 128.27 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 127.0 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 127.0 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Test Point"
+			(at 127.0 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "a74022ec-08c0-4a15-8215-f113283eaf7d"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "TP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 35.56 137.16 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f5299dce-3d38-42e8-85d6-b13b1be21739")
+		(property "Reference" "R30"
+			(at 36.830000000000005 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 36.830000000000005 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 35.56 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 35.56 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 35.56 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "0e4166f1-f86b-4c10-9ec7-97c7458a87e9"))
+		(pin "2" (uuid "a23823a4-b730-49dc-b0c0-a2585c1db4bf"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 35.56 139.7 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "01207764-c13b-4845-856f-cab6bc06e696")
+		(property "Reference" "R31"
+			(at 36.830000000000005 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 36.830000000000005 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 35.56 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 35.56 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 35.56 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "9e5098b9-db6c-431a-a298-e8f22ea86bcf"))
+		(pin "2" (uuid "976cfdc2-0f70-44a9-8d7e-2bb7f5187466"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 35.56 142.24 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d1dfa0ba-0ca9-41d1-bca3-54cbc0f4a476")
+		(property "Reference" "R32"
+			(at 36.830000000000005 139.70000000000002 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 36.830000000000005 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 35.56 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 35.56 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 35.56 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "723415e8-6847-416f-9627-539802f5392e"))
+		(pin "2" (uuid "1a57072f-7882-47e8-a886-3790d6be6eb0"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 35.56 144.78 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4200aa7a-784b-44e6-a8c7-222e1933693e")
+		(property "Reference" "R33"
+			(at 36.830000000000005 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 36.830000000000005 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 35.56 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 35.56 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 35.56 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "7541f2f3-4c4f-4e8a-8447-69e4ec9db87d"))
+		(pin "2" (uuid "13c581b5-b70e-4872-8fe6-e8d32a4cfeb1"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 35.56 152.4 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "58f093de-3c03-4524-9d9f-64107b0df405")
+		(property "Reference" "R34"
+			(at 36.830000000000005 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 36.830000000000005 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 35.56 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 35.56 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 35.56 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "f4511dd1-5e60-4c85-9ecb-210342537895"))
+		(pin "2" (uuid "8e999f8e-ba76-447c-8eb2-450d37b5a958"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 35.56 154.94 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "082aa81f-65a8-4915-8b02-2f0261c3f75b")
+		(property "Reference" "R36"
+			(at 36.830000000000005 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 36.830000000000005 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 35.56 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 35.56 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 35.56 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "c08ef828-9696-46e0-a601-49e3c3b5130d"))
+		(pin "2" (uuid "3c93dfd6-06dd-4aa9-b523-6e55f1af5832"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 35.56 157.48 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "474da14a-d1e7-48c8-8721-b877859f1ac6")
+		(property "Reference" "R38"
+			(at 36.830000000000005 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 36.830000000000005 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 35.56 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 35.56 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 35.56 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "9034ee29-3e50-4298-9b5c-f4c2927e4ac0"))
+		(pin "2" (uuid "1e76d9c0-f212-4329-a4c4-f851c09dfb75"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 35.56 160.02 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3c75bbe4-0b44-4424-86c1-fc08968ac5f8")
+		(property "Reference" "R39"
+			(at 36.830000000000005 157.48000000000002 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 36.830000000000005 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 35.56 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 35.56 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 35.56 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "d1967d61-c3af-4a4e-af44-846b18ab397d"))
+		(pin "2" (uuid "f0ee3d99-a884-4ad7-9bb0-1711d8ea77ad"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 68.58 152.4 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa18e21b-318e-4f77-9c21-4be8062f3f27")
+		(property "Reference" "R35"
+			(at 69.85 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 69.85 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 68.58 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 68.58 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 68.58 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "bbe07a1e-99a5-486d-b19a-bfb1972a446a"))
+		(pin "2" (uuid "bb6019b3-212c-43c0-8279-ec2a2fd065f4"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 68.58 154.94 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a5cfd4ee-af94-47e4-ae95-72f70fec3221")
+		(property "Reference" "R37"
+			(at 69.85 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 69.85 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 68.58 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 68.58 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 68.58 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "cf9631ce-f165-4521-b3e7-41d201aadd2e"))
+		(pin "2" (uuid "5824b1f8-78c3-4203-8ce5-6bbfc7520f6e"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 68.58 160.02 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d33ab299-0f7f-43e8-9167-0ee008320c7a")
+		(property "Reference" "R40"
+			(at 69.85 157.48000000000002 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100R"
+			(at 69.85 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 68.58 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 68.58 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "Series digital protection resistor"
+			(at 68.58 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "379b609f-57cd-4b41-a50e-ccb9a53dd430"))
+		(pin "2" (uuid "d5c8dcd5-1268-49dd-830f-c9515358fedf"))
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7c58fa94-7db3-4f95-8e1c-8528e2c2dd3b"
+					(reference "R40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "BIAS_DIV"
+		(at 175.26 93.98 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "dd6af2af-9b2d-4ed2-bc9d-0bd7d48bbb09")
+	)
+	(wire
+		(pts
+			(xy 195.58 96.52) (xy 201.93 96.52)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b534a477-66db-4aed-8677-c71486a2cd95")
+	)
+	(label "VCOMP_DRV"
+		(at 195.58 96.52 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "31bfe178-7c70-4548-a47c-5208c473fdbb")
+	)
+	(junction
+		(at 201.93 96.52)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "06a32dc3-bf96-4086-9cd4-ca31829d78e4")
+	)
+	(wire
+		(pts
+			(xy 201.93 96.52) (xy 201.93 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "0894eab5-14f4-4909-b4f2-92993fd3caf8")
+	)
+	(wire
+		(pts
+			(xy 209.55 96.52) (xy 215.9 96.52)
+		)
+		(stroke (width 0) (type default))
+		(uuid "cca382e1-a94a-4a99-a1f9-6c16ff30f316")
+	)
+	(global_label "3V3_A"
+		(shape input)
+		(at 223.52 88.9 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "171431de-6347-4f76-91f2-017dffa56eb5")
+	)
+	(junction
+		(at 223.52 104.14)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "029e9245-28db-4e92-8b66-e25282c14dc7")
+	)
+	(wire
+		(pts
+			(xy 209.55 104.14) (xy 223.52 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "0331b81a-e73e-49ed-81bc-8fa60e5ecec5")
+	)
+	(junction
+		(at 209.55 104.14)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "a669abd4-68be-4e7a-88ca-c27973e47d0d")
+	)
+	(wire
+		(pts
+			(xy 175.26 104.14) (xy 209.55 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "646689b7-a62e-451c-ad07-29e2e0707505")
+	)
+	(wire
+		(pts
+			(xy 175.26 99.06) (xy 175.26 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "7abe326c-81d7-4557-a49b-34cda082f7ce")
+	)
+	(wire
+		(pts
+			(xy 223.52 104.14) (xy 229.87 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "ffc56049-bdbe-4de3-91d3-70cc59531d8c")
+	)
+	(wire
+		(pts
+			(xy 237.49 104.14) (xy 276.86 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "87491159-a5d2-4404-b3c9-1f47da2c99a1")
+	)
+	(global_label "VCOMP"
+		(shape input)
+		(at 276.86 104.14 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "91c3083a-fe43-49e3-80a3-1cbab6f6c3c0")
+	)
+	(wire
+		(pts
+			(xy 246.38 104.14) (xy 246.38 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "e73a86a2-014d-4d44-8b79-93151d8e1845")
+	)
+	(junction
+		(at 246.38 104.14)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "5e0ad927-f51a-413d-9b9f-312695fcf026")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 246.38 111.76 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "d28bbb0e-42f9-42dc-befd-e683c994f776")
+	)
+	(wire
+		(pts
+			(xy 254.0 104.14) (xy 254.0 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "4b71d2ec-2551-4609-9102-a04d58722121")
+	)
+	(junction
+		(at 254.0 104.14)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "c39f0b0f-1576-4964-876b-c2392788ecbd")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 254.0 111.76 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "5a10d9a1-f8b4-4275-a622-7de2c2f90ad3")
+	)
+	(wire
+		(pts
+			(xy 261.62 104.14) (xy 261.62 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b17430f1-8d8b-4709-b2f2-5ccf2c4044a7")
+	)
+	(junction
+		(at 261.62 104.14)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "3c6b789c-ba68-403c-ba88-c33af89d9190")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 261.62 111.76 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "fc5ff721-42b3-4351-9d1c-2514efd57745")
+	)
+	(wire
+		(pts
+			(xy 269.24 104.14) (xy 269.24 104.14)
+		)
+		(stroke (width 0) (type default))
+		(uuid "a2875c4b-a1e0-4fe3-9728-28eb7e4e5d02")
+	)
+	(junction
+		(at 269.24 104.14)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "ca4ebb8e-20a0-4f8e-82d8-e0c21684525b")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 269.24 111.76 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "ba69a1c9-cc60-4c7f-99a4-12c74adfb465")
+	)
+	(wire
+		(pts
+			(xy 276.86 104.14) (xy 276.86 107.95)
+		)
+		(stroke (width 0) (type default))
+		(uuid "763fa6a4-8fbf-4e05-8810-994de6bda8bb")
+	)
+	(junction
+		(at 276.86 104.14)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "391b4e68-02cf-4829-be43-10d80232d9b7")
+	)
+	(global_label "GND_SWEEP"
+		(shape input)
+		(at 250.19 124.46 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "3c6d43b6-196b-44b1-8cbc-92b2e8ad7ec2")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 257.81 124.46 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "e5387674-5125-4d96-bb48-46e61b57a961")
+	)
+	(global_label "VREF_ADC"
+		(shape input)
+		(at 161.29 114.3 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "81143b4b-fe2a-4230-9695-2293e4fdbe49")
+	)
+	(wire
+		(pts
+			(xy 168.91 114.3) (xy 168.91 114.3)
+		)
+		(stroke (width 0) (type default))
+		(uuid "871be08b-ca33-42d3-87ca-edd57fbf2203")
+	)
+	(wire
+		(pts
+			(xy 168.91 114.3) (xy 175.26 114.3)
+		)
+		(stroke (width 0) (type default))
+		(uuid "1b0c2e98-68cf-4163-b13d-d4a678806f6e")
+	)
+	(junction
+		(at 168.91 114.3)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "6f76fd71-6b5c-4261-998e-d40236be17a3")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 168.91 121.92 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "9f252605-80c8-4add-8777-5248c25ed9e6")
+	)
+	(wire
+		(pts
+			(xy 195.58 116.84) (xy 200.66 116.84)
+		)
+		(stroke (width 0) (type default))
+		(uuid "f7197514-e299-4a5c-b2e1-f380f2cdcc17")
+	)
+	(junction
+		(at 200.66 116.84)
+		(diameter 0.9144)
+		(color 0 0 0 0)
+		(uuid "0a083e05-3322-4d7f-a23d-b793247152aa")
+	)
+	(global_label "VREF_DIV2"
+		(shape input)
+		(at 200.66 116.84 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "1c105581-3f3e-4853-9693-8544c41f85c9")
+	)
+	(wire
+		(pts
+			(xy 200.66 116.84) (xy 200.66 124.46)
+		)
+		(stroke (width 0) (type default))
+		(uuid "57bdf53e-e8f4-4dee-967d-e08ab773557b")
+	)
+	(wire
+		(pts
+			(xy 200.66 124.46) (xy 175.26 124.46)
+		)
+		(stroke (width 0) (type default))
+		(uuid "4452254b-f514-4d0c-95a3-b843553e45b8")
+	)
+	(wire
+		(pts
+			(xy 175.26 124.46) (xy 175.26 119.38)
+		)
+		(stroke (width 0) (type default))
+		(uuid "995b830b-7e05-423e-bc5d-fb1433a7cfad")
+	)
+	(global_label "3V3_A"
+		(shape input)
+		(at 185.42 83.82 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "213bf679-5ff8-4d51-916d-2da5bfc1051b")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 185.42 129.54 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "3b981715-76fa-401f-ba5e-4868ce701cf5")
+	)
+	(global_label "3V3_A"
+		(shape input)
+		(at 195.58 129.54 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "9d6c9edd-aae5-4032-9de8-f5975600f6ee")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 195.58 137.16 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "06716b68-1277-4f10-9347-996290379797")
+	)
+	(global_label "3V3_A"
+		(shape input)
+		(at 127.0 44.45 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "7482acc4-a486-4a9e-81b3-8da7c7f42941")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 127.0 52.07 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "527bfa58-1b75-4395-ae0e-4a7b0f9eeb3f")
+	)
+	(global_label "VBIAS"
+		(shape input)
+		(at 205.74 78.74 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "e89a3a07-afc0-453e-8609-1eded70475cf")
+	)
+	(global_label "VREF_ADC"
+		(shape input)
+		(at 246.38 58.42 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "5f9f4ffa-828d-4043-9a0a-8bf72e887cf7")
+	)
+	(global_label "3V3_A"
+		(shape input)
+		(at 127.0 38.1 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "f8394591-6f51-45ae-b713-ce1263516159")
+	)
+	(wire
+		(pts
+			(xy 39.37 137.16) (xy 45.72 137.16)
+		)
+		(stroke (width 0) (type default))
+		(uuid "945eacc1-2752-48d4-b1cb-981a7ab47a52")
+	)
+	(global_label "SCLK"
+		(shape input)
+		(at 31.75 137.16 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "a974e33d-7a2f-4c28-a21e-7d83b6917a72")
+	)
+	(wire
+		(pts
+			(xy 39.37 139.7) (xy 45.72 139.7)
+		)
+		(stroke (width 0) (type default))
+		(uuid "6621923a-1a8f-4064-83a5-e72b4af49568")
+	)
+	(global_label "DAC_SDI"
+		(shape input)
+		(at 31.75 139.7 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "6bbe9c69-c97f-4861-a084-6e023a36d0e8")
+	)
+	(wire
+		(pts
+			(xy 39.37 142.24) (xy 45.72 142.24)
+		)
+		(stroke (width 0) (type default))
+		(uuid "1aca9ea5-c4c8-4902-b8ed-f3b8a2b0987d")
+	)
+	(global_label "DAC_SYNC_N"
+		(shape input)
+		(at 31.75 142.24 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "3a705aa0-b7cc-442f-be8d-2895d31ed6c5")
+	)
+	(wire
+		(pts
+			(xy 39.37 144.78) (xy 45.72 144.78)
+		)
+		(stroke (width 0) (type default))
+		(uuid "5f8d627b-57cb-40e4-b0bf-a9903eef798a")
+	)
+	(global_label "ADC_CONVST"
+		(shape input)
+		(at 31.75 144.78 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "8dc2d8a5-d1b3-48d0-a05c-85d8ce987025")
+	)
+	(wire
+		(pts
+			(xy 39.37 152.4) (xy 45.72 152.4)
+		)
+		(stroke (width 0) (type default))
+		(uuid "bbe4546d-827f-4e56-942e-ce92faa06667")
+	)
+	(global_label "MUX_A0"
+		(shape input)
+		(at 31.75 152.4 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "505b0799-2773-4add-802b-f5da339b718c")
+	)
+	(wire
+		(pts
+			(xy 39.37 154.94) (xy 45.72 154.94)
+		)
+		(stroke (width 0) (type default))
+		(uuid "26161171-7f5e-410e-9204-95a6e5f498ac")
+	)
+	(global_label "MUX_A2"
+		(shape input)
+		(at 31.75 154.94 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "86347e30-bcd7-40d3-8e41-88e4efa11f59")
+	)
+	(wire
+		(pts
+			(xy 39.37 157.48) (xy 45.72 157.48)
+		)
+		(stroke (width 0) (type default))
+		(uuid "4dae5164-7c95-4f59-b17e-35f155166555")
+	)
+	(global_label "DAC_RESET_N"
+		(shape input)
+		(at 31.75 157.48 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "58e23623-643b-4454-a028-167f3d314cc8")
+	)
+	(wire
+		(pts
+			(xy 39.37 160.02) (xy 45.72 160.02)
+		)
+		(stroke (width 0) (type default))
+		(uuid "97b4f462-f900-41ba-8e51-1a54c94e12f2")
+	)
+	(global_label "SWEEP_EN_P"
+		(shape input)
+		(at 31.75 160.02 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "dc022643-c825-43c4-918f-4669f4e84132")
+	)
+	(wire
+		(pts
+			(xy 58.42 152.4) (xy 64.77 152.4)
+		)
+		(stroke (width 0) (type default))
+		(uuid "a2966023-924d-4323-ab98-900a7fc4038c")
+	)
+	(global_label "MUX_A1"
+		(shape input)
+		(at 72.39 152.4 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "680e905f-d44d-4fac-855b-e5831a02cbad")
+	)
+	(wire
+		(pts
+			(xy 58.42 154.94) (xy 64.77 154.94)
+		)
+		(stroke (width 0) (type default))
+		(uuid "de0ed43d-b207-456f-9203-2572b9f0c216")
+	)
+	(global_label "MUX_EN"
+		(shape input)
+		(at 72.39 154.94 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "bcf095f9-4c51-4d00-a30a-7c46b43978dc")
+	)
+	(wire
+		(pts
+			(xy 58.42 160.02) (xy 64.77 160.02)
+		)
+		(stroke (width 0) (type default))
+		(uuid "e8d703be-ca8b-4e78-aed2-47545547a325")
+	)
+	(global_label "SWEEP_EN_T"
+		(shape input)
+		(at 72.39 160.02 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "f2ca9c92-26a9-4c45-aee2-bef199369e88")
+	)
+(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

@@ -1,0 +1,41 @@
+* Screening adapter: pvtracer-perovskite
+* Shared Norton cell: I(V)=I0-V/R; source and truth are common to every adapter.
+.options numdgt=15 method=gear reltol=1e-3
+.temp 25
+I_CELL cell_n cell_p DC 0.003
+R_CELL cell_p cell_n 400
+
+V_TRUTH cell_p dut_plus DC 0
+V_VCOMP VCOMP 0 DC 0.25
+V_COMMAND command_v 0 PWL (0 0 0.2 0 0.3 0.1 1.4 0.1 1.5 0.4)
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/models/ina190a4.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+V_BIAS VBIAS 0 DC 0.250
+V_3V3 3V3 0 DC 3.3
+V_SWEEP_EN SWEEP_EN 0 DC 0
+V_SET VSET 0 PWL (0 0.25 0.2 0.25 0.3 0.389879759519038 1.4 0.389879759519038 1.5 0.809519038076152)
+V_ISHUNT dut_plus force_p_cell DC 0
+V_ISENSE dut_plus sense_p_cell DC 0
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N force_p_cell cell_n sense_p_cell cell_n HARNESS_KELVIN R_FORCE_LEAD=0.25 R_CONN=0.025 L_LEAD=5e-08 C_LEAD=2.5e-11 R_SENSE_LEAD=0.25 R_SENSE_CONN=0.025
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1e+15 RFB_P_PAR=1e+15 RFB_N_PAR=1e+15 CDIFF=1e-10 RMEAS_IN=10000 RINT=10000 CINT=1e-08 RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=0
+X_INA190 FORCE_P DRAIN IMEAS VBIAS 3V3 3V3 0 INA190A4
+E_VREAD reported_v 0 VALUE={(V(VMEAS)-0.250)*(499000/698000)}
+E_IREAD reported_i 0 VALUE={(V(IMEAS)-0.250)/(200*3.01)+(V(dut_plus)-0.250)/(499000+698000)}
+
+.control
+set numdgt=15
+set wr_vecnames
+set wr_singlescale
+tran 0.01 2.6 0 0.01 uic
+let truth_v = v(dut_plus)-v(cell_n)
+let truth_i = i(V_TRUTH)
+let command_v = v(command_v)
+let reported_v = v(reported_v)
+let reported_i = v(reported_i)
+wrdata trace.dat command_v truth_v truth_i reported_v reported_i
+quit
+.endc
+.end

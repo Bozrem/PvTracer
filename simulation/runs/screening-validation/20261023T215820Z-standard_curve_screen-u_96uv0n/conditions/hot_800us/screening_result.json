@@ -1,0 +1,4698 @@
+{
+  "condition": {
+    "id": "hot_800us",
+    "max_timestep_s": 5e-06,
+    "parameters": {},
+    "seed": 0,
+    "settle_s": 0.0008,
+    "supply_v": 3.3,
+    "temperature_c": 65.0
+  },
+  "id": "hot_800us",
+  "schedule_file": "conditions/hot_800us/schedule.json",
+  "screening_result": {
+    "coverage": {
+      "assessed": [
+        "voltage_readout_v",
+        "current_readout_a",
+        "command_v",
+        "isc_a",
+        "sampled_pmax_w",
+        "terminal_min_v",
+        "terminal_max_v",
+        "settling_s"
+      ],
+      "limitations": [
+        "Terminal extrema cover command observation horizons; startup/preconditioning is not qualified."
+      ],
+      "not_assessed": [
+        "raw_voltage_readout_v",
+        "raw_current_readout_a"
+      ],
+      "observed_start_s": 0.0,
+      "precondition_fully_observed": true,
+      "required_start_s": 0.01
+    },
+    "metrics": [
+      {
+        "id": "voltage_readout_v",
+        "limit": 0.0007500010201179952,
+        "margin": 0.000669831000452126,
+        "maximum_absolute_error": 8.068902694757796e-05,
+        "status": "PASS",
+        "unit": "V",
+        "value": 8.017001966586918e-05,
+        "worst_error": {
+          "acquisition_index": null,
+          "point_index": 58,
+          "signed": 8.017001966586918e-05
+        }
+      },
+      {
+        "id": "current_readout_a",
+        "limit": 5.437499999999998e-06,
+        "margin": 4.637499999999898e-06,
+        "maximum_absolute_error": 8.000000000001008e-07,
+        "status": "PASS",
+        "unit": "A",
+        "value": 8.000000000001008e-07,
+        "worst_error": {
+          "acquisition_index": null,
+          "point_index": 0,
+          "signed": 8.000000000001008e-07
+        }
+      },
+      {
+        "id": "command_v",
+        "limit": 0.00375,
+        "margin": 0.0037493199213365232,
+        "maximum_absolute_error": 2.756107791102025e-06,
+        "status": "PASS",
+        "unit": "V",
+        "value": 6.800786634767032e-07,
+        "worst_error": {
+          "acquisition_index": null,
+          "point_index": 58,
+          "signed": 6.800786634767032e-07
+        }
+      },
+      {
+        "analytic_isc_a": 0.003,
+        "id": "isc_a",
+        "limit": 1.45e-05,
+        "margin": 1.3500000000000301e-05,
+        "maximum_absolute_error": 9.99999999999699e-07,
+        "measured_isc_a": 0.0030009999999999998,
+        "status": "PASS",
+        "truth_isc_a": 0.003,
+        "unit": "A",
+        "value": 9.99999999999699e-07,
+        "worst_error": {
+          "acquisition_index": null,
+          "point_index": -1,
+          "signed": 9.99999999999699e-07
+        }
+      },
+      {
+        "analytic_continuous_pmax_w": 0.0009,
+        "id": "sampled_pmax_w",
+        "limit": 9.499321837249003e-06,
+        "margin": 8.903651448278603e-06,
+        "maximum_absolute_error": 5.956703889704006e-07,
+        "measured_sampled_pmax_w": 0.000900460037838771,
+        "status": "PASS",
+        "truth_sampled_pmax_w": 0.0008998643674498006,
+        "unit": "W",
+        "value": 5.956703889704006e-07,
+        "worst_error": {
+          "acquisition_index": null,
+          "point_index": 28,
+          "signed": 5.956703889704006e-07
+        }
+      },
+      {
+        "id": "terminal_min_v",
+        "limit": -0.02,
+        "margin": 0.010000000599102606,
+        "status": "PASS",
+        "unit": "V",
+        "value": -0.009999999400897394
+      },
+      {
+        "id": "terminal_max_v",
+        "limit": 1.2,
+        "margin": 0.040000000000000036,
+        "status": "PASS",
+        "unit": "V",
+        "value": 1.16
+      },
+      {
+        "id": "settling_s",
+        "limit": 0.001,
+        "margin": 0.0006250556478667032,
+        "maximum_absolute_error": 0.0003749443521332968,
+        "point_index": 55,
+        "point_results": [
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.001,
+            "maximum_absolute_error": 0.0,
+            "point_index": 0,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556535639584,
+            "maximum_absolute_error": 0.00037494434643604163,
+            "point_index": 1,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494434643604163
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478674301,
+            "maximum_absolute_error": 0.00037494435213256995,
+            "point_index": 2,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213256995
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478676122,
+            "maximum_absolute_error": 0.0003749443521323878,
+            "point_index": 3,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521323878
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478691249,
+            "maximum_absolute_error": 0.0003749443521308751,
+            "point_index": 4,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521308751
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478667969,
+            "maximum_absolute_error": 0.0003749443521332031,
+            "point_index": 5,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521332031
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478680043,
+            "maximum_absolute_error": 0.00037494435213199576,
+            "point_index": 6,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213199576
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478683928,
+            "maximum_absolute_error": 0.0003749443521316072,
+            "point_index": 7,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521316072
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478682714,
+            "maximum_absolute_error": 0.0003749443521317286,
+            "point_index": 8,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521317286
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.000625055647867973,
+            "maximum_absolute_error": 0.000374944352132027,
+            "point_index": 9,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.000374944352132027
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478682055,
+            "maximum_absolute_error": 0.00037494435213179453,
+            "point_index": 10,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213179453
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478679175,
+            "maximum_absolute_error": 0.0003749443521320825,
+            "point_index": 11,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521320825
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478682228,
+            "maximum_absolute_error": 0.0003749443521317772,
+            "point_index": 12,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521317772
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478681396,
+            "maximum_absolute_error": 0.00037494435213186045,
+            "point_index": 13,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213186045
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.000625055647868431,
+            "maximum_absolute_error": 0.000374944352131569,
+            "point_index": 14,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.000374944352131569
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478680702,
+            "maximum_absolute_error": 0.00037494435213192984,
+            "point_index": 15,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213192984
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478682437,
+            "maximum_absolute_error": 0.00037494435213175636,
+            "point_index": 16,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213175636
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478680424,
+            "maximum_absolute_error": 0.0003749443521319576,
+            "point_index": 17,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521319576
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478682645,
+            "maximum_absolute_error": 0.00037494435213173555,
+            "point_index": 18,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213173555
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478678065,
+            "maximum_absolute_error": 0.0003749443521321935,
+            "point_index": 19,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521321935
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.000625055647868209,
+            "maximum_absolute_error": 0.00037494435213179106,
+            "point_index": 20,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213179106
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478684171,
+            "maximum_absolute_error": 0.0003749443521315829,
+            "point_index": 21,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521315829
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478680286,
+            "maximum_absolute_error": 0.00037494435213197147,
+            "point_index": 22,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213197147
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478676469,
+            "maximum_absolute_error": 0.0003749443521323531,
+            "point_index": 23,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521323531
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478680494,
+            "maximum_absolute_error": 0.00037494435213195065,
+            "point_index": 24,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213195065
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478682853,
+            "maximum_absolute_error": 0.00037494435213171473,
+            "point_index": 25,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213171473
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478680008,
+            "maximum_absolute_error": 0.0003749443521319992,
+            "point_index": 26,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521319992
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478681951,
+            "maximum_absolute_error": 0.00037494435213180494,
+            "point_index": 27,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213180494
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478678134,
+            "maximum_absolute_error": 0.0003749443521321866,
+            "point_index": 28,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521321866
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478681604,
+            "maximum_absolute_error": 0.00037494435213183963,
+            "point_index": 29,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213183963
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478677926,
+            "maximum_absolute_error": 0.0003749443521322074,
+            "point_index": 30,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521322074
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478680424,
+            "maximum_absolute_error": 0.0003749443521319576,
+            "point_index": 31,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521319576
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478674526,
+            "maximum_absolute_error": 0.0003749443521325474,
+            "point_index": 32,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521325474
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478675636,
+            "maximum_absolute_error": 0.0003749443521324364,
+            "point_index": 33,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521324364
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478674665,
+            "maximum_absolute_error": 0.0003749443521325335,
+            "point_index": 34,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521325335
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478674665,
+            "maximum_absolute_error": 0.0003749443521325335,
+            "point_index": 35,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521325335
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478674387,
+            "maximum_absolute_error": 0.0003749443521325613,
+            "point_index": 36,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521325613
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478673971,
+            "maximum_absolute_error": 0.0003749443521326029,
+            "point_index": 37,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521326029
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478674249,
+            "maximum_absolute_error": 0.00037494435213257515,
+            "point_index": 38,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213257515
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478673277,
+            "maximum_absolute_error": 0.0003749443521326723,
+            "point_index": 39,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521326723
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478672583,
+            "maximum_absolute_error": 0.0003749443521327417,
+            "point_index": 40,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521327417
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478673,
+            "maximum_absolute_error": 0.00037494435213270005,
+            "point_index": 41,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213270005
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478672445,
+            "maximum_absolute_error": 0.00037494435213275557,
+            "point_index": 42,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213275557
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478671612,
+            "maximum_absolute_error": 0.00037494435213283883,
+            "point_index": 43,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213283883
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478671889,
+            "maximum_absolute_error": 0.0003749443521328111,
+            "point_index": 44,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521328111
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478672861,
+            "maximum_absolute_error": 0.00037494435213271393,
+            "point_index": 45,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213271393
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478672167,
+            "maximum_absolute_error": 0.0003749443521327833,
+            "point_index": 46,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521327833
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478672861,
+            "maximum_absolute_error": 0.00037494435213271393,
+            "point_index": 47,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213271393
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478670363,
+            "maximum_absolute_error": 0.00037494435213296373,
+            "point_index": 48,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213296373
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478670918,
+            "maximum_absolute_error": 0.0003749443521329082,
+            "point_index": 49,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521329082
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478671889,
+            "maximum_absolute_error": 0.0003749443521328111,
+            "point_index": 50,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521328111
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478670918,
+            "maximum_absolute_error": 0.0003749443521329082,
+            "point_index": 51,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521329082
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478671196,
+            "maximum_absolute_error": 0.00037494435213288047,
+            "point_index": 52,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213288047
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478670918,
+            "maximum_absolute_error": 0.0003749443521329082,
+            "point_index": 53,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521329082
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478670363,
+            "maximum_absolute_error": 0.00037494435213296373,
+            "point_index": 54,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213296373
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478667032,
+            "maximum_absolute_error": 0.0003749443521332968,
+            "point_index": 55,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521332968
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478673277,
+            "maximum_absolute_error": 0.0003749443521326723,
+            "point_index": 56,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003749443521326723
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006250556478669808,
+            "maximum_absolute_error": 0.00037494435213301924,
+            "point_index": 57,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00037494435213301924
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0007648709990978322,
+            "maximum_absolute_error": 0.00023512900090216782,
+            "point_index": 58,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.00023512900090216782
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.001,
+            "margin": 0.0006956042356619221,
+            "maximum_absolute_error": 0.0003043957643380779,
+            "point_index": 59,
+            "settled": true,
+            "status": "PASS",
+            "unit": "s",
+            "value": 0.0003043957643380779
+          }
+        ],
+        "settled": true,
+        "status": "PASS",
+        "unit": "s",
+        "value": 0.0003749443521332968
+      }
+    ],
+    "reasons": [],
+    "samples": [
+      {
+        "command_error_v": 0.0,
+        "command_raw_v": [
+          1.16,
+          1.16,
+          1.16,
+          1.16
+        ],
+        "command_signal_error_v": 0.0,
+        "command_voltage_v": 1.16,
+        "current_error_a": 8.000000000001008e-07,
+        "maximum_absolute_raw_current_error_a": 8.000000000001008e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.000000000119023e-05,
+        "point_index": 0,
+        "raw_current_errors_a": [
+          8.000000000001008e-07,
+          8.000000000001008e-07,
+          8.000000000001008e-07,
+          8.000000000001008e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.000000000119023e-05,
+          8.000000000119023e-05,
+          8.000000000119023e-05,
+          8.000000000119023e-05
+        ],
+        "reported_current_a": 0.0001007999999999992,
+        "reported_current_raw_a": [
+          0.0001007999999999992,
+          0.0001007999999999992,
+          0.0001007999999999992,
+          0.0001007999999999992
+        ],
+        "reported_voltage_raw_v": [
+          1.160080000000001,
+          1.160080000000001,
+          1.160080000000001,
+          1.160080000000001
+        ],
+        "reported_voltage_v": 1.160080000000001,
+        "sample_times_s": [
+          0.0108,
+          0.0109,
+          0.011000000000000001,
+          0.0111
+        ],
+        "scheduled_command_v": 1.16,
+        "step_at_s": 0.01,
+        "truth_current_a": 9.99999999999991e-05,
+        "truth_current_raw_a": [
+          9.99999999999991e-05,
+          9.99999999999991e-05,
+          9.99999999999991e-05,
+          9.99999999999991e-05
+        ],
+        "truth_voltage_raw_v": [
+          1.16,
+          1.16,
+          1.16,
+          1.16
+        ],
+        "truth_voltage_v": 1.16,
+        "voltage_error_v": 8.000000000119023e-05
+      },
+      {
+        "command_error_v": 2.756107626344928e-06,
+        "command_raw_v": [
+          1.13973684210526,
+          1.13973684210526,
+          1.13973684210526,
+          1.13973684210526
+        ],
+        "command_signal_error_v": -3.1086244689504383e-15,
+        "command_voltage_v": 1.13973684210526,
+        "current_error_a": 7.982774327304227e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848443555e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547795007456e-05,
+        "point_index": 1,
+        "raw_current_errors_a": [
+          7.955613051255296e-07,
+          7.983685115179738e-07,
+          7.994003294338589e-07,
+          7.997795848443555e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547795007456e-05,
+          8.065259539247194e-05,
+          8.023986822580653e-05,
+          8.008816606253077e-05
+        ],
+        "reported_current_a": 0.00015144928190050666,
+        "reported_current_raw_a": [
+          0.00015143570126248298,
+          0.00015144973729444195,
+          0.0001514548963840234,
+          0.0001514567926610783
+        ],
+        "reported_voltage_raw_v": [
+          1.1398257194950072,
+          1.139820105082223,
+          1.1398180414463899,
+          1.139817282935569
+        ],
+        "reported_voltage_v": 1.1398202872397973,
+        "sample_times_s": [
+          0.012466666666666668,
+          0.012566666666666667,
+          0.012666666666666668,
+          0.012766666666666667
+        ],
+        "scheduled_command_v": 1.1397368421052632,
+        "step_at_s": 0.011666666666666667,
+        "truth_current_a": 0.00015065100446777624,
+        "truth_current_raw_a": [
+          0.00015064013995735745,
+          0.00015065136878292398,
+          0.00015065549605458955,
+          0.00015065701307623395
+        ],
+        "truth_voltage_raw_v": [
+          1.1397439440170571,
+          1.1397394524868305,
+          1.139737801578164,
+          1.1397371947695065
+        ],
+        "truth_voltage_v": 1.1397395982128895,
+        "voltage_error_v": 8.068902690783197e-05
+      },
+      {
+        "command_error_v": 2.756107788881579e-06,
+        "command_raw_v": [
+          1.11947368421053,
+          1.11947368421053,
+          1.11947368421053,
+          1.11947368421053
+        ],
+        "command_signal_error_v": 3.774758283725532e-15,
+        "command_voltage_v": 1.11947368421053,
+        "current_error_a": 7.982774326321127e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316432e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805066077e-05,
+        "point_index": 2,
+        "raw_current_errors_a": [
+          7.955613048729647e-07,
+          7.98368511424868e-07,
+          7.994003293989747e-07,
+          7.997795848316432e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805066077e-05,
+          8.065259542977543e-05,
+          8.023986824068352e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0002021071766368446,
+        "reported_current_raw_a": [
+          0.00020209359599804842,
+          0.00020210763203080555,
+          0.0002021127911206816,
+          0.00020211468739784279
+        ],
+        "reported_voltage_raw_v": [
+          1.1195625616007805,
+          1.1195569471876778,
+          1.1195548835517275,
+          1.119554125040863
+        ],
+        "reported_voltage_v": 1.1195571293452622,
+        "sample_times_s": [
+          0.014133333333333335,
+          0.014233333333333334,
+          0.014333333333333335,
+          0.014433333333333334
+        ],
+        "scheduled_command_v": 1.1194736842105262,
+        "step_at_s": 0.013333333333333334,
+        "truth_current_a": 0.00020130889920421248,
+        "truth_current_raw_a": [
+          0.00020129803469317545,
+          0.00020130926351938068,
+          0.00020131339079128264,
+          0.00020131490781301114
+        ],
+        "truth_voltage_raw_v": [
+          1.1194807861227298,
+          1.119476294592248,
+          1.1194746436834868,
+          1.1194740368747955
+        ],
+        "truth_voltage_v": 1.119476440318315,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107788215445e-06,
+        "command_raw_v": [
+          1.09921052631579,
+          1.09921052631579,
+          1.09921052631579,
+          1.09921052631579
+        ],
+        "command_signal_error_v": 6.661338147750939e-16,
+        "command_voltage_v": 1.09921052631579,
+        "current_error_a": 7.982774326318145e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848309927e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 3,
+        "raw_current_errors_a": [
+          7.955613048719347e-07,
+          7.983685114244885e-07,
+          7.994003293997336e-07,
+          7.997795848309927e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259543021952e-05,
+          8.02398682395733e-05,
+          8.00881660676378e-05
+        ],
+        "reported_current_a": 0.0002527650713736882,
+        "reported_current_raw_a": [
+          0.0002527514907348915,
+          0.0002527655267676504,
+          0.0002527706858575252,
+          0.0002527725821346858
+        ],
+        "reported_voltage_raw_v": [
+          1.099299403706043,
+          1.0992937892929402,
+          1.0992917256569896,
+          1.0992909671461255
+        ],
+        "reported_voltage_v": 1.0992939714505245,
+        "sample_times_s": [
+          0.015799999999999998,
+          0.015899999999999997,
+          0.015999999999999997,
+          0.0161
+        ],
+        "scheduled_command_v": 1.0992105263157894,
+        "step_at_s": 0.015,
+        "truth_current_a": 0.0002519667939410564,
+        "truth_current_raw_a": [
+          0.00025195592943001954,
+          0.0002519671582562259,
+          0.0002519712855281255,
+          0.0002519728025498548
+        ],
+        "truth_voltage_raw_v": [
+          1.0992176282279922,
+          1.09921313669751,
+          1.09921148578875,
+          1.0992108789800579
+        ],
+        "truth_voltage_v": 1.0992132824235776,
+        "voltage_error_v": 8.068902694691182e-05
+      },
+      {
+        "command_error_v": 2.7561077788895716e-06,
+        "command_raw_v": [
+          1.07894736842105,
+          1.07894736842105,
+          1.07894736842105,
+          1.07894736842105
+        ],
+        "command_signal_error_v": -2.6645352591003757e-15,
+        "command_voltage_v": 1.07894736842105,
+        "current_error_a": 7.982774326320313e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848314264e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.17754780513269e-05,
+        "point_index": 4,
+        "raw_current_errors_a": [
+          7.955613048716637e-07,
+          7.983685114245969e-07,
+          7.994003294004926e-07,
+          7.997795848314264e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.17754780513269e-05,
+          8.065259543044156e-05,
+          8.023986824001739e-05,
+          8.008816606808189e-05
+        ],
+        "reported_current_a": 0.0003034229661105528,
+        "reported_current_raw_a": [
+          0.00030340938547175633,
+          0.0003034234215045146,
+          0.0003034285805943894,
+          0.00030343047687155086
+        ],
+        "reported_voltage_raw_v": [
+          1.0790362458112974,
+          1.0790306313981946,
+          1.0790285677622444,
+          1.07902780925138
+        ],
+        "reported_voltage_v": 1.0790308135557791,
+        "sample_times_s": [
+          0.017466666666666665,
+          0.017566666666666664,
+          0.017666666666666664,
+          0.017766666666666667
+        ],
+        "scheduled_command_v": 1.0789473684210527,
+        "step_at_s": 0.016666666666666666,
+        "truth_current_a": 0.00030262468867792077,
+        "truth_current_raw_a": [
+          0.00030261382416688467,
+          0.00030262505299309,
+          0.0003026291802649889,
+          0.00030263069728671943
+        ],
+        "truth_voltage_raw_v": [
+          1.078954470333246,
+          1.078949978802764,
+          1.0789483278940044,
+          1.078947721085312
+        ],
+        "truth_voltage_v": 1.0789501245288315,
+        "voltage_error_v": 8.068902694757796e-05
+      },
+      {
+        "command_error_v": 2.756107791102025e-06,
+        "command_raw_v": [
+          1.05868421052632,
+          1.05868421052632,
+          1.05868421052632,
+          1.05868421052632
+        ],
+        "command_signal_error_v": 4.218847493575595e-15,
+        "command_voltage_v": 1.05868421052632,
+        "current_error_a": 7.982774326322482e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848319685e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805177099e-05,
+        "point_index": 5,
+        "raw_current_errors_a": [
+          7.955613048729105e-07,
+          7.983685114243801e-07,
+          7.994003293998421e-07,
+          7.997795848319685e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805177099e-05,
+          8.065259542999748e-05,
+          8.02398682395733e-05,
+          8.00881660676378e-05
+        ],
+        "reported_current_a": 0.0003540808608473654,
+        "reported_current_raw_a": [
+          0.00035406728020856963,
+          0.00035408131624132795,
+          0.00035408647533120244,
+          0.0003540883716083616
+        ],
+        "reported_voltage_raw_v": [
+          1.0587730879165727,
+          1.0587674735034691,
+          1.0587654098675188,
+          1.0587646513566555
+        ],
+        "reported_voltage_v": 1.058767655661054,
+        "sample_times_s": [
+          0.019133333333333332,
+          0.01923333333333333,
+          0.01933333333333333,
+          0.019433333333333334
+        ],
+        "scheduled_command_v": 1.0586842105263157,
+        "step_at_s": 0.018333333333333333,
+        "truth_current_a": 0.00035328258341473315,
+        "truth_current_raw_a": [
+          0.0003532717189036967,
+          0.00035328294772990357,
+          0.0003532870750018026,
+          0.00035328859202352964
+        ],
+        "truth_voltage_raw_v": [
+          1.0586913124385209,
+          1.0586868209080391,
+          1.0586851699992792,
+          1.058684563190588
+        ],
+        "truth_voltage_v": 1.0586869666341068,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107783774553e-06,
+        "command_raw_v": [
+          1.03842105263158,
+          1.03842105263158,
+          1.03842105263158,
+          1.03842105263158
+        ],
+        "command_signal_error_v": 1.1102230246251565e-15,
+        "command_voltage_v": 1.03842105263158,
+        "current_error_a": 7.982774326323566e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848314806e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805043872e-05,
+        "point_index": 6,
+        "raw_current_errors_a": [
+          7.955613048730732e-07,
+          7.983685114250306e-07,
+          7.994003293997879e-07,
+          7.997795848314806e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805043872e-05,
+          8.065259542999748e-05,
+          8.023986824001739e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0004047387555842253,
+        "reported_current_raw_a": [
+          0.0004047251749454302,
+          0.0004047392109781866,
+          0.0004047443700680625,
+          0.0004047462663452219
+        ],
+        "reported_voltage_raw_v": [
+          1.0385099300218275,
+          1.038504315608725,
+          1.038502251972775,
+          1.0385014934619115
+        ],
+        "reported_voltage_v": 1.0385044977663096,
+        "sample_times_s": [
+          0.0208,
+          0.0209,
+          0.020999999999999998,
+          0.0211
+        ],
+        "scheduled_command_v": 1.038421052631579,
+        "step_at_s": 0.02,
+        "truth_current_a": 0.00040394047815159296,
+        "truth_current_raw_a": [
+          0.0004039296136405571,
+          0.0004039408424667616,
+          0.00040394496973866274,
+          0.00040394648676039043
+        ],
+        "truth_voltage_raw_v": [
+          1.038428154543777,
+          1.038423663013295,
+          1.0384220121045349,
+          1.038421405295844
+        ],
+        "truth_voltage_v": 1.0384238087393627,
+        "voltage_error_v": 8.068902694691182e-05
+      },
+      {
+        "command_error_v": 2.7561077828863745e-06,
+        "command_raw_v": [
+          1.01815789473684,
+          1.01815789473684,
+          1.01815789473684,
+          1.01815789473684
+        ],
+        "command_signal_error_v": -1.9984014443252818e-15,
+        "command_voltage_v": 1.01815789473684,
+        "current_error_a": 7.982774326323024e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848321311e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805177099e-05,
+        "point_index": 7,
+        "raw_current_errors_a": [
+          7.955613048724768e-07,
+          7.983685114249764e-07,
+          7.994003293996252e-07,
+          7.997795848321311e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805177099e-05,
+          8.065259543021952e-05,
+          8.023986824068352e-05,
+          8.008816606697167e-05
+        ],
+        "reported_current_a": 0.00045539665032106935,
+        "reported_current_raw_a": [
+          0.00045538306968227234,
+          0.00045539710571503147,
+          0.00045540226480490656,
+          0.00045540416108206703
+        ],
+        "reported_voltage_raw_v": [
+          1.0182467721270916,
+          1.0182411577139874,
+          1.0182390940780375,
+          1.018238335567173
+        ],
+        "reported_voltage_v": 1.0182413398715724,
+        "sample_times_s": [
+          0.022466666666666666,
+          0.022566666666666665,
+          0.022666666666666665,
+          0.022766666666666668
+        ],
+        "scheduled_command_v": 1.018157894736842,
+        "step_at_s": 0.021666666666666667,
+        "truth_current_a": 0.00045459837288843705,
+        "truth_current_raw_a": [
+          0.00045458750837739986,
+          0.0004545987372036065,
+          0.00045460286447550693,
+          0.0004546043814972349
+        ],
+        "truth_voltage_raw_v": [
+          1.0181649966490398,
+          1.0181605051185572,
+          1.0181588542097968,
+          1.018158247401106
+        ],
+        "truth_voltage_v": 1.0181606508446248,
+        "voltage_error_v": 8.068902694757796e-05
+      },
+      {
+        "command_error_v": 2.7561077832194414e-06,
+        "command_raw_v": [
+          0.9978947368421051,
+          0.9978947368421051,
+          0.9978947368421051,
+          0.9978947368421051
+        ],
+        "command_signal_error_v": -1.1102230246251565e-16,
+        "command_voltage_v": 0.9978947368421051,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848318058e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805066077e-05,
+        "point_index": 8,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114249222e-07,
+          7.994003293995168e-07,
+          7.997795848318058e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805066077e-05,
+          8.065259542999748e-05,
+          8.023986824023943e-05,
+          8.008816606697167e-05
+        ],
+        "reported_current_a": 0.0005060545450579113,
+        "reported_current_raw_a": [
+          0.0005060409644191146,
+          0.0005060550004518734,
+          0.0005060601595417481,
+          0.000506062055818909
+        ],
+        "reported_voltage_raw_v": [
+          0.9979836142323539,
+          0.9979779998192506,
+          0.9979759361833007,
+          0.9979751776724362
+        ],
+        "reported_voltage_v": 0.9979781819768354,
+        "sample_times_s": [
+          0.024133333333333333,
+          0.024233333333333332,
+          0.024333333333333332,
+          0.024433333333333335
+        ],
+        "scheduled_command_v": 0.9978947368421052,
+        "step_at_s": 0.023333333333333334,
+        "truth_current_a": 0.0005052562676252791,
+        "truth_current_raw_a": [
+          0.0005052454031142422,
+          0.0005052566319404485,
+          0.0005052607592123486,
+          0.0005052622762340772
+        ],
+        "truth_voltage_raw_v": [
+          0.9979018387543033,
+          0.9978973472238206,
+          0.9978956963150605,
+          0.9978950895063692
+        ],
+        "truth_voltage_v": 0.9978974929498884,
+        "voltage_error_v": 8.068902694702285e-05
+      },
+      {
+        "command_error_v": 2.7561077849957982e-06,
+        "command_raw_v": [
+          0.9776315789473681,
+          0.9776315789473681,
+          0.9776315789473681,
+          0.9776315789473681
+        ],
+        "command_signal_error_v": -3.3306690738754696e-16,
+        "command_voltage_v": 0.9776315789473681,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848319143e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805077179e-05,
+        "point_index": 9,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.983685114249222e-07,
+          7.994003293993e-07,
+          7.997795848319143e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805077179e-05,
+          8.065259542999748e-05,
+          8.023986824012841e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0005567124397947487,
+        "reported_current_raw_a": [
+          0.0005566988591559519,
+          0.0005567128951887098,
+          0.0005567180542785856,
+          0.0005567199505557475
+        ],
+        "reported_voltage_raw_v": [
+          0.9777204563376192,
+          0.9777148419245161,
+          0.9777127782885656,
+          0.977712019777701
+        ],
+        "reported_voltage_v": 0.9777150240821004,
+        "sample_times_s": [
+          0.0258,
+          0.0259,
+          0.026,
+          0.0261
+        ],
+        "scheduled_command_v": 0.9776315789473684,
+        "step_at_s": 0.025,
+        "truth_current_a": 0.0005559141623621165,
+        "truth_current_raw_a": [
+          0.000555903297851079,
+          0.0005559145266772849,
+          0.0005559186539491863,
+          0.0005559201709709156
+        ],
+        "truth_voltage_raw_v": [
+          0.9776386808595684,
+          0.9776341893290861,
+          0.9776325384203255,
+          0.9776319316116338
+        ],
+        "truth_voltage_v": 0.9776343350551534,
+        "voltage_error_v": 8.068902694702285e-05
+      },
+      {
+        "command_error_v": 2.7561077833304637e-06,
+        "command_raw_v": [
+          0.9573684210526311,
+          0.9573684210526311,
+          0.9573684210526311,
+          0.9573684210526311
+        ],
+        "command_signal_error_v": -3.3306690738754696e-16,
+        "command_voltage_v": 0.9573684210526311,
+        "current_error_a": 7.982774326324108e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848320227e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 10,
+        "raw_current_errors_a": [
+          7.955613048730732e-07,
+          7.983685114243801e-07,
+          7.994003294001673e-07,
+          7.997795848320227e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259542999748e-05,
+          8.023986823990636e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0006073703345315955,
+        "reported_current_raw_a": [
+          0.0006073567538927985,
+          0.0006073707899255573,
+          0.0006073759490154336,
+          0.0006073778452925927
+        ],
+        "reported_voltage_raw_v": [
+          0.9574572984428806,
+          0.9574516840297769,
+          0.9574496203938265,
+          0.9574488618829629
+        ],
+        "reported_voltage_v": 0.9574518661873617,
+        "sample_times_s": [
+          0.027466666666666664,
+          0.027566666666666663,
+          0.027666666666666662,
+          0.027766666666666665
+        ],
+        "scheduled_command_v": 0.9573684210526314,
+        "step_at_s": 0.026666666666666665,
+        "truth_current_a": 0.0006065720570989631,
+        "truth_current_raw_a": [
+          0.0006065611925879255,
+          0.000606572421414133,
+          0.0006065765486860334,
+          0.0006065780657077607
+        ],
+        "truth_voltage_raw_v": [
+          0.9573755229648298,
+          0.9573710314343469,
+          0.9573693805255866,
+          0.9573687737168957
+        ],
+        "truth_voltage_v": 0.9573711771604148,
+        "voltage_error_v": 8.068902694691182e-05
+      },
+      {
+        "command_error_v": 2.756107785328865e-06,
+        "command_raw_v": [
+          0.9371052631578951,
+          0.9371052631578951,
+          0.9371052631578951,
+          0.9371052631578951
+        ],
+        "command_signal_error_v": 4.440892098500626e-16,
+        "command_voltage_v": 0.9371052631578951,
+        "current_error_a": 7.982774326323024e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848314806e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 11,
+        "raw_current_errors_a": [
+          7.95561304872531e-07,
+          7.98368511425139e-07,
+          7.994003294000589e-07,
+          7.997795848314806e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259542988645e-05,
+          8.023986824001739e-05,
+          8.00881660676378e-05
+        ],
+        "reported_current_a": 0.0006580282292684325,
+        "reported_current_raw_a": [
+          0.0006580146486296364,
+          0.0006580286846623949,
+          0.0006580338437522696,
+          0.0006580357400294292
+        ],
+        "reported_voltage_raw_v": [
+          0.9371941405481454,
+          0.937188526135042,
+          0.9371864624990922,
+          0.9371857039882285
+        ],
+        "reported_voltage_v": 0.937188708292627,
+        "sample_times_s": [
+          0.029133333333333334,
+          0.029233333333333333,
+          0.029333333333333333,
+          0.029433333333333336
+        ],
+        "scheduled_command_v": 0.9371052631578947,
+        "step_at_s": 0.028333333333333335,
+        "truth_current_a": 0.0006572299518358002,
+        "truth_current_raw_a": [
+          0.0006572190873247639,
+          0.0006572303161509697,
+          0.0006572344434228695,
+          0.0006572359604445977
+        ],
+        "truth_voltage_raw_v": [
+          0.9371123650700945,
+          0.9371078735396121,
+          0.9371062226308522,
+          0.9371056158221609
+        ],
+        "truth_voltage_v": 0.93710801926568,
+        "voltage_error_v": 8.068902694702285e-05
+      },
+      {
+        "command_error_v": 2.7561077843296644e-06,
+        "command_raw_v": [
+          0.9168421052631581,
+          0.9168421052631581,
+          0.9168421052631581,
+          0.9168421052631581
+        ],
+        "command_signal_error_v": 3.3306690738754696e-16,
+        "command_voltage_v": 0.9168421052631581,
+        "current_error_a": 7.982774326320856e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848314806e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805066077e-05,
+        "point_index": 12,
+        "raw_current_errors_a": [
+          7.955613048730732e-07,
+          7.983685114247054e-07,
+          7.994003293990831e-07,
+          7.997795848314806e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805066077e-05,
+          8.065259542999748e-05,
+          8.023986824035045e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0007086861240052768,
+        "reported_current_raw_a": [
+          0.0007086725433664799,
+          0.000708686579399238,
+          0.0007086917384891136,
+          0.0007086936347662756
+        ],
+        "reported_voltage_raw_v": [
+          0.916930982653408,
+          0.9169253682403047,
+          0.9169233046043546,
+          0.9169225460934898
+        ],
+        "reported_voltage_v": 0.9169255503978893,
+        "sample_times_s": [
+          0.030799999999999998,
+          0.030899999999999997,
+          0.030999999999999996,
+          0.0311
+        ],
+        "scheduled_command_v": 0.9168421052631578,
+        "step_at_s": 0.03,
+        "truth_current_a": 0.0007078878465726447,
+        "truth_current_raw_a": [
+          0.0007078769820616068,
+          0.0007078882108878133,
+          0.0007078923381597145,
+          0.0007078938551814441
+        ],
+        "truth_voltage_raw_v": [
+          0.9168492071753573,
+          0.9168447156448747,
+          0.9168430647361142,
+          0.9168424579274224
+        ],
+        "truth_voltage_v": 0.9168448613709421,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107785994999e-06,
+        "command_raw_v": [
+          0.896578947368421,
+          0.896578947368421,
+          0.896578947368421,
+          0.896578947368421
+        ],
+        "command_signal_error_v": 1.1102230246251565e-16,
+        "command_voltage_v": 0.896578947368421,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848312637e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805054974e-05,
+        "point_index": 13,
+        "raw_current_errors_a": [
+          7.955613048729647e-07,
+          7.983685114242717e-07,
+          7.994003294002757e-07,
+          7.997795848312637e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805054974e-05,
+          8.065259543021952e-05,
+          8.023986824001739e-05,
+          8.008816606752678e-05
+        ],
+        "reported_current_a": 0.000759344018742115,
+        "reported_current_raw_a": [
+          0.0007593304381033178,
+          0.0007593444741360773,
+          0.0007593496332259523,
+          0.0007593515295031123
+        ],
+        "reported_voltage_raw_v": [
+          0.8966678247586726,
+          0.896662210345569,
+          0.8966601467096191,
+          0.8966593881987551
+        ],
+        "reported_voltage_v": 0.8966623925031539,
+        "sample_times_s": [
+          0.03246666666666667,
+          0.032566666666666674,
+          0.03266666666666667,
+          0.03276666666666667
+        ],
+        "scheduled_command_v": 0.8965789473684209,
+        "step_at_s": 0.03166666666666667,
+        "truth_current_a": 0.0007585457413094828,
+        "truth_current_raw_a": [
+          0.0007585348767984449,
+          0.000758546105624653,
+          0.0007585502328965521,
+          0.000758551749918281
+        ],
+        "truth_voltage_raw_v": [
+          0.896586049280622,
+          0.8965815577501388,
+          0.8965799068413791,
+          0.8965793000326876
+        ],
+        "truth_voltage_v": 0.8965817034762069,
+        "voltage_error_v": 8.068902694702285e-05
+      },
+      {
+        "command_error_v": 2.7561077839965975e-06,
+        "command_raw_v": [
+          0.876315789473684,
+          0.876315789473684,
+          0.876315789473684,
+          0.876315789473684
+        ],
+        "command_signal_error_v": -1.1102230246251565e-16,
+        "command_voltage_v": 0.876315789473684,
+        "current_error_a": 7.982774326320856e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848318058e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805099383e-05,
+        "point_index": 14,
+        "raw_current_errors_a": [
+          7.955613048723142e-07,
+          7.983685114242717e-07,
+          7.994003293999505e-07,
+          7.997795848318058e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805099383e-05,
+          8.065259543021952e-05,
+          8.023986823990636e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0008100019134789615,
+        "reported_current_raw_a": [
+          0.0008099883328401649,
+          0.0008100023688729235,
+          0.0008100075279627987,
+          0.000810009424239959
+        ],
+        "reported_voltage_raw_v": [
+          0.8764046668639339,
+          0.8763990524508305,
+          0.8763969888148805,
+          0.8763962303040163
+        ],
+        "reported_voltage_v": 0.8763992346084153,
+        "sample_times_s": [
+          0.034133333333333335,
+          0.03423333333333334,
+          0.034333333333333334,
+          0.03443333333333334
+        ],
+        "scheduled_command_v": 0.8763157894736842,
+        "step_at_s": 0.03333333333333333,
+        "truth_current_a": 0.0008092036360463294,
+        "truth_current_raw_a": [
+          0.0008091927715352926,
+          0.0008092040003614992,
+          0.0008092081276333987,
+          0.0008092096446551272
+        ],
+        "truth_voltage_raw_v": [
+          0.8763228913858829,
+          0.8763183998554003,
+          0.8763167489466406,
+          0.8763161421379491
+        ],
+        "truth_voltage_v": 0.8763185455814682,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107786328066e-06,
+        "command_raw_v": [
+          0.8560526315789471,
+          0.8560526315789471,
+          0.8560526315789471,
+          0.8560526315789471
+        ],
+        "command_signal_error_v": -2.220446049250313e-16,
+        "command_voltage_v": 0.8560526315789471,
+        "current_error_a": 7.982774326320856e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848314806e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805077179e-05,
+        "point_index": 15,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.983685114247054e-07,
+          7.994003293994084e-07,
+          7.997795848314806e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805077179e-05,
+          8.065259542977543e-05,
+          8.023986824001739e-05,
+          8.008816606708269e-05
+        ],
+        "reported_current_a": 0.0008606598082157982,
+        "reported_current_raw_a": [
+          0.0008606462275770016,
+          0.00086066026360976,
+          0.0008606654226996356,
+          0.0008606673189767956
+        ],
+        "reported_voltage_raw_v": [
+          0.8561415089691994,
+          0.8561358945560957,
+          0.8561338309201456,
+          0.8561330724092815
+        ],
+        "reported_voltage_v": 0.8561360767136805,
+        "sample_times_s": [
+          0.035800000000000005,
+          0.03590000000000001,
+          0.036000000000000004,
+          0.03610000000000001
+        ],
+        "scheduled_command_v": 0.8560526315789473,
+        "step_at_s": 0.035,
+        "truth_current_a": 0.0008598615307831661,
+        "truth_current_raw_a": [
+          0.0008598506662721287,
+          0.0008598618950983353,
+          0.0008598660223702362,
+          0.0008598675393919641
+        ],
+        "truth_voltage_raw_v": [
+          0.8560597334911486,
+          0.856055241960666,
+          0.8560535910519056,
+          0.8560529842432144
+        ],
+        "truth_voltage_v": 0.8560553876867336,
+        "voltage_error_v": 8.068902694691182e-05
+      },
+      {
+        "command_error_v": 2.7561077844406867e-06,
+        "command_raw_v": [
+          0.83578947368421,
+          0.83578947368421,
+          0.83578947368421,
+          0.83578947368421
+        ],
+        "command_signal_error_v": -4.440892098500626e-16,
+        "command_voltage_v": 0.83578947368421,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848313722e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805077179e-05,
+        "point_index": 16,
+        "raw_current_errors_a": [
+          7.955613048730732e-07,
+          7.983685114244885e-07,
+          7.994003293999505e-07,
+          7.997795848313722e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805077179e-05,
+          8.06525954301085e-05,
+          8.023986824001739e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0009113177029526452,
+        "reported_current_raw_a": [
+          0.0009113041223138484,
+          0.0009113181583466072,
+          0.0009113233174364828,
+          0.0009113252137136424
+        ],
+        "reported_voltage_raw_v": [
+          0.8358783510744606,
+          0.8358727366613571,
+          0.8358706730254069,
+          0.835869914514543
+        ],
+        "reported_voltage_v": 0.8358729188189419,
+        "sample_times_s": [
+          0.03746666666666667,
+          0.03756666666666667,
+          0.03766666666666667,
+          0.03776666666666667
+        ],
+        "scheduled_command_v": 0.8357894736842104,
+        "step_at_s": 0.03666666666666667,
+        "truth_current_a": 0.000910519425520013,
+        "truth_current_raw_a": [
+          0.0009105085610089754,
+          0.0009105197898351828,
+          0.0009105239171070829,
+          0.000910525434128811
+        ],
+        "truth_voltage_raw_v": [
+          0.8357965755964099,
+          0.835792084065927,
+          0.8357904331571668,
+          0.8357898263484755
+        ],
+        "truth_voltage_v": 0.8357922297919949,
+        "voltage_error_v": 8.068902694702285e-05
+      },
+      {
+        "command_error_v": 2.756107785994999e-06,
+        "command_raw_v": [
+          0.8155263157894741,
+          0.8155263157894741,
+          0.8155263157894741,
+          0.8155263157894741
+        ],
+        "command_signal_error_v": 4.440892098500626e-16,
+        "command_voltage_v": 0.8155263157894741,
+        "current_error_a": 7.982774326320856e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848319143e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805099383e-05,
+        "point_index": 17,
+        "raw_current_errors_a": [
+          7.955613048722058e-07,
+          7.983685114249222e-07,
+          7.994003293995168e-07,
+          7.997795848319143e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805099383e-05,
+          8.065259542999748e-05,
+          8.023986824001739e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0009619755976894832,
+        "reported_current_raw_a": [
+          0.0009619620170506869,
+          0.0009619760530834459,
+          0.0009619812121733195,
+          0.0009619831084504806
+        ],
+        "reported_voltage_raw_v": [
+          0.8156151931797252,
+          0.8156095787666217,
+          0.8156075151306721,
+          0.8156067566198077
+        ],
+        "reported_voltage_v": 0.8156097609242067,
+        "sample_times_s": [
+          0.03913333333333334,
+          0.03923333333333334,
+          0.03933333333333334,
+          0.03943333333333334
+        ],
+        "scheduled_command_v": 0.8155263157894737,
+        "step_at_s": 0.03833333333333334,
+        "truth_current_a": 0.0009611773202568511,
+        "truth_current_raw_a": [
+          0.0009611664557458147,
+          0.0009611776845720209,
+          0.00096118181184392,
+          0.0009611833288656487
+        ],
+        "truth_voltage_raw_v": [
+          0.8155334177016742,
+          0.8155289261711917,
+          0.8155272752624321,
+          0.8155266684537406
+        ],
+        "truth_voltage_v": 0.8155290718972596,
+        "voltage_error_v": 8.068902694702285e-05
+      },
+      {
+        "command_error_v": 2.7561077849957982e-06,
+        "command_raw_v": [
+          0.7952631578947371,
+          0.7952631578947371,
+          0.7952631578947371,
+          0.7952631578947371
+        ],
+        "command_signal_error_v": 3.3306690738754696e-16,
+        "command_voltage_v": 0.7952631578947371,
+        "current_error_a": 7.982774326319771e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848312637e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805054974e-05,
+        "point_index": 18,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.983685114242717e-07,
+          7.994003293993e-07,
+          7.997795848312637e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805054974e-05,
+          8.065259542988645e-05,
+          8.023986824023943e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0010126334924263276,
+        "reported_current_raw_a": [
+          0.0010126199117875315,
+          0.001012633947820289,
+          0.0010126391069101648,
+          0.0010126410031873249
+        ],
+        "reported_voltage_raw_v": [
+          0.7953520352849871,
+          0.795346420871884,
+          0.795344357235934,
+          0.7953435987250697
+        ],
+        "reported_voltage_v": 0.7953466030294687,
+        "sample_times_s": [
+          0.0408,
+          0.040900000000000006,
+          0.041,
+          0.041100000000000005
+        ],
+        "scheduled_command_v": 0.7952631578947368,
+        "step_at_s": 0.04,
+        "truth_current_a": 0.0010118352149936956,
+        "truth_current_raw_a": [
+          0.0010118243504826587,
+          0.0010118355793088648,
+          0.0010118397065807655,
+          0.0010118412236024936
+        ],
+        "truth_voltage_raw_v": [
+          0.7952702598069366,
+          0.7952657682764541,
+          0.7952641173676938,
+          0.7952635105590025
+        ],
+        "truth_voltage_v": 0.7952659140025218,
+        "voltage_error_v": 8.068902694691182e-05
+      },
+      {
+        "command_error_v": 2.7561077865501105e-06,
+        "command_raw_v": [
+          0.775,
+          0.775,
+          0.775,
+          0.775
+        ],
+        "command_signal_error_v": 1.1102230246251565e-16,
+        "command_voltage_v": 0.775,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848310469e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 19,
+        "raw_current_errors_a": [
+          7.955613048726395e-07,
+          7.983685114249222e-07,
+          7.994003293993e-07,
+          7.997795848310469e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259542999748e-05,
+          8.023986824012841e-05,
+          8.008816606785985e-05
+        ],
+        "reported_current_a": 0.0010632913871631657,
+        "reported_current_raw_a": [
+          0.0010632778065243682,
+          0.001063291842557128,
+          0.0010632970016470028,
+          0.0010632988979241635
+        ],
+        "reported_voltage_raw_v": [
+          0.7750888773902527,
+          0.7750832629771487,
+          0.7750811993411987,
+          0.7750804408303347
+        ],
+        "reported_voltage_v": 0.7750834451347337,
+        "sample_times_s": [
+          0.04246666666666667,
+          0.042566666666666676,
+          0.04266666666666667,
+          0.042766666666666675
+        ],
+        "scheduled_command_v": 0.7749999999999999,
+        "step_at_s": 0.04166666666666667,
+        "truth_current_a": 0.0010624931097305335,
+        "truth_current_raw_a": [
+          0.0010624822452194955,
+          0.0010624934740457032,
+          0.0010624976013176035,
+          0.0010624991183393324
+        ],
+        "truth_voltage_raw_v": [
+          0.7750071019122018,
+          0.7750026103817187,
+          0.7750009594729586,
+          0.7750003526642668
+        ],
+        "truth_voltage_v": 0.7750027561077865,
+        "voltage_error_v": 8.068902694724489e-05
+      },
+      {
+        "command_error_v": 2.7561077849957982e-06,
+        "command_raw_v": [
+          0.754736842105263,
+          0.754736842105263,
+          0.754736842105263,
+          0.754736842105263
+        ],
+        "command_signal_error_v": 0.0,
+        "command_voltage_v": 0.754736842105263,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848319143e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.17754780513269e-05,
+        "point_index": 20,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114244885e-07,
+          7.994003293999505e-07,
+          7.997795848319143e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.17754780513269e-05,
+          8.06525954301085e-05,
+          8.023986823979534e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0011139492819000124,
+        "reported_current_raw_a": [
+          0.0011139357012612161,
+          0.001113949737293974,
+          0.0011139548963838494,
+          0.0011139567926610095
+        ],
+        "reported_voltage_raw_v": [
+          0.754825719495514,
+          0.7548201050824104,
+          0.75481804144646,
+          0.7548172829355961
+        ],
+        "reported_voltage_v": 0.7548202872399952,
+        "sample_times_s": [
+          0.04413333333333334,
+          0.04423333333333334,
+          0.044333333333333336,
+          0.04443333333333334
+        ],
+        "scheduled_command_v": 0.754736842105263,
+        "step_at_s": 0.043333333333333335,
+        "truth_current_a": 0.0011131510044673802,
+        "truth_current_raw_a": [
+          0.0011131401399563437,
+          0.0011131513687825496,
+          0.0011131554960544495,
+          0.0011131570130761775
+        ],
+        "truth_voltage_raw_v": [
+          0.7547439440174627,
+          0.7547394524869803,
+          0.7547378015782202,
+          0.7547371947695289
+        ],
+        "truth_voltage_v": 0.754739598213048,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107783885575e-06,
+        "command_raw_v": [
+          0.7344736842105261,
+          0.7344736842105261,
+          0.7344736842105261,
+          0.7344736842105261
+        ],
+        "command_signal_error_v": -2.220446049250313e-16,
+        "command_voltage_v": 0.7344736842105261,
+        "current_error_a": 7.982774326324108e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848314806e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 21,
+        "raw_current_errors_a": [
+          7.955613048730732e-07,
+          7.98368511425139e-07,
+          7.994003293995168e-07,
+          7.997795848314806e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259542999748e-05,
+          8.023986824023943e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0011646071766368566,
+        "reported_current_raw_a": [
+          0.0011645935959980602,
+          0.0011646076320308185,
+          0.001164612791120694,
+          0.001164614687397854
+        ],
+        "reported_voltage_raw_v": [
+          0.734562561600776,
+          0.7345569471876725,
+          0.7345548835517226,
+          0.7345541250408583
+        ],
+        "reported_voltage_v": 0.7345571293452573,
+        "sample_times_s": [
+          0.04580000000000001,
+          0.04590000000000001,
+          0.046000000000000006,
+          0.04610000000000001
+        ],
+        "scheduled_command_v": 0.7344736842105263,
+        "step_at_s": 0.045000000000000005,
+        "truth_current_a": 0.0011638088992042242,
+        "truth_current_raw_a": [
+          0.001163798034693187,
+          0.0011638092635193934,
+          0.0011638133907912944,
+          0.0011638149078130224
+        ],
+        "truth_voltage_raw_v": [
+          0.7344807861227252,
+          0.7344762945922425,
+          0.7344746436834824,
+          0.7344740368747908
+        ],
+        "truth_voltage_v": 0.7344764403183102,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.7561077855509097e-06,
+        "command_raw_v": [
+          0.7142105263157891,
+          0.7142105263157891,
+          0.7142105263157891,
+          0.7142105263157891
+        ],
+        "command_signal_error_v": -3.3306690738754696e-16,
+        "command_voltage_v": 0.7142105263157891,
+        "current_error_a": 7.982774326317603e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848308301e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805066077e-05,
+        "point_index": 22,
+        "raw_current_errors_a": [
+          7.9556130487329e-07,
+          7.983685114244885e-07,
+          7.994003293986494e-07,
+          7.997795848308301e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805066077e-05,
+          8.065259542999748e-05,
+          8.023986823990636e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0012152650713736944,
+        "reported_current_raw_a": [
+          0.0012152514907348973,
+          0.001215265526767657,
+          0.0012152706858575319,
+          0.0012152725821346915
+        ],
+        "reported_voltage_raw_v": [
+          0.7142994037060408,
+          0.7142937892929371,
+          0.7142917256569867,
+          0.7142909671461231
+        ],
+        "reported_voltage_v": 0.7142939714505219,
+        "sample_times_s": [
+          0.04746666666666667,
+          0.047566666666666674,
+          0.04766666666666667,
+          0.04776666666666667
+        ],
+        "scheduled_command_v": 0.7142105263157894,
+        "step_at_s": 0.04666666666666667,
+        "truth_current_a": 0.0012144667939410626,
+        "truth_current_raw_a": [
+          0.001214455929430024,
+          0.0012144671582562324,
+          0.0012144712855281332,
+          0.0012144728025498606
+        ],
+        "truth_voltage_raw_v": [
+          0.7142176282279902,
+          0.7142131366975071,
+          0.7142114857887468,
+          0.7142108789800556
+        ],
+        "truth_voltage_v": 0.714213282423575,
+        "voltage_error_v": 8.068902694691182e-05
+      },
+      {
+        "command_error_v": 2.756107787105222e-06,
+        "command_raw_v": [
+          0.6939473684210531,
+          0.6939473684210531,
+          0.6939473684210531,
+          0.6939473684210531
+        ],
+        "command_signal_error_v": 5.551115123125783e-16,
+        "command_voltage_v": 0.6939473684210531,
+        "current_error_a": 7.982774326319771e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805121588e-05,
+        "point_index": 23,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114244885e-07,
+          7.994003293999505e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805121588e-05,
+          8.065259543021952e-05,
+          8.023986824001739e-05,
+          8.008816606708269e-05
+        ],
+        "reported_current_a": 0.001265922966110533,
+        "reported_current_raw_a": [
+          0.001265909385471737,
+          0.001265923421504495,
+          0.0012659285805943705,
+          0.0012659304768715299
+        ],
+        "reported_voltage_raw_v": [
+          0.6940362458113054,
+          0.6940306313982021,
+          0.6940285677622517,
+          0.694027809251388
+        ],
+        "reported_voltage_v": 0.6940308135557868,
+        "sample_times_s": [
+          0.04913333333333334,
+          0.049233333333333344,
+          0.04933333333333334,
+          0.04943333333333334
+        ],
+        "scheduled_command_v": 0.6939473684210525,
+        "step_at_s": 0.04833333333333334,
+        "truth_current_a": 0.001265124688677901,
+        "truth_current_raw_a": [
+          0.0012651138241668645,
+          0.0012651250529930704,
+          0.0012651291802649705,
+          0.0012651306972866982
+        ],
+        "truth_voltage_raw_v": [
+          0.6939544703332542,
+          0.6939499788027719,
+          0.6939483278940117,
+          0.6939477210853209
+        ],
+        "truth_voltage_v": 0.6939501245288396,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.7561077861060213e-06,
+        "command_raw_v": [
+          0.6736842105263161,
+          0.6736842105263161,
+          0.6736842105263161,
+          0.6736842105263161
+        ],
+        "command_signal_error_v": 4.440892098500626e-16,
+        "command_voltage_v": 0.6736842105263161,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848314806e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 24,
+        "raw_current_errors_a": [
+          7.955613048741574e-07,
+          7.983685114242717e-07,
+          7.994003293990831e-07,
+          7.997795848314806e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.06525954301085e-05,
+          8.023986824012841e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0013165808608473777,
+        "reported_current_raw_a": [
+          0.0013165672802085823,
+          0.0013165813162413394,
+          0.0013165864753312145,
+          0.001316588371608375
+        ],
+        "reported_voltage_raw_v": [
+          0.6737730879165675,
+          0.6737674735034641,
+          0.673765409867514,
+          0.67376465135665
+        ],
+        "reported_voltage_v": 0.6737676556610489,
+        "sample_times_s": [
+          0.050800000000000005,
+          0.05090000000000001,
+          0.051000000000000004,
+          0.051100000000000007
+        ],
+        "scheduled_command_v": 0.6736842105263157,
+        "step_at_s": 0.05,
+        "truth_current_a": 0.0013157825834147455,
+        "truth_current_raw_a": [
+          0.0013157717189037081,
+          0.001315782947729915,
+          0.0013157870750018154,
+          0.0013157885920235435
+        ],
+        "truth_voltage_raw_v": [
+          0.6736913124385167,
+          0.673686820908034,
+          0.6736851699992739,
+          0.6736845631905826
+        ],
+        "truth_voltage_v": 0.6736869666341018,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.7561077839965975e-06,
+        "command_raw_v": [
+          0.653421052631579,
+          0.653421052631579,
+          0.653421052631579,
+          0.653421052631579
+        ],
+        "command_signal_error_v": 1.1102230246251565e-16,
+        "command_voltage_v": 0.653421052631579,
+        "current_error_a": 7.982774326324108e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848312637e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805066077e-05,
+        "point_index": 25,
+        "raw_current_errors_a": [
+          7.955613048726395e-07,
+          7.983685114249222e-07,
+          7.99400329400601e-07,
+          7.997795848312637e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805066077e-05,
+          8.065259543021952e-05,
+          8.023986824001739e-05,
+          8.008816606752678e-05
+        ],
+        "reported_current_a": 0.001367238755584225,
+        "reported_current_raw_a": [
+          0.0013672251749454276,
+          0.0013672392109781875,
+          0.001367244370068063,
+          0.0013672462663452218
+        ],
+        "reported_voltage_raw_v": [
+          0.6535099300218288,
+          0.6535043156087252,
+          0.6535022519727749,
+          0.6535014934619111
+        ],
+        "reported_voltage_v": 0.65350449776631,
+        "sample_times_s": [
+          0.052466666666666675,
+          0.05256666666666668,
+          0.052666666666666674,
+          0.05276666666666668
+        ],
+        "scheduled_command_v": 0.6534210526315789,
+        "step_at_s": 0.05166666666666667,
+        "truth_current_a": 0.0013664404781515926,
+        "truth_current_raw_a": [
+          0.001366429613640555,
+          0.0013664408424667626,
+          0.0013664449697386625,
+          0.0013664464867603906
+        ],
+        "truth_voltage_raw_v": [
+          0.6534281545437781,
+          0.653423663013295,
+          0.6534220121045349,
+          0.6534214052958436
+        ],
+        "truth_voltage_v": 0.6534238087393629,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.7561077862170436e-06,
+        "command_raw_v": [
+          0.633157894736842,
+          0.633157894736842,
+          0.633157894736842,
+          0.633157894736842
+        ],
+        "command_signal_error_v": 0.0,
+        "command_voltage_v": 0.633157894736842,
+        "current_error_a": 7.982774326319771e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848314806e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805066077e-05,
+        "point_index": 26,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114247054e-07,
+          7.994003293995168e-07,
+          7.997795848314806e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805066077e-05,
+          8.065259542977543e-05,
+          8.023986824012841e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0014178966503210614,
+        "reported_current_raw_a": [
+          0.0014178830696822652,
+          0.001417897105715023,
+          0.0014179022648048985,
+          0.001417904161082059
+        ],
+        "reported_voltage_raw_v": [
+          0.6332467721270936,
+          0.6332411577139905,
+          0.6332390940780406,
+          0.6332383355671761
+        ],
+        "reported_voltage_v": 0.6332413398715752,
+        "sample_times_s": [
+          0.05413333333333334,
+          0.05423333333333334,
+          0.05433333333333334,
+          0.05443333333333334
+        ],
+        "scheduled_command_v": 0.633157894736842,
+        "step_at_s": 0.05333333333333334,
+        "truth_current_a": 0.0014170983728884294,
+        "truth_current_raw_a": [
+          0.0014170875083773927,
+          0.0014170987372035984,
+          0.001417102864475499,
+          0.0014171043814972274
+        ],
+        "truth_voltage_raw_v": [
+          0.6331649966490429,
+          0.6331605051185607,
+          0.6331588542098004,
+          0.6331582474011089
+        ],
+        "truth_voltage_v": 0.6331606508446282,
+        "voltage_error_v": 8.068902694691182e-05
+      },
+      {
+        "command_error_v": 2.7561077851068205e-06,
+        "command_raw_v": [
+          0.612894736842105,
+          0.612894736842105,
+          0.612894736842105,
+          0.612894736842105
+        ],
+        "command_signal_error_v": -1.1102230246251565e-16,
+        "command_voltage_v": 0.612894736842105,
+        "current_error_a": 7.982774326315435e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848319143e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 27,
+        "raw_current_errors_a": [
+          7.955613048717721e-07,
+          7.983685114234043e-07,
+          7.994003293988663e-07,
+          7.997795848319143e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259543033054e-05,
+          8.023986824001739e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0014685545450579059,
+        "reported_current_raw_a": [
+          0.001468540964419109,
+          0.001468555000451868,
+          0.001468560159541743,
+          0.0014685620558189034
+        ],
+        "reported_voltage_raw_v": [
+          0.6129836142323561,
+          0.6129779998192526,
+          0.6129759361833025,
+          0.6129751776724385
+        ],
+        "reported_voltage_v": 0.6129781819768374,
+        "sample_times_s": [
+          0.05580000000000001,
+          0.05590000000000001,
+          0.05600000000000001,
+          0.05610000000000001
+        ],
+        "scheduled_command_v": 0.6128947368421052,
+        "step_at_s": 0.05500000000000001,
+        "truth_current_a": 0.0014677562676252743,
+        "truth_current_raw_a": [
+          0.0014677454031142372,
+          0.0014677566319404446,
+          0.001467760759212344,
+          0.0014677622762340715
+        ],
+        "truth_voltage_raw_v": [
+          0.6129018387543053,
+          0.6128973472238223,
+          0.6128956963150625,
+          0.6128950895063713
+        ],
+        "truth_voltage_v": 0.6128974929498903,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107786772155e-06,
+        "command_raw_v": [
+          0.5926315789473681,
+          0.5926315789473681,
+          0.5926315789473681,
+          0.5926315789473681
+        ],
+        "command_signal_error_v": -2.220446049250313e-16,
+        "command_voltage_v": 0.5926315789473681,
+        "current_error_a": 7.982774326324108e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848319143e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805066077e-05,
+        "point_index": 28,
+        "raw_current_errors_a": [
+          7.955613048722058e-07,
+          7.98368511425139e-07,
+          7.994003294001673e-07,
+          7.997795848319143e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805066077e-05,
+          8.065259542988645e-05,
+          8.023986824001739e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0015192124397947447,
+        "reported_current_raw_a": [
+          0.001519198859155947,
+          0.0015192128951887066,
+          0.0015192180542785826,
+          0.0015192199505557424
+        ],
+        "reported_voltage_raw_v": [
+          0.5927204563376209,
+          0.5927148419245173,
+          0.5927127782885668,
+          0.5927120197777029
+        ],
+        "reported_voltage_v": 0.592715024082102,
+        "sample_times_s": [
+          0.05746666666666667,
+          0.057566666666666676,
+          0.05766666666666667,
+          0.057766666666666674
+        ],
+        "scheduled_command_v": 0.5926315789473683,
+        "step_at_s": 0.05666666666666667,
+        "truth_current_a": 0.0015184141623621123,
+        "truth_current_raw_a": [
+          0.0015184032978510747,
+          0.0015184145266772815,
+          0.0015184186539491825,
+          0.0015184201709709105
+        ],
+        "truth_voltage_raw_v": [
+          0.5926386808595703,
+          0.5926341893290874,
+          0.5926325384203268,
+          0.5926319316116357
+        ],
+        "truth_voltage_v": 0.5926343350551551,
+        "voltage_error_v": 8.068902694691182e-05
+      },
+      {
+        "command_error_v": 2.7561077851068205e-06,
+        "command_raw_v": [
+          0.5723684210526321,
+          0.5723684210526321,
+          0.5723684210526321,
+          0.5723684210526321
+        ],
+        "command_signal_error_v": 5.551115123125783e-16,
+        "command_voltage_v": 0.5723684210526321,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 29,
+        "raw_current_errors_a": [
+          7.9556130487329e-07,
+          7.983685114240548e-07,
+          7.994003293999505e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259543021952e-05,
+          8.023986824001739e-05,
+          8.008816606730473e-05
+        ],
+        "reported_current_a": 0.0015698703345315905,
+        "reported_current_raw_a": [
+          0.0015698567538927942,
+          0.0015698707899255526,
+          0.001569875949015428,
+          0.0015698778452925876
+        ],
+        "reported_voltage_raw_v": [
+          0.5724572984428824,
+          0.5724516840297789,
+          0.5724496203938287,
+          0.572448861882965
+        ],
+        "reported_voltage_v": 0.5724518661873638,
+        "sample_times_s": [
+          0.05913333333333334,
+          0.059233333333333346,
+          0.05933333333333334,
+          0.059433333333333345
+        ],
+        "scheduled_command_v": 0.5723684210526315,
+        "step_at_s": 0.05833333333333334,
+        "truth_current_a": 0.0015690720570989583,
+        "truth_current_raw_a": [
+          0.001569061192587921,
+          0.0015690724214141286,
+          0.001569076548686028,
+          0.0015690780657077559
+        ],
+        "truth_voltage_raw_v": [
+          0.5723755229648315,
+          0.5723710314343486,
+          0.5723693805255887,
+          0.5723687737168976
+        ],
+        "truth_voltage_v": 0.5723711771604166,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.7561077869941997e-06,
+        "command_raw_v": [
+          0.552105263157895,
+          0.552105263157895,
+          0.552105263157895,
+          0.552105263157895
+        ],
+        "command_signal_error_v": 3.3306690738754696e-16,
+        "command_voltage_v": 0.552105263157895,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848325648e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 30,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.983685114244885e-07,
+          7.994003293995168e-07,
+          7.997795848325648e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259542999748e-05,
+          8.023986824001739e-05,
+          8.008816606697167e-05
+        ],
+        "reported_current_a": 0.001620528229268428,
+        "reported_current_raw_a": [
+          0.0016205146486296309,
+          0.00162052868466239,
+          0.0016205338437522655,
+          0.001620535740029426
+        ],
+        "reported_voltage_raw_v": [
+          0.5521941405481476,
+          0.552188526135044,
+          0.5521864624990935,
+          0.5521857039882294
+        ],
+        "reported_voltage_v": 0.5521887082926287,
+        "sample_times_s": [
+          0.06080000000000001,
+          0.06090000000000001,
+          0.061000000000000006,
+          0.06110000000000001
+        ],
+        "scheduled_command_v": 0.5521052631578947,
+        "step_at_s": 0.060000000000000005,
+        "truth_current_a": 0.0016197299518357958,
+        "truth_current_raw_a": [
+          0.001619719087324758,
+          0.0016197303161509654,
+          0.001619734443422866,
+          0.0016197359604445934
+        ],
+        "truth_voltage_raw_v": [
+          0.5521123650700968,
+          0.552107873539614,
+          0.5521062226308535,
+          0.5521056158221624
+        ],
+        "truth_voltage_v": 0.5521080192656816,
+        "voltage_error_v": 8.068902694702285e-05
+      },
+      {
+        "command_error_v": 2.756107785328865e-06,
+        "command_raw_v": [
+          0.531842105263158,
+          0.531842105263158,
+          0.531842105263158,
+          0.531842105263158
+        ],
+        "command_signal_error_v": 2.220446049250313e-16,
+        "command_voltage_v": 0.531842105263158,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 31,
+        "raw_current_errors_a": [
+          7.955613048730732e-07,
+          7.983685114244885e-07,
+          7.994003293995168e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259542999748e-05,
+          8.023986824001739e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.0016711861240052742,
+        "reported_current_raw_a": [
+          0.001671172543366477,
+          0.001671186579399236,
+          0.0016711917384891121,
+          0.0016711936347662722
+        ],
+        "reported_voltage_raw_v": [
+          0.5319309826534092,
+          0.5319253682403053,
+          0.531923304604355,
+          0.5319225460934911
+        ],
+        "reported_voltage_v": 0.5319255503978901,
+        "sample_times_s": [
+          0.06246666666666668,
+          0.06256666666666667,
+          0.06266666666666668,
+          0.06276666666666668
+        ],
+        "scheduled_command_v": 0.5318421052631578,
+        "step_at_s": 0.061666666666666675,
+        "truth_current_a": 0.001670387846572642,
+        "truth_current_raw_a": [
+          0.001670376982061604,
+          0.0016703882108878114,
+          0.0016703923381597126,
+          0.0016703938551814405
+        ],
+        "truth_voltage_raw_v": [
+          0.5318492071753583,
+          0.5318447156448753,
+          0.531843064736115,
+          0.5318424579274239
+        ],
+        "truth_voltage_v": 0.5318448613709431,
+        "voltage_error_v": 8.068902694702285e-05
+      },
+      {
+        "command_error_v": 2.7561077865501105e-06,
+        "command_raw_v": [
+          0.511578947368421,
+          0.511578947368421,
+          0.511578947368421,
+          0.511578947368421
+        ],
+        "command_signal_error_v": 1.1102230246251565e-16,
+        "command_voltage_v": 0.511578947368421,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848314806e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805066077e-05,
+        "point_index": 32,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.983685114247054e-07,
+          7.994003293999505e-07,
+          7.997795848314806e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805066077e-05,
+          8.065259543021952e-05,
+          8.023986824001739e-05,
+          8.008816606708269e-05
+        ],
+        "reported_current_a": 0.0017218440187421135,
+        "reported_current_raw_a": [
+          0.0017218304381033168,
+          0.001721844474136076,
+          0.0017218496332259505,
+          0.001721851529503111
+        ],
+        "reported_voltage_raw_v": [
+          0.511667824758673,
+          0.5116622103455697,
+          0.5116601467096198,
+          0.5116593881987553
+        ],
+        "reported_voltage_v": 0.5116623925031545,
+        "sample_times_s": [
+          0.06413333333333333,
+          0.06423333333333334,
+          0.06433333333333334,
+          0.06443333333333333
+        ],
+        "scheduled_command_v": 0.5115789473684209,
+        "step_at_s": 0.06333333333333334,
+        "truth_current_a": 0.0017210457413094813,
+        "truth_current_raw_a": [
+          0.001721034876798444,
+          0.0017210461056246513,
+          0.0017210502328965506,
+          0.0017210517499182795
+        ],
+        "truth_voltage_raw_v": [
+          0.5115860492806223,
+          0.5115815577501395,
+          0.5115799068413798,
+          0.5115793000326883
+        ],
+        "truth_voltage_v": 0.5115817034762075,
+        "voltage_error_v": 8.068902694702285e-05
+      },
+      {
+        "command_error_v": 2.7561077858839766e-06,
+        "command_raw_v": [
+          0.491315789473684,
+          0.491315789473684,
+          0.491315789473684,
+          0.491315789473684
+        ],
+        "command_signal_error_v": -1.6653345369377348e-16,
+        "command_voltage_v": 0.491315789473684,
+        "current_error_a": 7.982774326319771e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848321311e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805077179e-05,
+        "point_index": 33,
+        "raw_current_errors_a": [
+          7.955613048722058e-07,
+          7.98368511423838e-07,
+          7.994003293995168e-07,
+          7.997795848321311e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805077179e-05,
+          8.065259543016401e-05,
+          8.023986824023943e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.001772501913478957,
+        "reported_current_raw_a": [
+          0.0017724883328401597,
+          0.0017725023688729183,
+          0.001772507527962795,
+          0.001772509424239955
+        ],
+        "reported_voltage_raw_v": [
+          0.4914046668639359,
+          0.49139905245083243,
+          0.49139698881488225,
+          0.49139623030401824
+        ],
+        "reported_voltage_v": 0.4913992346084172,
+        "sample_times_s": [
+          0.0658,
+          0.0659,
+          0.066,
+          0.06609999999999999
+        ],
+        "scheduled_command_v": 0.49131578947368415,
+        "step_at_s": 0.065,
+        "truth_current_a": 0.001771703636046325,
+        "truth_current_raw_a": [
+          0.0017716927715352875,
+          0.0017717040003614945,
+          0.0017717081276333955,
+          0.001771709644655123
+        ],
+        "truth_voltage_raw_v": [
+          0.49132289138588514,
+          0.49131839985540227,
+          0.491316748946642,
+          0.49131614213795083
+        ],
+        "truth_voltage_v": 0.49131854558147003,
+        "voltage_error_v": 8.068902694718938e-05
+      },
+      {
+        "command_error_v": 2.7561077861060213e-06,
+        "command_raw_v": [
+          0.4710526315789471,
+          0.4710526315789471,
+          0.4710526315789471,
+          0.4710526315789471
+        ],
+        "command_signal_error_v": -1.6653345369377348e-16,
+        "command_voltage_v": 0.4710526315789471,
+        "current_error_a": 7.982774326319771e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848319143e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805110486e-05,
+        "point_index": 34,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.98368511423838e-07,
+          7.994003293990831e-07,
+          7.997795848319143e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805110486e-05,
+          8.065259543027503e-05,
+          8.023986824001739e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0018231598082157985,
+        "reported_current_raw_a": [
+          0.0018231462275770018,
+          0.0018231602636097598,
+          0.0018231654226996356,
+          0.0018231673189767965
+        ],
+        "reported_voltage_raw_v": [
+          0.4711415089691994,
+          0.4711358945560959,
+          0.4711338309201456,
+          0.4711330724092815
+        ],
+        "reported_voltage_v": 0.4711360767136806,
+        "sample_times_s": [
+          0.06746666666666666,
+          0.06756666666666666,
+          0.06766666666666667,
+          0.06776666666666666
+        ],
+        "scheduled_command_v": 0.4710526315789473,
+        "step_at_s": 0.06666666666666667,
+        "truth_current_a": 0.0018223615307831665,
+        "truth_current_raw_a": [
+          0.001822350666272129,
+          0.001822361895098336,
+          0.0018223660223702365,
+          0.0018223675393919646
+        ],
+        "truth_voltage_raw_v": [
+          0.47105973349114827,
+          0.4710552419606656,
+          0.4710535910519056,
+          0.47105298424321407
+        ],
+        "truth_voltage_v": 0.4710553876867334,
+        "voltage_error_v": 8.068902694718938e-05
+      },
+      {
+        "command_error_v": 2.7561077861615324e-06,
+        "command_raw_v": [
+          0.45078947368421,
+          0.45078947368421,
+          0.45078947368421,
+          0.45078947368421
+        ],
+        "command_signal_error_v": -3.885780586188048e-16,
+        "command_voltage_v": 0.45078947368421,
+        "current_error_a": 7.982774326326277e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848319143e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805071628e-05,
+        "point_index": 35,
+        "raw_current_errors_a": [
+          7.955613048735068e-07,
+          7.98368511425139e-07,
+          7.994003293993e-07,
+          7.997795848319143e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805071628e-05,
+          8.065259543021952e-05,
+          8.023986824023943e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0018738177029526408,
+        "reported_current_raw_a": [
+          0.0018738041223138433,
+          0.0018738181583466025,
+          0.0018738233174364779,
+          0.0018738252137136394
+        ],
+        "reported_voltage_raw_v": [
+          0.4508783510744626,
+          0.4508727366613592,
+          0.45087067302540873,
+          0.4508699145145444
+        ],
+        "reported_voltage_v": 0.45087291881894376,
+        "sample_times_s": [
+          0.06913333333333332,
+          0.06923333333333333,
+          0.06933333333333333,
+          0.06943333333333332
+        ],
+        "scheduled_command_v": 0.4507894736842104,
+        "step_at_s": 0.06833333333333333,
+        "truth_current_a": 0.0018730194255200082,
+        "truth_current_raw_a": [
+          0.0018730085610089698,
+          0.0018730197898351774,
+          0.0018730239171070786,
+          0.0018730254341288075
+        ],
+        "truth_voltage_raw_v": [
+          0.4507965755964119,
+          0.45079208406592897,
+          0.4507904331571685,
+          0.450789826348477
+        ],
+        "truth_voltage_v": 0.45079222979199657,
+        "voltage_error_v": 8.068902694718938e-05
+      },
+      {
+        "command_error_v": 2.7561077862170436e-06,
+        "command_raw_v": [
+          0.430526315789474,
+          0.430526315789474,
+          0.430526315789474,
+          0.430526315789474
+        ],
+        "command_signal_error_v": 3.3306690738754696e-16,
+        "command_voltage_v": 0.430526315789474,
+        "current_error_a": 7.982774326330613e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848325648e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805099383e-05,
+        "point_index": 36,
+        "raw_current_errors_a": [
+          7.955613048735068e-07,
+          7.983685114257896e-07,
+          7.994003294001673e-07,
+          7.997795848325648e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805099383e-05,
+          8.065259543021952e-05,
+          8.023986824018392e-05,
+          8.008816606730473e-05
+        ],
+        "reported_current_a": 0.0019244755976894831,
+        "reported_current_raw_a": [
+          0.0019244620170506858,
+          0.001924476053083445,
+          0.0019244812121733206,
+          0.001924483108450481
+        ],
+        "reported_voltage_raw_v": [
+          0.4306151931797261,
+          0.4306095787666222,
+          0.43060751513067197,
+          0.43060675661980785
+        ],
+        "reported_voltage_v": 0.430609760924207,
+        "sample_times_s": [
+          0.0708,
+          0.0709,
+          0.07100000000000001,
+          0.0711
+        ],
+        "scheduled_command_v": 0.43052631578947365,
+        "step_at_s": 0.07,
+        "truth_current_a": 0.00192367732025685,
+        "truth_current_raw_a": [
+          0.0019236664557458123,
+          0.0019236776845720192,
+          0.0019236818118439204,
+          0.0019236833288656485
+        ],
+        "truth_voltage_raw_v": [
+          0.4305334177016751,
+          0.430528926171192,
+          0.4305272752624318,
+          0.43052666845374055
+        ],
+        "truth_voltage_v": 0.43052907189725986,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.7561077866056216e-06,
+        "command_raw_v": [
+          0.4102631578947371,
+          0.4102631578947371,
+          0.4102631578947371,
+          0.4102631578947371
+        ],
+        "command_signal_error_v": 3.3306690738754696e-16,
+        "command_voltage_v": 0.4102631578947371,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805104934e-05,
+        "point_index": 37,
+        "raw_current_errors_a": [
+          7.95561304871989e-07,
+          7.98368511425139e-07,
+          7.994003293999505e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805104934e-05,
+          8.065259543016401e-05,
+          8.023986824012841e-05,
+          8.008816606730473e-05
+        ],
+        "reported_current_a": 0.0019751334924263237,
+        "reported_current_raw_a": [
+          0.0019751199117875257,
+          0.0019751339478202862,
+          0.001975139106910161,
+          0.0019751410031873216
+        ],
+        "reported_voltage_raw_v": [
+          0.41035203528498954,
+          0.4103464208718856,
+          0.41034435723593576,
+          0.4103435987250713
+        ],
+        "reported_voltage_v": 0.41034660302947057,
+        "sample_times_s": [
+          0.07246666666666667,
+          0.07256666666666667,
+          0.07266666666666667,
+          0.07276666666666666
+        ],
+        "scheduled_command_v": 0.4102631578947368,
+        "step_at_s": 0.07166666666666667,
+        "truth_current_a": 0.0019743352149936915,
+        "truth_current_raw_a": [
+          0.0019743243504826537,
+          0.001974335579308861,
+          0.001974339706580761,
+          0.00197434122360249
+        ],
+        "truth_voltage_raw_v": [
+          0.4102702598069385,
+          0.41026576827645544,
+          0.41026411736769564,
+          0.410263510559004
+        ],
+        "truth_voltage_v": 0.4102659140025234,
+        "voltage_error_v": 8.068902694718938e-05
+      },
+      {
+        "command_error_v": 2.7561077868276662e-06,
+        "command_raw_v": [
+          0.39,
+          0.39,
+          0.39,
+          0.39
+        ],
+        "command_signal_error_v": 1.1102230246251565e-16,
+        "command_voltage_v": 0.39,
+        "current_error_a": 7.982774326326277e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848321311e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.17754780508273e-05,
+        "point_index": 38,
+        "raw_current_errors_a": [
+          7.955613048741574e-07,
+          7.98368511425139e-07,
+          7.994003293990831e-07,
+          7.997795848321311e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.17754780508273e-05,
+          8.06525954301085e-05,
+          8.02398682400729e-05,
+          8.008816606736024e-05
+        ],
+        "reported_current_a": 0.0020257913871631656,
+        "reported_current_raw_a": [
+          0.002025777806524369,
+          0.0020257918425571272,
+          0.002025797001647002,
+          0.0020257988979241635
+        ],
+        "reported_voltage_raw_v": [
+          0.3900888773902528,
+          0.39008326297714907,
+          0.39008119934119884,
+          0.39008044083033466
+        ],
+        "reported_voltage_v": 0.3900834451347338,
+        "sample_times_s": [
+          0.07413333333333333,
+          0.07423333333333333,
+          0.07433333333333333,
+          0.07443333333333332
+        ],
+        "scheduled_command_v": 0.3899999999999999,
+        "step_at_s": 0.07333333333333333,
+        "truth_current_a": 0.002024993109730533,
+        "truth_current_raw_a": [
+          0.0020249822452194947,
+          0.002024993474045702,
+          0.002024997601317603,
+          0.0020249991183393314
+        ],
+        "truth_voltage_raw_v": [
+          0.39000710191220195,
+          0.39000261038171896,
+          0.39000095947295876,
+          0.3900003526642673
+        ],
+        "truth_voltage_v": 0.39000275610778673,
+        "voltage_error_v": 8.068902694707836e-05
+      },
+      {
+        "command_error_v": 2.756107787105222e-06,
+        "command_raw_v": [
+          0.369736842105263,
+          0.369736842105263,
+          0.369736842105263,
+          0.369736842105263
+        ],
+        "command_signal_error_v": -5.551115123125783e-17,
+        "command_voltage_v": 0.369736842105263,
+        "current_error_a": 7.982774326313266e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 39,
+        "raw_current_errors_a": [
+          7.955613048711216e-07,
+          7.98368511423838e-07,
+          7.994003293986494e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.06525954301085e-05,
+          8.023986824018392e-05,
+          8.008816606758229e-05
+        ],
+        "reported_current_a": 0.002076449281900006,
+        "reported_current_raw_a": [
+          0.0020764357012612086,
+          0.0020764497372939682,
+          0.002076454896383843,
+          0.0020764567926610045
+        ],
+        "reported_voltage_raw_v": [
+          0.369825719495516,
+          0.36982010508241236,
+          0.3698180414464626,
+          0.3698172829355983
+        ],
+        "reported_voltage_v": 0.3698202872399973,
+        "sample_times_s": [
+          0.07579999999999999,
+          0.0759,
+          0.076,
+          0.07609999999999999
+        ],
+        "scheduled_command_v": 0.36973684210526303,
+        "step_at_s": 0.075,
+        "truth_current_a": 0.002075651004467375,
+        "truth_current_raw_a": [
+          0.0020756401399563374,
+          0.0020756513687825444,
+          0.0020756554960544445,
+          0.002075657013076173
+        ],
+        "truth_voltage_raw_v": [
+          0.36974394401746513,
+          0.36973945248698226,
+          0.3697378015782224,
+          0.3697371947695307
+        ],
+        "truth_voltage_v": 0.36973959821305014,
+        "voltage_error_v": 8.068902694718938e-05
+      },
+      {
+        "command_error_v": 2.7561077873272666e-06,
+        "command_raw_v": [
+          0.349473684210526,
+          0.349473684210526,
+          0.349473684210526,
+          0.349473684210526
+        ],
+        "command_signal_error_v": -1.6653345369377348e-16,
+        "command_voltage_v": 0.349473684210526,
+        "current_error_a": 7.982774326317603e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848312637e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805104934e-05,
+        "point_index": 40,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114242717e-07,
+          7.994003293990831e-07,
+          7.997795848312637e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805104934e-05,
+          8.065259543021952e-05,
+          8.02398682400729e-05,
+          8.008816606741576e-05
+        ],
+        "reported_current_a": 0.0021271071766368484,
+        "reported_current_raw_a": [
+          0.0021270935959980517,
+          0.00212710763203081,
+          0.002127112791120686,
+          0.002127114687397846
+        ],
+        "reported_voltage_raw_v": [
+          0.34956256160077953,
+          0.34955694718767594,
+          0.34955488355172565,
+          0.3495541250408615
+        ],
+        "reported_voltage_v": 0.3495571293452606,
+        "sample_times_s": [
+          0.07746666666666666,
+          0.07756666666666666,
+          0.07766666666666666,
+          0.07776666666666665
+        ],
+        "scheduled_command_v": 0.34947368421052616,
+        "step_at_s": 0.07666666666666666,
+        "truth_current_a": 0.0021263088992042167,
+        "truth_current_raw_a": [
+          0.0021262980346931793,
+          0.002126309263519386,
+          0.002126313390791287,
+          0.0021263149078130147
+        ],
+        "truth_voltage_raw_v": [
+          0.3494807861227285,
+          0.3494762945922457,
+          0.3494746436834856,
+          0.34947403687479406
+        ],
+        "truth_voltage_v": 0.3494764403183135,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.7561077872717554e-06,
+        "command_raw_v": [
+          0.329210526315789,
+          0.329210526315789,
+          0.329210526315789,
+          0.329210526315789
+        ],
+        "command_signal_error_v": -2.7755575615628914e-16,
+        "command_voltage_v": 0.329210526315789,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805071628e-05,
+        "point_index": 41,
+        "raw_current_errors_a": [
+          7.955613048737237e-07,
+          7.983685114242717e-07,
+          7.994003293990831e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805071628e-05,
+          8.065259543016401e-05,
+          8.023986824023943e-05,
+          8.008816606730473e-05
+        ],
+        "reported_current_a": 0.002177765071373691,
+        "reported_current_raw_a": [
+          0.002177751490734895,
+          0.002177765526767653,
+          0.0021777706858575278,
+          0.0021777725821346887
+        ],
+        "reported_voltage_raw_v": [
+          0.3292994037060424,
+          0.3292937892929389,
+          0.32929172565698883,
+          0.3292909671461246
+        ],
+        "reported_voltage_v": 0.3292939714505237,
+        "sample_times_s": [
+          0.07913333333333333,
+          0.07923333333333334,
+          0.07933333333333334,
+          0.07943333333333333
+        ],
+        "scheduled_command_v": 0.3292105263157893,
+        "step_at_s": 0.07833333333333334,
+        "truth_current_a": 0.002176966793941059,
+        "truth_current_raw_a": [
+          0.002176955929430021,
+          0.0021769671582562286,
+          0.0021769712855281287,
+          0.002176972802549857
+        ],
+        "truth_voltage_raw_v": [
+          0.32921762822799167,
+          0.32921313669750873,
+          0.3292114857887486,
+          0.3292108789800573
+        ],
+        "truth_voltage_v": 0.32921328242357656,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107787438289e-06,
+        "command_raw_v": [
+          0.308947368421053,
+          0.308947368421053,
+          0.308947368421053,
+          0.308947368421053
+        ],
+        "command_signal_error_v": 3.885780586188048e-16,
+        "command_voltage_v": 0.308947368421053,
+        "current_error_a": 7.982774326317603e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805093832e-05,
+        "point_index": 42,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114247054e-07,
+          7.994003293990831e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805093832e-05,
+          8.065259543027503e-05,
+          8.02398682400729e-05,
+          8.008816606724922e-05
+        ],
+        "reported_current_a": 0.0022284229661105317,
+        "reported_current_raw_a": [
+          0.0022284093854717346,
+          0.002228423421504494,
+          0.0022284285805943688,
+          0.00222843047687153
+        ],
+        "reported_voltage_raw_v": [
+          0.3090362458113062,
+          0.30903063139820236,
+          0.30902856776225246,
+          0.30902780925138795
+        ],
+        "reported_voltage_v": 0.3090308135557872,
+        "sample_times_s": [
+          0.0808,
+          0.0809,
+          0.081,
+          0.08109999999999999
+        ],
+        "scheduled_command_v": 0.30894736842105264,
+        "step_at_s": 0.08,
+        "truth_current_a": 0.0022276246886779,
+        "truth_current_raw_a": [
+          0.002227613824166862,
+          0.002227625052993069,
+          0.0022276291802649697,
+          0.0022276306972866984
+        ],
+        "truth_voltage_raw_v": [
+          0.30895447033325524,
+          0.3089499788027721,
+          0.3089483278940124,
+          0.3089477210853207
+        ],
+        "truth_voltage_v": 0.3089501245288401,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107787549311e-06,
+        "command_raw_v": [
+          0.288684210526316,
+          0.288684210526316,
+          0.288684210526316,
+          0.288684210526316
+        ],
+        "command_signal_error_v": 2.220446049250313e-16,
+        "command_voltage_v": 0.288684210526316,
+        "current_error_a": 7.982774326317603e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848312637e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.17754780508273e-05,
+        "point_index": 43,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114234043e-07,
+          7.994003293995168e-07,
+          7.997795848312637e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.17754780508273e-05,
+          8.06525954301085e-05,
+          8.023986824018392e-05,
+          8.008816606730473e-05
+        ],
+        "reported_current_a": 0.0022790808608473736,
+        "reported_current_raw_a": [
+          0.002279067280208577,
+          0.002279081316241335,
+          0.0022790864753312106,
+          0.0022790883716083715
+        ],
+        "reported_voltage_raw_v": [
+          0.28877308791656914,
+          0.28876747350346565,
+          0.2887654098675156,
+          0.2887646513566513
+        ],
+        "reported_voltage_v": 0.28876765566105045,
+        "sample_times_s": [
+          0.08246666666666666,
+          0.08256666666666666,
+          0.08266666666666667,
+          0.08276666666666666
+        ],
+        "scheduled_command_v": 0.28868421052631577,
+        "step_at_s": 0.08166666666666667,
+        "truth_current_a": 0.002278282583414742,
+        "truth_current_raw_a": [
+          0.0022782717189037045,
+          0.0022782829477299114,
+          0.002278287075001811,
+          0.0022782885920235403
+        ],
+        "truth_voltage_raw_v": [
+          0.2886913124385183,
+          0.28868682090803555,
+          0.2886851699992754,
+          0.288684563190584
+        ],
+        "truth_voltage_v": 0.2886869666341033,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107787826867e-06,
+        "command_raw_v": [
+          0.268421052631579,
+          0.268421052631579,
+          0.268421052631579,
+          0.268421052631579
+        ],
+        "command_signal_error_v": 1.1102230246251565e-16,
+        "command_voltage_v": 0.268421052631579,
+        "current_error_a": 7.982774326326277e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805071628e-05,
+        "point_index": 44,
+        "raw_current_errors_a": [
+          7.9556130487329e-07,
+          7.983685114255727e-07,
+          7.994003293999505e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805071628e-05,
+          8.065259543016401e-05,
+          8.023986824012841e-05,
+          8.008816606724922e-05
+        ],
+        "reported_current_a": 0.002329738755584216,
+        "reported_current_raw_a": [
+          0.0023297251749454188,
+          0.002329739210978178,
+          0.0023297443700680534,
+          0.002329746266345213
+        ],
+        "reported_voltage_raw_v": [
+          0.2685099300218326,
+          0.26850431560872906,
+          0.2685022519727788,
+          0.2685014934619147
+        ],
+        "reported_voltage_v": 0.2685044977663138,
+        "sample_times_s": [
+          0.08413333333333332,
+          0.08423333333333333,
+          0.08433333333333333,
+          0.08443333333333332
+        ],
+        "scheduled_command_v": 0.2684210526315789,
+        "step_at_s": 0.08333333333333333,
+        "truth_current_a": 0.0023289404781515833,
+        "truth_current_raw_a": [
+          0.0023289296136405455,
+          0.0023289408424667524,
+          0.0023289449697386534,
+          0.0023289464867603813
+        ],
+        "truth_voltage_raw_v": [
+          0.2684281545437819,
+          0.2684236630132989,
+          0.2684220121045387,
+          0.26842140529584746
+        ],
+        "truth_voltage_v": 0.2684238087393667,
+        "voltage_error_v": 8.068902694707836e-05
+      },
+      {
+        "command_error_v": 2.7561077871329775e-06,
+        "command_raw_v": [
+          0.248157894736842,
+          0.248157894736842,
+          0.248157894736842,
+          0.248157894736842
+        ],
+        "command_signal_error_v": -2.7755575615628914e-17,
+        "command_voltage_v": 0.248157894736842,
+        "current_error_a": 7.982774326326277e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805093832e-05,
+        "point_index": 45,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.98368511425139e-07,
+          7.994003294008178e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805093832e-05,
+          8.065259543016401e-05,
+          8.023986824010065e-05,
+          8.008816606719371e-05
+        ],
+        "reported_current_a": 0.00238039665032106,
+        "reported_current_raw_a": [
+          0.002380383069682263,
+          0.002380397105715022,
+          0.002380402264804898,
+          0.0023804041610820566
+        ],
+        "reported_voltage_raw_v": [
+          0.24824677212709506,
+          0.24824115771399147,
+          0.24823909407804126,
+          0.2482383355671772
+        ],
+        "reported_voltage_v": 0.24824133987157626,
+        "sample_times_s": [
+          0.0858,
+          0.0859,
+          0.08600000000000001,
+          0.0861
+        ],
+        "scheduled_command_v": 0.24815789473684202,
+        "step_at_s": 0.085,
+        "truth_current_a": 0.0023795983728884273,
+        "truth_current_raw_a": [
+          0.00237958750837739,
+          0.002379598737203597,
+          0.002379602864475497,
+          0.002379604381497225
+        ],
+        "truth_voltage_raw_v": [
+          0.24816499664904412,
+          0.2481605051185613,
+          0.24815885420980116,
+          0.24815824740111
+        ],
+        "truth_voltage_v": 0.24816065084462915,
+        "voltage_error_v": 8.068902694710611e-05
+      },
+      {
+        "command_error_v": 2.756107787438289e-06,
+        "command_raw_v": [
+          0.227894736842105,
+          0.227894736842105,
+          0.227894736842105,
+          0.227894736842105
+        ],
+        "command_signal_error_v": -1.3877787807814457e-16,
+        "command_voltage_v": 0.227894736842105,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848308301e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 46,
+        "raw_current_errors_a": [
+          7.9556130487329e-07,
+          7.983685114247054e-07,
+          7.994003293999505e-07,
+          7.997795848308301e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259543021952e-05,
+          8.02398682400729e-05,
+          8.008816606733249e-05
+        ],
+        "reported_current_a": 0.002431054545057901,
+        "reported_current_raw_a": [
+          0.002431040964419104,
+          0.0024310550004518635,
+          0.002431060159541739,
+          0.0024310620558188976
+        ],
+        "reported_voltage_raw_v": [
+          0.22798361423235847,
+          0.22797799981925493,
+          0.22797593618330475,
+          0.22797517767244066
+        ],
+        "reported_voltage_v": 0.2279781819768397,
+        "sample_times_s": [
+          0.08746666666666666,
+          0.08756666666666667,
+          0.08766666666666667,
+          0.08776666666666666
+        ],
+        "scheduled_command_v": 0.22789473684210515,
+        "step_at_s": 0.08666666666666667,
+        "truth_current_a": 0.0024302562676252687,
+        "truth_current_raw_a": [
+          0.0024302454031142305,
+          0.0024302566319404388,
+          0.002430260759212339,
+          0.0024302622762340667
+        ],
+        "truth_voltage_raw_v": [
+          0.22790183875430758,
+          0.2278973472238247,
+          0.22789569631506468,
+          0.22789508950637333
+        ],
+        "truth_voltage_v": 0.2278974929498926,
+        "voltage_error_v": 8.068902694710611e-05
+      },
+      {
+        "command_error_v": 2.7561077875770668e-06,
+        "command_raw_v": [
+          0.207631578947368,
+          0.207631578947368,
+          0.207631578947368,
+          0.207631578947368
+        ],
+        "command_signal_error_v": -2.7755575615628914e-16,
+        "command_voltage_v": 0.207631578947368,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848312637e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 47,
+        "raw_current_errors_a": [
+          7.9556130487329e-07,
+          7.98368511425139e-07,
+          7.994003293990831e-07,
+          7.997795848312637e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259543013625e-05,
+          8.023986824010065e-05,
+          8.008816606724922e-05
+        ],
+        "reported_current_a": 0.002481712439794743,
+        "reported_current_raw_a": [
+          0.0024816988591559465,
+          0.002481712895188705,
+          0.00248171805427858,
+          0.00248171995055574
+        ],
+        "reported_voltage_raw_v": [
+          0.20772045633762176,
+          0.20771484192451817,
+          0.20771277828856796,
+          0.2077120197777039
+        ],
+        "reported_voltage_v": 0.20771502408210296,
+        "sample_times_s": [
+          0.08913333333333333,
+          0.08923333333333333,
+          0.08933333333333333,
+          0.08943333333333332
+        ],
+        "scheduled_command_v": 0.20763157894736828,
+        "step_at_s": 0.08833333333333333,
+        "truth_current_a": 0.0024809141623621106,
+        "truth_current_raw_a": [
+          0.0024809032978510732,
+          0.0024809145266772798,
+          0.0024809186539491808,
+          0.0024809201709709086
+        ],
+        "truth_voltage_raw_v": [
+          0.20763868085957088,
+          0.20763418932908803,
+          0.20763253842032786,
+          0.20763193161163665
+        ],
+        "truth_voltage_v": 0.20763433505515586,
+        "voltage_error_v": 8.068902694710611e-05
+      },
+      {
+        "command_error_v": 2.7561077885207563e-06,
+        "command_raw_v": [
+          0.187368421052632,
+          0.187368421052632,
+          0.187368421052632,
+          0.187368421052632
+        ],
+        "command_signal_error_v": 4.718447854656915e-16,
+        "command_voltage_v": 0.187368421052632,
+        "current_error_a": 7.982774326326277e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848325648e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805091057e-05,
+        "point_index": 48,
+        "raw_current_errors_a": [
+          7.95561304871989e-07,
+          7.98368511425139e-07,
+          7.994003293999505e-07,
+          7.997795848325648e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805091057e-05,
+          8.065259543005299e-05,
+          8.02398682400729e-05,
+          8.008816606730473e-05
+        ],
+        "reported_current_a": 0.002532370334531582,
+        "reported_current_raw_a": [
+          0.0025323567538927836,
+          0.002532370789925545,
+          0.002532375949015419,
+          0.00253237784529258
+        ],
+        "reported_voltage_raw_v": [
+          0.18745729844288603,
+          0.18745168402978218,
+          0.18744962039383212,
+          0.18744886188296817
+        ],
+        "reported_voltage_v": 0.18745186618736712,
+        "sample_times_s": [
+          0.09079999999999999,
+          0.0909,
+          0.091,
+          0.09109999999999999
+        ],
+        "scheduled_command_v": 0.18736842105263152,
+        "step_at_s": 0.09,
+        "truth_current_a": 0.0025315720570989494,
+        "truth_current_raw_a": [
+          0.0025315611925879116,
+          0.00253157242141412,
+          0.002531576548686019,
+          0.0025315780657077474
+        ],
+        "truth_voltage_raw_v": [
+          0.18737552296483512,
+          0.18737103143435213,
+          0.18736938052559204,
+          0.18736877371690086
+        ],
+        "truth_voltage_v": 0.18737117716042004,
+        "voltage_error_v": 8.068902694707836e-05
+      },
+      {
+        "command_error_v": 2.756107787882378e-06,
+        "command_raw_v": [
+          0.167105263157895,
+          0.167105263157895,
+          0.167105263157895,
+          0.167105263157895
+        ],
+        "command_signal_error_v": 3.608224830031759e-16,
+        "command_voltage_v": 0.167105263157895,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848329985e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.17754780508273e-05,
+        "point_index": 49,
+        "raw_current_errors_a": [
+          7.95561304871989e-07,
+          7.983685114234043e-07,
+          7.994003293995168e-07,
+          7.997795848329985e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.17754780508273e-05,
+          8.065259543013625e-05,
+          8.023986824004514e-05,
+          8.008816606736024e-05
+        ],
+        "reported_current_a": 0.0025830282292684257,
+        "reported_current_raw_a": [
+          0.0025830146486296277,
+          0.002583028684662387,
+          0.002583033843752263,
+          0.0025830357400294245
+        ],
+        "reported_voltage_raw_v": [
+          0.16719414054814835,
+          0.16718852613504478,
+          0.16718646249909472,
+          0.16718570398823066
+        ],
+        "reported_voltage_v": 0.16718870829262963,
+        "sample_times_s": [
+          0.09246666666666666,
+          0.09256666666666666,
+          0.09266666666666666,
+          0.09276666666666665
+        ],
+        "scheduled_command_v": 0.16710526315789465,
+        "step_at_s": 0.09166666666666666,
+        "truth_current_a": 0.0025822299518357935,
+        "truth_current_raw_a": [
+          0.0025822190873247557,
+          0.0025822303161509635,
+          0.0025822344434228636,
+          0.0025822359604445915
+        ],
+        "truth_voltage_raw_v": [
+          0.16711236507009752,
+          0.16710787353961465,
+          0.16710622263085467,
+          0.1671056158221633
+        ],
+        "truth_voltage_v": 0.16710801926568253,
+        "voltage_error_v": 8.068902694710611e-05
+      },
+      {
+        "command_error_v": 2.7561077879101337e-06,
+        "command_raw_v": [
+          0.146842105263158,
+          0.146842105263158,
+          0.146842105263158,
+          0.146842105263158
+        ],
+        "command_signal_error_v": 1.1102230246251565e-16,
+        "command_voltage_v": 0.146842105263158,
+        "current_error_a": 7.982774326330613e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848321311e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805085505e-05,
+        "point_index": 50,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.98368511425139e-07,
+          7.994003294003842e-07,
+          7.997795848321311e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805085505e-05,
+          8.065259543016401e-05,
+          8.023986824015616e-05,
+          8.008816606727698e-05
+        ],
+        "reported_current_a": 0.0026336861240052684,
+        "reported_current_raw_a": [
+          0.002633672543366471,
+          0.0026336865793992305,
+          0.002633691738489106,
+          0.0026336936347662655
+        ],
+        "reported_voltage_raw_v": [
+          0.14693098265341167,
+          0.14692536824030816,
+          0.14692330460435793,
+          0.14692254609349384
+        ],
+        "reported_voltage_v": 0.1469255503978929,
+        "sample_times_s": [
+          0.09413333333333333,
+          0.09423333333333334,
+          0.09433333333333334,
+          0.09443333333333333
+        ],
+        "scheduled_command_v": 0.14684210526315788,
+        "step_at_s": 0.09333333333333334,
+        "truth_current_a": 0.0026328878465726353,
+        "truth_current_raw_a": [
+          0.002632876982061598,
+          0.0026328882108878054,
+          0.0026328923381597055,
+          0.0026328938551814333
+        ],
+        "truth_voltage_raw_v": [
+          0.14684920717536082,
+          0.146844715644878,
+          0.14684306473611777,
+          0.14684245792742656
+        ],
+        "truth_voltage_v": 0.1468448613709458,
+        "voltage_error_v": 8.068902694710611e-05
+      },
+      {
+        "command_error_v": 2.7561077879934004e-06,
+        "command_raw_v": [
+          0.126578947368421,
+          0.126578947368421,
+          0.126578947368421,
+          0.126578947368421
+        ],
+        "command_signal_error_v": 1.1102230246251565e-16,
+        "command_voltage_v": 0.126578947368421,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805093832e-05,
+        "point_index": 51,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114242717e-07,
+          7.994003293999505e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805093832e-05,
+          8.065259543027503e-05,
+          8.023986824015616e-05,
+          8.008816606724922e-05
+        ],
+        "reported_current_a": 0.00268434401874211,
+        "reported_current_raw_a": [
+          0.0026843304381033127,
+          0.0026843444741360715,
+          0.0026843496332259473,
+          0.0026843515295031078
+        ],
+        "reported_voltage_raw_v": [
+          0.12666782475867483,
+          0.1266622103455713,
+          0.1266601467096211,
+          0.126659388198757
+        ],
+        "reported_voltage_v": 0.12666239250315606,
+        "sample_times_s": [
+          0.0958,
+          0.0959,
+          0.096,
+          0.09609999999999999
+        ],
+        "scheduled_command_v": 0.1265789473684209,
+        "step_at_s": 0.095,
+        "truth_current_a": 0.0026835457413094776,
+        "truth_current_raw_a": [
+          0.0026835348767984403,
+          0.0026835461056246472,
+          0.0026835502328965474,
+          0.002683551749918276
+        ],
+        "truth_voltage_raw_v": [
+          0.1265860492806239,
+          0.12658155775014102,
+          0.12657990684138096,
+          0.12657930003268975
+        ],
+        "truth_voltage_v": 0.1265817034762089,
+        "voltage_error_v": 8.068902694716162e-05
+      },
+      {
+        "command_error_v": 2.756107787882378e-06,
+        "command_raw_v": [
+          0.106315789473684,
+          0.106315789473684,
+          0.106315789473684,
+          0.106315789473684
+        ],
+        "command_signal_error_v": -1.3877787807814457e-16,
+        "command_voltage_v": 0.106315789473684,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848325648e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805091057e-05,
+        "point_index": 52,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114247054e-07,
+          7.994003293990831e-07,
+          7.997795848325648e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805091057e-05,
+          8.065259543015013e-05,
+          8.023986824015616e-05,
+          8.008816606736024e-05
+        ],
+        "reported_current_a": 0.0027350019134789517,
+        "reported_current_raw_a": [
+          0.0027349883328401546,
+          0.002735002368872914,
+          0.0027350075279627883,
+          0.00273500942423995
+        ],
+        "reported_voltage_raw_v": [
+          0.10640466686393793,
+          0.10639905245083438,
+          0.10639698881488421,
+          0.10639623030402015
+        ],
+        "reported_voltage_v": 0.10639923460841917,
+        "sample_times_s": [
+          0.09746666666666666,
+          0.09756666666666666,
+          0.09766666666666667,
+          0.09776666666666665
+        ],
+        "scheduled_command_v": 0.10631578947368414,
+        "step_at_s": 0.09666666666666666,
+        "truth_current_a": 0.0027342036360463195,
+        "truth_current_raw_a": [
+          0.002734192771535282,
+          0.002734204000361489,
+          0.0027342081276333892,
+          0.0027342096446551175
+        ],
+        "truth_voltage_raw_v": [
+          0.10632289138588702,
+          0.10631839985540423,
+          0.10631674894664406,
+          0.10631614213795279
+        ],
+        "truth_voltage_v": 0.10631854558147202,
+        "voltage_error_v": 8.068902694714775e-05
+      },
+      {
+        "command_error_v": 2.756107788284834e-06,
+        "command_raw_v": [
+          0.0860526315789472,
+          0.0860526315789472,
+          0.0860526315789472,
+          0.0860526315789472
+        ],
+        "command_signal_error_v": 4.163336342344337e-17,
+        "command_voltage_v": 0.0860526315789472,
+        "current_error_a": 7.982774326317603e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848321311e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088281e-05,
+        "point_index": 53,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.983685114242717e-07,
+          7.994003293986494e-07,
+          7.997795848321311e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088281e-05,
+          8.065259543012238e-05,
+          8.023986824012841e-05,
+          8.008816606727698e-05
+        ],
+        "reported_current_a": 0.0027856598082157936,
+        "reported_current_raw_a": [
+          0.002785646227576997,
+          0.002785660263609756,
+          0.00278566542269963,
+          0.0027856673189767915
+        ],
+        "reported_voltage_raw_v": [
+          0.08614150896920131,
+          0.08613589455609773,
+          0.08613383092014769,
+          0.08613307240928345
+        ],
+        "reported_voltage_v": 0.08613607671368254,
+        "sample_times_s": [
+          0.09913333333333332,
+          0.09923333333333333,
+          0.09933333333333333,
+          0.09943333333333332
+        ],
+        "scheduled_command_v": 0.08605263157894716,
+        "step_at_s": 0.09833333333333333,
+        "truth_current_a": 0.002784861530783162,
+        "truth_current_raw_a": [
+          0.002784850666272124,
+          0.002784861895098332,
+          0.0027848660223702315,
+          0.0027848675393919594
+        ],
+        "truth_voltage_raw_v": [
+          0.08605973349115043,
+          0.0860552419606676,
+          0.08605359105190756,
+          0.08605298424321617
+        ],
+        "truth_voltage_v": 0.08605538768673544,
+        "voltage_error_v": 8.068902694709223e-05
+      },
+      {
+        "command_error_v": 2.756107788340345e-06,
+        "command_raw_v": [
+          0.0657894736842104,
+          0.0657894736842104,
+          0.0657894736842104,
+          0.0657894736842104
+        ],
+        "command_signal_error_v": 0.0,
+        "command_voltage_v": 0.0657894736842104,
+        "current_error_a": 7.982774326317603e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848312637e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805086893e-05,
+        "point_index": 54,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.983685114234043e-07,
+          7.994003293995168e-07,
+          7.997795848312637e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805086893e-05,
+          8.065259543016401e-05,
+          8.023986824015616e-05,
+          8.008816606733249e-05
+        ],
+        "reported_current_a": 0.0028363177029526354,
+        "reported_current_raw_a": [
+          0.0028363041223138387,
+          0.002836318158346597,
+          0.002836323317436473,
+          0.002836325213713633
+        ],
+        "reported_voltage_raw_v": [
+          0.06587835107446462,
+          0.06587273666136106,
+          0.06587067302541097,
+          0.06586991451454682
+        ],
+        "reported_voltage_v": 0.06587291881894587,
+        "sample_times_s": [
+          0.1008,
+          0.1009,
+          0.101,
+          0.1011
+        ],
+        "scheduled_command_v": 0.0657894736842104,
+        "step_at_s": 0.1,
+        "truth_current_a": 0.0028355194255200037,
+        "truth_current_raw_a": [
+          0.002835508561008966,
+          0.0028355197898351737,
+          0.0028355239171070734,
+          0.0028355254341288017
+        ],
+        "truth_voltage_raw_v": [
+          0.06579657559641375,
+          0.0657920840659309,
+          0.06579043315717081,
+          0.06578982634847949
+        ],
+        "truth_voltage_v": 0.06579222979199874,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.756107788215445e-06,
+        "command_raw_v": [
+          0.0455263157894736,
+          0.0455263157894736,
+          0.0455263157894736,
+          0.0455263157894736
+        ],
+        "command_signal_error_v": -3.469446951953614e-17,
+        "command_voltage_v": 0.0455263157894736,
+        "current_error_a": 7.98277432632194e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848325648e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805089669e-05,
+        "point_index": 55,
+        "raw_current_errors_a": [
+          7.955613048724226e-07,
+          7.983685114255727e-07,
+          7.994003293982158e-07,
+          7.997795848325648e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805089669e-05,
+          8.065259543016401e-05,
+          8.023986824013535e-05,
+          8.008816606731861e-05
+        ],
+        "reported_current_a": 0.0028869755976894777,
+        "reported_current_raw_a": [
+          0.00288696201705068,
+          0.00288697605308344,
+          0.002886981212173314,
+          0.002886983108450476
+        ],
+        "reported_voltage_raw_v": [
+          0.04561519317972777,
+          0.04560957876662418,
+          0.04560751513067404,
+          0.04560675661980994
+        ],
+        "reported_voltage_v": 0.045609760924208986,
+        "sample_times_s": [
+          0.10246666666666666,
+          0.10256666666666667,
+          0.10266666666666667,
+          0.10276666666666666
+        ],
+        "scheduled_command_v": 0.04552631578947364,
+        "step_at_s": 0.10166666666666667,
+        "truth_current_a": 0.0028861773202568455,
+        "truth_current_raw_a": [
+          0.0028861664557458078,
+          0.0028861776845720143,
+          0.0028861818118439157,
+          0.0028861833288656435
+        ],
+        "truth_voltage_raw_v": [
+          0.045533417701676876,
+          0.045528926171194015,
+          0.04552727526243391,
+          0.04552666845374262
+        ],
+        "truth_voltage_v": 0.04552907189726185,
+        "voltage_error_v": 8.068902694713387e-05
+      },
+      {
+        "command_error_v": 2.7561077884062646e-06,
+        "command_raw_v": [
+          0.0252631578947367,
+          0.0252631578947367,
+          0.0252631578947367,
+          0.0252631578947367
+        ],
+        "command_signal_error_v": 4.5102810375396984e-17,
+        "command_voltage_v": 0.0252631578947367,
+        "current_error_a": 7.982774326330613e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848316974e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088975e-05,
+        "point_index": 56,
+        "raw_current_errors_a": [
+          7.955613048737237e-07,
+          7.983685114255727e-07,
+          7.994003293999505e-07,
+          7.997795848316974e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088975e-05,
+          8.065259543016054e-05,
+          8.023986824014576e-05,
+          8.008816606732555e-05
+        ],
+        "reported_current_a": 0.0029376334924263205,
+        "reported_current_raw_a": [
+          0.0029376199117875238,
+          0.0029376339478202826,
+          0.0029376391069101575,
+          0.002937641003187317
+        ],
+        "reported_voltage_raw_v": [
+          0.02535203528499095,
+          0.025346420871887394,
+          0.025344357235937268,
+          0.02534359872507315
+        ],
+        "reported_voltage_v": 0.02534660302947219,
+        "sample_times_s": [
+          0.10413333333333333,
+          0.10423333333333333,
+          0.10433333333333333,
+          0.10443333333333332
+        ],
+        "scheduled_command_v": 0.025263157894736654,
+        "step_at_s": 0.10333333333333333,
+        "truth_current_a": 0.0029368352149936874,
+        "truth_current_raw_a": [
+          0.00293682435048265,
+          0.002936835579308857,
+          0.0029368397065807576,
+          0.0029368412236024854
+        ],
+        "truth_voltage_raw_v": [
+          0.02527025980694006,
+          0.025265768276457233,
+          0.025264117367697122,
+          0.025263510559005824
+        ],
+        "truth_voltage_v": 0.02526591400252506,
+        "voltage_error_v": 8.06890269471304e-05
+      },
+      {
+        "command_error_v": 2.7561077884973376e-06,
+        "command_raw_v": [
+          0.004999999999999671,
+          0.004999999999999671,
+          0.004999999999999671,
+          0.004999999999999671
+        ],
+        "command_signal_error_v": 0.0,
+        "command_voltage_v": 0.004999999999999671,
+        "current_error_a": 7.982774326317603e-07,
+        "maximum_absolute_raw_current_error_a": 7.997795848312637e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.177547805088541e-05,
+        "point_index": 57,
+        "raw_current_errors_a": [
+          7.955613048728563e-07,
+          7.983685114234043e-07,
+          7.994003293990831e-07,
+          7.997795848312637e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.177547805088541e-05,
+          8.065259543017355e-05,
+          8.023986824014489e-05,
+          8.008816606732121e-05
+        ],
+        "reported_current_a": 0.002988291387163161,
+        "reported_current_raw_a": [
+          0.0029882778065243648,
+          0.0029882918425571227,
+          0.0029882970016469985,
+          0.0029882988979241585
+        ],
+        "reported_voltage_raw_v": [
+          0.005088877390254073,
+          0.00508326297715051,
+          0.00508119934120037,
+          0.005080440830336248
+        ],
+        "reported_voltage_v": 0.0050834451347353,
+        "sample_times_s": [
+          0.10579999999999999,
+          0.1059,
+          0.106,
+          0.10609999999999999
+        ],
+        "scheduled_command_v": 0.004999999999999671,
+        "step_at_s": 0.105,
+        "truth_current_a": 0.0029874931097305293,
+        "truth_current_raw_a": [
+          0.002987482245219492,
+          0.0029874934740456993,
+          0.0029874976013175994,
+          0.0029874991183393273
+        ],
+        "truth_voltage_raw_v": [
+          0.005007101912203188,
+          0.005002610381720336,
+          0.005000959472960225,
+          0.005000352664268927
+        ],
+        "truth_voltage_v": 0.005002756107788169,
+        "voltage_error_v": 8.068902694713127e-05
+      },
+      {
+        "command_error_v": 6.800786634767032e-07,
+        "command_raw_v": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "command_signal_error_v": 0.0,
+        "command_voltage_v": 0.0,
+        "current_error_a": 7.995749508353175e-07,
+        "maximum_absolute_raw_current_error_a": 7.999456118337397e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.043810504977518e-05,
+        "point_index": 58,
+        "raw_current_errors_a": [
+          7.989047373755005e-07,
+          7.99597424825868e-07,
+          7.998520293057282e-07,
+          7.999456118337397e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.043810504977518e-05,
+          8.016103006921248e-05,
+          8.005918827734096e-05,
+          8.00217552671481e-05
+        ],
+        "reported_current_a": 0.0030007978747541766,
+        "reported_current_raw_a": [
+          0.003000794523686878,
+          0.0030007979871241337,
+          0.003000799260146532,
+          0.003000799728059162
+        ],
+        "reported_voltage_raw_v": [
+          8.219052524887598e-05,
+          8.080515034606232e-05,
+          8.029594138670481e-05,
+          8.010877633574042e-05
+        ],
+        "reported_voltage_v": 8.085009832934589e-05,
+        "sample_times_s": [
+          0.10746666666666667,
+          0.10756666666666667,
+          0.10766666666666667,
+          0.10776666666666666
+        ],
+        "scheduled_command_v": 0.0,
+        "step_at_s": 0.10666666666666667,
+        "truth_current_a": 0.0029999982998033413,
+        "truth_current_raw_a": [
+          0.0029999956189495024,
+          0.002999998389699308,
+          0.0029999994081172264,
+          0.0029999997824473284
+        ],
+        "truth_voltage_raw_v": [
+          1.7524201991007902e-06,
+          6.44120276849849e-07,
+          2.3675310936384856e-07,
+          8.702106859232509e-08
+        ],
+        "truth_voltage_v": 6.800786634767032e-07,
+        "voltage_error_v": 8.017001966586918e-05
+      },
+      {
+        "command_error_v": 1.3601607861072479e-06,
+        "command_raw_v": [
+          -0.01,
+          -0.01,
+          -0.01,
+          -0.01
+        ],
+        "command_signal_error_v": 0.0,
+        "command_voltage_v": -0.01,
+        "current_error_a": 7.991498995091502e-07,
+        "maximum_absolute_raw_current_error_a": 7.998912233873022e-07,
+        "maximum_absolute_raw_voltage_error_v": 8.087621232791102e-05,
+        "point_index": 59,
+        "raw_current_errors_a": [
+          7.978094691807845e-07,
+          7.99194847607345e-07,
+          7.997040578607353e-07,
+          7.998912233873022e-07
+        ],
+        "raw_voltage_errors_v": [
+          8.087621232791102e-05,
+          8.032206095748284e-05,
+          8.011837685573293e-05,
+          8.004351064494833e-05
+        ],
+        "reported_current_a": 0.0030257957494975443,
+        "reported_current_raw_a": [
+          0.0030257890473459016,
+          0.003025795974238033,
+          0.0030257985202893035,
+          0.003025799456116938
+        ],
+        "reported_voltage_raw_v": [
+          -0.009915618938360408,
+          -0.009918389695212554,
+          -0.00991940811572131,
+          -0.009919782446775225
+        ],
+        "reported_voltage_v": -0.009918299799017375,
+        "sample_times_s": [
+          0.10913333333333333,
+          0.10923333333333334,
+          0.10933333333333334,
+          0.10943333333333333
+        ],
+        "scheduled_command_v": -0.01,
+        "step_at_s": 0.10833333333333334,
+        "truth_current_a": 0.003024996599598035,
+        "truth_current_raw_a": [
+          0.003024991237876721,
+          0.0030249967793904257,
+          0.0030249988162314428,
+          0.0030249995648935508
+        ],
+        "truth_voltage_raw_v": [
+          -0.009996495150688319,
+          -0.009998711756170037,
+          -0.009999526492577043,
+          -0.009999825957420173
+        ],
+        "truth_voltage_v": -0.009998639839213893,
+        "voltage_error_v": 8.034004019651791e-05
+      }
+    ],
+    "status": "PASS"
+  },
+  "simulation_result": {
+    "case_id": "screening_trace",
+    "command": [
+      "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "-n",
+      "-D",
+      "ngbehavior=psa",
+      "-b",
+      "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215820Z-standard_curve_screen-u_96uv0n/conditions/hot_800us/simulation/screening_trace-plq057d6/netlist/screening.cir"
+    ],
+    "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215820Z-standard_curve_screen-u_96uv0n/conditions/hot_800us/simulation/screening_trace-plq057d6",
+    "dependencies": [
+      {
+        "sha256": "54aafe34a77e76a7218647adad1f9be37e0888eb61cfa64330c82ffc59a95260",
+        "size_bytes": 4832,
+        "snapshot": "inputs/screening.cir",
+        "source": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215820Z-standard_curve_screen-u_96uv0n/conditions/hot_800us/generated/screening.cir"
+      }
+    ],
+    "elapsed_s": 0.172217,
+    "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "finished_at": "2026-10-23T21:58:21Z",
+    "limitations": [
+      "Trace sentinel establishes usable evidence only"
+    ],
+    "metrics": [
+      {
+        "file": "trace.dat",
+        "id": "trace_completion_only",
+        "limit": 1e+100,
+        "margin": 1e+100,
+        "operator": "abs_le",
+        "status": "PASS",
+        "unit": "V",
+        "value": -0.009999999400897394
+      }
+    ],
+    "qualification": false,
+    "reasons": [],
+    "requirements": [],
+    "returncode": 0,
+    "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215820Z-standard_curve_screen-u_96uv0n/conditions/hot_800us/simulation/screening_trace-plq057d6",
+    "schema_version": 1,
+    "started_at": "2026-10-23T21:58:21Z",
+    "status": "PASS",
+    "timeout_s": 60.0,
+    "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+  },
+  "status": "PASS",
+  "trace_file": "conditions/hot_800us/simulation/screening_trace-plq057d6/trace.dat"
+}

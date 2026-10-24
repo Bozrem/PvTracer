@@ -1,0 +1,47 @@
+* Supply fault tests: brownouts to 0V, 1V, 2V, 2.7V (SAFE-02)
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013817Z-0113ed543d/supply_brownout-kh_1_ru3/netlist/models/OPA2310.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013817Z-0113ed543d/supply_brownout-kh_1_ru3/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013817Z-0113ed543d/supply_brownout-kh_1_ru3/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013817Z-0113ed543d/supply_brownout-kh_1_ru3/netlist/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013817Z-0113ed543d/supply_brownout-kh_1_ru3/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013817Z-0113ed543d/supply_brownout-kh_1_ru3/netlist/circuits/channel.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T013817Z-0113ed543d/supply_brownout-kh_1_ru3/netlist/circuits/booster.cir"
+.options method=gear reltol=5e-3 trtol=10 chgtol=1e-13 cmin=1e-14 rshunt=1e11
+
+* Brownouts to 2.7V, 2.0V, 1.0V, and 0.0V
+V_3V3 VDD 0 PWL(0 3.3 1m 3.3 1.1m 2.7 2m 2.7 2.1m 3.3 3m 3.3 3.1m 2.0 4m 2.0 4.1m 3.3 5m 3.3 5.1m 1.0 6m 1.0 6.1m 3.3 7m 3.3 7.1m 0.0 8m 0.0 8.1m 3.3 9m 3.3)
+R_RAIL VDD 3V3 1m
+
+V_BIAS VBIAS 0 DC 0.25
+X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER RBLEED=1000.0
+
+* Channel T (Tandem, hold)
+V_SET_T VSET_T 0 DC 1.819
+V_SWEEP_T SWEEP_EN_T 0 DC 0
+X_CELL_T CELL_P_T CELL_M_T PV_CELL_TANDEM IPH=17m CJ=100n RS=0.5 RSH=200k
+X_HARN_T FORCE_P_T VCOMP SENSE_P_T SENSE_N_T CELL_P_T CELL_M_T CELL_P_T CELL_M_T HARNESS_KELVIN
+X_CHAN_T FORCE_P_T VCOMP SENSE_P_T SENSE_N_T VSET_T SWEEP_EN_T 3V3 VBIAS VMEAS_T CV_OUT_T GATE_INJ_T GATE_T SOURCE_T DRAIN_T PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+
+* Channel P (Perovskite, hold)
+V_SET_P VSET_P 0 DC 0.810
+V_SWEEP_P SWEEP_EN_P 0 DC 0
+X_CELL_P CELL_P_P CELL_M_P PV_CELL_PEROVSKITE IPH=3m CJ=1u RS=0.5 RSH=100k
+X_HARN_P FORCE_P_P VCOMP SENSE_P_P SENSE_N_P CELL_P_P CELL_M_P CELL_P_P CELL_M_P HARNESS_KELVIN
+X_CHAN_P FORCE_P_P VCOMP SENSE_P_P SENSE_N_P VSET_P SWEEP_EN_P 3V3 VBIAS VMEAS_P CV_OUT_P GATE_INJ_P GATE_P SOURCE_P DRAIN_P PVTRACER_CHANNEL
++ RSHUNT=3.01 RDIFF_IN=499k RFB=698k RFB_PAR=1e15 CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+
+.control
+tran 20u 9m uic
+linearize
+set wr_vecnames
+set wr_singlescale
+let v_vdd = v(VDD)
+let v_cell_t = v(CELL_P_T) - v(CELL_M_T)
+let v_cell_p = v(CELL_P_P) - v(CELL_M_P)
+let vds_t = v(DRAIN_T) - v(SOURCE_T)
+let vds_p = v(DRAIN_P) - v(SOURCE_P)
+wrdata brownout.dat v_vdd v_cell_t v_cell_p vds_t vds_p
+quit
+.endc
+.end

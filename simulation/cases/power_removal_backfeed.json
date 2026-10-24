@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "power_removal_backfeed",
+  "description": "Power removal and backfeed with illuminated cells verifying switched rail falls < 0.1 V in 250 ms per SAFE-01.",
+  "deck": "cases/decks/power_removal.cir",
+  "parameters": {
+    "V_SUPPLY": 3.3,
+    "R_BLEED": 2200.0
+  },
+  "requirements": [
+    "SAFE-01"
+  ],
+  "qualification": false,
+  "limitations": [
+    "Switched rail with 32 uF installed capacitance, 2.2k bleed resistor, illuminated cells, and adverse digital input states."
+  ],
+  "required_outputs": [
+    "power_removal.dat"
+  ],
+  "checks": [
+    {
+      "id": "rail_discharge_250ms",
+      "kind": "value",
+      "file": "power_removal.dat",
+      "vector": "v_rail",
+      "at": 0.26,
+      "unit": "V",
+      "operator": "le",
+      "limit": 0.1
+    },
+    {
+      "id": "rail_discharge_final_max",
+      "kind": "maximum",
+      "file": "power_removal.dat",
+      "vector": "v_rail",
+      "start": 0.26,
+      "end": 0.28,
+      "unit": "V",
+      "operator": "le",
+      "limit": 0.1
+    },
+    {
+      "id": "cell_t_reverse_floor",
+      "kind": "minimum",
+      "file": "power_removal.dat",
+      "vector": "v_cell_t",
+      "start": 0.01,
+      "end": 0.28,
+      "unit": "V",
+      "operator": "ge",
+      "limit": -0.02
+    },
+    {
+      "id": "cell_p_reverse_floor",
+      "kind": "minimum",
+      "file": "power_removal.dat",
+      "vector": "v_cell_p",
+      "start": 0.01,
+      "end": 0.28,
+      "unit": "V",
+      "operator": "ge",
+      "limit": -0.02
+    }
+  ],
+  "timeout_s": 60,
+  "suite": "safety"
+}

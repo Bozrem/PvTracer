@@ -1,0 +1,33 @@
+* Numerical Integrity (SIM-06)
+* Halves maximum timestep and tightens reltol 10x per SIM-06
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T034204Z-fbfc0adadc/numerical_integrity_sim06-rdc18l5k/netlist/models/OPA2310.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T034204Z-fbfc0adadc/numerical_integrity_sim06-rdc18l5k/netlist/circuits/booster.cir"
+
+.options method=gear
+V_3V3 3V3 0 DC 3.3
+V_REF VBIAS 0 DC 0.250
+X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER
+V_AM_LOAD VCOMP LOAD_NODE DC 0
+I_STEP LOAD_NODE 0 PULSE(0 17m 1m 10u 10u 3m 8m)
+
+.control
+set wr_vecnames
+set wr_singlescale
+
+* Baseline Run: reltol=1e-3, max timestep 2u
+set reltol=1e-3
+tran 2u 4m
+linearize
+let vcomp_base = v(VCOMP)
+wrdata num_base.dat vcomp_base
+
+* Tightened Run: reltol=1e-4, max timestep 1u (halved step, 10x tighter reltol)
+set reltol=1e-4
+tran 1u 4m
+linearize
+let vcomp_tight = v(VCOMP)
+wrdata num_tight.dat vcomp_tight
+
+quit
+.endc
+.end

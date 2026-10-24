@@ -1,0 +1,124 @@
+{
+  "case_id": "sweep_compliance_perovskite",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/sweep_compliance_perovskite-v6lehrc_/netlist/cases/decks/sweep_compliance_perovskite.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/sweep_compliance_perovskite-v6lehrc_",
+  "dependencies": [
+    {
+      "sha256": "8843c78c7fb7bd9bc78d859390d727a24cc2c67184082e9214e27b8d648d11c2",
+      "size_bytes": 1698,
+      "snapshot": "inputs/cases/decks/sweep_compliance_perovskite.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/sweep_compliance_perovskite.cir"
+    },
+    {
+      "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+      "size_bytes": 1883,
+      "snapshot": "inputs/circuits/channel.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir"
+    },
+    {
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+      "size_bytes": 18881,
+      "snapshot": "inputs/models/OPAx333.LIB",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+    },
+    {
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+      "size_bytes": 1287,
+      "snapshot": "inputs/models/dmn2024.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+    },
+    {
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+      "size_bytes": 1550,
+      "snapshot": "inputs/subcircuits/harness.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+    }
+  ],
+  "elapsed_s": 2.25021,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-23T01:59:58Z",
+  "limitations": [
+    "Evaluates -10 mV endpoint regulation across 1%, 10%, 50%, 100% of IFS (3.5 mA).",
+    "Checks >= 50 mV compliance reserve at lowest voltage / highest current point.",
+    "Limits evaluated with ACC-07 75% reserve."
+  ],
+  "metrics": [
+    {
+      "file": "compliance.dat",
+      "id": "reg02_endpoint_1pct",
+      "limit": 0.00375,
+      "margin": -0.00276102469,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 0.00651102469
+    },
+    {
+      "file": "compliance.dat",
+      "id": "reg02_endpoint_10pct",
+      "limit": 0.00375,
+      "margin": -0.0174774525,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 0.0212274525
+    },
+    {
+      "file": "compliance.dat",
+      "id": "reg02_endpoint_50pct",
+      "limit": 0.00375,
+      "margin": -0.041251651099999995,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 0.0450016511
+    },
+    {
+      "file": "compliance.dat",
+      "id": "reg02_endpoint_100pct",
+      "limit": 0.00375,
+      "margin": -0.21602055,
+      "operator": "abs_le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": -0.21977055
+    },
+    {
+      "file": "compliance.dat",
+      "id": "reg02_compliance_reserve",
+      "limit": 0.05,
+      "margin": -0.04534670138,
+      "operator": "ge",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 0.00465329862
+    }
+  ],
+  "qualification": true,
+  "reasons": [
+    "reg02_endpoint_1pct: measured 0.00651102 V, requires abs_le 0.00375",
+    "reg02_endpoint_10pct: measured 0.0212275 V, requires abs_le 0.00375",
+    "reg02_endpoint_50pct: measured 0.0450017 V, requires abs_le 0.00375",
+    "reg02_endpoint_100pct: measured -0.219771 V, requires abs_le 0.00375",
+    "reg02_compliance_reserve: measured 0.0046533 V, requires ge 0.05"
+  ],
+  "requirements": [
+    "REG-02",
+    "ACC-04",
+    "ACC-07"
+  ],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/sweep_compliance_perovskite-v6lehrc_",
+  "schema_version": 1,
+  "started_at": "2026-10-23T01:59:56Z",
+  "status": "FAIL",
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

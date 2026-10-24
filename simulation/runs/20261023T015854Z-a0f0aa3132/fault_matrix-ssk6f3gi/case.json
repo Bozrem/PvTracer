@@ -1,0 +1,105 @@
+{
+  "case_source": "cases/fault_matrix.json",
+  "case_source_sha256": "3aea4defa051e8c0556f5e2df3c2e5087b3f7d22fbed95825ff47231b30d577a",
+  "checks": [
+    {
+      "end": 0.005,
+      "file": "fault_matrix.dat",
+      "id": "open_force_vcell_min",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "start": 0.001,
+      "unit": "V",
+      "vector": "vcell_open_force"
+    },
+    {
+      "end": 0.005,
+      "file": "fault_matrix.dat",
+      "id": "open_sense_vcell_min",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "start": 0.001,
+      "unit": "V",
+      "vector": "vcell_open_sense"
+    },
+    {
+      "end": 0.005,
+      "file": "fault_matrix.dat",
+      "id": "open_cell_vcell_min",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "start": 0.001,
+      "unit": "V",
+      "vector": "vcell_open_cell"
+    },
+    {
+      "end": 0.005,
+      "file": "fault_matrix.dat",
+      "id": "short_cell_vcell_min",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "start": 0.001,
+      "unit": "V",
+      "vector": "vcell_short_cell"
+    },
+    {
+      "end": 0.005,
+      "file": "fault_matrix.dat",
+      "id": "open_force_vds_stress",
+      "kind": "maximum",
+      "limit": 20.0,
+      "operator": "le",
+      "start": 0.001,
+      "unit": "V",
+      "vector": "vds_open_force"
+    },
+    {
+      "end": 0.005,
+      "file": "fault_matrix.dat",
+      "id": "open_sense_vds_stress",
+      "kind": "maximum",
+      "limit": 20.0,
+      "operator": "le",
+      "start": 0.001,
+      "unit": "V",
+      "vector": "vds_open_sense"
+    },
+    {
+      "end": 0.005,
+      "file": "fault_matrix.dat",
+      "id": "open_force_gate_stress",
+      "kind": "maximum",
+      "limit": 6.0,
+      "operator": "le",
+      "start": 0.001,
+      "unit": "V",
+      "vector": "vgate_open_force"
+    }
+  ],
+  "deck": "cases/decks/fault_matrix.cir",
+  "description": "Wiring and component fault matrix (open force, open sense, open cell, shorted cell) verifying terminal voltage >= -20 mV and no electrical overstress per SAFE-03.",
+  "id": "fault_matrix",
+  "limitations": [
+    "Simulates open force lead, open sense lead, open cell, and shorted cell concurrently.",
+    "Detection and shutdown interval behavior modeled under full 17 mA illumination."
+  ],
+  "parameters": {
+    "R_BLEED": 1000.0,
+    "V_BIAS": 0.25,
+    "V_SUPPLY": 3.3
+  },
+  "qualification": false,
+  "required_outputs": [
+    "fault_matrix.dat"
+  ],
+  "requirements": [
+    "SAFE-03"
+  ],
+  "schema_version": 1,
+  "suite": "safety",
+  "timeout_s": 60
+}

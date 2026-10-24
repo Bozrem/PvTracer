@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "capacitive_transient",
+  "adapter": "ideal",
+  "description": "Capacitive cell transient fixture; during a rising terminal ramp the terminal current includes the independent -C*dV/dt term.",
+  "source": {
+    "isc_a": 0.003,
+    "resistance_ohm": 400.0,
+    "capacitance_f": 0.001
+  },
+  "protocol": {
+    "initial_voltage_v": 0.0,
+    "commands_v": [
+      1.0
+    ],
+    "precondition_s": 0.2,
+    "point_period_s": 0.5,
+    "transition_s": 0.1,
+    "sample_offsets_s": [
+      0.1
+    ]
+  },
+  "conditions": [
+    {
+      "id": "room",
+      "temperature_c": 25,
+      "supply_v": 3.3,
+      "settle_s": 0.1,
+      "max_timestep_s": 0.005
+    }
+  ],
+  "limits": {
+    "voltage_readout_v": {
+      "absolute": 0.001,
+      "relative": 0.0
+    },
+    "current_readout_a": {
+      "absolute": 1e-05,
+      "relative": 0.0
+    },
+    "command_v": {
+      "absolute": 0.001,
+      "relative": 0.0
+    }
+  }
+}

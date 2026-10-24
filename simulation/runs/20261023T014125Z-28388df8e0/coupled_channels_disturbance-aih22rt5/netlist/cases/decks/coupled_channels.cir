@@ -1,0 +1,48 @@
+* Two-channel coupled disturbance test (DYN-04, VER-03)
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T014125Z-28388df8e0/coupled_channels_disturbance-aih22rt5/netlist/models/OPA2310.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T014125Z-28388df8e0/coupled_channels_disturbance-aih22rt5/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T014125Z-28388df8e0/coupled_channels_disturbance-aih22rt5/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T014125Z-28388df8e0/coupled_channels_disturbance-aih22rt5/netlist/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T014125Z-28388df8e0/coupled_channels_disturbance-aih22rt5/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T014125Z-28388df8e0/coupled_channels_disturbance-aih22rt5/netlist/circuits/channel.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T014125Z-28388df8e0/coupled_channels_disturbance-aih22rt5/netlist/circuits/booster.cir"
+
+.options method=gear reltol=1e-3 cmin=1e-13 rshunt=1e12
+V_3V3 VDD 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+
+* PCB ground impedance (10 mOhm)
+R_GND_PCB GND_T 0 10m
+
+* Shared VCOMP Compliance Booster
+X_BOOST VDD VBIAS VCOMP VCOMP_BOOSTER RBLEED=1000
+
+* Victim Perovskite channel in Hold state (SWEEP_EN_P = 0)
+V_SET_P VSET_P 0 DC 1.369
+V_SWEEP_P SWEEP_EN_P 0 DC 0
+X_CELL_P CELL_P_P CELL_M_P PV_CELL_PEROVSKITE IPH=3.0m CJ=1u RS=0.5 RSH=100k
+X_HARN_P FORCE_P_P VCOMP SENSE_P_P SENSE_N_P CELL_P_P CELL_M_P CELL_P_P CELL_M_P HARNESS_KELVIN
+X_CHAN_P FORCE_P_P VCOMP SENSE_P_P SENSE_N_P VSET_P SWEEP_EN_P VDD VBIAS VMEAS_P CV_OUT_P GATE_INJ_P GATE_P SOURCE_P DRAIN_P PVTRACER_CHANNEL
++ RSHUNT=3.01 RDIFF_IN=499k RFB=698k RFB_PAR=1e15 CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+
+* Aggressor Tandem channel: 0 <-> 17 mA load step
+* Stepping VSET_T from Voc hold (1.9V) to full load sweep (0.25V) at 2ms, returns at 6ms
+V_SET_T VSET_T 0 PULSE(1.9 0.25 2m 10u 10u 4m 12m)
+V_SWEEP_T SWEEP_EN_T 0 DC 3.3
+X_CELL_T CELL_P_T CELL_M_T PV_CELL_TANDEM IPH=17m CJ=100n RS=0.5 RSH=200k
+X_HARN_T FORCE_P_T VCOMP SENSE_P_T SENSE_N_T CELL_P_T CELL_M_T CELL_P_T CELL_M_T HARNESS_KELVIN
+X_CHAN_T FORCE_P_T VCOMP SENSE_P_T SENSE_N_T VSET_T SWEEP_EN_T VDD VBIAS VMEAS_T CV_OUT_T GATE_INJ_T GATE_T SOURCE_T DRAIN_T PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k CDIFF=100p RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0
+
+.control
+tran 10u 10m uic
+linearize
+set wr_vecnames
+set wr_singlescale
+let v_victim = v(CELL_P_P) - v(CELL_M_P)
+let v_comp = v(VCOMP)
+let i_aggressor = (v(FORCE_P_T) - v(DRAIN_T)) / 0.511
+wrdata coupled_channels.dat v_victim v_comp i_aggressor
+quit
+.endc
+.end

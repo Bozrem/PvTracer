@@ -1,0 +1,36 @@
+{
+  "case_id": "pv_tandem_nominal",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002237Z-1a397df25e/pv_tandem_nominal-dz6ywkwu/netlist/cases/decks/pv_tandem.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002237Z-1a397df25e/pv_tandem_nominal-dz6ywkwu",
+  "dependencies": [
+    {
+      "sha256": "a9378064ed4c3fe23b7703d92724b5b9e4a76314e4613c63d6462bdff4f3679b",
+      "size_bytes": 328,
+      "snapshot": "inputs/cases/decks/pv_tandem.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/pv_tandem.cir"
+    },
+    {
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+      "size_bytes": 1867,
+      "snapshot": "inputs/subcircuits/pv_cell.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir"
+    }
+  ],
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002237Z-1a397df25e/pv_tandem_nominal-dz6ywkwu",
+  "schema_version": 1,
+  "startup": {
+    "compatibility": "ngbehavior=psa",
+    "configuration_sha256": "d1ba6a6f50b40441667829ccd60277b041a83f051ede145c4a3a0431e7920036",
+    "mode": "-n"
+  },
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

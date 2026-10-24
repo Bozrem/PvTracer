@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "perovskite": {
+      "parameters": {
+        "RSHUNT": 3.01,
+        "RDIFF_IN": 499000,
+        "RFB": 698000,
+        "RFB_PAR": 1e15,
+        "RINT": 10000,
+        "CINT": 1e-8,
+        "IPH": 0.003,
+        "CJ": 1e-6,
+        "RS": 0.5,
+        "RSH": 100000
+      },
+      "component_refs": {
+        "R100_FORCE": 3.01,
+        "R101": 499000,
+        "R102": 698000,
+        "R210": 1e15,
+        "R103": 499000,
+        "R104": 698000,
+        "R211": 1e15,
+        "C104": 1e-10,
+        "C105": 1e-10,
+        "R105": 10000,
+        "R106": 10000,
+        "C100": 1e-8,
+        "R107": 47,
+        "R108": 100000,
+        "R109": 100000
+      },
+      "notes": ["R210 and R211 are unstuffed options represented as 1e15 ohm for the P channel."]
+    },
+    "tandem": {
+      "parameters": {
+        "RSHUNT": 0.511,
+        "RDIFF_IN": 499000,
+        "RFB": 348000,
+        "RFB_PAR": 348000,
+        "RINT": 10000,
+        "CINT": 1e-8,
+        "IPH": 0.017,
+        "CJ": 1e-7,
+        "RS": 0.5,
+        "RSH": 200000
+      },
+      "component_refs": {
+        "R100_FORCE": 0.511,
+        "R101": 499000,
+        "R102": 348000,
+        "R210": 348000,
+        "R103": 499000,
+        "R104": 348000,
+        "R211": 348000,
+        "C104": 1e-10,
+        "C105": 1e-10,
+        "R105": 10000,
+        "R106": 10000,
+        "C100": 1e-8,
+        "R107": 47,
+        "R108": 100000,
+        "R109": 100000
+      }
+    },
+    "silicon": {
+      "parameters": {"IPH": 0.0085, "CJ": 1e-7, "RS": 0.5, "RSH": 100000},
+      "component_refs": {}
+    },
+    "booster": {
+      "parameters": {"VBIAS": 0.25, "R_BLEED": 1000},
+      "component_refs": {
+        "R9": 100,
+        "C6": 1e-9,
+        "R2": 0.001,
+        "R12": 1000,
+        "C3": 47e-6,
+        "R_ESR3": 0.005,
+        "C7": 10e-6,
+        "R_ESR7": 0.01,
+        "C8": 100e-9,
+        "R_ESR8": 0.05
+      }
+    }
+  }
+}

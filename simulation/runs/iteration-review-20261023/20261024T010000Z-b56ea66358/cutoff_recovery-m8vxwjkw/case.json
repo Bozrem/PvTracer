@@ -1,0 +1,88 @@
+{
+  "case_source": "cases/cutoff_recovery.json",
+  "case_source_sha256": "2de6f7fddcb9c94809fed12a863bcdcaa70b065f077eafc82ab1a48464e3feb6",
+  "checks": [
+    {
+      "end": 0.025,
+      "file": "cutoff.dat",
+      "id": "reg03_reverse_voltage_floor",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "scale": "time",
+      "start": 0.0,
+      "unit": "V",
+      "vector": "v_cell"
+    },
+    {
+      "band": 0.02,
+      "end": 0.025,
+      "file": "cutoff.dat",
+      "id": "reg03_recovery_settling",
+      "kind": "settling",
+      "limit": 0.01,
+      "operator": "le",
+      "scale": "time",
+      "step_at": 0.005,
+      "target": 0.8,
+      "unit": "s",
+      "vector": "v_cell"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "3e40aedc8e118189df48cc55f289805514add0d533edcb6cddbf94967568900e"
+  },
+  "deck": "cases/decks/cutoff_recovery.cir",
+  "description": "Zero-light cutoff and recovery to attainable hold target (REG-03, DYN-03).",
+  "id": "cutoff_recovery",
+  "limitations": [
+    "Tests zero-light condition for 5 ms followed by return of illumination (3.0 mA).",
+    "Verifies terminal voltage >= -20 mV throughout transition.",
+    "Verifies recovery settling into +/- 20 mV band within 10 ms."
+  ],
+  "parameter_overrides": {
+    "C_LEAD": 2.5e-11,
+    "L_LEAD": 5e-08,
+    "R_CONN": 0.025,
+    "R_FORCE_LEAD": 0.25,
+    "R_SENSE_CONN": 0.025,
+    "R_SENSE_LEAD": 0.25
+  },
+  "parameters": {
+    "CDIFF": 1e-10,
+    "CINT": 1e-08,
+    "CJ": 1e-06,
+    "C_LEAD": 2.5e-11,
+    "IPH": 0.003,
+    "L_LEAD": 5e-08,
+    "RDIFF_IN": 499000,
+    "RFB": 698000,
+    "RFB_N_PAR": 1000000000000000.0,
+    "RFB_PAR": 1000000000000000.0,
+    "RFB_P_PAR": 1000000000000000.0,
+    "RGATE": 47,
+    "RGS": 100000,
+    "RINT": 10000,
+    "RMEAS_IN": 10000,
+    "RS": 0.5,
+    "RSH": 100000,
+    "RSHUNT": 3.01,
+    "RSW_PD": 100000,
+    "R_CONN": 0.025,
+    "R_FORCE_LEAD": 0.25,
+    "R_SENSE_CONN": 0.025,
+    "R_SENSE_LEAD": 0.25
+  },
+  "profile": "perovskite",
+  "qualification": true,
+  "required_outputs": [
+    "cutoff.dat"
+  ],
+  "requirements": [
+    "REG-03",
+    "DYN-03"
+  ],
+  "schema_version": 1,
+  "suite": "dynamics",
+  "timeout_s": 60
+}

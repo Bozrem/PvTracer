@@ -1,0 +1,19 @@
+* Exploratory VCOMP booster step response; this fixture alone does not establish DYN04.
+.include "../../models/OPA2310.lib"
+.include "../../circuits/booster.cir"
+.options method=gear reltol=1e-3
+V_3V3 3V3 0 DC 3.3
+V_REF VBIAS 0 DC ${VBIAS}
+X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER RBLEED=${R_BLEED} R9_VALUE=${R9_VALUE} C6_VALUE=${C6_VALUE} R2_VALUE=${R2_VALUE} C3_VALUE=${C3_VALUE} R_ESR3_VALUE=${R_ESR3_VALUE} C7_VALUE=${C7_VALUE} R_ESR7_VALUE=${R_ESR7_VALUE} C8_VALUE=${C8_VALUE} R_ESR8_VALUE=${R_ESR8_VALUE}
+V_AM_LOAD VCOMP LOAD_NODE DC 0
+I_STEP LOAD_NODE 0 PULSE(0 17m 1m 1u 1u 3m 8m)
+.control
+set wr_vecnames
+set wr_singlescale
+tran 2u 7m
+let vcomp = v(VCOMP)
+let iload = i(V_AM_LOAD)
+wrdata booster.dat vcomp iload
+quit
+.endc
+.end

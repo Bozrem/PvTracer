@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "channel_t_transient_nominal",
+  "suite": "transient",
+  "description": "Exploratory Channel T closed-loop setpoint step.",
+  "deck": "cases/decks/channel_t_transient.cir",
+  "parameters": {
+    "VSET_HI": 1.993,
+    "VSET_LO": 1.645
+  },
+  "requirements": [],
+  "qualification": false,
+  "limitations": [
+    "One nominal PV capacitance and one representative setpoint step are modeled.",
+    "The 20 mV, 4 ms settling check is an exploratory smoke metric, not a Rev 5 settling requirement.",
+    "The MOSFET, harness, cell, switch, and amplifiers use simplified vendor or lumped models.",
+    "Exploratory only; no requirement qualification."
+  ],
+  "required_outputs": [
+    "transient.dat"
+  ],
+  "checks": [
+    {
+      "id": "settling",
+      "kind": "settling",
+      "file": "transient.dat",
+      "vector": "v_cell",
+      "target": 4.0,
+      "band": 0.02,
+      "step_at": 0.001,
+      "end": 0.006,
+      "unit": "s",
+      "operator": "le",
+      "limit": 0.004
+    }
+  ],
+  "timeout_s": 60,
+  "profile": "tandem"
+}

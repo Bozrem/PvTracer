@@ -1,0 +1,139 @@
+{
+  "case_source": "cases/channel_t_stability_nominal.json",
+  "case_source_sha256": "14716cd82a28313899be6a35bbe9a984522a33410a24c8cd7d4837e08797c8da",
+  "checks": [
+    {
+      "at": 0.0,
+      "file": "operating_point.dat",
+      "id": "operating_cell",
+      "kind": "value",
+      "limit": 0.005,
+      "operator": "abs_le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "cell_error"
+    },
+    {
+      "at": 0.0,
+      "file": "operating_point.dat",
+      "id": "operating_measurement",
+      "kind": "value",
+      "limit": 0.002,
+      "operator": "abs_le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "meas_error"
+    },
+    {
+      "at": 0.0,
+      "file": "operating_point.dat",
+      "id": "operating_gate_lower",
+      "kind": "value",
+      "limit": 0.05,
+      "operator": "ge",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_gate_op"
+    },
+    {
+      "at": 0.0,
+      "file": "operating_point.dat",
+      "id": "operating_gate_upper",
+      "kind": "value",
+      "limit": 3.25,
+      "operator": "le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_gate_op"
+    },
+    {
+      "file": "stability.dat",
+      "id": "phase_margin",
+      "imag_vector": "imag_t",
+      "kind": "phase_margin",
+      "limit": 60.0,
+      "operator": "ge",
+      "prerequisites": [
+        "operating_cell",
+        "operating_measurement",
+        "operating_gate_lower",
+        "operating_gate_upper"
+      ],
+      "real_vector": "real_t",
+      "unit": "deg"
+    },
+    {
+      "file": "stability.dat",
+      "id": "crossover",
+      "imag_vector": "imag_t",
+      "kind": "crossover",
+      "limit": 1000.0,
+      "operator": "le",
+      "prerequisites": [
+        "operating_cell",
+        "operating_measurement",
+        "operating_gate_lower",
+        "operating_gate_upper"
+      ],
+      "real_vector": "real_t",
+      "unit": "Hz"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "03b01d7f15b831966b6a011270031fae0131b0e00cd448d4335a688cf7c933f5"
+  },
+  "deck": "cases/decks/channel_t_stability.cir",
+  "description": "Exploratory Channel T loop-gain sweep at a representative mid-curve point.",
+  "id": "channel_t_stability_nominal",
+  "limitations": [
+    "A single representative bias point and one capacitance are modeled.",
+    "Local integrator and macro-model convergence have not established a regulated DC operating point; AC metrics are invalid until a valid point is established.",
+    "The historical injection convention did not show positive low-frequency loop-gain sign; this case is diagnostic.",
+    "Qualification is false; no DYN-01 sign-off is claimed."
+  ],
+  "parameter_overrides": {
+    "VCELL_GUESS": 4.25,
+    "VCELL_TARGET": 4.0,
+    "VGATE_GUESS": 0.95,
+    "VGATE_TARGET": 0.95,
+    "VMEAS_GUESS": 1.645,
+    "VMEAS_TARGET": 1.645,
+    "VSET": 1.645
+  },
+  "parameters": {
+    "CDIFF": 1e-10,
+    "CINT": 1e-08,
+    "CJ": 1e-07,
+    "IPH": 0.017,
+    "RDIFF_IN": 499000,
+    "RFB": 348000,
+    "RFB_PAR": 348000,
+    "RGATE": 47,
+    "RGS": 100000,
+    "RINT": 10000,
+    "RMEAS_IN": 10000,
+    "RS": 0.5,
+    "RSH": 200000,
+    "RSHUNT": 0.511,
+    "RSW_PD": 100000,
+    "VCELL_GUESS": 4.25,
+    "VCELL_TARGET": 4.0,
+    "VGATE_GUESS": 0.95,
+    "VGATE_TARGET": 0.95,
+    "VMEAS_GUESS": 1.645,
+    "VMEAS_TARGET": 1.645,
+    "VSET": 1.645
+  },
+  "profile": "tandem",
+  "qualification": false,
+  "required_outputs": [
+    "operating_point.dat",
+    "stability.dat"
+  ],
+  "requirements": [
+    "DYN-01"
+  ],
+  "schema_version": 1,
+  "suite": "stability",
+  "timeout_s": 60
+}

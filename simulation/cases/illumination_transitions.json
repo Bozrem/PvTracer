@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "illumination_transitions",
+  "description": "Fast light-to-dark and dark-to-light transitions (1 us and 1 ms) in hold and sweep verifying reverse voltage floor >= -20 mV per SAFE-04.",
+  "deck": "cases/decks/illumination_transitions.cir",
+  "parameters": {
+    "V_SUPPLY": 3.3,
+    "V_BIAS": 0.25,
+    "R_BLEED": 1000.0
+  },
+  "requirements": [
+    "SAFE-04"
+  ],
+  "qualification": false,
+  "limitations": [
+    "1 us and 1 ms transitions modeled using PWL illumination in both hold (Channel T) and sweep (Channel P) modes."
+  ],
+  "required_outputs": [
+    "illumination.dat"
+  ],
+  "checks": [
+    {
+      "id": "hold_cell_t_reverse_floor",
+      "kind": "minimum",
+      "file": "illumination.dat",
+      "vector": "vcell_t",
+      "start": 0.0,
+      "end": 0.01,
+      "unit": "V",
+      "operator": "ge",
+      "limit": -0.02
+    },
+    {
+      "id": "sweep_cell_p_reverse_floor",
+      "kind": "minimum",
+      "file": "illumination.dat",
+      "vector": "vcell_p",
+      "start": 0.0,
+      "end": 0.01,
+      "unit": "V",
+      "operator": "ge",
+      "limit": -0.02
+    },
+    {
+      "id": "mosfet_t_vds_stress",
+      "kind": "maximum",
+      "file": "illumination.dat",
+      "vector": "vds_t",
+      "start": 0.0,
+      "end": 0.01,
+      "unit": "V",
+      "operator": "le",
+      "limit": 20.0
+    },
+    {
+      "id": "mosfet_p_vds_stress",
+      "kind": "maximum",
+      "file": "illumination.dat",
+      "vector": "vds_p",
+      "start": 0.0,
+      "end": 0.01,
+      "unit": "V",
+      "operator": "le",
+      "limit": 20.0
+    }
+  ],
+  "timeout_s": 60,
+  "suite": "safety"
+}

@@ -1,0 +1,69 @@
+{
+  "case_id": "nominal_dc_probe",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/nominal-investigation/nominal_dc_probe-qotcr56t/netlist/probe.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/nominal-investigation/nominal_dc_probe-qotcr56t",
+  "dependencies": [
+    {
+      "sha256": "f8a0636b8841e49240754b4dbc4dceeb1b5d04315ef6a00d91cc2976d34a343b",
+      "size_bytes": 1927,
+      "snapshot": "inputs/external/66ebc59885cec130/channel.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir"
+    },
+    {
+      "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+      "size_bytes": 18881,
+      "snapshot": "inputs/external/d44aee8059a89d15/OPAx333.LIB",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+    },
+    {
+      "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+      "size_bytes": 1287,
+      "snapshot": "inputs/external/5a1d507a7dcd9041/dmn2024.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+    },
+    {
+      "sha256": "6b0d7c865ffad5c8fa95b1a9f6e7b2e3eb6c29c6f7adee78bce73f7025b8cf38",
+      "size_bytes": 18392,
+      "snapshot": "inputs/external/a3c2abd338b9c173/ina190a4.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/ina190a4.lib"
+    },
+    {
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+      "size_bytes": 1550,
+      "snapshot": "inputs/external/2f5741a8052d22d1/harness.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+    },
+    {
+      "sha256": "027807c7f9b3263cdb8c9b8edb4cb0a8a78ecc53f2c570566321146c0ec4b2fc",
+      "size_bytes": 9547,
+      "snapshot": "inputs/probe.cir",
+      "source": "/private/tmp/pvtracer-nominal-dc-4ov8m6en/probe.cir"
+    }
+  ],
+  "elapsed_s": 20.024776,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-24T00:48:58Z",
+  "limitations": [
+    "Diagnostic numerical initialization probe; unchanged circuit components"
+  ],
+  "metrics": [],
+  "qualification": false,
+  "reasons": [
+    "ngspice timed out after 20 seconds"
+  ],
+  "requirements": [],
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/nominal-investigation/nominal_dc_probe-qotcr56t",
+  "schema_version": 1,
+  "started_at": "2026-10-24T00:48:38Z",
+  "status": "INVALID",
+  "timed_out": true,
+  "timeout_s": 20.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

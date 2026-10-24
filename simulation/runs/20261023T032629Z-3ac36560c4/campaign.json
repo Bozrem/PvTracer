@@ -1,0 +1,1372 @@
+{
+  "schema_version": 1,
+  "status": "FAIL",
+  "qualification_status": "NOT_ASSESSED",
+  "results": [
+    {
+      "schema_version": 1,
+      "case_id": "capacitance_corners",
+      "qualification": true,
+      "requirements": [
+        "ENV-05",
+        "VER-01"
+      ],
+      "limitations": [
+        "Screens 1 nF, 100 nF, and 10 uF terminal capacitance corners under step transient.",
+        "Observes reverse floor compliance (>= -20 mV) and maximum voltage limits (<= 5.5 V)."
+      ],
+      "status": "PASS",
+      "metrics": [
+        {
+          "id": "vcell_1n_reverse_floor",
+          "value": 2.58740557,
+          "limit": -0.02,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 2.60740557,
+          "status": "PASS",
+          "file": "cap_1n.dat"
+        },
+        {
+          "id": "vcell_1n_max",
+          "value": 5.20330571,
+          "limit": 5.5,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.2966942899999996,
+          "status": "PASS",
+          "file": "cap_1n.dat"
+        },
+        {
+          "id": "vcell_100n_reverse_floor",
+          "value": 2.92333073,
+          "limit": -0.02,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 2.94333073,
+          "status": "PASS",
+          "file": "cap_100n.dat"
+        },
+        {
+          "id": "vcell_100n_max",
+          "value": 5.03142141,
+          "limit": 5.5,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.4685785899999999,
+          "status": "PASS",
+          "file": "cap_100n.dat"
+        },
+        {
+          "id": "vcell_10u_reverse_floor",
+          "value": 0.849830057,
+          "limit": -0.02,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 0.869830057,
+          "status": "PASS",
+          "file": "cap_10u.dat"
+        },
+        {
+          "id": "vcell_10u_max",
+          "value": 4.77624765,
+          "limit": 5.5,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.7237523499999998,
+          "status": "PASS",
+          "file": "cap_10u.dat"
+        }
+      ],
+      "reasons": [],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/capacitance_corners-e8gs6d5t",
+      "started_at": "2026-10-23T03:26:29Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/capacitance_corners.cir",
+          "snapshot": "inputs/cases/decks/capacitance_corners.cir",
+          "sha256": "b3de3d7a7e5802334cf2a8c3051d11df6e68ecbeca6cf19f4919390be808e3c7",
+          "size_bytes": 1271
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir",
+          "snapshot": "inputs/circuits/channel.cir",
+          "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+          "size_bytes": 1883
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB",
+          "snapshot": "inputs/models/OPAx333.LIB",
+          "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+          "size_bytes": 18881
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib",
+          "snapshot": "inputs/models/dmn2024.lib",
+          "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+          "size_bytes": 1287
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir",
+          "snapshot": "inputs/subcircuits/harness.cir",
+          "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+          "size_bytes": 1550
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir",
+          "snapshot": "inputs/subcircuits/pv_cell.cir",
+          "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+          "size_bytes": 1867
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/capacitance_corners-e8gs6d5t/netlist/cases/decks/capacitance_corners.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/capacitance_corners-e8gs6d5t",
+      "returncode": 0,
+      "finished_at": "2026-10-23T03:26:36Z",
+      "elapsed_s": 7.110824
+    },
+    {
+      "schema_version": 1,
+      "case_id": "circuit_identity_sim01",
+      "qualification": true,
+      "requirements": [
+        "SIM-01",
+        "ARCH-04"
+      ],
+      "limitations": [
+        "Checks passive network scaling against nominal design parameters."
+      ],
+      "status": "FAIL",
+      "metrics": [
+        {
+          "id": "diff_gain_meas",
+          "value": -5.1829962,
+          "limit": 1.655,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": -3.5279961999999996,
+          "status": "FAIL",
+          "file": "circuit_identity.dat"
+        },
+        {
+          "id": "shunt_drop",
+          "value": -0.00903,
+          "limit": 0.01,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": 0.0009700000000000004,
+          "status": "PASS",
+          "file": "circuit_identity.dat"
+        }
+      ],
+      "reasons": [
+        "diff_gain_meas: measured -5.183 V, requires abs_le 1.655"
+      ],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/circuit_identity_sim01-1ifvk54p",
+      "started_at": "2026-10-23T03:26:36Z",
+      "timeout_s": 30.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/circuit_identity.cir",
+          "snapshot": "inputs/cases/decks/circuit_identity.cir",
+          "sha256": "6a8c7d4126767b9268486d198d1210385978abe0c293eb4acbd8529ca3878779",
+          "size_bytes": 1044
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir",
+          "snapshot": "inputs/circuits/channel.cir",
+          "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+          "size_bytes": 1883
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB",
+          "snapshot": "inputs/models/OPAx333.LIB",
+          "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+          "size_bytes": 18881
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib",
+          "snapshot": "inputs/models/dmn2024.lib",
+          "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+          "size_bytes": 1287
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/circuit_identity_sim01-1ifvk54p/netlist/cases/decks/circuit_identity.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/circuit_identity_sim01-1ifvk54p",
+      "returncode": 0,
+      "finished_at": "2026-10-23T03:26:36Z",
+      "elapsed_s": 0.102827
+    },
+    {
+      "schema_version": 1,
+      "case_id": "harness_worst_case",
+      "qualification": true,
+      "requirements": [
+        "ENV-04",
+        "SIM-04",
+        "ACC-01"
+      ],
+      "limitations": [
+        "Worst-case harness parasitics: 1.2 ohm round-trip force loop, 2 ohm sense leads, 2 uH, 500 pF.",
+        "Tests Kelvin sense immunity to force-path cable drops at stated maximum current."
+      ],
+      "status": "FAIL",
+      "metrics": [
+        {
+          "id": "env04_vreadout_err",
+          "value": 5.08569417,
+          "limit": 0.001,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": -5.08469417,
+          "status": "FAIL",
+          "file": "harness_worst.dat"
+        },
+        {
+          "id": "env04_force_drop",
+          "value": -0.204802097,
+          "limit": 0.05,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": -0.15480209699999997,
+          "status": "FAIL",
+          "file": "harness_worst.dat"
+        }
+      ],
+      "reasons": [
+        "env04_vreadout_err: measured 5.08569 V, requires abs_le 0.001",
+        "env04_force_drop: measured -0.204802 V, requires abs_le 0.05"
+      ],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/harness_worst_case-i1u9t8ka",
+      "started_at": "2026-10-23T03:26:36Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/harness_worst_case.cir",
+          "snapshot": "inputs/cases/decks/harness_worst_case.cir",
+          "sha256": "feb226b4d293e353633c5ae7f2cd197c327473ce930cf49747bc54e50dc5c9b8",
+          "size_bytes": 1912
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir",
+          "snapshot": "inputs/circuits/channel.cir",
+          "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+          "size_bytes": 1883
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB",
+          "snapshot": "inputs/models/OPAx333.LIB",
+          "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+          "size_bytes": 18881
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib",
+          "snapshot": "inputs/models/dmn2024.lib",
+          "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+          "size_bytes": 1287
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir",
+          "snapshot": "inputs/subcircuits/harness.cir",
+          "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+          "size_bytes": 1550
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir",
+          "snapshot": "inputs/subcircuits/pv_cell.cir",
+          "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+          "size_bytes": 1867
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/harness_worst_case-i1u9t8ka/netlist/cases/decks/harness_worst_case.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/harness_worst_case-i1u9t8ka",
+      "returncode": 0,
+      "finished_at": "2026-10-23T03:26:36Z",
+      "elapsed_s": 0.097085
+    },
+    {
+      "schema_version": 1,
+      "case_id": "numerical_integrity_sim06",
+      "qualification": true,
+      "requirements": [
+        "SIM-06"
+      ],
+      "limitations": [
+        "Compares baseline (reltol=1e-3, dt=2us) to tightened (reltol=1e-4, dt=1us) transient runs.",
+        "Asserts scalar metrics change by <5% of their respective acceptance limits and classifications do not change."
+      ],
+      "status": "PASS",
+      "metrics": [
+        {
+          "id": "vcomp_base_min",
+          "value": 0.24588814,
+          "limit": 0.2,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 0.045888139999999994,
+          "status": "PASS",
+          "file": "num_base.dat"
+        },
+        {
+          "id": "vcomp_base_max",
+          "value": 0.254450547,
+          "limit": 0.3,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.04554945299999996,
+          "status": "PASS",
+          "file": "num_base.dat"
+        },
+        {
+          "id": "vcomp_tight_min",
+          "value": 0.245521846,
+          "limit": 0.2,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 0.04552184599999998,
+          "status": "PASS",
+          "file": "num_tight.dat"
+        },
+        {
+          "id": "vcomp_tight_max",
+          "value": 0.254836095,
+          "limit": 0.3,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.045163905000000004,
+          "status": "PASS",
+          "file": "num_tight.dat"
+        },
+        {
+          "id": "vcomp_base_step_delta",
+          "value": -0.0007553539999999859,
+          "limit": 0.0125,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": 0.011744646000000015,
+          "status": "PASS",
+          "file": "num_base.dat"
+        },
+        {
+          "id": "vcomp_tight_step_delta",
+          "value": -0.0007251509999999795,
+          "limit": 0.0125,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": 0.011774849000000021,
+          "status": "PASS",
+          "file": "num_tight.dat"
+        }
+      ],
+      "reasons": [],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/numerical_integrity_sim06-i6bpbucx",
+      "started_at": "2026-10-23T03:26:36Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/numerical_integrity.cir",
+          "snapshot": "inputs/cases/decks/numerical_integrity.cir",
+          "sha256": "a808357fc398aea18b0ac67efb1a533e197f53ec631d7ab9a22518ca696f2d59",
+          "size_bytes": 728
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/booster.cir",
+          "snapshot": "inputs/circuits/booster.cir",
+          "sha256": "066bc569a9afbba56a64c92c67bac4045d8cc65766ba074148171d6332f2a61e",
+          "size_bytes": 968
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPA2310.lib",
+          "snapshot": "inputs/models/OPA2310.lib",
+          "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+          "size_bytes": 15278
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/numerical_integrity_sim06-i6bpbucx/netlist/cases/decks/numerical_integrity.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/numerical_integrity_sim06-i6bpbucx",
+      "returncode": 0,
+      "finished_at": "2026-10-23T03:26:37Z",
+      "elapsed_s": 1.298382
+    },
+    {
+      "schema_version": 1,
+      "case_id": "supply_corners_dc",
+      "qualification": false,
+      "requirements": [
+        "ENV-02",
+        "VER-01"
+      ],
+      "limitations": [
+        "Tests minimum (3.135V), nominal (3.300V), and maximum (3.465V) supply rails with 20 mV p-p 10 kHz sinusoidal ripple.",
+        "Channels operate at nominal 4.0V tandem cell hold setpoint."
+      ],
+      "status": "FAIL",
+      "metrics": [
+        {
+          "id": "vcomp_min_regulation",
+          "value": 0.119138796,
+          "limit": 0.02,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": -0.099138796,
+          "status": "FAIL",
+          "file": "supply_corners.dat"
+        },
+        {
+          "id": "vcomp_nom_regulation",
+          "value": 0.130240773,
+          "limit": 0.02,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": -0.110240773,
+          "status": "FAIL",
+          "file": "supply_corners.dat"
+        },
+        {
+          "id": "vcomp_max_regulation",
+          "value": 0.141807645,
+          "limit": 0.02,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": -0.121807645,
+          "status": "FAIL",
+          "file": "supply_corners.dat"
+        },
+        {
+          "id": "vcell_min_ripple_rejection",
+          "value": -0.28704818999999926,
+          "limit": 0.01,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": -0.27704818999999925,
+          "status": "FAIL",
+          "file": "supply_corners.dat"
+        },
+        {
+          "id": "vcell_max_ripple_rejection",
+          "value": -0.2555187700000001,
+          "limit": 0.01,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": -0.2455187700000001,
+          "status": "FAIL",
+          "file": "supply_corners.dat"
+        }
+      ],
+      "reasons": [
+        "vcomp_min_regulation: measured 0.119139 V, requires abs_le 0.02",
+        "vcomp_nom_regulation: measured 0.130241 V, requires abs_le 0.02",
+        "vcomp_max_regulation: measured 0.141808 V, requires abs_le 0.02",
+        "vcell_min_ripple_rejection: measured -0.287048 V, requires abs_le 0.01",
+        "vcell_max_ripple_rejection: measured -0.255519 V, requires abs_le 0.01"
+      ],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/supply_corners_dc-rrln5y8m",
+      "started_at": "2026-10-23T03:26:37Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/supply_corners.cir",
+          "snapshot": "inputs/cases/decks/supply_corners.cir",
+          "sha256": "7bc8109c343f8bd082afcb01e2b984509b17845ca533d9e93d51525c79b44a17",
+          "size_bytes": 2833
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/booster.cir",
+          "snapshot": "inputs/circuits/booster.cir",
+          "sha256": "066bc569a9afbba56a64c92c67bac4045d8cc65766ba074148171d6332f2a61e",
+          "size_bytes": 968
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir",
+          "snapshot": "inputs/circuits/channel.cir",
+          "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+          "size_bytes": 1883
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPA2310.lib",
+          "snapshot": "inputs/models/OPA2310.lib",
+          "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+          "size_bytes": 15278
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB",
+          "snapshot": "inputs/models/OPAx333.LIB",
+          "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+          "size_bytes": 18881
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib",
+          "snapshot": "inputs/models/dmn2024.lib",
+          "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+          "size_bytes": 1287
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir",
+          "snapshot": "inputs/subcircuits/harness.cir",
+          "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+          "size_bytes": 1550
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir",
+          "snapshot": "inputs/subcircuits/pv_cell.cir",
+          "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+          "size_bytes": 1867
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/supply_corners_dc-rrln5y8m/netlist/cases/decks/supply_corners.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/supply_corners_dc-rrln5y8m",
+      "returncode": 0,
+      "finished_at": "2026-10-23T03:26:45Z",
+      "elapsed_s": 7.393391
+    },
+    {
+      "schema_version": 1,
+      "case_id": "surface_leakage_dc",
+      "qualification": true,
+      "requirements": [
+        "SIM-05",
+        "ACC-06"
+      ],
+      "limitations": [
+        "Evaluates DC node bias and pin voltages under +/- 1 nA adverse injection at DIFF_P, DIFF_N, CV_PLUS, CV_MINUS.",
+        "Requires high-Z node voltages to stay strictly within normal operating limits without saturation."
+      ],
+      "status": "PASS",
+      "metrics": [
+        {
+          "id": "sim05_diff_p_bounded",
+          "value": 0.374640221,
+          "limit": 3.3,
+          "operator": "le",
+          "unit": "V",
+          "margin": 2.925359779,
+          "status": "PASS",
+          "file": "surface_leakage.dat"
+        },
+        {
+          "id": "sim05_diff_n_bounded",
+          "value": 0.366031765,
+          "limit": 3.3,
+          "operator": "le",
+          "unit": "V",
+          "margin": 2.933968235,
+          "status": "PASS",
+          "file": "surface_leakage.dat"
+        },
+        {
+          "id": "sim05_vmeas_upper",
+          "value": 0.372083645,
+          "limit": 3.3,
+          "operator": "le",
+          "unit": "V",
+          "margin": 2.927916355,
+          "status": "PASS",
+          "file": "surface_leakage.dat"
+        },
+        {
+          "id": "sim05_vmeas_lower",
+          "value": 0.372083645,
+          "limit": 0.0,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 0.372083645,
+          "status": "PASS",
+          "file": "surface_leakage.dat"
+        }
+      ],
+      "reasons": [],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/surface_leakage_dc-o2qwzcyb",
+      "started_at": "2026-10-23T03:26:45Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/surface_leakage.cir",
+          "snapshot": "inputs/cases/decks/surface_leakage.cir",
+          "sha256": "75eb3c30c359f7db639d32765ae06172394329b2b9faed595f4cdbdd9850a9a6",
+          "size_bytes": 1629
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir",
+          "snapshot": "inputs/circuits/channel.cir",
+          "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+          "size_bytes": 1883
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB",
+          "snapshot": "inputs/models/OPAx333.LIB",
+          "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+          "size_bytes": 18881
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib",
+          "snapshot": "inputs/models/dmn2024.lib",
+          "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+          "size_bytes": 1287
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir",
+          "snapshot": "inputs/subcircuits/harness.cir",
+          "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+          "size_bytes": 1550
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir",
+          "snapshot": "inputs/subcircuits/pv_cell.cir",
+          "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+          "size_bytes": 1867
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/surface_leakage_dc-o2qwzcyb/netlist/cases/decks/surface_leakage.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/surface_leakage_dc-o2qwzcyb",
+      "returncode": 0,
+      "finished_at": "2026-10-23T03:26:45Z",
+      "elapsed_s": 0.204105
+    },
+    {
+      "schema_version": 1,
+      "case_id": "tandem_r2_redundancy",
+      "qualification": true,
+      "requirements": [
+        "ARCH-05",
+        "SAFE-03"
+      ],
+      "limitations": [
+        "Tests single open on R210 (parallel 348k branch) with cell at max stated Voc (5.20 V).",
+        "Verifies amplifier inputs and output remain within 3.3V supply rating without overstress."
+      ],
+      "status": "PASS",
+      "metrics": [
+        {
+          "id": "arch05_diff_p_open",
+          "value": 0.200609013,
+          "limit": 3.3,
+          "operator": "le",
+          "unit": "V",
+          "margin": 3.0993909869999996,
+          "status": "PASS",
+          "file": "r2_redundancy.dat"
+        },
+        {
+          "id": "arch05_diff_n_open",
+          "value": -0.480946772,
+          "limit": 3.3,
+          "operator": "le",
+          "unit": "V",
+          "margin": 3.780946772,
+          "status": "PASS",
+          "file": "r2_redundancy.dat"
+        },
+        {
+          "id": "arch05_vmeas_open",
+          "value": -5.18265969,
+          "limit": 3.3,
+          "operator": "le",
+          "unit": "V",
+          "margin": 8.48265969,
+          "status": "PASS",
+          "file": "r2_redundancy.dat"
+        }
+      ],
+      "reasons": [],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/tandem_r2_redundancy-qwm940dg",
+      "started_at": "2026-10-23T03:26:45Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/tandem_r2_redundancy.cir",
+          "snapshot": "inputs/cases/decks/tandem_r2_redundancy.cir",
+          "sha256": "bb898d46b0d3e263680b2b39e5f1c5019537f3ba6889502d32b39378674a06e6",
+          "size_bytes": 1552
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir",
+          "snapshot": "inputs/circuits/channel.cir",
+          "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+          "size_bytes": 1883
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB",
+          "snapshot": "inputs/models/OPAx333.LIB",
+          "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+          "size_bytes": 18881
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib",
+          "snapshot": "inputs/models/dmn2024.lib",
+          "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+          "size_bytes": 1287
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir",
+          "snapshot": "inputs/subcircuits/harness.cir",
+          "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+          "size_bytes": 1550
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir",
+          "snapshot": "inputs/subcircuits/pv_cell.cir",
+          "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+          "size_bytes": 1867
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/tandem_r2_redundancy-qwm940dg/netlist/cases/decks/tandem_r2_redundancy.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/tandem_r2_redundancy-qwm940dg",
+      "returncode": 0,
+      "finished_at": "2026-10-23T03:26:45Z",
+      "elapsed_s": 0.132223
+    },
+    {
+      "schema_version": 1,
+      "case_id": "temperature_corners_dc",
+      "qualification": false,
+      "requirements": [
+        "ENV-03",
+        "VER-01"
+      ],
+      "limitations": [
+        "Covers operating temperature envelope (-15\u00b0C, 25\u00b0C, +65\u00b0C).",
+        "Vendor opamp and MOSFET models include partial or simplified temperature dependencies."
+      ],
+      "status": "PASS",
+      "metrics": [
+        {
+          "id": "vbias_cold_limit",
+          "value": 0.25,
+          "limit": 0.24,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 0.010000000000000009,
+          "status": "PASS",
+          "file": "temperature_corners.dat"
+        },
+        {
+          "id": "vbias_hot_limit",
+          "value": 0.25,
+          "limit": 0.26,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.010000000000000009,
+          "status": "PASS",
+          "file": "temperature_corners.dat"
+        },
+        {
+          "id": "vcomp_cold_limit",
+          "value": 0.133557298,
+          "limit": 0.1,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 0.033557297999999985,
+          "status": "PASS",
+          "file": "temperature_corners.dat"
+        },
+        {
+          "id": "vcomp_hot_limit",
+          "value": 0.163988033,
+          "limit": 0.4,
+          "operator": "le",
+          "unit": "V",
+          "margin": 0.23601196700000002,
+          "status": "PASS",
+          "file": "temperature_corners.dat"
+        },
+        {
+          "id": "vcell_temp_drift",
+          "value": -0.0004694599999999216,
+          "limit": 0.05,
+          "operator": "abs_le",
+          "unit": "V",
+          "margin": 0.04953054000000008,
+          "status": "PASS",
+          "file": "temperature_corners.dat"
+        }
+      ],
+      "reasons": [],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/temperature_corners_dc-bvsjg0wf",
+      "started_at": "2026-10-23T03:26:45Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/temperature_corners.cir",
+          "snapshot": "inputs/cases/decks/temperature_corners.cir",
+          "sha256": "081f5764dc046742d771b2cff65921c7941dd968dff3b1d1b9cf1c14c644753a",
+          "size_bytes": 1093
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/booster.cir",
+          "snapshot": "inputs/circuits/booster.cir",
+          "sha256": "066bc569a9afbba56a64c92c67bac4045d8cc65766ba074148171d6332f2a61e",
+          "size_bytes": 968
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir",
+          "snapshot": "inputs/circuits/channel.cir",
+          "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+          "size_bytes": 1883
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPA2310.lib",
+          "snapshot": "inputs/models/OPA2310.lib",
+          "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+          "size_bytes": 15278
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB",
+          "snapshot": "inputs/models/OPAx333.LIB",
+          "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+          "size_bytes": 18881
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib",
+          "snapshot": "inputs/models/dmn2024.lib",
+          "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+          "size_bytes": 1287
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir",
+          "snapshot": "inputs/subcircuits/harness.cir",
+          "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+          "size_bytes": 1550
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir",
+          "snapshot": "inputs/subcircuits/pv_cell.cir",
+          "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+          "size_bytes": 1867
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/temperature_corners_dc-bvsjg0wf/netlist/cases/decks/temperature_corners.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/temperature_corners_dc-bvsjg0wf",
+      "returncode": 0,
+      "finished_at": "2026-10-23T03:26:46Z",
+      "elapsed_s": 0.884033
+    },
+    {
+      "schema_version": 1,
+      "case_id": "trustworthy_outcomes_sim07",
+      "qualification": true,
+      "requirements": [
+        "SIM-07"
+      ],
+      "limitations": [
+        "Deliberately injects an unachievable acceptance limit to verify runner failure reporting.",
+        "Asserts that genuine requirement failures produce FAIL status and a nonzero exit status."
+      ],
+      "status": "FAIL",
+      "metrics": [
+        {
+          "id": "vcomp_injected_failure_check",
+          "value": 0.250250129,
+          "limit": 0.001,
+          "operator": "le",
+          "unit": "V",
+          "margin": -0.249250129,
+          "status": "FAIL",
+          "file": "trustworthy_outcomes.dat"
+        }
+      ],
+      "reasons": [
+        "vcomp_injected_failure_check: measured 0.25025 V, requires le 0.001"
+      ],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/trustworthy_outcomes_sim07-vj6wogfh",
+      "started_at": "2026-10-23T03:26:46Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/trustworthy_outcomes.cir",
+          "snapshot": "inputs/cases/decks/trustworthy_outcomes.cir",
+          "sha256": "13ec502d141438972d3d0585e98249648bac30c64f7d3fefd9d66241fbc4da11",
+          "size_bytes": 435
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/booster.cir",
+          "snapshot": "inputs/circuits/booster.cir",
+          "sha256": "066bc569a9afbba56a64c92c67bac4045d8cc65766ba074148171d6332f2a61e",
+          "size_bytes": 968
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPA2310.lib",
+          "snapshot": "inputs/models/OPA2310.lib",
+          "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+          "size_bytes": 15278
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/trustworthy_outcomes_sim07-vj6wogfh/netlist/cases/decks/trustworthy_outcomes.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/trustworthy_outcomes_sim07-vj6wogfh",
+      "returncode": 0,
+      "finished_at": "2026-10-23T03:26:46Z",
+      "elapsed_s": 0.035695
+    }
+  ],
+  "coverage": {
+    "schema_version": 1,
+    "spec_sha256": "42ac3502c95dd6ceb129e05eb6ec3d62d5addd634ae88bf384248639c9208415",
+    "qualification_status": "NOT_ASSESSED",
+    "note": "Test associations supply evidence only. Complete corner coverage and non-SPICE methods require separate acceptance.",
+    "requirements": {
+      "ACC-01": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "harness_worst_case",
+            "status": "FAIL",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/harness_worst_case-i1u9t8ka"
+          }
+        ]
+      },
+      "ACC-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-06": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "surface_leakage_dc",
+            "status": "PASS",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/surface_leakage_dc-o2qwzcyb"
+          }
+        ]
+      },
+      "ACC-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-04": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "circuit_identity_sim01",
+            "status": "FAIL",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/circuit_identity_sim01-1ifvk54p"
+          }
+        ]
+      },
+      "ARCH-05": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "tandem_r2_redundancy",
+            "status": "PASS",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/tandem_r2_redundancy-qwm940dg"
+          }
+        ]
+      },
+      "ARCH-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-02": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "supply_corners_dc",
+            "status": "FAIL",
+            "qualification": false,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/supply_corners_dc-rrln5y8m"
+          }
+        ]
+      },
+      "ENV-03": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "temperature_corners_dc",
+            "status": "PASS",
+            "qualification": false,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/temperature_corners_dc-bvsjg0wf"
+          }
+        ]
+      },
+      "ENV-04": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "harness_worst_case",
+            "status": "FAIL",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/harness_worst_case-i1u9t8ka"
+          }
+        ]
+      },
+      "ENV-05": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "capacitance_corners",
+            "status": "PASS",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/capacitance_corners-e8gs6d5t"
+          }
+        ]
+      },
+      "PCB-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-03": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "tandem_r2_redundancy",
+            "status": "PASS",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/tandem_r2_redundancy-qwm940dg"
+          }
+        ]
+      },
+      "SAFE-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-01": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "circuit_identity_sim01",
+            "status": "FAIL",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/circuit_identity_sim01-1ifvk54p"
+          }
+        ]
+      },
+      "SIM-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-04": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "harness_worst_case",
+            "status": "FAIL",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/harness_worst_case-i1u9t8ka"
+          }
+        ]
+      },
+      "SIM-05": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "surface_leakage_dc",
+            "status": "PASS",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/surface_leakage_dc-o2qwzcyb"
+          }
+        ]
+      },
+      "SIM-06": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "numerical_integrity_sim06",
+            "status": "PASS",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/numerical_integrity_sim06-i6bpbucx"
+          }
+        ]
+      },
+      "SIM-07": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "trustworthy_outcomes_sim07",
+            "status": "FAIL",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/trustworthy_outcomes_sim07-vj6wogfh"
+          }
+        ]
+      },
+      "STATE-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-01": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "capacitance_corners",
+            "status": "PASS",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/capacitance_corners-e8gs6d5t"
+          },
+          {
+            "case_id": "supply_corners_dc",
+            "status": "FAIL",
+            "qualification": false,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/supply_corners_dc-rrln5y8m"
+          },
+          {
+            "case_id": "temperature_corners_dc",
+            "status": "PASS",
+            "qualification": false,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T032629Z-3ac36560c4/temperature_corners_dc-bvsjg0wf"
+          }
+        ]
+      },
+      "VER-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      }
+    },
+    "unknown_requirement_ids": []
+  }
+}

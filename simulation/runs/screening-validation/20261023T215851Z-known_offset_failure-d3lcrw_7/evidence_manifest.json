@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "path": "adapter.json",
+      "sha256": "594133ab56f0b24d7fbeca4f076b4e6e5e5abf9d359f069a5b121e231e191769"
+    },
+    {
+      "path": "conditions/room/generated/screening.cir",
+      "sha256": "c55630699e9d4439608ff431cc922c0a4b74b3f617f74da0d17865106f8d8afc"
+    },
+    {
+      "path": "conditions/room/schedule.json",
+      "sha256": "3a7fa0121c942051bbdb452e95c99bb586df4bdd35fa7782a54591812b940850"
+    },
+    {
+      "path": "conditions/room/screening_result.json",
+      "sha256": "583eb7682988a093116f9e3f794c6e5c77deb1effaa44b5fa6c54a21bbc63111"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-snzzecz4/case.json",
+      "sha256": "a290899fc33c0b35d987b5e1f1fe3715d0c2434d365417b84624323178a89fab"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-snzzecz4/inputs/screening.cir",
+      "sha256": "c55630699e9d4439608ff431cc922c0a4b74b3f617f74da0d17865106f8d8afc"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-snzzecz4/manifest.json",
+      "sha256": "01b0f6a54779d627ce7437ff503715d9b7ccf90e79cf48721aa1375c739b74b3"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-snzzecz4/netlist/screening.cir",
+      "sha256": "c55630699e9d4439608ff431cc922c0a4b74b3f617f74da0d17865106f8d8afc"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-snzzecz4/result.json",
+      "sha256": "6cc118f1d7fa8d2c7071dce83497817cae3e0f6437004f08dc6af5017121e636"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-snzzecz4/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-snzzecz4/stdout.log",
+      "sha256": "b1baf2d3aa8291b87b47f39e3f5f78027772151e76818dd3815bad82cb335a69"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-snzzecz4/trace.dat",
+      "sha256": "b4fc95500c6ea93a53f222bf8cc74dca5c9138d54bc2cec2823a34ac959da868"
+    },
+    {
+      "path": "experiment.json",
+      "sha256": "9030f9ddf2e52af49edd4192e919d980c2b3eed50dd1e768e1f0039c84fe3bc8"
+    },
+    {
+      "path": "screening.json",
+      "sha256": "c7635e8530364f61dc4a2faae3c1020ea0a9f649dded380586ed80f1c95c7ec2"
+    },
+    {
+      "path": "submitted_experiment.json",
+      "sha256": "8c557c1d5fca799a4d9870ce383a98f0737a6422661854be935921cd6a1edf46"
+    },
+    {
+      "path": "submitted_source.json",
+      "sha256": "26e41eb836c2d738769bac878236dd952e3b4d5a532b597ae37b6874884f33ac"
+    }
+  ],
+  "note": "Integrity manifest, not a signed attestation; keep this archive in place.",
+  "schema_version": 1
+}

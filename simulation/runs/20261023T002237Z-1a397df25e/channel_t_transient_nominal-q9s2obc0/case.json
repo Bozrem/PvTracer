@@ -1,0 +1,57 @@
+{
+  "case_source": "cases/channel_t_transient_nominal.json",
+  "case_source_sha256": "cc0bb467c63fcb81f228c319b1852e410865609934237ded9e39c6df28e5243a",
+  "checks": [
+    {
+      "band": 0.02,
+      "end": 0.006,
+      "file": "transient.dat",
+      "id": "settling",
+      "kind": "settling",
+      "limit": 0.004,
+      "operator": "le",
+      "step_at": 0.001,
+      "target": 4.0,
+      "unit": "s",
+      "vector": "v_cell"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "01757c3d65083152d305f0e8ed6ad9b773ba9c5c4d12e1eddfe6d7b971c824c7"
+  },
+  "deck": "cases/decks/channel_t_transient.cir",
+  "description": "Exploratory Channel T closed-loop setpoint step.",
+  "id": "channel_t_transient_nominal",
+  "limitations": [
+    "One nominal PV capacitance and one representative setpoint step are modeled.",
+    "The MOSFET, harness, cell, switch, and amplifiers use simplified vendor or lumped models.",
+    "Exploratory only; no requirement qualification."
+  ],
+  "parameter_overrides": {
+    "VSET_HI": 1.993,
+    "VSET_LO": 1.645
+  },
+  "parameters": {
+    "CINT": 1e-08,
+    "CJ": 1e-07,
+    "IPH": 0.017,
+    "RDIFF_IN": 499000,
+    "RFB": 348000,
+    "RFB_PAR": 348000,
+    "RINT": 10000,
+    "RS": 0.5,
+    "RSH": 200000,
+    "RSHUNT": 0.511,
+    "VSET_HI": 1.993,
+    "VSET_LO": 1.645
+  },
+  "profile": "tandem",
+  "qualification": false,
+  "required_outputs": [
+    "transient.dat"
+  ],
+  "requirements": [],
+  "schema_version": 1,
+  "suite": "transient",
+  "timeout_s": 60
+}

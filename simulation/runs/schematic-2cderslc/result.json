@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "qualification_status": "NOT_ASSESSED",
+  "scope": "Shared channel passive values and mapped pin connectivity",
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/schematic-2cderslc",
+  "limitations": [
+    "Scoped channel comparison only; booster, readout, references, PCB and ERC are not certified by this audit.",
+    "Gate ARM links are assumed fitted for simulation; the schematic has removable links.",
+    "V_AM and V_TEST are explicit test-only zero-DC series sources; their nodes map across the physical connection.",
+    "Unstuffed parallel resistors are represented by 1e15 ohms, not physical populated components.",
+    "OPAx333 is a macro-model for OPA2333; DMN2024 is provisional while the schematic MOSFET is TBD.",
+    "Return switches use a simplified behavioral model; pin connectivity is checked but model fidelity is not established.",
+    "INA190, decoupling, debug/test points and shunt sense-terminal resistance are outside this channel model."
+  ],
+  "channels": [
+    {
+      "channel": "P",
+      "status": "PASS",
+      "failures": [],
+      "checked_passives": [
+        "R100",
+        "R101",
+        "R102",
+        "R103",
+        "R104",
+        "R105",
+        "R106",
+        "R107",
+        "R108",
+        "R109",
+        "R110",
+        "R111",
+        "C100",
+        "C104",
+        "C105"
+      ]
+    },
+    {
+      "channel": "T",
+      "status": "PASS",
+      "failures": [],
+      "checked_passives": [
+        "R200",
+        "R201",
+        "R202",
+        "R203",
+        "R204",
+        "R205",
+        "R206",
+        "R207",
+        "R208",
+        "R209",
+        "R210",
+        "R211",
+        "C200",
+        "C204",
+        "C205"
+      ]
+    }
+  ],
+  "reasons": [],
+  "executable": "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+  "version": "10.0.7",
+  "source_hashes": {
+    "Channel_P.kicad_sch": "9813609626c5750f1d2d8e1060a5bd3693383ef873e18a22bc930452bbb0ece6",
+    "Channel_T.kicad_sch": "c8f88bc254e684f4247046ee4c4fcbec5b248d6bbd16019594860f140b2ca920",
+    "DAC_Control.kicad_sch": "c4c618e82091222ba041e9aab74312205c20410256ca44790d18dba7838e4eb9",
+    "Power_Reference.kicad_sch": "fb3a88632dff995e74059a8b249e753bb8d4059c1f89fb4d6c2ba9eb06dcb847",
+    "PvTracer_RevA.kicad_sch": "a583127bb37245690ce3b2dca0847c65091326b0891ffac6979e28d0f051ce09",
+    "Readout.kicad_sch": "2e9e27de68838f0234b6a3c649a12441cde48b3aa566a650892f5acff2c96117",
+    "circuits/channel.cir": "f8a0636b8841e49240754b4dbc4dceeb1b5d04315ef6a00d91cc2976d34a343b",
+    "config/channels.json": "3e40aedc8e118189df48cc55f289805514add0d533edcb6cddbf94967568900e"
+  },
+  "command": [
+    "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "sch",
+    "export",
+    "netlist",
+    "--format",
+    "kicadxml",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/schematic-2cderslc/inputs/PvTracer_RevA.kicad_sch",
+    "-o",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/schematic-2cderslc/netlist.xml"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "power_hold_and_sweep",
+  "description": "Total payload input power in continuous hold (<50 mW) and single-channel sweep (<100 mW) per PWR-01.",
+  "deck": "cases/decks/power_hold_sweep.cir",
+  "parameters": {
+    "V_SUPPLY": 3.3,
+    "V_BIAS": 0.25,
+    "R_BLEED": 1000.0
+  },
+  "requirements": [
+    "ARCH-01",
+    "PWR-01"
+  ],
+  "qualification": false,
+  "limitations": [
+    "Two-channel population modeled; 8-channel budget target is <= 30 mW in hold.",
+    "OBC power and solar cell generated dissipation are excluded per spec."
+  ],
+  "required_outputs": [
+    "power.dat"
+  ],
+  "checks": [
+    {
+      "id": "hold_power_max",
+      "kind": "maximum",
+      "file": "power.dat",
+      "vector": "pwr_inst",
+      "start": 0.001,
+      "end": 0.0019,
+      "unit": "W",
+      "operator": "le",
+      "limit": 0.05
+    },
+    {
+      "id": "sweep_power_max",
+      "kind": "maximum",
+      "file": "power.dat",
+      "vector": "pwr_inst",
+      "start": 0.002,
+      "end": 0.006,
+      "unit": "W",
+      "operator": "le",
+      "limit": 0.1
+    },
+    {
+      "id": "sweep_peak_current",
+      "kind": "maximum",
+      "file": "power.dat",
+      "vector": "i_supply",
+      "start": 0.002,
+      "end": 0.006,
+      "unit": "A",
+      "operator": "le",
+      "limit": 0.06
+    }
+  ],
+  "timeout_s": 60,
+  "suite": "power"
+}

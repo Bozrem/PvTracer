@@ -1,0 +1,40 @@
+
+.include "simulation/models/OPAx333.LIB"
+.include "simulation/models/dmn2024.lib"
+.include "simulation/subcircuits/harness.cir"
+.include "simulation/circuits/channel.cir"
+
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SWEEP_EN SWEEP_EN 0 DC 0
+V_ZERO ZERO 0 DC 0
+
+V_EXT CELL_P CELL_M DC 0.800
+I_FORCE CELL_P FORCE_P DC 0.003
+
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
++ R_FORCE_LEAD=0.5 R_CONN=0.1 L_LEAD=2e-06 C_LEAD=5e-10
++ R_SENSE_LEAD=1.9 R_SENSE_CONN=0.1
+
+V_SET VSET 0 DC 1.369038
+
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1e15 CDIFF=100p RMEAS_IN=10000 RINT=10000 CINT=10n RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=0
+
+.nodeset v(VMEAS)=1.369038 v(SERVO_OUT)=0.03 v(GATE)=0.03
+
+.control
+op
+let v_cell = v(CELL_P) - v(CELL_M)
+let v_meas = v(VMEAS)
+let g = 698000 / 499000
+let v_readout = (v_meas - 0.250) / g
+let v_readout_err = v_readout - v_cell
+let v_drop_fp = v(FORCE_P) - v(CELL_P)
+let v_drop_fm = v(CELL_M) - v(VCOMP)
+let v_drop_force = v_drop_fp + v_drop_fm
+print v_cell v_readout v_readout_err v_drop_force
+quit
+.endc
+.end

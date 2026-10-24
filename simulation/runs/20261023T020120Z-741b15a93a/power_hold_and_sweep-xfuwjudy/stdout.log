@@ -1,0 +1,38 @@
+Note: gnd in a subcircuit is not set to 0 automatically
+
+Note: Compatibility modes selected: ps a
+
+
+Circuit: * power consumption in continuous hold and single-channel sweep (pwr-01)
+
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  2.40091e-05
+ Reference value :  2.31118e-04
+ Reference value :  1.67221e-03
+ Reference value :  2.09999e-03
+ Reference value :  2.23563e-03
+ Reference value :  2.42959e-03
+ Reference value :  2.62254e-03
+ Reference value :  2.80422e-03
+ Reference value :  2.98655e-03
+ Reference value :  3.16418e-03
+ Reference value :  3.35227e-03
+ Reference value :  3.59860e-03
+ Reference value :  3.80369e-03
+ Reference value :  4.02591e-03
+ Reference value :  4.23399e-03
+ Reference value :  4.41284e-03
+ Reference value :  4.63320e-03
+ Reference value :  4.82622e-03
+ Reference value :  5.04138e-03
+ Reference value :  5.20409e-03
+ Reference value :  5.42768e-03
+ Reference value :  5.63566e-03
+ Reference value :  5.81042e-03
+No. of Data Rows : 19305
+ngspice-47 done

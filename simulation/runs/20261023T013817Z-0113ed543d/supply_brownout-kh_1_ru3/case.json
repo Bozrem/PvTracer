@@ -1,0 +1,71 @@
+{
+  "case_source": "cases/supply_brownout.json",
+  "case_source_sha256": "1fa9ba597028664e0ad1f264b84e33c2fc65e8a96b5cf8a0c1ec767571636256",
+  "checks": [
+    {
+      "end": 0.009,
+      "file": "brownout.dat",
+      "id": "cell_t_reverse_floor",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "start": 0.0,
+      "unit": "V",
+      "vector": "v_cell_t"
+    },
+    {
+      "end": 0.009,
+      "file": "brownout.dat",
+      "id": "cell_p_reverse_floor",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "start": 0.0,
+      "unit": "V",
+      "vector": "v_cell_p"
+    },
+    {
+      "end": 0.009,
+      "file": "brownout.dat",
+      "id": "mosfet_t_vds_stress",
+      "kind": "maximum",
+      "limit": 20.0,
+      "operator": "le",
+      "start": 0.0,
+      "unit": "V",
+      "vector": "vds_t"
+    },
+    {
+      "end": 0.009,
+      "file": "brownout.dat",
+      "id": "mosfet_p_vds_stress",
+      "kind": "maximum",
+      "limit": 20.0,
+      "operator": "le",
+      "start": 0.0,
+      "unit": "V",
+      "vector": "vds_p"
+    }
+  ],
+  "deck": "cases/decks/supply_brownout.cir",
+  "description": "Supply fault tests covering brownouts to 0V, 1V, 2V, 2.7V verifying cell terminal reverse voltage stays >= -20 mV per SAFE-02.",
+  "id": "supply_brownout",
+  "limitations": [
+    "Supply dips to 2.7V, 2.0V, 1.0V, and 0.0V with 100 us edge transitions and 1 ms dwell.",
+    "Illuminated tandem (5.2V) and perovskite (1.2V) cells connected via 4-wire Kelvin harness."
+  ],
+  "parameters": {
+    "R_BLEED": 1000.0,
+    "V_BIAS": 0.25,
+    "V_SUPPLY": 3.3
+  },
+  "qualification": false,
+  "required_outputs": [
+    "brownout.dat"
+  ],
+  "requirements": [
+    "SAFE-02"
+  ],
+  "schema_version": 1,
+  "timeout_s": 60
+}

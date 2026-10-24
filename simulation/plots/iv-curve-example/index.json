@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source_archive": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215820Z-standard_curve_screen-u_96uv0n",
+  "source_archive_sha256": "309db840a825a610a57bf96b2d834f850427511d1455b1de7562db3ba30c5672",
+  "evidence_manifest_sha256": "f3ac2994f1be2775e2619871a3b630e8750608026c27054906d0995fdca71e42",
+  "experiment_id": "standard_curve_screen",
+  "conditions": [
+    {
+      "id": "hot_800us",
+      "status": "PASS",
+      "files": [
+        "hot_800us.png",
+        "hot_800us.svg"
+      ]
+    }
+  ],
+  "skipped_conditions": [],
+  "files": [
+    "hot_800us.png",
+    "hot_800us.svg"
+  ]
+}

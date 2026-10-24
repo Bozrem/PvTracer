@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "id": "cal_perovskite_nominal",
+  "suite": "calibration",
+  "description": "Perovskite channel nominal calibration and accuracy verification (CAL-01..04, ACC-01..04, ACC-07).",
+  "deck": "cases/decks/cal_perovskite.cir",
+  "profile": "perovskite",
+  "parameters": {
+    "R_FORCE_LEAD": 0.25,
+    "R_CONN": 0.025,
+    "L_LEAD": 5e-08,
+    "C_LEAD": 2.5e-11,
+    "R_SENSE_LEAD": 0.25,
+    "R_SENSE_CONN": 0.025
+  },
+  "requirements": [
+    "CAL-01",
+    "CAL-02",
+    "CAL-03",
+    "CAL-04",
+    "ACC-01",
+    "ACC-02",
+    "ACC-03",
+    "ACC-04",
+    "ACC-07",
+    "ENV-01"
+  ],
+  "qualification": true,
+  "limitations": [
+    "Fixed two-point calibration applied at 0 and 80% FS per CAL-02.",
+    "Retained coefficients across points per CAL-03.",
+    "Evaluates ACC-01 through ACC-04 limits with ACC-07 75% simulation reserve."
+  ],
+  "required_outputs": [
+    "cal_v.dat",
+    "cal_i.dat",
+    "cal_cmd.dat"
+  ],
+  "checks": [
+    {
+      "id": "acc01_v_endpoint_neg",
+      "kind": "value",
+      "file": "cal_v.dat",
+      "scale": "vcell",
+      "vector": "v_err",
+      "at": -0.01,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.000765
+    },
+    {
+      "id": "acc01_v_zero",
+      "kind": "value",
+      "file": "cal_v.dat",
+      "scale": "vcell",
+      "vector": "v_err",
+      "at": 0.0,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00075
+    },
+    {
+      "id": "acc01_v_5pct",
+      "kind": "value",
+      "file": "cal_v.dat",
+      "scale": "vcell",
+      "vector": "v_err",
+      "at": 0.075,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.0008625
+    },
+    {
+      "id": "acc01_v_50pct",
+      "kind": "value",
+      "file": "cal_v.dat",
+      "scale": "vcell",
+      "vector": "v_err",
+      "at": 0.75,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.001875
+    },
+    {
+      "id": "acc01_v_80pct",
+      "kind": "value",
+      "file": "cal_v.dat",
+      "scale": "vcell",
+      "vector": "v_err",
+      "at": 1.2,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00255
+    },
+    {
+      "id": "acc01_v_100pct",
+      "kind": "value",
+      "file": "cal_v.dat",
+      "scale": "vcell",
+      "vector": "v_err",
+      "at": 1.5,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.003
+    },
+    {
+      "id": "acc02_i_zero",
+      "kind": "value",
+      "file": "cal_i.dat",
+      "scale": "icell_true",
+      "vector": "i_err",
+      "at": 0.0,
+      "unit": "A",
+      "operator": "abs_le",
+      "limit": 5.25e-06
+    },
+    {
+      "id": "acc02_i_5pct",
+      "kind": "value",
+      "file": "cal_i.dat",
+      "scale": "icell_true",
+      "vector": "i_err",
+      "at": 0.000175,
+      "unit": "A",
+      "operator": "abs_le",
+      "limit": 5.578e-06
+    },
+    {
+      "id": "acc02_i_50pct",
+      "kind": "value",
+      "file": "cal_i.dat",
+      "scale": "icell_true",
+      "vector": "i_err",
+      "at": 0.00175,
+      "unit": "A",
+      "operator": "abs_le",
+      "limit": 8.531e-06
+    },
+    {
+      "id": "acc02_i_80pct",
+      "kind": "value",
+      "file": "cal_i.dat",
+      "scale": "icell_true",
+      "vector": "i_err",
+      "at": 0.0028,
+      "unit": "A",
+      "operator": "abs_le",
+      "limit": 1.05e-05
+    },
+    {
+      "id": "acc02_i_100pct",
+      "kind": "value",
+      "file": "cal_i.dat",
+      "scale": "icell_true",
+      "vector": "i_err",
+      "at": 0.0035,
+      "unit": "A",
+      "operator": "abs_le",
+      "limit": 1.18125e-05
+    },
+    {
+      "id": "acc03_cmd_zero",
+      "kind": "value",
+      "file": "cal_cmd.dat",
+      "scale": "vcmd",
+      "vector": "vcmd_err",
+      "at": 0.0,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00375
+    },
+    {
+      "id": "acc03_cmd_50pct",
+      "kind": "value",
+      "file": "cal_cmd.dat",
+      "scale": "vcmd",
+      "vector": "vcmd_err",
+      "at": 0.75,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.004875
+    },
+    {
+      "id": "acc03_cmd_80pct",
+      "kind": "value",
+      "file": "cal_cmd.dat",
+      "scale": "vcmd",
+      "vector": "vcmd_err",
+      "at": 1.2,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00555
+    },
+    {
+      "id": "acc04_endpoint_neg",
+      "kind": "value",
+      "file": "cal_cmd.dat",
+      "scale": "vcmd",
+      "vector": "vcmd_err",
+      "at": -0.01,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00375
+    },
+    {
+      "id": "acc04_endpoint_zero",
+      "kind": "value",
+      "file": "cal_cmd.dat",
+      "scale": "vcmd",
+      "vector": "vcmd_err",
+      "at": 0.0,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.00375
+    }
+  ],
+  "timeout_s": 90
+}

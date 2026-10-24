@@ -1,0 +1,53 @@
+* Power removal and backfeed with illuminated cells (SAFE-01)
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/power_removal_backfeed-hmmt4h17/netlist/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/power_removal_backfeed-hmmt4h17/netlist/subcircuits/harness.cir"
+.model D_ESD D (IS=1e-12 RS=10)
+.model SW_LOAD VSWITCH (VON=2.5 VOFF=1.0 RON=0.05 ROFF=100MEG)
+
+* 3.3V supply with OBC load switch turning off at 10 ms
+V_BUS VBUS 0 DC 3.3
+V_EN EN_SW 0 PWL(0 3.3 10m 3.3 10.05m 0 280m 0)
+S_LOAD VBUS VSW_RAIL EN_SW 0 SW_LOAD
+
+* Installed capacitances on switched rail
+C1 VSW_RAIL 0 10u
+C4 VSW_RAIL 0 22u
+C_DEC VSW_RAIL 0 400n
+
+* On-board bleed resistor R8
+R8 VSW_RAIL 0 2200.0
+
+* External digital inputs in adverse high state (3.3V) with damping resistors
+V_EXT_IO1 IO_EXT1 0 DC 3.3
+R_IO1 IO_EXT1 VSW_RAIL 100k
+V_EXT_IO2 IO_EXT2 0 DC 3.3
+R_IO2 IO_EXT2 VSW_RAIL 100k
+
+* Illuminated Tandem Cell (Voc = 5.2V) backfeed path via sense divider and ESD diodes
+X_CELL_T CELL_P_T CELL_M_T PV_CELL_TANDEM IPH=17m CJ=100n RS=0.5 RSH=200k
+R_DIFF_T1 CELL_P_T DIFF_IN_T1 499k
+R_DIFF_T2 CELL_M_T DIFF_IN_T2 499k
+D_ESD_T1 DIFF_IN_T1 VSW_RAIL D_ESD
+D_ESD_T2 DIFF_IN_T2 VSW_RAIL D_ESD
+D_ESD_GND_T1 0 DIFF_IN_T1 D_ESD
+D_ESD_GND_T2 0 DIFF_IN_T2 D_ESD
+
+* Illuminated Perovskite Cell (Voc = 1.2V) backfeed path
+X_CELL_P CELL_P_P CELL_M_P PV_CELL_PEROVSKITE IPH=3m CJ=1u RS=0.5 RSH=100k
+R_DIFF_P1 CELL_P_P DIFF_IN_P1 499k
+R_DIFF_P2 CELL_M_P DIFF_IN_P2 499k
+D_ESD_P1 DIFF_IN_P1 VSW_RAIL D_ESD
+D_ESD_P2 DIFF_IN_P2 VSW_RAIL D_ESD
+
+.control
+tran 100u 280m
+linearize
+set wr_vecnames
+set wr_singlescale
+let v_rail = v(VSW_RAIL)
+let v_cell_t = v(CELL_P_T) - v(CELL_M_T)
+let v_cell_p = v(CELL_P_P) - v(CELL_M_P)
+wrdata power_removal.dat v_rail v_cell_t v_cell_p
+quit
+.endc
+.end

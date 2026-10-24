@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "fault_matrix",
+  "description": "Wiring and component fault matrix (open force, open sense, open cell, shorted cell) verifying terminal voltage >= -20 mV and no electrical overstress per SAFE-03.",
+  "deck": "cases/decks/fault_matrix.cir",
+  "parameters": {
+    "V_SUPPLY": 3.3,
+    "V_BIAS": 0.25,
+    "R_BLEED": 1000.0
+  },
+  "requirements": [
+    "SAFE-03"
+  ],
+  "qualification": false,
+  "limitations": [
+    "Simulates open force lead, open sense lead, open cell, and shorted cell concurrently.",
+    "Detection and shutdown interval behavior modeled under full 17 mA illumination."
+  ],
+  "required_outputs": [
+    "fault_matrix.dat"
+  ],
+  "checks": [
+    {
+      "id": "open_force_vcell_min",
+      "kind": "minimum",
+      "file": "fault_matrix.dat",
+      "vector": "vcell_open_force",
+      "start": 0.001,
+      "end": 0.005,
+      "unit": "V",
+      "operator": "ge",
+      "limit": -0.02
+    },
+    {
+      "id": "open_sense_vcell_min",
+      "kind": "minimum",
+      "file": "fault_matrix.dat",
+      "vector": "vcell_open_sense",
+      "start": 0.001,
+      "end": 0.005,
+      "unit": "V",
+      "operator": "ge",
+      "limit": -0.02
+    },
+    {
+      "id": "open_cell_vcell_min",
+      "kind": "minimum",
+      "file": "fault_matrix.dat",
+      "vector": "vcell_open_cell",
+      "start": 0.001,
+      "end": 0.005,
+      "unit": "V",
+      "operator": "ge",
+      "limit": -0.02
+    },
+    {
+      "id": "short_cell_vcell_min",
+      "kind": "minimum",
+      "file": "fault_matrix.dat",
+      "vector": "vcell_short_cell",
+      "start": 0.001,
+      "end": 0.005,
+      "unit": "V",
+      "operator": "ge",
+      "limit": -0.02
+    },
+    {
+      "id": "open_force_vds_stress",
+      "kind": "maximum",
+      "file": "fault_matrix.dat",
+      "vector": "vds_open_force",
+      "start": 0.001,
+      "end": 0.005,
+      "unit": "V",
+      "operator": "le",
+      "limit": 20.0
+    },
+    {
+      "id": "open_sense_vds_stress",
+      "kind": "maximum",
+      "file": "fault_matrix.dat",
+      "vector": "vds_open_sense",
+      "start": 0.001,
+      "end": 0.005,
+      "unit": "V",
+      "operator": "le",
+      "limit": 20.0
+    },
+    {
+      "id": "open_force_gate_stress",
+      "kind": "maximum",
+      "file": "fault_matrix.dat",
+      "vector": "vgate_open_force",
+      "start": 0.001,
+      "end": 0.005,
+      "unit": "V",
+      "operator": "le",
+      "limit": 6.0
+    }
+  ],
+  "timeout_s": 60,
+  "suite": "safety"
+}

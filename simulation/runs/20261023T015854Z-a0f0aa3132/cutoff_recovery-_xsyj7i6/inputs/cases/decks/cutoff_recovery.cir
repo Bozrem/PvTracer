@@ -1,0 +1,48 @@
+* REG-03 / DYN-03: Cutoff and Recovery Test
+* Zero-light cutoff followed by recovery to an attainable hold target (0.800 V).
+* Verifies reverse-voltage floor (>= -20 mV) and recovery settling within 10 ms.
+
+.include "../../models/OPAx333.LIB"
+.include "../../models/dmn2024.lib"
+.include "../../subcircuits/harness.cir"
+.include "../../circuits/channel.cir"
+
+.options method=gear reltol=1e-3
+
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SWEEP_EN SWEEP_EN 0 DC 0
+
+* Perovskite VSET for 0.800 V hold target:
+* VBIAS + (RFB/RDIFF_IN) * 0.800 = 0.250 + (698/499)*0.800 = 1.369 V
+V_SET VSET 0 DC 1.369
+
+* Photocurrent: 0 for 5 ms, then steps to 3.0 mA at 5 ms
+I_PH CELL_M CELL_P PWL(0 0 5.0m 0 5.01m 3.0m 25.0m 3.0m)
+R_SH CELL_P CELL_M 100k
+D_CELL CELL_P CELL_M D_PV
+.model D_PV D (IS=1e-10 N=1.5)
+C_CELL CELL_P CELL_M 1u
+
+* Harness
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
++ R_FORCE_LEAD=${R_FORCE_LEAD} R_CONN=${R_CONN} L_LEAD=${L_LEAD} C_LEAD=${C_LEAD}
++ R_SENSE_LEAD=${R_SENSE_LEAD} R_SENSE_CONN=${R_SENSE_CONN}
+
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=${RSHUNT} RDIFF_IN=${RDIFF_IN} RFB=${RFB} RFB_PAR=${RFB_PAR} CDIFF=${CDIFF}
++ RMEAS_IN=${RMEAS_IN} RINT=${RINT} CINT=${CINT} RGATE=${RGATE} RGS=${RGS} RSW_PD=${RSW_PD} VAC_INJ=0
+
+.control
+set wr_vecnames
+set wr_singlescale
+
+tran 10u 25m uic
+linearize v(CELL_P) v(CELL_M)
+let v_cell = v(CELL_P) - v(CELL_M)
+let v_err = v_cell - 0.800
+wrdata cutoff.dat v_cell v_err
+quit
+.endc
+.end

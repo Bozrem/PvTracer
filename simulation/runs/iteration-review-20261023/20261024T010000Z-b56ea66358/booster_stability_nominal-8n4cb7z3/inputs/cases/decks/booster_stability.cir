@@ -1,0 +1,35 @@
+* VCOMP booster loop stability test under 0 mA and 25 mA load
+.include "../../models/OPA2310.lib"
+.include "../../circuits/booster.cir"
+
+.options method=gear reltol=1e-3
+V_3V3 3V3 0 DC 3.3
+V_REF VBIAS 0 DC ${VBIAS}
+X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER RBLEED=${R_BLEED} R9_VALUE=${R9_VALUE} C6_VALUE=${C6_VALUE} R2_VALUE=${R2_VALUE} C3_VALUE=${C3_VALUE} R_ESR3_VALUE=${R_ESR3_VALUE} C7_VALUE=${C7_VALUE} R_ESR7_VALUE=${R_ESR7_VALUE} C8_VALUE=${C8_VALUE} R_ESR8_VALUE=${R_ESR8_VALUE} VAC_INJ=1
+
+* Controlled load current source
+I_LOAD VCOMP 0 DC 0
+
+.control
+set wr_vecnames
+set wr_singlescale
+
+* 0 mA load condition
+alter @i_load[dc] = 0
+ac dec 50 1 1MEG
+let t_loop_0 = -v(x_boost.vcomp_fb)/v(x_boost.fb_inj)
+let real_t_0ma = real(t_loop_0)
+let imag_t_0ma = imag(t_loop_0)
+wrdata booster_stability_0ma.dat real_t_0ma imag_t_0ma
+
+* 25 mA load condition
+alter @i_load[dc] = 25m
+ac dec 50 1 1MEG
+let t_loop_25 = -v(x_boost.vcomp_fb)/v(x_boost.fb_inj)
+let real_t_25ma = real(t_loop_25)
+let imag_t_25ma = imag(t_loop_25)
+wrdata booster_stability_25ma.dat real_t_25ma imag_t_25ma
+
+quit
+.endc
+.end

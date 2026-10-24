@@ -1,0 +1,46 @@
+{
+  "case_source": "cases/booster_r100_nominal.json",
+  "case_source_sha256": "b219a78115fedb76de8a026384d3d716c16bfca03fd357a2e95cf5469f6236d8",
+  "checks": [
+    {
+      "at": 0.002,
+      "baseline_at": 0.00095,
+      "file": "booster.dat",
+      "id": "step_residual_1ms",
+      "kind": "delta",
+      "limit": 0.001,
+      "operator": "abs_le",
+      "unit": "V",
+      "vector": "vcomp"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "01757c3d65083152d305f0e8ed6ad9b773ba9c5c4d12e1eddfe6d7b971c824c7"
+  },
+  "deck": "cases/decks/booster_step.cir",
+  "description": "Exploratory VCOMP booster response with R12=100 ohm.",
+  "id": "booster_r100_nominal",
+  "limitations": [
+    "Isolated booster with an ideal 17 mA pulsed load; no second channel is modeled.",
+    "A passing result is not evidence for DYN04 because it does not measure another channel Kelvin voltage.",
+    "Exploratory models and nominal values only."
+  ],
+  "parameter_overrides": {
+    "R_BLEED": 100.0
+  },
+  "parameters": {
+    "R_BLEED": 100.0,
+    "VBIAS": 0.25
+  },
+  "profile": "booster",
+  "qualification": false,
+  "required_outputs": [
+    "booster.dat"
+  ],
+  "requirements": [
+    "ARCH-02"
+  ],
+  "schema_version": 1,
+  "suite": "booster",
+  "timeout_s": 60
+}

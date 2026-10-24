@@ -1,0 +1,43 @@
+* Campaign timing: positioning, sweep acquisition, and return to hold (ACQ-05)
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/campaign_timing-ss_fr9fi/netlist/models/OPA2310.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/campaign_timing-ss_fr9fi/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/campaign_timing-ss_fr9fi/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/campaign_timing-ss_fr9fi/netlist/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/campaign_timing-ss_fr9fi/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/campaign_timing-ss_fr9fi/netlist/circuits/channel.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/campaign_timing-ss_fr9fi/netlist/circuits/booster.cir"
+
+.options method=gear reltol=1e-3 cmin=1e-13 rshunt=1e12
+.ic v(vcomp)=0.25 v(cell_m)=0.25 v(cell_p)=1.05 v(force_p)=1.05
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+
+* Shared VCOMP Compliance Booster
+X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER RBLEED=1000
+
+* Campaign sequence:
+* 0 - 10 ms: Conditioned pre-sweep hold at 0.800V setpoint (VSET=1.369V, SWEEP_EN=0)
+* 10 ms: Positioning starts (DAC updates to upper sweep target 1.16V -> VSET=1.873V, SWEEP_EN asserts to 3.3V)
+* 20 ms: Sweep acquisition begins (sweeps 1.16V down to 0.0V -> VSET=1.873V down to 0.250V over 100 ms)
+* 120 ms: Return to hold (DAC updates to prior hold target 0.800V -> VSET=1.369V, SWEEP_EN returns to 0V)
+* 130 ms: Settle at prior hold target
+V_SET VSET 0 PWL(0 1.369 10m 1.369 10.01m 1.873 20m 1.873 120m 0.250 120.01m 1.369 140m 1.369)
+V_SWEEP_EN SWEEP_EN 0 PWL(0 0 10m 0 10.05m 3.3 120m 3.3 120.05m 0 140m 0)
+
+X_CELL CELL_P CELL_M PV_CELL_PEROVSKITE IPH=0.003 CJ=1e-06 RS=0.5 RSH=100000
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS CV_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1000000000000000.0 CDIFF=1e-10 RMEAS_IN=10000 RINT=10000 CINT=1e-08 RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=0
+
+.control
+tran 100u 140m uic
+linearize
+set wr_vecnames
+set wr_singlescale
+let v_cell = v(CELL_P)-v(CELL_M)
+let v_sw = v(SWEEP_EN)
+let v_set = v(VSET)
+wrdata campaign_timing.dat v_cell v_sw v_set
+quit
+.endc
+.end

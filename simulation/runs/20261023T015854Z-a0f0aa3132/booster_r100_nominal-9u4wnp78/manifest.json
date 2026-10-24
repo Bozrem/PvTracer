@@ -1,0 +1,64 @@
+{
+  "case_id": "booster_r100_nominal",
+  "case_sha256": "69954264572d0bac3159c16bd00690e1d545b67e4e01a0f550de37c4dbdd3112",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/booster_r100_nominal-9u4wnp78/netlist/cases/decks/booster_step.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/booster_r100_nominal-9u4wnp78",
+  "dependencies": [
+    {
+      "sha256": "034ae99f7694f53348e06545e4f630bfd35fdd95d6977d0ef8547ec87ec14b79",
+      "size_bytes": 735,
+      "snapshot": "inputs/cases/decks/booster_step.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/booster_step.cir"
+    },
+    {
+      "sha256": "066bc569a9afbba56a64c92c67bac4045d8cc65766ba074148171d6332f2a61e",
+      "size_bytes": 968,
+      "snapshot": "inputs/circuits/booster.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/booster.cir"
+    },
+    {
+      "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece",
+      "size_bytes": 15278,
+      "snapshot": "inputs/models/OPA2310.lib",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPA2310.lib"
+    }
+  ],
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "framework_sha256": {
+    "measurements.py": "8ed3e000b33c402d5bc20415b10347279d88d769f297b3f27643753fa8350cbc",
+    "runner.py": "347468d4d533aba3ac90514f4bc824c4c8d815b85ec228ad997b0e04aed1f150"
+  },
+  "launcher": null,
+  "python_version": "3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/booster_r100_nominal-9u4wnp78",
+  "runnable_deck": "netlist/cases/decks/booster_step.cir",
+  "runnable_files": [
+    {
+      "path": "netlist/cases/decks/booster_step.cir",
+      "sha256": "7ecab405d791296344ee99b4c9203a164da946c6d4be89a57d307c2a8eb2a311"
+    },
+    {
+      "path": "netlist/circuits/booster.cir",
+      "sha256": "066bc569a9afbba56a64c92c67bac4045d8cc65766ba074148171d6332f2a61e"
+    },
+    {
+      "path": "netlist/models/OPA2310.lib",
+      "sha256": "5ea92c71ac431efc2288b83c65761c55e0f7c3fd308f2021e2b76440959c1ece"
+    }
+  ],
+  "schema_version": 1,
+  "startup": {
+    "compatibility": "ngbehavior=psa",
+    "configuration_sha256": "d1ba6a6f50b40441667829ccd60277b041a83f051ede145c4a3a0431e7920036",
+    "mode": "-n"
+  },
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

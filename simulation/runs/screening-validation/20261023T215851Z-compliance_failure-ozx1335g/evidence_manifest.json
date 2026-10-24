@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "path": "adapter.json",
+      "sha256": "894750256b309e11f26db8f21570e07911d498e47d93d608a39c0878d8a2a262"
+    },
+    {
+      "path": "conditions/room/generated/screening.cir",
+      "sha256": "72fb8aaa435a7a6ddc9e2cf204c784ca417f8a4bde25767c55df176e3d6e87f3"
+    },
+    {
+      "path": "conditions/room/schedule.json",
+      "sha256": "1f915e74cd81383106cec414bb449050ed815b00aa5f277b63de1fc0c201d272"
+    },
+    {
+      "path": "conditions/room/screening_result.json",
+      "sha256": "aa66118ca286843dbb859ea5f17592849f8fc2a08a4f9cab9a1f5d24efb9f7a5"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-700ktx2y/case.json",
+      "sha256": "a290899fc33c0b35d987b5e1f1fe3715d0c2434d365417b84624323178a89fab"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-700ktx2y/inputs/screening.cir",
+      "sha256": "72fb8aaa435a7a6ddc9e2cf204c784ca417f8a4bde25767c55df176e3d6e87f3"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-700ktx2y/manifest.json",
+      "sha256": "19a4bf42575f777e9cc922669340bd7e751c11b3e9f5e9ed8630f69836921633"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-700ktx2y/netlist/screening.cir",
+      "sha256": "72fb8aaa435a7a6ddc9e2cf204c784ca417f8a4bde25767c55df176e3d6e87f3"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-700ktx2y/result.json",
+      "sha256": "86fa6843694158d1af65acdd570c77885774e6d74bf7ce01f53c1a963ad6411c"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-700ktx2y/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-700ktx2y/stdout.log",
+      "sha256": "c39de254b354472406f682f61565ac51be057a7804c2535f1a0edba8d1d2ed10"
+    },
+    {
+      "path": "conditions/room/simulation/screening_trace-700ktx2y/trace.dat",
+      "sha256": "3cbdcc8891fbe09e5b63e8a75905818ec96ddabd2fd20c1f1463c18d311bdf1d"
+    },
+    {
+      "path": "experiment.json",
+      "sha256": "b0d8cdf9b06ea9328595f7fea97a5253fc301b6672a114cf5ecf291e2cad8444"
+    },
+    {
+      "path": "screening.json",
+      "sha256": "5710dfb56703c3f205c73a525d4758739e28f4f31d0a3b4e195ce4e8f3d5f919"
+    },
+    {
+      "path": "submitted_experiment.json",
+      "sha256": "6e182a584158c6962a492399c49bce7af1f98ebd7382a509e2b236f6e07eb013"
+    },
+    {
+      "path": "submitted_source.json",
+      "sha256": "72e333ff009ed3f81a89e60c1304bf053545ef0eeb571590f6f7e55b2eb8f3ce"
+    }
+  ],
+  "note": "Integrity manifest, not a signed attestation; keep this archive in place.",
+  "schema_version": 1
+}

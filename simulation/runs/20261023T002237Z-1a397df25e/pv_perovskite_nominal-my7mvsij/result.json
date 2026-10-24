@@ -1,0 +1,70 @@
+{
+  "case_id": "pv_perovskite_nominal",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002237Z-1a397df25e/pv_perovskite_nominal-my7mvsij/netlist/cases/decks/pv_perovskite.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002237Z-1a397df25e/pv_perovskite_nominal-my7mvsij",
+  "dependencies": [
+    {
+      "sha256": "8232626d435c7772bb27d7496a366b02fc5eb02840012c3ef9b64cd678367189",
+      "size_bytes": 336,
+      "snapshot": "inputs/cases/decks/pv_perovskite.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/pv_perovskite.cir"
+    },
+    {
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+      "size_bytes": 1867,
+      "snapshot": "inputs/subcircuits/pv_cell.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir"
+    }
+  ],
+  "elapsed_s": 0.028961,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-23T00:22:38Z",
+  "limitations": [
+    "Exploratory single-diode model; not measured-cell validation.",
+    "Does not qualify a Rev 5 requirement."
+  ],
+  "metrics": [
+    {
+      "file": "iv.dat",
+      "id": "isc",
+      "limit": 0.0029,
+      "margin": -0.005899985,
+      "operator": "ge",
+      "status": "FAIL",
+      "unit": "A",
+      "value": -0.002999985
+    },
+    {
+      "file": "iv.dat",
+      "id": "voc",
+      "limit": 1.18,
+      "margin": null,
+      "operator": "ge",
+      "status": "INVALID",
+      "unit": "V",
+      "value": null
+    }
+  ],
+  "qualification": false,
+  "reasons": [
+    "isc: measured -0.00299999 A, requires ge 0.0029",
+    "voc: expected one positive-to-negative current crossing; found 0"
+  ],
+  "requirements": [
+    "SIM-03"
+  ],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002237Z-1a397df25e/pv_perovskite_nominal-my7mvsij",
+  "schema_version": 1,
+  "started_at": "2026-10-23T00:22:38Z",
+  "status": "INVALID",
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

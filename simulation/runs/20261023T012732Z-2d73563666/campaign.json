@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "status": "FAIL",
+  "qualification_status": "NOT_ASSESSED",
+  "results": [
+    {
+      "schema_version": 1,
+      "case_id": "cutoff_recovery",
+      "qualification": true,
+      "requirements": [
+        "REG-03",
+        "DYN-03"
+      ],
+      "limitations": [
+        "Tests zero-light condition for 5 ms followed by return of illumination (3.0 mA).",
+        "Verifies terminal voltage >= -20 mV throughout transition.",
+        "Verifies recovery settling into +/- 20 mV band within 10 ms."
+      ],
+      "status": "FAIL",
+      "metrics": [
+        {
+          "id": "reg03_reverse_voltage_floor",
+          "value": -3.48422127e-05,
+          "limit": -0.02,
+          "operator": "ge",
+          "unit": "V",
+          "margin": 0.0199651577873,
+          "status": "PASS",
+          "file": "cutoff.dat"
+        },
+        {
+          "id": "reg03_recovery_settling",
+          "value": 0.02,
+          "limit": 0.01,
+          "operator": "le",
+          "unit": "s",
+          "margin": -0.01,
+          "status": "FAIL",
+          "file": "cutoff.dat"
+        }
+      ],
+      "reasons": [
+        "reg03_recovery_settling: measured 0.02 s, requires le 0.01",
+        "reg03_recovery_settling: output did not settle by the end of the measured window"
+      ],
+      "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T012732Z-2d73563666/cutoff_recovery-26lhbn2k",
+      "started_at": "2026-10-23T01:27:32Z",
+      "timeout_s": 60.0,
+      "dependencies": [
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/cutoff_recovery.cir",
+          "snapshot": "inputs/cases/decks/cutoff_recovery.cir",
+          "sha256": "374344394e7ea7a2030f09b00c0f9a4ba71c6fb0d105da697c0f00e86677dce1",
+          "size_bytes": 1592
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir",
+          "snapshot": "inputs/circuits/channel.cir",
+          "sha256": "22c9c20f758f29a11f0f26bbfc488a7bac6a01ca49dd8e62c3cb29d722cc4f17",
+          "size_bytes": 1883
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB",
+          "snapshot": "inputs/models/OPAx333.LIB",
+          "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+          "size_bytes": 18881
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib",
+          "snapshot": "inputs/models/dmn2024.lib",
+          "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+          "size_bytes": 1287
+        },
+        {
+          "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir",
+          "snapshot": "inputs/subcircuits/harness.cir",
+          "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+          "size_bytes": 1550
+        }
+      ],
+      "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******",
+      "command": [
+        "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+        "-n",
+        "-D",
+        "ngbehavior=psa",
+        "-b",
+        "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T012732Z-2d73563666/cutoff_recovery-26lhbn2k/netlist/cases/decks/cutoff_recovery.cir"
+      ],
+      "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T012732Z-2d73563666/cutoff_recovery-26lhbn2k",
+      "returncode": 0,
+      "finished_at": "2026-10-23T01:27:33Z",
+      "elapsed_s": 0.272372
+    }
+  ],
+  "coverage": {
+    "schema_version": 1,
+    "spec_sha256": "42ac3502c95dd6ceb129e05eb6ec3d62d5addd634ae88bf384248639c9208415",
+    "qualification_status": "NOT_ASSESSED",
+    "note": "Test associations supply evidence only. Complete corner coverage and non-SPICE methods require separate acceptance.",
+    "requirements": {
+      "ACC-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACC-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ACQ-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ARCH-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "BENCH-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "CAL-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "DYN-03": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "cutoff_recovery",
+            "status": "FAIL",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T012732Z-2d73563666/cutoff_recovery-26lhbn2k"
+          }
+        ]
+      },
+      "DYN-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "ENV-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PCB-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "PWR-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "REG-03": {
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": [
+          {
+            "case_id": "cutoff_recovery",
+            "status": "FAIL",
+            "qualification": true,
+            "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T012732Z-2d73563666/cutoff_recovery-26lhbn2k"
+          }
+        ]
+      },
+      "SAFE-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SAFE-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-05": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-06": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "SIM-07": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "STATE-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-01": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-02": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-03": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "VER-04": {
+        "status": "NOT_RUN",
+        "evidence": []
+      }
+    },
+    "unknown_requirement_ids": []
+  }
+}

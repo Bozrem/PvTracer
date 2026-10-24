@@ -1,0 +1,12 @@
+Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+doAnalyses: TRAN:  Timestep too small; time = 1.38711e-05, timestep = 1.25e-17: trouble with node "h.x_boost_min.x_u8.h4#branch"
+
+
+tran simulation(s) aborted

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "trustworthy_outcomes_sim07",
+  "suite": "integrity",
+  "description": "Failure injection test demonstrating that the runner correctly reports FAIL with nonzero exit status per SIM-07.",
+  "deck": "cases/decks/trustworthy_outcomes.cir",
+  "requirements": [
+    "SIM-07"
+  ],
+  "qualification": true,
+  "expected_status": "FAIL",
+  "limitations": [
+    "Deliberately injects an unachievable acceptance limit to verify runner failure reporting.",
+    "Asserts that genuine requirement failures produce FAIL status and a nonzero exit status."
+  ],
+  "required_outputs": [
+    "trustworthy_outcomes.dat"
+  ],
+  "checks": [
+    {
+      "id": "vcomp_injected_failure_check",
+      "kind": "value",
+      "file": "trustworthy_outcomes.dat",
+      "scale": "time",
+      "vector": "vcomp",
+      "at": 0.0005,
+      "unit": "V",
+      "operator": "le",
+      "limit": 0.001,
+      "requirements": [
+        "SIM-07"
+      ]
+    }
+  ],
+  "timeout_s": 60
+}

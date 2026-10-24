@@ -1,0 +1,48 @@
+{
+  "case_id": "screening_trace",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215820Z-standard_curve_screen-u_96uv0n/conditions/nominal_1200us/simulation/screening_trace-7at8gnv6/netlist/screening.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215820Z-standard_curve_screen-u_96uv0n/conditions/nominal_1200us/simulation/screening_trace-7at8gnv6",
+  "dependencies": [
+    {
+      "sha256": "67001eff3bceac69ae78f78a67ee4aecca28c4b773fd6fbd148bad60f32a696a",
+      "size_bytes": 4824,
+      "snapshot": "inputs/screening.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215820Z-standard_curve_screen-u_96uv0n/conditions/nominal_1200us/generated/screening.cir"
+    }
+  ],
+  "elapsed_s": 0.172928,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-23T21:58:21Z",
+  "limitations": [
+    "Trace sentinel establishes usable evidence only"
+  ],
+  "metrics": [
+    {
+      "file": "trace.dat",
+      "id": "trace_completion_only",
+      "limit": 1e+100,
+      "margin": 1e+100,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": -0.009999999400925146
+    }
+  ],
+  "qualification": false,
+  "reasons": [],
+  "requirements": [],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215820Z-standard_curve_screen-u_96uv0n/conditions/nominal_1200us/simulation/screening_trace-7at8gnv6",
+  "schema_version": 1,
+  "started_at": "2026-10-23T21:58:21Z",
+  "status": "PASS",
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

@@ -1,0 +1,48 @@
+* REG-03 / DYN-03: Cutoff and Recovery Test
+* Zero-light cutoff followed by recovery to an attainable hold target (0.800 V).
+* Verifies reverse-voltage floor (>= -20 mV) and recovery settling within 10 ms.
+
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T012812Z-df9e4fcba7/cutoff_recovery-1a_sspz3/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T012812Z-df9e4fcba7/cutoff_recovery-1a_sspz3/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T012812Z-df9e4fcba7/cutoff_recovery-1a_sspz3/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T012812Z-df9e4fcba7/cutoff_recovery-1a_sspz3/netlist/circuits/channel.cir"
+
+.options method=gear reltol=1e-3
+
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SWEEP_EN SWEEP_EN 0 DC 0
+
+* Perovskite VSET for 0.800 V hold target:
+* VBIAS + (RFB/RDIFF_IN) * 0.800 = 0.250 + (698/499)*0.800 = 1.369 V
+V_SET VSET 0 DC 1.369
+
+* Photocurrent: 0 for 5 ms, then steps to 3.0 mA at 5 ms
+I_PH CELL_M CELL_P PWL(0 0 5.0m 0 5.01m 3.0m 25.0m 3.0m)
+R_SH CELL_P CELL_M 100k
+D_CELL CELL_P CELL_M D_PV
+.model D_PV D (IS=1e-10 N=1.5)
+C_CELL CELL_P CELL_M 1u
+
+* Harness
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
++ R_FORCE_LEAD=0.25 R_CONN=0.025 L_LEAD=5e-08 C_LEAD=2.5e-11
++ R_SENSE_LEAD=0.25 R_SENSE_CONN=0.025
+
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1000000000000000.0 CDIFF=1e-10
++ RMEAS_IN=10000 RINT=10000 CINT=1e-08 RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=0
+
+.control
+set wr_vecnames
+set wr_singlescale
+
+tran 10u 25m uic
+linearize v(CELL_P) v(CELL_M)
+let v_cell = v(CELL_P) - v(CELL_M)
+let v_err = v_cell - 0.800
+wrdata cutoff.dat v_cell v_err
+quit
+.endc
+.end

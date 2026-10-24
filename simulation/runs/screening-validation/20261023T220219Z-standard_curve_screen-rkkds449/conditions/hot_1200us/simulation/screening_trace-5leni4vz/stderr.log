@@ -1,0 +1,15 @@
+doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x_ina190.x_u6.xi_nn:dvnf-instance d.x_ina190.x_u6.xi_nn.d1
+
+
+tran simulation(s) aborted
+Warning from checkvalid: vector dut_plus is not available or has zero length.
+Error: RHS "v(dut_plus)-v(cell_n)" invalid
+Warning from checkvalid: vector v_truth#branch is not available or has zero length.
+Error: RHS "i(v_truth)" invalid
+Warning from checkvalid: vector command_v is not available or has zero length.
+Error: RHS "v(command_v)" invalid
+Warning from checkvalid: vector reported_v is not available or has zero length.
+Error: RHS "v(reported_v)" invalid
+Warning from checkvalid: vector reported_i is not available or has zero length.
+Error: RHS "v(reported_i)" invalid
+Error: no such vector command_v

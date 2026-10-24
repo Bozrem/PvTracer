@@ -1,0 +1,19 @@
+* Exploratory VCOMP booster step response; this fixture alone does not establish DYN04.
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011515Z-c7fdc4d968/booster_r100_nominal-tz55_x6q/netlist/models/OPA2310.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011515Z-c7fdc4d968/booster_r100_nominal-tz55_x6q/netlist/circuits/booster.cir"
+.options method=gear reltol=1e-3
+V_3V3 3V3 0 DC 3.3
+V_REF VBIAS 0 DC 0.25
+X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER RBLEED=100.0 R9_VALUE=100 C6_VALUE=1e-09 R2_VALUE=0.001 C3_VALUE=4.7e-05 R_ESR3_VALUE=0.005 C7_VALUE=1e-05 R_ESR7_VALUE=0.01 C8_VALUE=1e-07 R_ESR8_VALUE=0.05
+V_AM_LOAD VCOMP LOAD_NODE DC 0
+I_STEP LOAD_NODE 0 PULSE(0 17m 1m 1u 1u 3m 8m)
+.control
+set wr_vecnames
+set wr_singlescale
+tran 2u 7m
+let vcomp = v(VCOMP)
+let iload = i(V_AM_LOAD)
+wrdata booster.dat vcomp iload
+quit
+.endc
+.end

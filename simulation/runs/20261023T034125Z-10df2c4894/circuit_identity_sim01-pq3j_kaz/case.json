@@ -1,0 +1,80 @@
+{
+  "case_source": "cases/circuit_identity_sim01.json",
+  "case_source_sha256": "a503c95ecb36257dd1ccb11f32fb8b46975af5a5d3261aef99919183fcc757ec",
+  "checks": [
+    {
+      "at": 0.0,
+      "file": "circuit_identity.dat",
+      "id": "diff_gain_meas_min",
+      "kind": "value",
+      "limit": 1.64,
+      "operator": "ge",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_meas"
+    },
+    {
+      "at": 0.0,
+      "file": "circuit_identity.dat",
+      "id": "diff_gain_meas_max",
+      "kind": "value",
+      "limit": 1.655,
+      "operator": "le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_meas"
+    },
+    {
+      "at": 0.0,
+      "file": "circuit_identity.dat",
+      "id": "shunt_drop",
+      "kind": "value",
+      "limit": 0.01,
+      "operator": "abs_le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_shunt_drop"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "3e40aedc8e118189df48cc55f289805514add0d533edcb6cddbf94967568900e"
+  },
+  "deck": "cases/decks/circuit_identity.cir",
+  "description": "SIM-01 / ARCH-04 shared channel schematic-to-simulation identity and passive transfer check.",
+  "id": "circuit_identity_sim01",
+  "limitations": [
+    "Checks passive network scaling against nominal design parameters."
+  ],
+  "parameter_overrides": {},
+  "parameters": {
+    "CDIFF": 1e-10,
+    "CINT": 1e-08,
+    "CJ": 1e-06,
+    "IPH": 0.003,
+    "RDIFF_IN": 499000,
+    "RFB": 698000,
+    "RFB_N_PAR": 1000000000000000.0,
+    "RFB_PAR": 1000000000000000.0,
+    "RFB_P_PAR": 1000000000000000.0,
+    "RGATE": 47,
+    "RGS": 100000,
+    "RINT": 10000,
+    "RMEAS_IN": 10000,
+    "RS": 0.5,
+    "RSH": 100000,
+    "RSHUNT": 3.01,
+    "RSW_PD": 100000
+  },
+  "profile": "perovskite",
+  "qualification": true,
+  "required_outputs": [
+    "circuit_identity.dat"
+  ],
+  "requirements": [
+    "SIM-01",
+    "ARCH-04"
+  ],
+  "schema_version": 1,
+  "suite": "audit",
+  "timeout_s": 30
+}

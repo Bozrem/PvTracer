@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "end": 1.8726052104198416,
+      "file": "trace.dat",
+      "id": "completed",
+      "kind": "maximum",
+      "limit": 100,
+      "operator": "abs_le",
+      "start": 0.23601202404809618,
+      "unit": "V",
+      "vector": "truth_v"
+    }
+  ],
+  "deck": "probe.cir",
+  "description": "Real perovskite channel and INA190 at 25 C / 3.3 V, sweep return, static DC commands; no timing qualification",
+  "id": "nominal_quasistatic_probe",
+  "limitations": [
+    "Quasistatic DC analysis only; ideal fixed VCOMP; synthetic Norton cell; no ADC/DAC models"
+  ],
+  "parameters": {},
+  "qualification": false,
+  "required_outputs": [
+    "trace.dat"
+  ],
+  "requirements": [],
+  "schema_version": 1,
+  "timeout_s": 15
+}

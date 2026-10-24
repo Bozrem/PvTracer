@@ -1,0 +1,87 @@
+{
+  "case_source": "cases/channel_p_transient_settling.json",
+  "case_source_sha256": "c0b9336a59d2d8669a9eeab06390bad42a9dd4340a8ce512478c9c44b63f0baa",
+  "checks": [
+    {
+      "band": 0.0005,
+      "end": 0.005,
+      "file": "settling_p.dat",
+      "id": "voltage_settling",
+      "kind": "settling",
+      "limit": 0.001,
+      "operator": "le",
+      "requirements": [
+        "DYN-02"
+      ],
+      "step_at": 0.002,
+      "target": 0.8,
+      "unit": "s",
+      "vector": "v_cell"
+    },
+    {
+      "band": 1.75e-06,
+      "end": 0.005,
+      "file": "settling_p.dat",
+      "id": "current_settling",
+      "kind": "settling",
+      "limit": 0.001,
+      "operator": "le",
+      "requirements": [
+        "DYN-02"
+      ],
+      "step_at": 0.002,
+      "target": 0.003,
+      "unit": "s",
+      "vector": "i_cell"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "4d48a235622e3f6cc0e0ebde521ffb551f82a483a4d0ed6a36fe51ff09db3945"
+  },
+  "deck": "cases/decks/channel_p_settling.cir",
+  "description": "Channel P adjacent step response settling within 1.0 ms to +-0.5 mV terminal voltage and +-0.05% FS current per DYN-02.",
+  "id": "channel_p_transient_settling",
+  "limitations": [
+    "Adjacent sweep step (20 mV nominal step on cell voltage) from 0.820V to 0.800V.",
+    "Bands are +-0.5 mV terminal voltage and +-0.05% FS current (1.75 uA for 3.5 mA FS).",
+    "Settling horizon evaluated over 1.0 ms following DAC step at t=2.0 ms."
+  ],
+  "parameter_overrides": {
+    "ICELL_TARGET": 0.003,
+    "VCELL_TARGET": 0.8,
+    "VSET_START": 1.397,
+    "VSET_STEP": 1.369
+  },
+  "parameters": {
+    "CDIFF": 1e-10,
+    "CINT": 1e-08,
+    "CJ": 1e-06,
+    "ICELL_TARGET": 0.003,
+    "IPH": 0.003,
+    "RDIFF_IN": 499000,
+    "RFB": 698000,
+    "RFB_PAR": 1000000000000000.0,
+    "RGATE": 47,
+    "RGS": 100000,
+    "RINT": 10000,
+    "RMEAS_IN": 10000,
+    "RS": 0.5,
+    "RSH": 100000,
+    "RSHUNT": 3.01,
+    "RSW_PD": 100000,
+    "VCELL_TARGET": 0.8,
+    "VSET_START": 1.397,
+    "VSET_STEP": 1.369
+  },
+  "profile": "perovskite",
+  "qualification": true,
+  "required_outputs": [
+    "settling_p.dat"
+  ],
+  "requirements": [
+    "DYN-02"
+  ],
+  "schema_version": 1,
+  "suite": "transient",
+  "timeout_s": 60
+}

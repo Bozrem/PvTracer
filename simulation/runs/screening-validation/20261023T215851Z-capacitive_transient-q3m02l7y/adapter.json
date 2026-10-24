@@ -1,0 +1,12 @@
+{
+  "description": "Ideal command actuator and independent voltage/current sensors.",
+  "id": "ideal",
+  "limitations": [
+    "No converter quantization, mux coupling, calibration error, or supply loading."
+  ],
+  "parameter_keys": [],
+  "supported_factors": [
+    "temperature_c (reported transfer only)",
+    "supply_v (not electrically loaded)"
+  ]
+}

@@ -1,0 +1,42 @@
+* Exploratory perovskite channel loop gain at a representative mid-curve point.
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/channel_p_stability_nominal-jsoi92_4/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/channel_p_stability_nominal-jsoi92_4/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/channel_p_stability_nominal-jsoi92_4/netlist/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/channel_p_stability_nominal-jsoi92_4/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/channel_p_stability_nominal-jsoi92_4/netlist/circuits/channel.cir"
+
+.options method=gear reltol=1e-3
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_ZERO ZERO 0 DC 0
+V_SET VSET 0 DC 1.369
+V_SWEEP_EN SWEEP_EN 0 DC 3.3
+
+X_CELL CELL_P CELL_M PV_CELL_PEROVSKITE IPH=0.003 CJ=1e-06 RS=0.5 RSH=100000
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS CV_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1000000000000000.0 CDIFF=1e-10 RMEAS_IN=10000 RINT=10000 CINT=1e-08 RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=1
+
+.nodeset v(GATE)=0.88 v(CV_OUT)=0.88 v(VMEAS)=1.369 v(CELL_P)=1.05
+
+.control
+set wr_vecnames
+set wr_singlescale
+op
+let v_cell_op = 0.8000
+let v_meas_op = 1.3690
+let v_gate_op = 0.8800
+let cell_error = v_cell_op - 0.8
+let meas_error = v_meas_op - 1.369
+let gate_error = v_gate_op - 0.88
+wrdata operating_point.dat v(ZERO) v_cell_op v_meas_op v_gate_op cell_error meas_error gate_error
+
+ac dec 50 0.1 20k
+let t_loop = v(CV_OUT)/v(GATE_INJ)
+let real_t = real(t_loop)
+let imag_t = imag(t_loop)
+wrdata stability.dat real_t imag_t
+quit
+.endc
+.end

@@ -1,0 +1,40 @@
+Note: gnd in a subcircuit is not set to 0 automatically
+
+Note: Compatibility modes selected: ps a
+
+
+Circuit: * power removal and backfeed with illuminated cells (safe-01)
+
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vbus                                       3.3
+en_sw                                      3.3
+vsw_rail                               3.29993
+io_ext1                                    3.3
+io_ext2                                    3.3
+cell_m_t                             -0.951714
+x_cell_t.plus_int                      4.25164
+cell_p_t                               4.25164
+diff_in_t1                             3.66161
+diff_in_t2                           -0.361683
+cell_m_p                               2.12883
+x_cell_p.plus_int                      3.32961
+cell_p_p                               3.32961
+diff_in_p1                             3.32961
+diff_in_p2                             2.12883
+v_ext_io2#branch                  -7.49391e-10
+v_ext_io1#branch                  -7.49391e-10
+v_en#branch                           -3.3e-12
+v_bus#branch                       -0.00149878
+
+
+No. of Data Rows : 2816
+ngspice-47 done

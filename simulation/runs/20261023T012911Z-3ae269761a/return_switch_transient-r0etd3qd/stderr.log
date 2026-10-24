@@ -1,0 +1,4 @@
+doAnalyses: TRAN:  Timestep too small; time = 0.00212868, timestep = 6.25e-18: trouble with node "h.x_boost.x_u8.h4#branch"
+
+
+tran simulation(s) aborted

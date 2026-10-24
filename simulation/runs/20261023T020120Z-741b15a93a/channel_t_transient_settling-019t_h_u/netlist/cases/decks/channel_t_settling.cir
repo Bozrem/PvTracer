@@ -1,0 +1,30 @@
+* Channel T Transient Settling (DYN-02)
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020120Z-741b15a93a/channel_t_transient_settling-019t_h_u/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020120Z-741b15a93a/channel_t_transient_settling-019t_h_u/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020120Z-741b15a93a/channel_t_transient_settling-019t_h_u/netlist/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020120Z-741b15a93a/channel_t_transient_settling-019t_h_u/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T020120Z-741b15a93a/channel_t_transient_settling-019t_h_u/netlist/circuits/channel.cir"
+
+.options method=gear reltol=1e-3
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SET VSET 0 PULSE(1.675 1.6448 2m 1u 1u 10m 20m)
+V_SWEEP_EN SWEEP_EN 0 DC 3.3
+
+X_CELL CELL_P CELL_M PV_CELL_TANDEM IPH=0.017 CJ=1e-07 RS=0.5 RSH=200000
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS CV_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499000 RFB=348000 RFB_PAR=348000 CDIFF=1e-10 RMEAS_IN=10000 RINT=10000 CINT=1e-08 RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=0
+
+.control
+tran 5u 6m uic
+linearize
+set wr_vecnames
+set wr_singlescale
+let v_cell = v(CELL_P)-v(CELL_M)
+let i_cell = (v(FORCE_P) - v(DRAIN)) / 0.511
+wrdata settling_t.dat v_cell i_cell
+quit
+.endc
+.end

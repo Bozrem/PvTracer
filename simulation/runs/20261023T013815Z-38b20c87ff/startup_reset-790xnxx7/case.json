@@ -1,0 +1,70 @@
+{
+  "case_source": "cases/startup_reset.json",
+  "case_source_sha256": "15033900a3310bf3b74efa99effbac8a8b39400bb4e0cf287e6ca2505097d865",
+  "checks": [
+    {
+      "end": 0.001,
+      "file": "startup.dat",
+      "id": "gate_t_off_startup",
+      "kind": "maximum",
+      "limit": 0.4,
+      "operator": "le",
+      "start": 0.0,
+      "unit": "V",
+      "vector": "vgs_t"
+    },
+    {
+      "end": 0.001,
+      "file": "startup.dat",
+      "id": "gate_p_off_startup",
+      "kind": "maximum",
+      "limit": 0.4,
+      "operator": "le",
+      "start": 0.0,
+      "unit": "V",
+      "vector": "vgs_p"
+    },
+    {
+      "end": 0.001,
+      "file": "startup.dat",
+      "id": "cell_t_terminal_min",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "start": 0.0,
+      "unit": "V",
+      "vector": "v_cell_t"
+    },
+    {
+      "end": 0.001,
+      "file": "startup.dat",
+      "id": "cell_p_terminal_min",
+      "kind": "minimum",
+      "limit": -0.02,
+      "operator": "ge",
+      "start": 0.0,
+      "unit": "V",
+      "vector": "v_cell_p"
+    }
+  ],
+  "deck": "cases/decks/startup_reset.cir",
+  "description": "Supply power-on ramp (3.3V ramps up in 100 us) verifying load MOSFET gate remains off (<0.4V) during startup per STATE-01.",
+  "id": "startup_reset",
+  "limitations": [
+    "100 us rail ramp with illuminated cells; hardware reset sets DAC midscale and return switches to hold."
+  ],
+  "parameters": {
+    "R_BLEED": 1000.0,
+    "V_BIAS": 0.25,
+    "V_SUPPLY": 3.3
+  },
+  "qualification": false,
+  "required_outputs": [
+    "startup.dat"
+  ],
+  "requirements": [
+    "STATE-01"
+  ],
+  "schema_version": 1,
+  "timeout_s": 60
+}

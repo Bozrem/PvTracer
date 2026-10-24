@@ -1,0 +1,96 @@
+{
+  "case_source": "cases/tandem_r2_redundancy.json",
+  "case_source_sha256": "3987e1d6032420d5ea2fcf817f5d5cc03f653f40dc82d48d8690e3577d59cec4",
+  "checks": [
+    {
+      "at": 0.0,
+      "file": "r2_redundancy.dat",
+      "id": "arch05_diff_p_open",
+      "kind": "value",
+      "limit": 3.3,
+      "operator": "le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_diff_p"
+    },
+    {
+      "at": 0.0,
+      "file": "r2_redundancy.dat",
+      "id": "arch05_diff_n_open",
+      "kind": "value",
+      "limit": 3.3,
+      "operator": "le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_diff_n"
+    },
+    {
+      "at": 0.0,
+      "file": "r2_redundancy.dat",
+      "id": "arch05_vmeas_open",
+      "kind": "value",
+      "limit": 3.3,
+      "operator": "le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_meas"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "4d48a235622e3f6cc0e0ebde521ffb551f82a483a4d0ed6a36fe51ff09db3945"
+  },
+  "deck": "cases/decks/tandem_r2_redundancy.cir",
+  "description": "ARCH-05 / SAFE-03 single-open fault test on redundant tandem R2 feedback network.",
+  "id": "tandem_r2_redundancy",
+  "limitations": [
+    "Tests single open on R210 (parallel 348k branch) with cell at max stated Voc (5.20 V).",
+    "Verifies amplifier inputs and output remain within 3.3V supply rating without overstress."
+  ],
+  "parameter_overrides": {
+    "C_LEAD": 2.5e-11,
+    "L_LEAD": 5e-08,
+    "RFB_PAR_FAULT": 1000000000000000.0,
+    "R_CONN": 0.025,
+    "R_FORCE_LEAD": 0.25,
+    "R_SENSE_CONN": 0.025,
+    "R_SENSE_LEAD": 0.25,
+    "VOC_MAX": 5.2
+  },
+  "parameters": {
+    "CDIFF": 1e-10,
+    "CINT": 1e-08,
+    "CJ": 1e-07,
+    "C_LEAD": 2.5e-11,
+    "IPH": 0.017,
+    "L_LEAD": 5e-08,
+    "RDIFF_IN": 499000,
+    "RFB": 348000,
+    "RFB_PAR": 348000,
+    "RFB_PAR_FAULT": 1000000000000000.0,
+    "RGATE": 47,
+    "RGS": 100000,
+    "RINT": 10000,
+    "RMEAS_IN": 10000,
+    "RS": 0.5,
+    "RSH": 200000,
+    "RSHUNT": 0.511,
+    "RSW_PD": 100000,
+    "R_CONN": 0.025,
+    "R_FORCE_LEAD": 0.25,
+    "R_SENSE_CONN": 0.025,
+    "R_SENSE_LEAD": 0.25,
+    "VOC_MAX": 5.2
+  },
+  "profile": "tandem",
+  "qualification": true,
+  "required_outputs": [
+    "r2_redundancy.dat"
+  ],
+  "requirements": [
+    "ARCH-05",
+    "SAFE-03"
+  ],
+  "schema_version": 1,
+  "suite": "passives",
+  "timeout_s": 60
+}

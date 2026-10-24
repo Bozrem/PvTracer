@@ -1,0 +1,154 @@
+{
+  "inspected_date": "2026-10-16",
+  "scope": "Public model file format and documentation audit only; no simulator import, circuit simulation, or hardware verification performed. Vendor model files are not redistributed in this project.",
+  "archives": [
+    {
+      "archive": "sbomc62c",
+      "part": "OPA2310; linked from OPA4310 family page",
+      "format": "Readable PSpice text",
+      "entry": "OPA2310.lib",
+      "notes": [
+        "Lists gain/phase, impedances, noise, slew, settling, supply current, current limits and ESD cells as modeled.",
+        "Top-level pin order: IN+ IN- VCC VEE OUT.",
+        "Applicability to selected family variant, temperature behavior, powered-off leakage and package coupling require separate validation."
+      ],
+      "source": "https://www.ti.com/lit/zip/sbomc62c",
+      "sha256": "f8f5b30b0a471fded60f1a21b6cec42193ff6298c7a8f02363a23e836aca0cee",
+      "archive_bytes": 55432,
+      "files": [
+        "library/",
+        "library/opa2310.olb",
+        "OPA2310.lib",
+        "OPA2310.libsig",
+        "OPA2310_PSpice-PSpiceFiles/",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/SCHEMATIC1.als",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/schematic1.net",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/SCHEMATIC1_sch.prp",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/Transient/",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/Transient/Transient.1OP",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/Transient/Transient.cir",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/Transient/Transient.dat",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/Transient/Transient.json",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/Transient/Transient.mif",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/Transient/Transient.mrk",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/Transient/Transient.out",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/Transient/Transient.out.1",
+        "OPA2310_PSpice-PSpiceFiles/SCHEMATIC1/transient.sim",
+        "opa2310_pspice.dsn",
+        "opa2310_pspice.opj"
+      ]
+    },
+    {
+      "archive": "sbomc63a",
+      "part": "OPA310 / OPA2310 / OPA4310 family listing",
+      "format": "Binary TINA container",
+      "entry": "OPA2310/OPA2310.TSM",
+      "notes": [
+        "Not a directly includable text SPICE file.",
+        "Embedded top-level pin order differs from PSpice: OUT VCC IN+ IN- VEE.",
+        "Native-tool export/import compatibility not tested."
+      ],
+      "source": "https://www.ti.com/lit/zip/sbomc63a",
+      "sha256": "9a0b10df82d6925c8a8361482c38db8809221afd83a6042be135e08cf6cb2a9d",
+      "archive_bytes": 4396,
+      "files": [
+        "OPA2310/OPA2310.TSM"
+      ]
+    },
+    {
+      "archive": "sbombb0",
+      "part": "INA190A4",
+      "format": "Readable PSpice/TINA-style text",
+      "entry": "ina190a4.lib",
+      "notes": [
+        "Usage notes explicitly exclude temperature effects.",
+        "Usage notes caution about specification agreement below 5.0 V supplies and slew rate at higher output swings.",
+        "Top-level pin order: IN+ IN- OUT REF ENABLE VS GND.",
+        "No simulator import or 3.3 V validation performed."
+      ],
+      "source": "https://www.ti.com/lit/zip/sbombb0",
+      "sha256": "f8da42af53528b128047275289fec24a2a8f6bf5c6f4b323c3bc4580b09493dc",
+      "archive_bytes": 30693,
+      "files": [
+        "INA190A4-PSpiceFiles/",
+        "INA190A4-PSpiceFiles/SCHEMATIC1/",
+        "INA190A4-PSpiceFiles/SCHEMATIC1/TRANSIENT/",
+        "INA190A4-PSpiceFiles/SCHEMATIC1/TRANSIENT/TRANSIENT.1OP",
+        "INA190A4-PSpiceFiles/SCHEMATIC1/TRANSIENT/TRANSIENT.cir",
+        "INA190A4-PSpiceFiles/SCHEMATIC1/TRANSIENT/TRANSIENT.mif",
+        "INA190A4-PSpiceFiles/SCHEMATIC1/TRANSIENT/TRANSIENT.mrk",
+        "INA190A4-PSpiceFiles/SCHEMATIC1/TRANSIENT/TRANSIENT.out.1",
+        "INA190A4-PSpiceFiles/SCHEMATIC1/TRANSIENT/TRANSIENT.prb",
+        "INA190A4-PSpiceFiles/SCHEMATIC1/transient.sim",
+        "ina190a4.dsn",
+        "ina190a4.lib",
+        "ina190a4.opj",
+        "library/",
+        "library/ina190a4.olb"
+      ]
+    },
+    {
+      "archive": "sbam395",
+      "part": "ADS8353 family",
+      "format": "Binary TINA container",
+      "entry": "ADSxx53.TSM",
+      "notes": [
+        "No directly includable text netlist found in archive.",
+        "Analog and digital feature coverage not established.",
+        "Native-tool export/import compatibility not tested."
+      ],
+      "source": "https://www.ti.com/lit/zip/sbam395",
+      "sha256": "87a3b53eef8d416f6de5c28dd2bddfcfe5c504d3a866fa18994fae34f650b58e",
+      "archive_bytes": 146748,
+      "files": [
+        "ADSxx53.TSM"
+      ]
+    },
+    {
+      "archive": "slvmdj6a",
+      "part": "TPS25947x",
+      "format": "PSpice with Cadence encrypted blocks",
+      "entry": "TPS25947x_PSPICE_TRANS/TPS25947x_TRANS.lib",
+      "notes": [
+        "Actual $CDNENCSTART_ADV2 / $CDNENCFINISH_ADV2 blocks present.",
+        "Not directly usable in KiCad/ngspice.",
+        "Readable notes list protection, quiescent/off current and output leakage coverage.",
+        "Temperature dependence excluded; thermal shutdown is approximated by power versus shutdown delay.",
+        "Select the exact suffix parameters; native simulator compatibility not tested."
+      ],
+      "source": "https://www.ti.com/lit/zip/slvmdj6a",
+      "sha256": "9bfd3f61435af48179c56bf8c4d9911471154511db272241a9b4c2a9c9c28a2b",
+      "archive_bytes": 135016,
+      "files": [
+        "TPS25947x_PSPICE_TRANS/",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/published/",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/published/published.1OP",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/published/published.cir",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/published/published.mif",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/published/published.mrk",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/published/published.out",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/published/published.out.1",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/published/published.prb",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/published.sim",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/TPS25947x_Startup.als",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/TPS25947x_Startup.net",
+        "TPS25947x_PSPICE_TRANS/tps25947x_trans-PSpiceFiles/TPS25947x_Startup/TPS25947x_Startup_sch.prp",
+        "TPS25947x_PSPICE_TRANS/TPS25947X_TRANS.DSN",
+        "TPS25947x_PSPICE_TRANS/TPS25947x_TRANS.lib",
+        "TPS25947x_PSPICE_TRANS/TPS25947x_TRANS.libsig",
+        "TPS25947x_PSPICE_TRANS/TPS25947X_TRANS.OLB",
+        "TPS25947x_PSPICE_TRANS/TPS25947x_TRANS.opj"
+      ]
+    }
+  ],
+  "catalog_only": [
+    {
+      "part": "DMN2024UFDF",
+      "source": "https://www.diodes.com/part/view/DMN2024UFDF",
+      "status": "Manufacturer lists a SPICE model; direct retrieval returned HTTP 403, so contents were not inspected."
+    }
+  ]
+}

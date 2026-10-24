@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source_archive": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/plotting-examples/20261024T002415Z-standard_curve_screen-k7n9m276",
+  "source_archive_sha256": "9a02be203d0963f6f2aed55860bf9381cefa90e4de0c38200d7f82770b81b5c4",
+  "evidence_manifest_sha256": "9f5ef2c2f197725ba3745408e4f2463e8f96149e9677139172dc7c75bf28b689",
+  "experiment_id": "standard_curve_screen",
+  "conditions": [
+    {
+      "id": "hot_800us",
+      "status": "FAIL",
+      "files": [
+        "hot_800us.png",
+        "hot_800us.svg"
+      ]
+    }
+  ],
+  "skipped_conditions": [],
+  "files": [
+    "hot_800us.png",
+    "hot_800us.svg"
+  ]
+}

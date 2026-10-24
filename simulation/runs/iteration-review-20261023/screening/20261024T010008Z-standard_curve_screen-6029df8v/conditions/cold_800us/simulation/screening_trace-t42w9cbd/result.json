@@ -1,0 +1,48 @@
+{
+  "case_id": "screening_trace",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/screening/20261024T010008Z-standard_curve_screen-6029df8v/conditions/cold_800us/simulation/screening_trace-t42w9cbd/netlist/screening.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/screening/20261024T010008Z-standard_curve_screen-6029df8v/conditions/cold_800us/simulation/screening_trace-t42w9cbd",
+  "dependencies": [
+    {
+      "sha256": "280986e0809d04595114081229a358593ad5386bdeab7795ac66fd7c61bfc334",
+      "size_bytes": 4835,
+      "snapshot": "inputs/screening.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/screening/20261024T010008Z-standard_curve_screen-6029df8v/conditions/cold_800us/generated/screening.cir"
+    }
+  ],
+  "elapsed_s": 0.186076,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-24T01:00:08Z",
+  "limitations": [
+    "Trace sentinel establishes usable evidence only"
+  ],
+  "metrics": [
+    {
+      "file": "trace.dat",
+      "id": "trace_completion_only",
+      "limit": 1e+100,
+      "margin": 1e+100,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": -0.00999999940088904
+    }
+  ],
+  "qualification": false,
+  "reasons": [],
+  "requirements": [],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/screening/20261024T010008Z-standard_curve_screen-6029df8v/conditions/cold_800us/simulation/screening_trace-t42w9cbd",
+  "schema_version": 1,
+  "started_at": "2026-10-24T01:00:08Z",
+  "status": "PASS",
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

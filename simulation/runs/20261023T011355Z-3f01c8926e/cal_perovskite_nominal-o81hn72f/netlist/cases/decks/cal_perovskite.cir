@@ -1,0 +1,77 @@
+* Perovskite Channel Calibration and Accuracy Test
+* Implements CAL-01..04, ACC-01..04, ACC-07, ENV-01
+
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011355Z-3f01c8926e/cal_perovskite_nominal-o81hn72f/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011355Z-3f01c8926e/cal_perovskite_nominal-o81hn72f/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011355Z-3f01c8926e/cal_perovskite_nominal-o81hn72f/netlist/models/ina190a4.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011355Z-3f01c8926e/cal_perovskite_nominal-o81hn72f/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T011355Z-3f01c8926e/cal_perovskite_nominal-o81hn72f/netlist/circuits/channel.cir"
+
+.options method=gear reltol=1e-3
+
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SWEEP_EN SWEEP_EN 0 DC 0
+V_SET VSET 0 DC 0.250
+
+V_ISHUNT CELL_P FORCE_P_CELL DC 0
+V_ISENSE CELL_P SENSE_P_CELL DC 0
+
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N FORCE_P_CELL CELL_M SENSE_P_CELL CELL_M HARNESS_KELVIN
++ R_FORCE_LEAD=0.25 R_CONN=0.025 L_LEAD=5e-08 C_LEAD=2.5e-11
++ R_SENSE_LEAD=0.25 R_SENSE_CONN=0.025
+
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1000000000000000.0 CDIFF=1e-10
++ RMEAS_IN=10000 RINT=10000 CINT=1e-08 RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=0
+
+X_INA190 FORCE_P DRAIN IMEAS VBIAS 3V3 3V3 0 INA190A4
+
+V_EXT CELL_P CELL_M DC 0.0
+I_CAL DRAIN 0 DC 0.0
+
+V_CMD VCMD_NODE 0 DC 0.0
+
+.control
+set wr_vecnames
+set wr_singlescale
+
+* 1. Voltage readout calibration sweep
+alter I_CAL = 0.0
+dc V_EXT -0.050 1.50 0.050
+
+let vcell = v(CELL_P) - v(CELL_M)
+let vmeas = v(VMEAS)
+* 0 V is index 1, 1.20 V (80% FS) is index 25
+let kv = (vcell[25] - vcell[1]) / (vmeas[25] - vmeas[1])
+let v_cal = vcell[1] + kv * (vmeas - vmeas[1])
+let v_err = v_cal - vcell
+wrdata cal_v.dat vcell vmeas v_cal v_err
+
+* 2. Current readout calibration sweep at 50% voltage FS (0.750 V)
+alter V_EXT = 0.750
+dc I_CAL 0 3.5m 0.25m
+
+let ishunt_true = i(V_ISHUNT)
+let isense_true = i(V_ISENSE)
+let icell_true = ishunt_true + isense_true
+let v_imeas = v(IMEAS)
+let ki = (ishunt_true[11] - ishunt_true[0]) / (v_imeas[11] - v_imeas[0])
+let ishunt_cal = ishunt_true[0] + ki * (v_imeas - v_imeas[0])
+let isense_corr = (v(CELL_P) - 0.250) / (499000 + 698000)
+let icell_readout = ishunt_cal + isense_corr
+let i_err = icell_readout - icell_true
+wrdata cal_i.dat icell_true ishunt_true isense_true v_imeas icell_readout i_err
+
+* 3. DAC command transfer function sweep
+dc V_CMD -0.050 1.50 0.050
+
+let vcmd = v(VCMD_NODE)
+let vcell_cmd = v(CELL_P) - v(CELL_M)
+let vcmd_err = vcell_cmd - vcmd
+wrdata cal_cmd.dat vcmd vcell_cmd vcmd_err
+
+quit
+.endc
+.end

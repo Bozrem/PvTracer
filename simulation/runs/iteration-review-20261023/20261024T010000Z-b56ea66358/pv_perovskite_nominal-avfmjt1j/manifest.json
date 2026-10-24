@@ -1,0 +1,54 @@
+{
+  "case_id": "pv_perovskite_nominal",
+  "case_sha256": "a0e227066f0a834b26c1813a71990f3c409c9b482b5d19542efa7418262453ce",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/pv_perovskite_nominal-avfmjt1j/netlist/cases/decks/pv_perovskite.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/pv_perovskite_nominal-avfmjt1j",
+  "dependencies": [
+    {
+      "sha256": "bb8aa79bf3cbd1124bd3e55d01425f4af2fc79bb357f2438c50ab91084de457e",
+      "size_bytes": 340,
+      "snapshot": "inputs/cases/decks/pv_perovskite.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/pv_perovskite.cir"
+    },
+    {
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+      "size_bytes": 1867,
+      "snapshot": "inputs/subcircuits/pv_cell.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir"
+    }
+  ],
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "framework_sha256": {
+    "measurements.py": "8ed3e000b33c402d5bc20415b10347279d88d769f297b3f27643753fa8350cbc",
+    "runner.py": "18886bfee73e9287dac2b9759caddbc1cd84bf45c97e7a9d65621392fdef79be"
+  },
+  "launcher": null,
+  "python_version": "3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/pv_perovskite_nominal-avfmjt1j",
+  "runnable_deck": "netlist/cases/decks/pv_perovskite.cir",
+  "runnable_files": [
+    {
+      "path": "netlist/cases/decks/pv_perovskite.cir",
+      "sha256": "fd67b072aa45c048d8803556622b4a5bd7bdc8ac3aee99656b90bd2c042ffe96"
+    },
+    {
+      "path": "netlist/subcircuits/pv_cell.cir",
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b"
+    }
+  ],
+  "schema_version": 1,
+  "startup": {
+    "compatibility": "ngbehavior=psa",
+    "configuration_sha256": "d1ba6a6f50b40441667829ccd60277b041a83f051ede145c4a3a0431e7920036",
+    "mode": "-n"
+  },
+  "timeout_s": 12.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

@@ -1,0 +1,92 @@
+{
+  "condition": {
+    "id": "room",
+    "max_timestep_s": 0.01,
+    "parameters": {},
+    "seed": 0,
+    "settle_s": 0.5,
+    "supply_v": 3.3,
+    "temperature_c": 25.0
+  },
+  "id": "room",
+  "schedule_file": "conditions/room/schedule.json",
+  "screening_result": {
+    "metrics": [],
+    "reasons": [
+      "Simulator/trace validation did not establish usable evidence",
+      "ngspice reported a simulator or convergence error"
+    ],
+    "samples": [],
+    "status": "INVALID"
+  },
+  "simulation_result": {
+    "case_id": "screening_trace",
+    "command": [
+      "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "-n",
+      "-D",
+      "ngbehavior=psa",
+      "-b",
+      "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215851Z-pvtracer_perovskite-qp6pkbsn/conditions/room/simulation/screening_trace-qj9a9bwp/netlist/screening.cir"
+    ],
+    "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215851Z-pvtracer_perovskite-qp6pkbsn/conditions/room/simulation/screening_trace-qj9a9bwp",
+    "dependencies": [
+      {
+        "sha256": "f8a0636b8841e49240754b4dbc4dceeb1b5d04315ef6a00d91cc2976d34a343b",
+        "size_bytes": 1927,
+        "snapshot": "inputs/external/66ebc59885cec130/channel.cir",
+        "source": "/Users/remybozung/PerovSat/PvTracer/simulation/circuits/channel.cir"
+      },
+      {
+        "sha256": "dc9b0b6e43c49621b585a8fb774f1d429b01fbae2d1cacf460791298180836b6",
+        "size_bytes": 18881,
+        "snapshot": "inputs/external/d44aee8059a89d15/OPAx333.LIB",
+        "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/OPAx333.LIB"
+      },
+      {
+        "sha256": "0d53e59077048978c2a47c726aca92cc5a7a5ed860454e1a89e49c10a07c27c2",
+        "size_bytes": 1287,
+        "snapshot": "inputs/external/5a1d507a7dcd9041/dmn2024.lib",
+        "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/dmn2024.lib"
+      },
+      {
+        "sha256": "6b0d7c865ffad5c8fa95b1a9f6e7b2e3eb6c29c6f7adee78bce73f7025b8cf38",
+        "size_bytes": 18392,
+        "snapshot": "inputs/external/a3c2abd338b9c173/ina190a4.lib",
+        "source": "/Users/remybozung/PerovSat/PvTracer/simulation/models/ina190a4.lib"
+      },
+      {
+        "sha256": "36e24018ab5475f3eeff499ad43203586a2281689425236aa76238b7c9cfddbe",
+        "size_bytes": 2000,
+        "snapshot": "inputs/screening.cir",
+        "source": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215851Z-pvtracer_perovskite-qp6pkbsn/conditions/room/generated/screening.cir"
+      },
+      {
+        "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+        "size_bytes": 1550,
+        "snapshot": "inputs/external/2f5741a8052d22d1/harness.cir",
+        "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+      }
+    ],
+    "elapsed_s": 0.354141,
+    "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "finished_at": "2026-10-23T21:58:52Z",
+    "limitations": [
+      "Trace sentinel establishes usable evidence only"
+    ],
+    "metrics": [],
+    "qualification": false,
+    "reasons": [
+      "ngspice reported a simulator or convergence error"
+    ],
+    "requirements": [],
+    "returncode": 0,
+    "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215851Z-pvtracer_perovskite-qp6pkbsn/conditions/room/simulation/screening_trace-qj9a9bwp",
+    "schema_version": 1,
+    "started_at": "2026-10-23T21:58:51Z",
+    "status": "INVALID",
+    "timeout_s": 60.0,
+    "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+  },
+  "status": "INVALID"
+}

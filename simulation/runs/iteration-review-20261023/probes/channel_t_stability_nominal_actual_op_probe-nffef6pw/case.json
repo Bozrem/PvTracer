@@ -1,0 +1,139 @@
+{
+  "case_source": "cases/channel_t_stability_nominal.json",
+  "case_source_sha256": "5ad117e9cae47d7a328ea4c130535c9522b1f6bc75cd226ca98c745be5bcac15",
+  "checks": [
+    {
+      "at": 0.0,
+      "file": "operating_point.dat",
+      "id": "operating_cell",
+      "kind": "value",
+      "limit": 0.005,
+      "operator": "abs_le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "cell_error"
+    },
+    {
+      "at": 0.0,
+      "file": "operating_point.dat",
+      "id": "operating_measurement",
+      "kind": "value",
+      "limit": 0.002,
+      "operator": "abs_le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "meas_error"
+    },
+    {
+      "at": 0.0,
+      "file": "operating_point.dat",
+      "id": "operating_gate_lower",
+      "kind": "value",
+      "limit": 0.05,
+      "operator": "ge",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_gate_op"
+    },
+    {
+      "at": 0.0,
+      "file": "operating_point.dat",
+      "id": "operating_gate_upper",
+      "kind": "value",
+      "limit": 3.25,
+      "operator": "le",
+      "scale": "v(ZERO)",
+      "unit": "V",
+      "vector": "v_gate_op"
+    },
+    {
+      "file": "stability.dat",
+      "id": "phase_margin",
+      "imag_vector": "imag_t",
+      "kind": "phase_margin",
+      "limit": 60.0,
+      "operator": "ge",
+      "prerequisites": [
+        "operating_cell",
+        "operating_measurement",
+        "operating_gate_lower",
+        "operating_gate_upper"
+      ],
+      "real_vector": "real_t",
+      "unit": "deg"
+    },
+    {
+      "file": "stability.dat",
+      "id": "crossover",
+      "imag_vector": "imag_t",
+      "kind": "crossover",
+      "limit": 1000.0,
+      "operator": "le",
+      "prerequisites": [
+        "operating_cell",
+        "operating_measurement",
+        "operating_gate_lower",
+        "operating_gate_upper"
+      ],
+      "real_vector": "real_t",
+      "unit": "Hz"
+    }
+  ],
+  "configuration_sources": {
+    "config/channels.json": "3e40aedc8e118189df48cc55f289805514add0d533edcb6cddbf94967568900e"
+  },
+  "deck": "channel_t_stability_nominal_actual_op.cir",
+  "description": "Exploratory Channel T loop-gain sweep at a representative mid-curve point.",
+  "id": "channel_t_stability_nominal_actual_op_probe",
+  "limitations": [
+    "Review probe replaces constant exported operating-point numbers with real node voltages; unchanged circuit and original AC sign retained to isolate prerequisite defect."
+  ],
+  "parameter_overrides": {
+    "VCELL_GUESS": 4.25,
+    "VCELL_TARGET": 4.0,
+    "VGATE_GUESS": 0.95,
+    "VGATE_TARGET": 0.95,
+    "VMEAS_GUESS": 1.645,
+    "VMEAS_TARGET": 1.645,
+    "VSET": 1.645
+  },
+  "parameters": {
+    "CDIFF": 1e-10,
+    "CINT": 1e-08,
+    "CJ": 1e-07,
+    "IPH": 0.017,
+    "RDIFF_IN": 499000,
+    "RFB": 348000,
+    "RFB_N_PAR": 348000,
+    "RFB_PAR": 348000,
+    "RFB_P_PAR": 348000,
+    "RGATE": 47,
+    "RGS": 100000,
+    "RINT": 10000,
+    "RMEAS_IN": 10000,
+    "RS": 0.5,
+    "RSH": 200000,
+    "RSHUNT": 0.511,
+    "RSW_PD": 100000,
+    "VCELL_GUESS": 4.25,
+    "VCELL_TARGET": 4.0,
+    "VGATE_GUESS": 0.95,
+    "VGATE_TARGET": 0.95,
+    "VMEAS_GUESS": 1.645,
+    "VMEAS_TARGET": 1.645,
+    "VSET": 1.645
+  },
+  "profile": "tandem",
+  "qualification": false,
+  "required_outputs": [
+    "operating_point.dat",
+    "stability.dat"
+  ],
+  "requirements": [
+    "ARCH-06",
+    "DYN-01"
+  ],
+  "schema_version": 1,
+  "suite": "stability",
+  "timeout_s": 60
+}

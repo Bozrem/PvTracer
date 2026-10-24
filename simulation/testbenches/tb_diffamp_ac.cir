@@ -1,0 +1,111 @@
+* tb_diffamp_ac.cir - AC Frequency Response Verification of Perovskite & Tandem Diff-Amps
+.include "../models/OPAx333.LIB"
+
+.options method=gear reltol=1e-3
+
+* Supplies & References
+V_3V3_A 3V3_A 0 DC 3.3
+V_BIAS  VBIAS 0 DC 0.250
+
+* Common mode cell voltage (e.g. 0.8V for Perovskite, 2.5V for Tandem)
+* Differential AC input: V(SENSE_P) - V(SENSE_N) = 1V AC
+V_CM_P  CM_P  0 DC 0.8
+V_SIG_P SENSE_P_P CM_P DC 0 AC 0.5
+E_SIG_N SENSE_N_P CM_P SENSE_P_P CM_P -1.0
+* SENSE_P_P has +0.5V AC, SENSE_N_P has -0.5V AC -> Differential AC input = 1.0V AC
+
+* ==============================================================================
+* 1. Perovskite Channel - Corrected (C105 across R104)
+* ==============================================================================
+R101 SENSE_P_P DIFF_P_CORR 499k
+R102 VBIAS     DIFF_P_CORR 698k
+C104 VBIAS     DIFF_P_CORR 100p
+
+R103 SENSE_N_P   DIFF_N_CORR 499k
+R104 VMEAS_P_CORR DIFF_N_CORR 698k
+C105 VMEAS_P_CORR DIFF_N_CORR 100p
+
+X_U100_CORR DIFF_P_CORR DIFF_N_CORR 3V3_A 0 VMEAS_P_CORR OPAx333
+
+* ==============================================================================
+* 2. Perovskite Channel - As Drawn in Draft (C105 to VBIAS)
+* ==============================================================================
+R101_D SENSE_P_P DIFF_P_DRAWN 499k
+R102_D VBIAS     DIFF_P_DRAWN 698k
+C104_D VBIAS     DIFF_P_DRAWN 100p
+
+R103_D SENSE_N_P   DIFF_N_DRAWN 499k
+R104_D VMEAS_P_DRAWN DIFF_N_DRAWN 698k
+C105_D VBIAS       DIFF_N_DRAWN 100p
+
+X_U100_DRAWN DIFF_P_DRAWN DIFF_N_DRAWN 3V3_A 0 VMEAS_P_DRAWN OPAx333
+
+* ==============================================================================
+* 3. Tandem Channel - Corrected (C205 across R204 // R211 = 174k)
+* ==============================================================================
+V_CM_T  CM_T  0 DC 2.5
+V_SIG_TP SENSE_P_T CM_T DC 0 AC 0.5
+E_SIG_TN SENSE_N_T CM_T SENSE_P_T CM_T -1.0
+
+R201 SENSE_P_T DIFF_P_T_CORR 499k
+R202 VBIAS     DIFF_P_T_CORR 348k
+R210 VBIAS     DIFF_P_T_CORR 348k
+C204 VBIAS     DIFF_P_T_CORR 100p
+
+R203 SENSE_N_T   DIFF_N_T_CORR 499k
+R204 VMEAS_T_CORR DIFF_N_T_CORR 348k
+R211 VMEAS_T_CORR DIFF_N_T_CORR 348k
+C205 VMEAS_T_CORR DIFF_N_T_CORR 100p
+
+X_U200_CORR DIFF_P_T_CORR DIFF_N_T_CORR 3V3_A 0 VMEAS_T_CORR OPAx333
+
+* ==============================================================================
+* 4. Tandem Channel - As Drawn in Draft (C205 to VBIAS)
+* ==============================================================================
+R201_D SENSE_P_T DIFF_P_T_DRAWN 499k
+R202_D VBIAS     DIFF_P_T_DRAWN 348k
+R210_D VBIAS     DIFF_P_T_DRAWN 348k
+C204_D VBIAS     DIFF_P_T_DRAWN 100p
+
+R203_D SENSE_N_T   DIFF_N_T_DRAWN 499k
+R204_D VMEAS_T_DRAWN DIFF_N_T_DRAWN 348k
+R211_D VMEAS_T_DRAWN DIFF_N_T_DRAWN 348k
+C205_D VBIAS       DIFF_N_T_DRAWN 100p
+
+X_U200_DRAWN DIFF_P_T_DRAWN DIFF_N_T_DRAWN 3V3_A 0 VMEAS_T_DRAWN OPAx333
+
+.control
+ac dec 50 1 1MEG
+
+* Compute gain in dB (input is 1.0 V AC)
+let gain_p_corr = db(v(VMEAS_P_CORR) - v(VBIAS))
+let gain_p_drawn = db(v(VMEAS_P_DRAWN) - v(VBIAS))
+let gain_t_corr = db(v(VMEAS_T_CORR) - v(VBIAS))
+let gain_t_drawn = db(v(VMEAS_T_DRAWN) - v(VBIAS))
+
+wrdata ../output/diffamp_ac.dat gain_p_corr gain_p_drawn gain_t_corr gain_t_drawn
+
+meas ac gp_corr_10hz   FIND gain_p_corr AT=10
+meas ac gp_corr_100hz  FIND gain_p_corr AT=100
+meas ac gp_corr_300hz  FIND gain_p_corr AT=300
+meas ac gp_corr_1khz   FIND gain_p_corr AT=1k
+meas ac gp_corr_2k3    FIND gain_p_corr AT=2.28k
+meas ac gp_corr_28k8   FIND gain_p_corr AT=28.8k
+
+meas ac gp_drawn_10hz  FIND gain_p_drawn AT=10
+meas ac gp_drawn_100hz FIND gain_p_drawn AT=100
+meas ac gp_drawn_300hz FIND gain_p_drawn AT=300
+meas ac gp_drawn_1khz  FIND gain_p_drawn AT=1k
+meas ac gp_drawn_28k8  FIND gain_p_drawn AT=28.8k
+
+meas ac gt_corr_10hz   FIND gain_t_corr AT=10
+meas ac gt_corr_100hz  FIND gain_t_corr AT=100
+meas ac gt_corr_1khz   FIND gain_t_corr AT=1k
+meas ac gt_corr_9k15   FIND gain_t_corr AT=9.15k
+
+print gp_corr_10hz gp_corr_100hz gp_corr_300hz gp_corr_1khz gp_corr_2k3 gp_corr_28k8
+print gp_drawn_10hz gp_drawn_100hz gp_drawn_300hz gp_drawn_1khz gp_drawn_28k8
+print gt_corr_10hz gt_corr_100hz gt_corr_1khz gt_corr_9k15
+.endc
+
+.end

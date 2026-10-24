@@ -1,0 +1,14 @@
+Note: gnd in a subcircuit is not set to 0 automatically
+
+Note: Compatibility modes selected: ps a
+
+
+Circuit: * screening adapter: pvtracer-perovskite
+
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  8.22295e-04 Reference value :  1.00816e-03 Reference value :  1.18442e-03 Reference value :  1.36329e-03 Reference value :  1.54450e-03 Reference value :  1.72560e-03 Reference value :  1.90708e-03 Reference value :  2.08893e-03 Reference value :  2.26993e-03 Reference value :  2.45139e-03 Reference value :  2.63242e-03 Reference value :  2.81294e-03 Reference value :  2.99129e-03 Reference value :  3.16984e-03 Reference value :  3.35653e-03 Reference value :  3.53392e-03 Reference value :  3.71334e-03 Reference value :  3.90259e-03 Reference value :  4.08520e-03 Reference value :  4.26674e-03 Reference value :  4.44786e-03 Reference value :  4.62839e-03 Reference value :  4.80367e-03 Reference value :  4.99141e-03 Reference value :  5.16567e-03 Reference value :  5.34289e-03 Reference value :  5.52443e-03 Reference value :  5.70633e-03 Reference value :  5.88930e-03 Reference value :  6.07403e-03 Reference value :  6.25054e-03 Reference value :  6.43118e-03 Reference value :  6.61072e-03 Reference value :  6.79175e-03 Reference value :  6.96514e-03 Reference value :  7.13880e-03 Reference value :  7.31509e-03 Reference value :  7.48785e-03 Reference value :  7.66757e-03

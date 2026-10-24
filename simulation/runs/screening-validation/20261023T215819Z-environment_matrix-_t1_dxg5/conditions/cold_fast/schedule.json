@@ -1,0 +1,45 @@
+{
+  "points": [
+    {
+      "command_v": -0.5,
+      "index": 0,
+      "observation_end_s": 1.4,
+      "sample_times_s": [
+        0.5
+      ],
+      "step_at_s": 0.2
+    },
+    {
+      "command_v": 0.5,
+      "index": 1,
+      "observation_end_s": 2.5999999999999996,
+      "sample_times_s": [
+        1.7
+      ],
+      "step_at_s": 1.4
+    }
+  ],
+  "pwl": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.2,
+      0.0
+    ],
+    [
+      0.30000000000000004,
+      -0.5
+    ],
+    [
+      1.4,
+      -0.5
+    ],
+    [
+      1.5,
+      0.5
+    ]
+  ],
+  "stop_s": 2.6
+}

@@ -1,0 +1,95 @@
+{
+  "case_id": "power_removal_backfeed",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/power_removal_backfeed-831_knav/netlist/cases/decks/power_removal.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/power_removal_backfeed-831_knav",
+  "dependencies": [
+    {
+      "sha256": "e272b68ef5eeb027271bf1ba92dc3345a402441ba1a6b06d145c4540efd82c5e",
+      "size_bytes": 1635,
+      "snapshot": "inputs/cases/decks/power_removal.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/power_removal.cir"
+    },
+    {
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+      "size_bytes": 1550,
+      "snapshot": "inputs/subcircuits/harness.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+    },
+    {
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+      "size_bytes": 1867,
+      "snapshot": "inputs/subcircuits/pv_cell.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir"
+    }
+  ],
+  "elapsed_s": 0.053435,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-23T01:59:43Z",
+  "limitations": [
+    "Switched rail with 32 uF installed capacitance, 2.2k bleed resistor, illuminated cells, and adverse digital input states."
+  ],
+  "metrics": [
+    {
+      "file": "power_removal.dat",
+      "id": "rail_discharge_250ms",
+      "limit": 0.1,
+      "margin": -0.12852714499999998,
+      "operator": "le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 0.228527145
+    },
+    {
+      "file": "power_removal.dat",
+      "id": "rail_discharge_final_max",
+      "limit": 0.1,
+      "margin": -0.12852714499999998,
+      "operator": "le",
+      "status": "FAIL",
+      "unit": "V",
+      "value": 0.228527145
+    },
+    {
+      "file": "power_removal.dat",
+      "id": "cell_t_reverse_floor",
+      "limit": -0.02,
+      "margin": 5.22330825,
+      "operator": "ge",
+      "status": "PASS",
+      "unit": "V",
+      "value": 5.20330825
+    },
+    {
+      "file": "power_removal.dat",
+      "id": "cell_p_reverse_floor",
+      "limit": -0.02,
+      "margin": 1.22078594,
+      "operator": "ge",
+      "status": "PASS",
+      "unit": "V",
+      "value": 1.20078594
+    }
+  ],
+  "qualification": false,
+  "reasons": [
+    "rail_discharge_250ms: measured 0.228527 V, requires le 0.1",
+    "rail_discharge_final_max: measured 0.228527 V, requires le 0.1"
+  ],
+  "requirements": [
+    "SAFE-01"
+  ],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T015854Z-a0f0aa3132/power_removal_backfeed-831_knav",
+  "schema_version": 1,
+  "started_at": "2026-10-23T01:59:43Z",
+  "status": "FAIL",
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "circuit_identity_sim01",
+  "suite": "audit",
+  "description": "SIM-01 / ARCH-04 shared channel schematic-to-simulation identity and passive transfer check.",
+  "deck": "cases/decks/circuit_identity.cir",
+  "profile": "perovskite",
+  "parameters": {},
+  "requirements": [
+    "SIM-01",
+    "ARCH-04"
+  ],
+  "qualification": true,
+  "limitations": [
+    "Checks passive network scaling against nominal design parameters."
+  ],
+  "required_outputs": [
+    "circuit_identity.dat"
+  ],
+  "checks": [
+    {
+      "id": "diff_gain_meas_min",
+      "kind": "value",
+      "file": "circuit_identity.dat",
+      "vector": "v_meas",
+      "scale": "v(ZERO)",
+      "at": 0.0,
+      "unit": "V",
+      "operator": "ge",
+      "limit": 1.640
+    },
+    {
+      "id": "diff_gain_meas_max",
+      "kind": "value",
+      "file": "circuit_identity.dat",
+      "vector": "v_meas",
+      "scale": "v(ZERO)",
+      "at": 0.0,
+      "unit": "V",
+      "operator": "le",
+      "limit": 1.655
+    },
+    {
+      "id": "shunt_drop",
+      "kind": "value",
+      "file": "circuit_identity.dat",
+      "vector": "v_shunt_drop",
+      "scale": "v(ZERO)",
+      "at": 0.0,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.010
+    }
+  ],
+  "timeout_s": 30
+}

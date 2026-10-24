@@ -1,0 +1,40 @@
+{
+  "case_source": "cases/analog_readout_settling.json",
+  "case_source_sha256": "dfb31226319e076a60232e919710680b0f405f7fbd750e95e1fac9e77ece7b61",
+  "checks": [
+    {
+      "at": 1.21e-05,
+      "file": "readout_settling.dat",
+      "id": "residual_error_at_sampling",
+      "kind": "value",
+      "limit": 9.77e-06,
+      "operator": "abs_le",
+      "requirements": [
+        "ACQ-03"
+      ],
+      "unit": "V",
+      "vector": "v_err"
+    }
+  ],
+  "deck": "cases/decks/analog_readout.cir",
+  "description": "Complete analog readout: TMUX1108 mux full-range step + OPA2310 buffer + 20 ohm/1 nF RC filter + ADS8866 sampling kickback error <= 0.25 LSB per ACQ-03.",
+  "id": "analog_readout_settling",
+  "limitations": [
+    "TMUX1108 switch (RON=3 ohm, CD=13 pF) full-range step from 0.1V to 2.400V.",
+    "OPA2310 buffer driving dedicated 20 ohm / 1 nF RC filter.",
+    "ADS8866 16-bit SAR 16 pF switched-capacitor sampling kickback over 7.1 us acquisition window.",
+    "Budget <= 0.25 ADC LSB (9.77 uV for 2.560V VREF) residual acquisition error at the sampling instant."
+  ],
+  "parameters": {},
+  "qualification": true,
+  "required_outputs": [
+    "readout_settling.dat"
+  ],
+  "requirements": [
+    "ACQ-03",
+    "ARCH-07"
+  ],
+  "schema_version": 1,
+  "suite": "readout",
+  "timeout_s": 60
+}

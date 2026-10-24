@@ -1,0 +1,48 @@
+{
+  "case_id": "screening_trace",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215852Z-slow_settling-v6oimy0a/conditions/short_settle/simulation/screening_trace-hmy8n9s4/netlist/screening.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215852Z-slow_settling-v6oimy0a/conditions/short_settle/simulation/screening_trace-hmy8n9s4",
+  "dependencies": [
+    {
+      "sha256": "06e0367c9bd10d3ecb397194028882a22324ac21fc8753fe8cb1cb52ec2abe39",
+      "size_bytes": 933,
+      "snapshot": "inputs/screening.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215852Z-slow_settling-v6oimy0a/conditions/short_settle/generated/screening.cir"
+    }
+  ],
+  "elapsed_s": 0.026284,
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "finished_at": "2026-10-23T21:58:52Z",
+  "limitations": [
+    "Trace sentinel establishes usable evidence only"
+  ],
+  "metrics": [
+    {
+      "file": "trace.dat",
+      "id": "trace_completion_only",
+      "limit": 1e+100,
+      "margin": 1e+100,
+      "operator": "abs_le",
+      "status": "PASS",
+      "unit": "V",
+      "value": 0.4993088238785303
+    }
+  ],
+  "qualification": false,
+  "reasons": [],
+  "requirements": [],
+  "returncode": 0,
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215852Z-slow_settling-v6oimy0a/conditions/short_settle/simulation/screening_trace-hmy8n9s4",
+  "schema_version": 1,
+  "started_at": "2026-10-23T21:58:52Z",
+  "status": "PASS",
+  "timeout_s": 60.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

@@ -1,0 +1,4 @@
+doAnalyses: TRAN:  Timestep too small; time = 0.0118106, timestep = 1.25e-14: trouble with node "e.x_ina190.x_u6.e1#branch"
+
+
+tran simulation(s) aborted

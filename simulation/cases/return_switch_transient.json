@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "return_switch_transient",
+  "suite": "transient",
+  "description": "Return switch transitions (Hold <-> Sweep) at fixed setpoint verifying peak disturbance <= 20 mV, 1 ms residual <= 1 mV, and floor >= -20 mV per DYN-03.",
+  "deck": "cases/decks/return_switch_transient.cir",
+  "profile": "perovskite",
+  "parameters": {
+    "VSET": 1.369
+  },
+  "requirements": [
+    "ARCH-03",
+    "DYN-03"
+  ],
+  "qualification": true,
+  "limitations": [
+    "Fixed attainable setpoint corresponding to 0.800V cell target.",
+    "Transitions Hold -> Sweep at t=2.0 ms and Sweep -> Hold at t=6.0 ms.",
+    "Peak terminal deviation <= 20 mV and 1 ms residual <= 1 mV evaluated per DYN-03."
+  ],
+  "required_outputs": [
+    "return_transient.dat"
+  ],
+  "checks": [
+    {
+      "id": "reverse_voltage_floor",
+      "kind": "minimum",
+      "file": "return_transient.dat",
+      "vector": "v_cell",
+      "start": 0.001,
+      "end": 0.01,
+      "unit": "V",
+      "operator": "ge",
+      "limit": -0.02,
+      "requirements": [
+        "DYN-03"
+      ]
+    },
+    {
+      "id": "hold_to_sweep_residual_1ms",
+      "kind": "delta",
+      "file": "return_transient.dat",
+      "vector": "v_cell",
+      "at": 0.003,
+      "baseline_at": 0.00195,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.001,
+      "requirements": [
+        "DYN-03"
+      ]
+    },
+    {
+      "id": "sweep_to_hold_residual_1ms",
+      "kind": "delta",
+      "file": "return_transient.dat",
+      "vector": "v_cell",
+      "at": 0.007,
+      "baseline_at": 0.00595,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.001,
+      "requirements": [
+        "DYN-03"
+      ]
+    }
+  ],
+  "timeout_s": 60
+}

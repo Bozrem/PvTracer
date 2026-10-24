@@ -1,0 +1,27 @@
+* Test PV Cell with Harness and MOSFET conduction - high res
+.include "../models/dmn2024.lib"
+.include "../subcircuits/pv_cell.cir"
+.include "../subcircuits/harness.cir"
+
+V_COMP VCOMP 0 DC 0.250
+
+X_CELL CELL_P CELL_M PV_CELL_PEROVSKITE
+
+X_HARNESS
++ FORCE_P_P VCOMP SENSE_P_P SENSE_N_P
++ CELL_P    CELL_M CELL_P    CELL_M
++ HARNESS_KELVIN
+
+R100_FORCE FORCE_P_P DRAIN_P 3.01
+V_AM       DRAIN_P DRAIN_MOS DC 0
+
+* Gate stepped with fine resolution between 1.10V and 1.15V
+V_GATE GATE_P 0 DC 0.25
+
+X_Q100 DRAIN_MOS GATE_P VCOMP DMN2024
+
+.control
+dc V_GATE 1.10 1.14 0.002
+print v(CELL_P)-v(CELL_M) i(V_AM)
+.endc
+.end

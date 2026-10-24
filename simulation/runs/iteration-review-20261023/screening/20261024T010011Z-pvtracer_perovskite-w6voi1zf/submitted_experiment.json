@@ -1,0 +1,47 @@
+{
+  "adapter": "pvtracer-perovskite",
+  "conditions": [
+    {
+      "id": "room",
+      "max_timestep_s": 0.01,
+      "settle_s": 0.5,
+      "supply_v": 3.3,
+      "temperature_c": 25
+    }
+  ],
+  "description": "Existing perovskite channel screening fixture; model coverage and results are behavioral evidence, not hardware qualification.",
+  "id": "pvtracer_perovskite",
+  "limits": {
+    "command_v": {
+      "absolute": 0.5,
+      "relative": 0.0
+    },
+    "current_readout_a": {
+      "absolute": 0.01,
+      "relative": 0.0
+    },
+    "voltage_readout_v": {
+      "absolute": 0.2,
+      "relative": 0.0
+    }
+  },
+  "protocol": {
+    "commands_v": [
+      0.1,
+      0.4
+    ],
+    "initial_voltage_v": 0.0,
+    "point_period_s": 1.2,
+    "precondition_s": 0.2,
+    "sample_offsets_s": [
+      0.2
+    ],
+    "transition_s": 0.1
+  },
+  "schema_version": 1,
+  "source": {
+    "capacitance_f": 0.0,
+    "isc_a": 0.003,
+    "resistance_ohm": 400.0
+  }
+}

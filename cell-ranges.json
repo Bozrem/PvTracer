@@ -1,0 +1,92 @@
+{
+  "recorded": "2026-10-19",
+  "source": "User-stated maxima for the cells this instrument must cover. Not fitted from an IV file, and not the currents in PvTracerPlan.md (Rev 3).",
+  "cells": [
+    {
+      "id": "perovskite",
+      "chemistry": "perovskite",
+      "population": 4,
+      "populationStatus": "Carried forward from the Rev 3 mix of 4 perovskite, 2 silicon, and 2 tandem. Not restated on 2026-10-19.",
+      "voltageMax_V": 1.2,
+      "currentMax_A": 0.003
+    },
+    {
+      "id": "silicon",
+      "chemistry": "silicon",
+      "population": 2,
+      "populationStatus": "Carried forward from the Rev 3 mix. Not restated on 2026-10-19.",
+      "voltageMax_V": 1.9,
+      "currentMax_A": 0.0085
+    },
+    {
+      "id": "tandem",
+      "chemistry": "tandem",
+      "population": 2,
+      "populationStatus": "Carried forward from the Rev 3 mix. Not restated on 2026-10-19. Lab notes call this the big tandem.",
+      "voltageMax_V": 5.2,
+      "currentMax_A": 0.017
+    }
+  ],
+  "zeroTarget": {
+    "commandedZeroResidual_V": 0.005,
+    "basis": "Existing lab IV curves, taken with a Keithley 2400, consistently reach about 3 to 5 mV at the bottom of the sweep. The flight instrument has to do at least that well at the cell terminals.",
+    "alsoCommand_V": -0.01,
+    "alsoCommandReason": "A point slightly below zero shows that the Isc sample is on the flat part of the curve rather than stopped short of it."
+  },
+  "designChoices": {
+    "status": "Rev 4 starting values. Change these by stuffing different resistors. They are not cell measurements.",
+    "headroom": "Voltage and current full scale sit about 15% above the stated maxima, then move to the nearest common 0.1% resistor that keeps the stated maximum under 2.40 V at the ADC.",
+    "vbias_V": 0.25,
+    "vcomp_V": 0.25,
+    "adcReference_V": 2.56,
+    "dacFullScale_V": 2.5,
+    "inaGain_V_per_V": 200,
+    "signalCeiling_V": 2.4,
+    "formula": {
+      "voltage": "VMEAS = VBIAS + (R2/R1) * (SENSE+ - SENSE-). Choose R2/R1 so (R2/R1)*V_full_scale + VBIAS <= 2.35 V.",
+      "setpoint": "VSET = VBIAS + (R2/R1) * V_cell_commanded.",
+      "current": "IMEAS = VBIAS + 200 * Rshunt * I_force. Choose Rshunt so 200 * Rshunt * I_full_scale is about 2.05 to 2.15 V.",
+      "cellCurrent": "Add the sense-network current, approximately V_cell / (R1 + R2), to the shunt current. It bypasses the shunt."
+    },
+    "stuffing": [
+      {
+        "id": "perovskite",
+        "voltageFullScale_V": 1.5,
+        "currentFullScale_A": 0.0035,
+        "r1_ohm": 499000,
+        "r2_ohm": 698000,
+        "gain": 1.3988,
+        "rshunt_ohm": 3.01
+      },
+      {
+        "id": "silicon",
+        "voltageFullScale_V": 2.2,
+        "currentFullScale_A": 0.01,
+        "r1_ohm": 499000,
+        "r2_ohm": 475000,
+        "gain": 0.9519,
+        "rshunt_ohm": 1.07
+      },
+      {
+        "id": "tandem",
+        "voltageFullScale_V": 6.0,
+        "currentFullScale_A": 0.02,
+        "r1_ohm": 499000,
+        "r2_ohm": 174000,
+        "gain": 0.3487,
+        "rshunt_ohm": 0.511,
+        "r2Construction": "174 kΩ as two 348 kΩ in parallel, so one open resistor cannot lift the amplifier pin to the full cell voltage."
+      }
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "harness",
+      "text": "Round-trip force-lead resistance budget is 0.50 Ω, plus 0.10 Ω for connectors. Not measured."
+    },
+    {
+      "id": "ionic-fade",
+      "text": "A separate discussion recommended about 2 s of recovery after an open-circuit dwell before a perovskite sweep is comparable to a held cell, for a sweep of about 100 ms. Not measured on these coupons."
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "condition": {
+    "id": "long_settle",
+    "max_timestep_s": 0.025,
+    "parameters": {},
+    "seed": 0,
+    "settle_s": 0.6,
+    "supply_v": 3.3,
+    "temperature_c": 25.0
+  },
+  "id": "long_settle",
+  "schedule_file": "conditions/long_settle/schedule.json",
+  "screening_result": {
+    "coverage": {
+      "assessed": [
+        "voltage_readout_v",
+        "current_readout_a",
+        "command_v",
+        "settling_s"
+      ],
+      "limitations": [
+        "Terminal extrema cover command observation horizons; startup/preconditioning is not qualified."
+      ],
+      "not_assessed": [
+        "raw_voltage_readout_v",
+        "raw_current_readout_a",
+        "isc_a",
+        "sampled_pmax_w",
+        "terminal_min_v",
+        "terminal_max_v"
+      ],
+      "observed_start_s": 0.0,
+      "precondition_fully_observed": true,
+      "required_start_s": 0.2
+    },
+    "metrics": [
+      {
+        "id": "voltage_readout_v",
+        "limit": 0.001,
+        "margin": 0.001,
+        "maximum_absolute_error": 0.0,
+        "status": "PASS",
+        "unit": "V",
+        "value": 0.0,
+        "worst_error": {
+          "acquisition_index": null,
+          "point_index": 0,
+          "signed": 0.0
+        }
+      },
+      {
+        "id": "current_readout_a",
+        "limit": 1e-05,
+        "margin": 1e-05,
+        "maximum_absolute_error": 0.0,
+        "status": "PASS",
+        "unit": "A",
+        "value": 0.0,
+        "worst_error": {
+          "acquisition_index": null,
+          "point_index": 0,
+          "signed": 0.0
+        }
+      },
+      {
+        "id": "command_v",
+        "limit": 0.001,
+        "margin": -0.037690953830454066,
+        "maximum_absolute_error": 0.03869095383045407,
+        "status": "FAIL",
+        "unit": "V",
+        "value": 0.03869095383045407,
+        "worst_error": {
+          "acquisition_index": null,
+          "point_index": 1,
+          "signed": -0.03869095383045407
+        }
+      },
+      {
+        "id": "settling_s",
+        "limit": 0.3,
+        "margin": -0.3490100827413279,
+        "point_index": 1,
+        "point_results": [
+          {
+            "id": "settling_s",
+            "limit": 0.3,
+            "margin": -0.21098411134995582,
+            "point_index": 0,
+            "settled": false,
+            "status": "FAIL",
+            "unit": "s",
+            "value": 0.5109841113499558
+          },
+          {
+            "id": "settling_s",
+            "limit": 0.3,
+            "margin": -0.3490100827413279,
+            "point_index": 1,
+            "settled": false,
+            "status": "FAIL",
+            "unit": "s",
+            "value": 0.6490100827413279
+          }
+        ],
+        "settled": false,
+        "status": "FAIL",
+        "unit": "s",
+        "value": 0.6490100827413279
+      }
+    ],
+    "reasons": [
+      "command_v: worst signed margin -0.037691 V at point 1",
+      "settling_0: settling time 0.510984s exceeds 0.3s",
+      "settling_1: settling time 0.64901s exceeds 0.3s"
+    ],
+    "samples": [
+      {
+        "command_error_v": 0.01935480763165376,
+        "command_raw_v": [
+          -0.5
+        ],
+        "command_signal_error_v": 0.0,
+        "command_voltage_v": -0.5,
+        "current_error_a": 0.0,
+        "maximum_absolute_raw_current_error_a": 0.0,
+        "maximum_absolute_raw_voltage_error_v": 0.0,
+        "point_index": 0,
+        "raw_current_errors_a": [
+          0.0
+        ],
+        "raw_voltage_errors_v": [
+          0.0
+        ],
+        "reported_current_a": 0.004201612980920866,
+        "reported_current_raw_a": [
+          0.004201612980920866
+        ],
+        "reported_voltage_raw_v": [
+          -0.48064519236834624
+        ],
+        "reported_voltage_v": -0.48064519236834624,
+        "sample_times_s": [
+          0.9
+        ],
+        "scheduled_command_v": -0.5,
+        "step_at_s": 0.2,
+        "truth_current_a": 0.004201612980920866,
+        "truth_current_raw_a": [
+          0.004201612980920866
+        ],
+        "truth_voltage_raw_v": [
+          -0.48064519236834624
+        ],
+        "truth_voltage_v": -0.48064519236834624,
+        "voltage_error_v": 0.0
+      },
+      {
+        "command_error_v": -0.03869095383045407,
+        "command_raw_v": [
+          0.5
+        ],
+        "command_signal_error_v": 0.0,
+        "command_voltage_v": 0.5,
+        "current_error_a": 0.0,
+        "maximum_absolute_raw_current_error_a": 0.0,
+        "maximum_absolute_raw_voltage_error_v": 0.0,
+        "point_index": 1,
+        "raw_current_errors_a": [
+          0.0
+        ],
+        "raw_voltage_errors_v": [
+          0.0
+        ],
+        "reported_current_a": 0.001846727384576135,
+        "reported_current_raw_a": [
+          0.001846727384576135
+        ],
+        "reported_voltage_raw_v": [
+          0.46130904616954593
+        ],
+        "reported_voltage_v": 0.46130904616954593,
+        "sample_times_s": [
+          2.4
+        ],
+        "scheduled_command_v": 0.5,
+        "step_at_s": 1.7,
+        "truth_current_a": 0.001846727384576135,
+        "truth_current_raw_a": [
+          0.001846727384576135
+        ],
+        "truth_voltage_raw_v": [
+          0.46130904616954593
+        ],
+        "truth_voltage_v": 0.46130904616954593,
+        "voltage_error_v": 0.0
+      }
+    ],
+    "status": "FAIL"
+  },
+  "simulation_result": {
+    "case_id": "screening_trace",
+    "command": [
+      "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+      "-n",
+      "-D",
+      "ngbehavior=psa",
+      "-b",
+      "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215852Z-slow_settling-v6oimy0a/conditions/long_settle/simulation/screening_trace-b5ge0dq_/netlist/screening.cir"
+    ],
+    "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215852Z-slow_settling-v6oimy0a/conditions/long_settle/simulation/screening_trace-b5ge0dq_",
+    "dependencies": [
+      {
+        "sha256": "06e0367c9bd10d3ecb397194028882a22324ac21fc8753fe8cb1cb52ec2abe39",
+        "size_bytes": 933,
+        "snapshot": "inputs/screening.cir",
+        "source": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215852Z-slow_settling-v6oimy0a/conditions/long_settle/generated/screening.cir"
+      }
+    ],
+    "elapsed_s": 0.025175,
+    "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "finished_at": "2026-10-23T21:58:52Z",
+    "limitations": [
+      "Trace sentinel establishes usable evidence only"
+    ],
+    "metrics": [
+      {
+        "file": "trace.dat",
+        "id": "trace_completion_only",
+        "limit": 1e+100,
+        "margin": 1e+100,
+        "operator": "abs_le",
+        "status": "PASS",
+        "unit": "V",
+        "value": 0.4993088238785303
+      }
+    ],
+    "qualification": false,
+    "reasons": [],
+    "requirements": [],
+    "returncode": 0,
+    "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/screening-validation/20261023T215852Z-slow_settling-v6oimy0a/conditions/long_settle/simulation/screening_trace-b5ge0dq_",
+    "schema_version": 1,
+    "started_at": "2026-10-23T21:58:52Z",
+    "status": "PASS",
+    "timeout_s": 60.0,
+    "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+  },
+  "status": "FAIL",
+  "trace_file": "conditions/long_settle/simulation/screening_trace-b5ge0dq_/trace.dat"
+}

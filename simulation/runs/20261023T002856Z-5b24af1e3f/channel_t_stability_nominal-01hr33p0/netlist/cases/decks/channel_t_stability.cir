@@ -1,0 +1,37 @@
+* Exploratory tandem channel loop gain at a representative mid-curve point.
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002856Z-5b24af1e3f/channel_t_stability_nominal-01hr33p0/netlist/models/OPAx333.LIB"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002856Z-5b24af1e3f/channel_t_stability_nominal-01hr33p0/netlist/models/dmn2024.lib"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002856Z-5b24af1e3f/channel_t_stability_nominal-01hr33p0/netlist/subcircuits/pv_cell.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002856Z-5b24af1e3f/channel_t_stability_nominal-01hr33p0/netlist/subcircuits/harness.cir"
+.include "/Users/remybozung/PerovSat/PvTracer/simulation/runs/20261023T002856Z-5b24af1e3f/channel_t_stability_nominal-01hr33p0/netlist/circuits/channel.cir"
+.options method=gear reltol=1e-3
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_ZERO ZERO 0 DC 0
+V_SET VSET 0 DC 1.645
+V_SWEEP_EN SWEEP_EN 0 DC 3.3
+X_CELL CELL_P CELL_M PV_CELL_TANDEM IPH=0.017 CJ=1e-07 RS=0.5 RSH=200000
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS CV_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=0.511 RDIFF_IN=499000 RFB=348000 RFB_PAR=348000 CDIFF=1e-10 RMEAS_IN=10000 RINT=10000 CINT=1e-08 RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=1
+.nodeset v(GATE)=0.95 v(CV_OUT)=0.95 v(VMEAS)=1.645 v(CELL_P)=4.25
+.control
+set wr_vecnames
+set wr_singlescale
+op
+let v_cell_op = v(CELL_P)-v(CELL_M)
+let v_meas_op = v(VMEAS)
+let v_gate_op = v(GATE)
+let cell_error = v_cell_op-4.0
+let meas_error = v_meas_op-1.645
+let gate_error = v_gate_op-0.95
+wrdata operating_point.dat v(ZERO) v_cell_op v_meas_op v_gate_op cell_error meas_error gate_error
+ac dec 50 0.1 1MEG
+let t_loop = -v(CV_OUT)/v(GATE_INJ)
+let real_t = real(t_loop)
+let imag_t = imag(t_loop)
+wrdata stability.dat real_t imag_t
+quit
+.endc
+.end

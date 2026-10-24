@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "pv_perovskite_nominal",
+  "suite": "subcircuits",
+  "description": "Exploratory perovskite single-diode IV sweep.",
+  "deck": "cases/decks/pv_perovskite.cir",
+  "parameters": {
+    "V_START": -0.05,
+    "V_STOP": 1.3,
+    "V_STEP": 0.005
+  },
+  "requirements": [
+    "SIM-02",
+    "SIM-03"
+  ],
+  "qualification": false,
+  "limitations": [
+    "Exploratory single-diode model; not measured-cell validation.",
+    "Does not qualify a Rev 5 requirement."
+  ],
+  "required_outputs": [
+    "iv.dat"
+  ],
+  "checks": [
+    {
+      "id": "isc",
+      "kind": "iv_isc",
+      "file": "iv.dat",
+      "vector": "iout",
+      "unit": "A",
+      "operator": "ge",
+      "limit": 0.00297
+    },
+    {
+      "id": "voc",
+      "kind": "iv_voc",
+      "file": "iv.dat",
+      "vector": "iout",
+      "unit": "V",
+      "operator": "ge",
+      "limit": 1.188
+    },
+    {
+      "id": "isc_upper",
+      "kind": "iv_isc",
+      "file": "iv.dat",
+      "vector": "iout",
+      "unit": "A",
+      "operator": "le",
+      "limit": 0.00303
+    },
+    {
+      "id": "voc_upper",
+      "kind": "iv_voc",
+      "file": "iv.dat",
+      "vector": "iout",
+      "unit": "V",
+      "operator": "le",
+      "limit": 1.212
+    }
+  ],
+  "timeout_s": 60,
+  "profile": "perovskite"
+}

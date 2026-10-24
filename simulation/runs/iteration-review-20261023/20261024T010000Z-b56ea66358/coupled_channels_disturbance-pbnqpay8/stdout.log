@@ -1,0 +1,14 @@
+Note: gnd in a subcircuit is not set to 0 automatically
+
+Note: Compatibility modes selected: ps a
+
+
+Circuit: * two-channel coupled disturbance test (dyn-04, ver-03)
+
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  2.13514e-05 Reference value :  3.39813e-05 Reference value :  2.10273e-04 Reference value :  5.58243e-04 Reference value :  7.82125e-04 Reference value :  9.80191e-04 Reference value :  1.18052e-03 Reference value :  1.38730e-03 Reference value :  1.58885e-03 Reference value :  1.80395e-03 Reference value :  2.01895e-03 Reference value :  2.03015e-03 Reference value :  2.08850e-03 Reference value :  2.15605e-03 Reference value :  2.21331e-03 Reference value :  2.26566e-03 Reference value :  2.32643e-03 Reference value :  2.35234e-03 Reference value :  2.45332e-03 Reference value :  2.64097e-03 Reference value :  2.83038e-03 Reference value :  2.99154e-03 Reference value :  3.17449e-03 Reference value :  3.34653e-03 Reference value :  3.52733e-03 Reference value :  3.69534e-03 Reference value :  3.90725e-03 Reference value :  4.07903e-03 Reference value :  4.31216e-03 Reference value :  4.49741e-03 Reference value :  4.68590e-03 Reference value :  4.91230e-03 Reference value :  5.10598e-03 Reference value :  5.30779e-03 Reference value :  5.50749e-03 Reference value :  5.69025e-03 Reference value :  5.86997e-03 Reference value :  6.03698e-03 Reference value :  6.11200e-03 Reference value :  6.13645e-03 Reference value :  6.20001e-03 Reference value :  6.27147e-03 Reference value :  6.38910e-03 Reference value :  6.61220e-03 Reference value :  6.82987e-03 Reference value :  7.02251e-03 Reference value :  7.21149e-03

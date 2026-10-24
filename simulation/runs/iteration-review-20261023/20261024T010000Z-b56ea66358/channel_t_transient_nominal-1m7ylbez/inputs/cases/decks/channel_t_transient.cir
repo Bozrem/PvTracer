@@ -1,0 +1,28 @@
+* Exploratory tandem channel closed-loop setpoint step.
+.include "../../models/OPAx333.LIB"
+.include "../../models/dmn2024.lib"
+.include "../../subcircuits/pv_cell.cir"
+.include "../../subcircuits/harness.cir"
+.include "../../circuits/channel.cir"
+.options method=gear reltol=1e-3
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SET VSET 0 PULSE(${VSET_HI} ${VSET_LO} 1m 10u 10u 10m 20m)
+V_SWEEP_EN SWEEP_EN 0 DC 0
+X_CELL CELL_P CELL_M PV_CELL_TANDEM IPH=${IPH} CJ=${CJ} RS=${RS} RSH=${RSH}
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
+X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS CV_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
++ RSHUNT=${RSHUNT} RDIFF_IN=${RDIFF_IN} RFB=${RFB} RFB_PAR=${RFB_PAR} CDIFF=${CDIFF} RMEAS_IN=${RMEAS_IN} RINT=${RINT} CINT=${CINT} RGATE=${RGATE} RGS=${RGS} RSW_PD=${RSW_PD} VAC_INJ=0
+.control
+set wr_vecnames
+set wr_singlescale
+tran 5u 6m uic
+let v_cell = v(CELL_P)-v(CELL_M)
+let v_meas = v(VMEAS)
+let v_set = v(VSET)
+let v_gate = v(GATE)
+wrdata transient.dat v_cell v_meas v_set v_gate
+quit
+.endc
+.end

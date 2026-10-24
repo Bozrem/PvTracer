@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "campaign_timing",
+  "suite": "campaign",
+  "description": "Campaign timing in fast-operation envelope: positioning <= 10 ms, sweep acquisition <= 100 ms, return to hold <= 10 ms per ACQ-05.",
+  "deck": "cases/decks/campaign_timing.cir",
+  "profile": "perovskite",
+  "parameters": {},
+  "requirements": [
+    "ACQ-05"
+  ],
+  "qualification": true,
+  "limitations": [
+    "Fast-operation envelope campaign timing on Perovskite channel.",
+    "Positioning <= 10 ms (t=10 to 20 ms), sweep acquisition <= 100 ms (t=20 to 120 ms), return to hold <= 10 ms (t=120 to 130 ms).",
+    "Evaluated per ACQ-05."
+  ],
+  "required_outputs": [
+    "campaign_timing.dat"
+  ],
+  "checks": [
+    {
+      "id": "positioning_target",
+      "kind": "value",
+      "file": "campaign_timing.dat",
+      "vector": "v_cell",
+      "at": 0.020,
+      "unit": "V",
+      "operator": "ge",
+      "limit": 1.00,
+      "requirements": [
+        "ACQ-05"
+      ]
+    },
+    {
+      "id": "sweep_endpoint",
+      "kind": "value",
+      "file": "campaign_timing.dat",
+      "vector": "v_cell",
+      "at": 0.120,
+      "unit": "V",
+      "operator": "le",
+      "limit": 0.050,
+      "requirements": [
+        "ACQ-05"
+      ]
+    },
+    {
+      "id": "return_target",
+      "kind": "delta",
+      "file": "campaign_timing.dat",
+      "vector": "v_cell",
+      "at": 0.130,
+      "baseline_at": 0.009,
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 0.010,
+      "requirements": [
+        "ACQ-05"
+      ]
+    }
+  ],
+  "timeout_s": 180
+}

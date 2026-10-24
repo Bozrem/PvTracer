@@ -1,0 +1,64 @@
+{
+  "case_id": "power_removal_backfeed",
+  "case_sha256": "0e435a9f48fbcc3dbccb9e7c9554e10199269a632574fe37ff37c72e3b89e947",
+  "command": [
+    "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+    "-n",
+    "-D",
+    "ngbehavior=psa",
+    "-b",
+    "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/power_removal_backfeed-hmmt4h17/netlist/cases/decks/power_removal.cir"
+  ],
+  "cwd": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/power_removal_backfeed-hmmt4h17",
+  "dependencies": [
+    {
+      "sha256": "e272b68ef5eeb027271bf1ba92dc3345a402441ba1a6b06d145c4540efd82c5e",
+      "size_bytes": 1635,
+      "snapshot": "inputs/cases/decks/power_removal.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/cases/decks/power_removal.cir"
+    },
+    {
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0",
+      "size_bytes": 1550,
+      "snapshot": "inputs/subcircuits/harness.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/harness.cir"
+    },
+    {
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b",
+      "size_bytes": 1867,
+      "snapshot": "inputs/subcircuits/pv_cell.cir",
+      "source": "/Users/remybozung/PerovSat/PvTracer/simulation/subcircuits/pv_cell.cir"
+    }
+  ],
+  "executable": "/opt/homebrew/Cellar/ngspice/47/bin/ngspice",
+  "framework_sha256": {
+    "measurements.py": "8ed3e000b33c402d5bc20415b10347279d88d769f297b3f27643753fa8350cbc",
+    "runner.py": "18886bfee73e9287dac2b9759caddbc1cd84bf45c97e7a9d65621392fdef79be"
+  },
+  "launcher": null,
+  "python_version": "3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "run_dir": "/Users/remybozung/PerovSat/PvTracer/simulation/runs/iteration-review-20261023/20261024T010000Z-b56ea66358/power_removal_backfeed-hmmt4h17",
+  "runnable_deck": "netlist/cases/decks/power_removal.cir",
+  "runnable_files": [
+    {
+      "path": "netlist/cases/decks/power_removal.cir",
+      "sha256": "284a9cc6791be6300f87a6960523243b814da50165b355202fd4821fb4377067"
+    },
+    {
+      "path": "netlist/subcircuits/harness.cir",
+      "sha256": "84f2aa28ec40c18982e0e628ef436ed3d73124e6b2f6d940a85e52c64fbf54e0"
+    },
+    {
+      "path": "netlist/subcircuits/pv_cell.cir",
+      "sha256": "db8ec7b5470ec0a556992a606d7eb2fbf9ff34c0d8169a4c4ae41ea26e4eb29b"
+    }
+  ],
+  "schema_version": 1,
+  "startup": {
+    "compatibility": "ngbehavior=psa",
+    "configuration_sha256": "d1ba6a6f50b40441667829ccd60277b041a83f051ede145c4a3a0431e7920036",
+    "mode": "-n"
+  },
+  "timeout_s": 12.0,
+  "version": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+}

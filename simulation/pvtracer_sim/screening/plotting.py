@@ -16,6 +16,7 @@ from typing import Any
 
 from . import engine
 from .contracts import normalize_experiment
+from .source import single_diode_current_a
 
 
 def _digest(path: Path) -> str:
@@ -184,8 +185,7 @@ def _render_condition(data: dict, entry: dict, path: Path, file_format: str) -> 
     condition = entry["condition"]
     samples = entry["samples"]
     source = exp["source"]
-    i0 = _finite(source["isc_a"], "source isc_a")
-    resistance = _finite(source["resistance_ohm"], "source resistance_ohm")
+    kind = source.get("kind", "norton")
     capacitance = _finite(source.get("capacitance_f", 0), "source capacitance_f")
     vs = [sample["truth_voltage_v"] for sample in samples]
     vr = [sample["reported_voltage_v"] for sample in samples]
@@ -193,16 +193,25 @@ def _render_condition(data: dict, entry: dict, path: Path, file_format: str) -> 
     span = vmax - vmin
     pad = max(span * .05, abs(vmax) * .02, .01)
     curve_v = [vmin - pad + (span + 2 * pad) * i / 250 for i in range(251)]
-    curve_i = [norton_current_a(source, v) for v in curve_v]
+    if kind == "single_diode":
+        temp_c = _finite(condition.get("temperature_c", 27.0), "temperature_c")
+        curve_i = [single_diode_current_a(source, v, temperature_c=temp_c) for v in curve_v]
+        cap_label = "equilibrium reference only" if capacitance > 0 else "single-diode source"
+        curve_label = f"Analytical {cap_label}"
+    else:
+        i0 = _finite(source["isc_a"], "source isc_a")
+        resistance = _finite(source["resistance_ohm"], "source resistance_ohm")
+        curve_i = [norton_current_a(source, v) for v in curve_v]
+        cap_label = "equilibrium reference only" if capacitance > 0 else "Norton source"
+        curve_label = f"Analytical {cap_label}: I₀ − V/R"
     n = len(samples)
     x = [sample["point_index"] for sample in samples]
     truth_i_ma = [sample["truth_current_a"] * 1000 for sample in samples]
     report_i_ma = [sample["reported_current_a"] * 1000 for sample in samples]
     status = entry["status"]
-    cap_label = "equilibrium reference only" if capacitance > 0 else "Norton source"
     fig, (ax, rv, ri) = plt.subplots(3, 1, figsize=(11.5, 9), gridspec_kw={"height_ratios": [2.2, 1, 1]}, constrained_layout=True)
     ax.plot(curve_v, [value * 1000 for value in curve_i], "--", color="#666666", linewidth=1.6,
-            label=f"Analytical {cap_label}: I₀ − V/R")
+            label=curve_label)
     ax.plot(vs, truth_i_ma, marker="o", markersize=3.6, linewidth=1.1, color="#1769aa", label="Terminal truth (sample means)")
     ax.plot(vr, report_i_ma, marker="x", markersize=4, linestyle=":", linewidth=1.0, color="#d95f02", label="DUT reported (sample means)")
     ax.set_xlabel("Terminal voltage (V)")

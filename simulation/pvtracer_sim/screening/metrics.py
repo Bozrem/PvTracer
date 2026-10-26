@@ -89,6 +89,82 @@ def _unique_zero_value(xs: list[float], ys: list[float], label: str) -> float:
     return _finite(candidates[0], f"{label} endpoint")
 
 
+def _linear_extrapolate_zero(points: list[tuple[float, float]], label: str) -> dict[str, float]:
+    """Fit points (x, y) with OLS and extrapolate linearly to x = 0."""
+    n = len(points)
+    if n < 2:
+        raise MeasurementError(f"{label} requires at least 2 points for linear extrapolation; found {n}")
+    xs = [p[0] for p in points]
+    ys = [p[1] for p in points]
+    if not all(math.isfinite(x) and math.isfinite(y) for x, y in points):
+        raise MeasurementError(f"{label} contains nonfinite points")
+    x_bar = sum(xs) / n
+    y_bar = sum(ys) / n
+    s_xx = sum((x - x_bar) ** 2 for x in xs)
+    s_xy = sum((x - x_bar) * (y - y_bar) for x, y in points)
+    if s_xx <= 1e-24:
+        raise MeasurementError(f"{label} points have identical or degenerate voltages (s_xx={s_xx:g})")
+    slope = s_xy / s_xx
+    intercept = y_bar - slope * x_bar
+    residuals = [y - (slope * x + intercept) for x, y in points]
+    ss_res = sum(r ** 2 for r in residuals)
+    rmse = math.sqrt(ss_res / n)
+    max_res = max(abs(r) for r in residuals)
+    if n > 2:
+        s_sq = ss_res / (n - 2)
+        var_intercept = s_sq * (1.0 / n + (x_bar ** 2) / s_xx)
+        se = math.sqrt(max(0.0, var_intercept))
+    else:
+        se = 0.0
+    min_x = min(abs(x) for x in xs)
+    return {
+        "intercept": intercept,
+        "slope": slope,
+        "rmse": rmse,
+        "max_residual": max_res,
+        "uncertainty_se": se,
+        "min_x": min_x,
+    }
+
+
+def _check_monotonic_iv_segment(samples: list[dict[str, Any]], label: str) -> None:
+    """Validate that the fit segment has strictly monotonic voltages and monotonic IV."""
+    n = len(samples)
+    if n < 2:
+        return
+
+    # In schedule order, voltages must be strictly monotonic (either increasing or decreasing)
+    v_rep = [s["reported_voltage_v"] for s in samples]
+    diffs_rep = [b - a for a, b in zip(v_rep, v_rep[1:])]
+    rep_increasing = all(d > 1e-12 for d in diffs_rep)
+    rep_decreasing = all(d < -1e-12 for d in diffs_rep)
+    if not (rep_increasing or rep_decreasing):
+        raise MeasurementError(f"{label} reported voltage schedule segment is non-monotonic")
+
+    v_tru = [s["truth_voltage_v"] for s in samples]
+    diffs_tru = [b - a for a, b in zip(v_tru, v_tru[1:])]
+    tru_increasing = all(d > 1e-12 for d in diffs_tru)
+    tru_decreasing = all(d < -1e-12 for d in diffs_tru)
+    if not (tru_increasing or tru_decreasing):
+        raise MeasurementError(f"{label} truth voltage schedule segment is non-monotonic")
+
+    # Physics of IV: as voltage increases, current must be monotonically non-increasing (dI/dV <= 0)
+    sorted_rep = sorted(samples, key=lambda s: s["reported_voltage_v"])
+    for s0, s1 in zip(sorted_rep, sorted_rep[1:]):
+        if s1["reported_voltage_v"] - s0["reported_voltage_v"] <= 1e-12:
+            raise MeasurementError(f"{label} contains non-distinct reported voltages")
+        if s1["reported_current_a"] > s0["reported_current_a"] + 1e-12:
+            raise MeasurementError(f"{label} reported current increases with voltage (non-monotonic IV)")
+
+    sorted_tru = sorted(samples, key=lambda s: s["truth_voltage_v"])
+    for s0, s1 in zip(sorted_tru, sorted_tru[1:]):
+        if s1["truth_voltage_v"] - s0["truth_voltage_v"] <= 1e-12:
+            raise MeasurementError(f"{label} contains non-distinct truth voltages")
+        if s1["truth_current_a"] > s0["truth_current_a"] + 1e-12:
+            raise MeasurementError(f"{label} truth current increases with voltage (non-monotonic IV)")
+
+
+
 def _observed_error_metric(metric_id: str, readings: list[tuple[float, float, int, int]],
                            bound: dict[str, Any], unit: str) -> dict[str, Any]:
     """Build metric from (signed error, reference, point index, acquisition index)."""
@@ -297,28 +373,165 @@ def evaluate_trace(experiment: dict[str, Any], condition: dict[str, Any], schedu
                 reasons.append(f"{metric_id}: {exc}")
                 metrics.append(_metric(metric_id, None, unit, bound, None, "INVALID"))
 
-        # Optional Isc: independently find zero terminal voltage and zero reported voltage.
+        # Optional Isc: independently find zero terminal voltage and zero reported voltage,
+        # or linearly extrapolate the lowest points to V = 0 when extrapolation is configured.
         if "isc_a" in limits:
+            is_extrap = bool(limits.get("isc_extrapolation", experiment.get("isc_extrapolation", False))) or (
+                "isc_fit_points_k" in limits or "isc_fit_points_k" in experiment or
+                "isc_fit_voltage_max_v" in limits or "isc_fit_voltage_max_v" in experiment or
+                limits.get("isc_mode") == "extrapolation" or experiment.get("isc_mode") == "extrapolation"
+            )
+            if limits.get("isc_extrapolation") is False or experiment.get("isc_extrapolation") is False:
+                is_extrap = False
+
             try:
                 if _finite(experiment["source"]["capacitance_f"], "capacitance_f") != 0:
                     raise MeasurementError("isc_a acceptance requires zero cell capacitance")
-                measured_isc = _unique_zero_value([s["reported_voltage_v"] for s in samples],
-                                                  [s["reported_current_a"] for s in samples], "measured Isc")
-                true_isc = _unique_zero_value([s["truth_voltage_v"] for s in samples],
-                                              [s["truth_current_a"] for s in samples], "truth Isc")
-                oracle = _finite(experiment["source"]["isc_a"], "source isc_a")
-                candidates = [(measured_isc - true_isc, true_isc, -1, -1),
-                              (measured_isc - oracle, oracle, -1, -1)]
-                result = _observed_error_metric("isc_a", candidates, limits["isc_a"], "A")
-                result["measured_isc_a"], result["truth_isc_a"], result["analytic_isc_a"] = measured_isc, true_isc, oracle
-                metrics.append(result)
-                coverage["assessed"].append("isc_a")
-                if result["status"] == "FAIL":
-                    reasons.append(f"isc_a: endpoint error {result['value']:g} A exceeds its allowance")
+
+                if is_extrap:
+                    if len(samples) < 2:
+                        raise MeasurementError(f"isc extrapolation requires at least 2 trace samples, found {len(samples)}")
+
+                    v_max_bound = limits.get("isc_fit_voltage_max_v", experiment.get("isc_fit_voltage_max_v"))
+                    k_bound = limits.get("isc_fit_points_k", experiment.get("isc_fit_points_k"))
+
+                    if v_max_bound is not None:
+                        v_max_thresh = _finite(v_max_bound, "isc_fit_voltage_max_v")
+                        fit_samples = [s for s in samples if s["reported_voltage_v"] <= v_max_thresh + 1e-12]
+                        if k_bound is not None:
+                            k_val = int(_finite(k_bound, "isc_fit_points_k"))
+                            if k_val < 2:
+                                raise MeasurementError(f"isc_fit_points_k must be an integer >= 2, got {k_val}")
+                            fit_samples = fit_samples[-k_val:]
+                    elif k_bound is not None:
+                        k_val = int(_finite(k_bound, "isc_fit_points_k"))
+                        if k_val < 2:
+                            raise MeasurementError(f"isc_fit_points_k must be an integer >= 2, got {k_val}")
+                        if len(samples) < k_val:
+                            raise MeasurementError(f"isc extrapolation requested {k_val} points, but trace only has {len(samples)}")
+                        fit_samples = samples[-k_val:]
+                    else:
+                        k_val = 3
+                        if len(samples) < k_val:
+                            raise MeasurementError(f"isc extrapolation default requires 3 points, but trace only has {len(samples)}")
+                        fit_samples = samples[-k_val:]
+
+                    if len(fit_samples) < 2:
+                        raise MeasurementError(f"isc extrapolation requires at least 2 points, found {len(fit_samples)}")
+
+                    _check_monotonic_iv_segment(fit_samples, "isc extrapolation")
+
+                    rep_points = [(s["reported_voltage_v"], s["reported_current_a"]) for s in fit_samples]
+                    tru_points = [(s["truth_voltage_v"], s["truth_current_a"]) for s in fit_samples]
+
+                    rep_fit = _linear_extrapolate_zero(rep_points, "reported isc fit")
+                    tru_fit = _linear_extrapolate_zero(tru_points, "truth isc fit")
+
+                    max_dist = limits.get("isc_extrapolation_distance_max_v",
+                                          experiment.get("isc_extrapolation_distance_max_v",
+                                          limits.get("isc_max_extrapolation_distance_v",
+                                          experiment.get("isc_max_extrapolation_distance_v"))))
+                    if max_dist is not None:
+                        max_dist_val = _finite(max_dist, "isc_extrapolation_distance_max_v")
+                        if rep_fit["min_x"] > max_dist_val + 1e-12:
+                            raise MeasurementError(f"isc extrapolation distance {rep_fit['min_x']:g} V exceeds declared maximum {max_dist_val:g} V")
+
+                    measured_isc = rep_fit["intercept"]
+                    true_isc = tru_fit["intercept"]
+                    oracle = _finite(experiment["source"]["isc_a"], "source isc_a")
+
+                    candidates = [(measured_isc - true_isc, true_isc, -1, -1),
+                                  (measured_isc - oracle, oracle, -1, -1)]
+                    result = _observed_error_metric("isc_a", candidates, limits["isc_a"], "A")
+                    result["measured_isc_a"], result["truth_isc_a"], result["analytic_isc_a"] = measured_isc, true_isc, oracle
+                    result["extrapolation_distance_v"] = rep_fit["min_x"]
+                    result["fit_rmse_a"] = rep_fit["rmse"]
+                    result["fit_max_residual_a"] = rep_fit["max_residual"]
+                    result["uncertainty_se_a"] = rep_fit["uncertainty_se"]
+                    result["fit_slope_a_per_v"] = rep_fit["slope"]
+                    result["fit_intercept_a"] = rep_fit["intercept"]
+                    result["truth_fit_rmse_a"] = tru_fit["rmse"]
+                    result["truth_fit_max_residual_a"] = tru_fit["max_residual"]
+                    result["truth_uncertainty_se_a"] = tru_fit["uncertainty_se"]
+                    result["truth_fit_slope_a_per_v"] = tru_fit["slope"]
+                    result["truth_extrapolation_distance_v"] = tru_fit["min_x"]
+                    result["fit_point_count"] = len(fit_samples)
+                    result["fit_point_indices"] = [s["point_index"] for s in fit_samples]
+
+                    # Companion check: actual terminal voltage at final scheduled point
+                    v_min = 0.0
+                    v_max = 0.003
+                    if "isc_final_voltage_v" in limits and isinstance(limits["isc_final_voltage_v"], dict):
+                        v_min = limits["isc_final_voltage_v"].get("min", v_min)
+                        v_max = limits["isc_final_voltage_v"].get("max", v_max)
+                    if "isc_final_voltage_min_v" in limits:
+                        v_min = limits["isc_final_voltage_min_v"]
+                    elif "isc_final_voltage_min_v" in experiment:
+                        v_min = experiment["isc_final_voltage_min_v"]
+                    if "isc_final_voltage_max_v" in limits:
+                        v_max = limits["isc_final_voltage_max_v"]
+                    elif "isc_final_voltage_max_v" in experiment:
+                        v_max = experiment["isc_final_voltage_max_v"]
+
+                    v_min = _finite(v_min, "isc_final_voltage_min_v")
+                    v_max = _finite(v_max, "isc_final_voltage_max_v")
+
+                    v_final = samples[-1]["truth_voltage_v"]
+                    result["final_terminal_voltage_v"] = v_final
+
+                    if v_final < v_min:
+                        companion_margin = v_final - v_min
+                        companion_passed = False
+                    elif v_final > v_max:
+                        companion_margin = v_max - v_final
+                        companion_passed = False
+                    else:
+                        companion_margin = min(v_final - v_min, v_max - v_final)
+                        companion_passed = True
+
+                    companion_metric = _metric(
+                        "isc_final_voltage_v", v_final, "V",
+                        {"min": v_min, "max": v_max}, companion_margin,
+                        "PASS" if companion_passed else "FAIL",
+                        point_index=samples[-1]["point_index"]
+                    )
+                    metrics.append(companion_metric)
+                    coverage["assessed"].append("isc_final_voltage_v")
+
+                    if not companion_passed:
+                        reasons.append(f"isc_final_voltage_v: final point terminal voltage {v_final:g} V outside [{v_min:g}, {v_max:g}] V")
+                        if result["status"] == "PASS":
+                            result["status"] = "FAIL"
+                            if result["margin"] is not None and result["margin"] >= 0:
+                                result["margin"] = -abs(companion_margin) if companion_margin != 0 else -1e-6
+                        reasons.append(f"isc_a: companion check failed: final point terminal voltage {v_final:g} V outside [{v_min:g}, {v_max:g}] V")
+
+                    metrics.append(result)
+                    coverage["assessed"].append("isc_a")
+                    if result["status"] == "FAIL" and companion_passed:
+                        reasons.append(f"isc_a: endpoint error {result['value']:g} A exceeds its allowance")
+
+                else:
+                    measured_isc = _unique_zero_value([s["reported_voltage_v"] for s in samples],
+                                                      [s["reported_current_a"] for s in samples], "measured Isc")
+                    true_isc = _unique_zero_value([s["truth_voltage_v"] for s in samples],
+                                                  [s["truth_current_a"] for s in samples], "truth Isc")
+                    oracle = _finite(experiment["source"]["isc_a"], "source isc_a")
+                    candidates = [(measured_isc - true_isc, true_isc, -1, -1),
+                                  (measured_isc - oracle, oracle, -1, -1)]
+                    result = _observed_error_metric("isc_a", candidates, limits["isc_a"], "A")
+                    result["measured_isc_a"], result["truth_isc_a"], result["analytic_isc_a"] = measured_isc, true_isc, oracle
+                    metrics.append(result)
+                    coverage["assessed"].append("isc_a")
+                    if result["status"] == "FAIL":
+                        reasons.append(f"isc_a: endpoint error {result['value']:g} A exceeds its allowance")
             except (MeasurementError, KeyError, TypeError, OverflowError, ZeroDivisionError) as exc:
                 invalid = True
                 reasons.append(f"isc_a: {exc}")
                 metrics.append(_metric("isc_a", None, "A", limits["isc_a"], None, "INVALID"))
+                if is_extrap and not any(m["id"] == "isc_final_voltage_v" for m in metrics):
+                    metrics.append(_metric("isc_final_voltage_v", None, "V", {"min": 0.0, "max": 0.003}, None, "INVALID"))
+                    coverage["assessed"].append("isc_final_voltage_v")
         else:
             coverage["not_assessed"].append("isc_a")
 

@@ -8,6 +8,9 @@ from collections.abc import Mapping
 from typing import Any
 
 
+from .source import derive_is_a, single_diode_isc_a, single_diode_voc_v
+
+
 class ContractError(ValueError):
     """Raised when an experiment or condition violates the screening contract."""
 
@@ -17,7 +20,12 @@ _TOP_KEYS = {
     "schema_version", "id", "adapter", "description", "source", "protocol",
     "conditions", "limits", "adapter_parameters", "channel_circuit",
 }
-_SOURCE_KEYS = {"isc_a", "resistance_ohm", "capacitance_f"}
+_NORTON_KEYS = {"kind", "isc_a", "resistance_ohm", "capacitance_f"}
+_SINGLE_DIODE_KEYS = {
+    "kind", "iph_a", "is_a", "n", "voc_v", "rs_ohm", "rsh_ohm",
+    "capacitance_f", "isc_a",
+}
+_SOURCE_KEYS = _NORTON_KEYS | _SINGLE_DIODE_KEYS
 _PROTOCOL_KEYS = {
     "initial_voltage_v", "commands_v", "precondition_s", "point_period_s",
     "transition_s", "sample_offsets_s",
@@ -129,12 +137,67 @@ def normalize_experiment(mapping: Mapping[str, Any]) -> dict[str, Any]:
         raise ContractError("description must be a string")
 
     source = _mapping(exp["source"], "source")
-    _keys(source, _SOURCE_KEYS, {"isc_a", "resistance_ohm"}, "source")
-    out["source"] = {
-        "isc_a": _number(source["isc_a"], "source.isc_a", minimum=0),
-        "resistance_ohm": _number(source["resistance_ohm"], "source.resistance_ohm", positive=True),
-        "capacitance_f": _number(source.get("capacitance_f", 0), "source.capacitance_f", minimum=0),
-    }
+    kind = source.get("kind", "norton")
+    if not isinstance(kind, str):
+        raise ContractError("source.kind must be a string")
+    if kind == "diode":
+        kind = "single_diode"
+    if kind not in ("norton", "single_diode"):
+        raise ContractError(f"unsupported source.kind: {kind!r}")
+
+    if kind == "norton":
+        _keys(source, _NORTON_KEYS, {"isc_a", "resistance_ohm"}, "source")
+        out["source"] = {
+            "kind": "norton",
+            "isc_a": _number(source["isc_a"], "source.isc_a", minimum=0),
+            "resistance_ohm": _number(source["resistance_ohm"], "source.resistance_ohm", positive=True),
+            "capacitance_f": _number(source.get("capacitance_f", 0), "source.capacitance_f", minimum=0),
+        }
+    else:  # single_diode
+        _keys(source, _SINGLE_DIODE_KEYS, {"iph_a", "rsh_ohm"}, "source")
+        iph = _number(source["iph_a"], "source.iph_a", positive=True)
+        rsh = _number(source["rsh_ohm"], "source.rsh_ohm", positive=True)
+        rs = _number(source.get("rs_ohm", 0.0), "source.rs_ohm", minimum=0)
+        cap = _number(source.get("capacitance_f", 0.0), "source.capacitance_f", minimum=0)
+
+        has_is = "is_a" in source
+        has_voc = "voc_v" in source
+        has_n = "n" in source
+
+        if not has_is and not has_voc:
+            raise ContractError("source (single_diode) requires either 'is_a' and 'n' or 'voc_v'")
+
+        if has_is and not has_n:
+            raise ContractError("source (single_diode) with 'is_a' requires 'n'")
+
+        n = _number(source.get("n", 1.0), "source.n", positive=True)
+
+        if has_is:
+            is_a = _number(source["is_a"], "source.is_a", positive=True)
+            if has_voc:
+                voc = _number(source["voc_v"], "source.voc_v", positive=True)
+            else:
+                voc = single_diode_voc_v({"iph_a": iph, "is_a": is_a, "n": n, "rs_ohm": rs, "rsh_ohm": rsh})
+        else:
+            voc = _number(source["voc_v"], "source.voc_v", positive=True)
+            try:
+                is_a = derive_is_a(iph, voc, rsh, n=n)
+            except ValueError as exc:
+                raise ContractError(f"unphysical single-diode parameters: {exc}") from exc
+
+        isc_a = single_diode_isc_a({"iph_a": iph, "is_a": is_a, "n": n, "rs_ohm": rs, "rsh_ohm": rsh})
+
+        out["source"] = {
+            "kind": "single_diode",
+            "iph_a": iph,
+            "is_a": is_a,
+            "n": n,
+            "voc_v": voc,
+            "rs_ohm": rs,
+            "rsh_ohm": rsh,
+            "capacitance_f": cap,
+            "isc_a": isc_a,
+        }
 
     protocol = _mapping(exp["protocol"], "protocol")
     _keys(protocol, _PROTOCOL_KEYS, {"commands_v", "point_period_s", "transition_s"}, "protocol")

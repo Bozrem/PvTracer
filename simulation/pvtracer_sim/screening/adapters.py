@@ -13,6 +13,19 @@ from pathlib import Path
 import re
 from typing import Any, Mapping
 
+from .source import (
+    compute_source_mpp,
+    derive_is_a,
+    norton_mpp,
+    single_diode_current_a,
+    single_diode_di_dv,
+    single_diode_isc_a,
+    single_diode_mpp,
+    single_diode_voc_v,
+    thermal_voltage_v,
+    validate_cell_sim03,
+)
+
 
 DEFAULT_SIMULATION_ROOT = Path(__file__).resolve().parents[2]
 
@@ -377,11 +390,45 @@ def render_deck(experiment: Mapping[str, Any], condition: Mapping[str, Any], sch
     simulation_root = Path(simulation_root)
     p = validate_parameters(experiment, condition, simulation_root=simulation_root)
     source = experiment["source"]
-    isc = source["isc_a"]
-    resistance = source["resistance_ohm"]
-    capacitance = source.get("capacitance_f", 0.0)
-    if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in (isc, resistance, capacitance)) or resistance <= 0 or capacitance < 0:
-        raise ValueError("source requires finite Isc, positive resistance and nonnegative capacitance")
+    kind = source.get("kind", "norton")
+    if kind not in ("norton", "single_diode"):
+        raise ValueError(f"unsupported source kind: {kind!r}")
+
+    if kind == "norton":
+        isc = source["isc_a"]
+        resistance = source["resistance_ohm"]
+        capacitance = source.get("capacitance_f", 0.0)
+        if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in (isc, resistance, capacitance)) or resistance <= 0 or capacitance < 0:
+            raise ValueError("source requires finite Isc, positive resistance and nonnegative capacitance")
+    else:  # single_diode
+        iph = source["iph_a"]
+        rsh = source["rsh_ohm"]
+        rs = source.get("rs_ohm", 0.0)
+        capacitance = source.get("capacitance_f", 0.0)
+        is_a = source.get("is_a")
+        n = source.get("n", 1.0)
+        voc = source.get("voc_v")
+
+        for name, val in (("iph_a", iph), ("rsh_ohm", rsh), ("rs_ohm", rs), ("capacitance_f", capacitance)):
+            if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+                raise ValueError(f"source {name} must be finite")
+        if iph <= 0 or rsh <= 0 or rs < 0 or capacitance < 0:
+            raise ValueError("source requires positive Iph, positive Rsh, nonnegative Rs and nonnegative capacitance")
+
+        if is_a is None and voc is None:
+            raise ValueError("source (single_diode) requires either 'is_a' and 'n' or 'voc_v'")
+
+        if n is not None and (isinstance(n, bool) or not isinstance(n, (int, float)) or not math.isfinite(n) or n <= 0):
+            raise ValueError("source n must be positive and finite")
+
+        if is_a is not None:
+            if isinstance(is_a, bool) or not isinstance(is_a, (int, float)) or not math.isfinite(is_a) or is_a <= 0:
+                raise ValueError("source is_a must be positive and finite")
+        else:
+            if isinstance(voc, bool) or not isinstance(voc, (int, float)) or not math.isfinite(voc) or voc <= 0:
+                raise ValueError("source voc_v must be positive and finite")
+            is_a = derive_is_a(iph, voc, rsh, n=n)
+
     temp = condition["temperature_c"]
     max_step = condition["max_timestep_s"]
     stop = schedule["stop_s"]
@@ -412,7 +459,21 @@ def render_deck(experiment: Mapping[str, Any], condition: Mapping[str, Any], sch
             for time, voltage in schedule["pwl"]
         )
         device = device.replace("V_SET VSET 0 PWL (0 0)", f"V_SET VSET 0 PWL ({setpoint_pwl})")
-    c_line = f"C_CELL cell_p cell_n {_num(capacitance)}" if capacitance > 0 else ""
+    if kind == "norton":
+        c_line = f"C_CELL cell_p cell_n {_num(capacitance)}" if capacitance > 0 else ""
+        cell_comment = "* Shared Norton cell: I(V)=I0-V/R; source and truth are common to every adapter."
+        cell_deck = f"""I_CELL cell_n cell_p DC {_num(float(isc))}
+R_CELL cell_p cell_n {_num(float(resistance))}
+{c_line}"""
+    else:
+        int_node = "cell_int" if rs > 0 else "cell_p"
+        rs_line = f"\nR_S cell_p cell_int {_num(float(rs))}" if rs > 0 else ""
+        c_line = f"\nC_CELL {int_node} cell_n {_num(capacitance)}" if capacitance > 0 else ""
+        cell_comment = "* Shared single-diode cell: source and truth are common to every adapter."
+        cell_deck = f"""I_PH cell_n {int_node} DC {_num(float(iph))}
+R_SH {int_node} cell_n {_num(float(rsh))}
+D_CELL {int_node} cell_n D_CELL_MODEL
+.model D_CELL_MODEL D (IS={_num(float(is_a))} N={_num(float(n))}){rs_line}{c_line}"""
     vcomp = 0.250 if real_adapter else 0.0
     initialize_op = p.get("INITIALIZE_OP", 0.0) if real_adapter else 0.0
     uic = " uic" if real_adapter and initialize_op == 0.0 else ""
@@ -426,13 +487,11 @@ def render_deck(experiment: Mapping[str, Any], condition: Mapping[str, Any], sch
     else:
         initialization_comment = "* Synthetic adapter transient initialization."
     text = f"""* Screening adapter: {adapter_id}
-* Shared Norton cell: I(V)=I0-V/R; source and truth are common to every adapter.
+{cell_comment}
 {initialization_comment}
 .options numdgt=15 method=gear reltol=1e-3
 .temp {_num(float(temp))}
-I_CELL cell_n cell_p DC {_num(float(isc))}
-R_CELL cell_p cell_n {_num(float(resistance))}
-{c_line}
+{cell_deck}
 V_TRUTH cell_p dut_plus DC 0
 V_VCOMP VCOMP 0 DC {_num(vcomp)}
 {common_command}

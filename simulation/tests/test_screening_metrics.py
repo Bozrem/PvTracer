@@ -300,7 +300,151 @@ class ScreeningMetricsTests(unittest.TestCase):
         self.assertEqual("INVALID", res["status"])
         self.assertEqual("INVALID", next(m for m in res["metrics"] if m["id"] == "settling_s")["status"])
 
+    def test_isc_extrapolation_passes_on_ideal_curve_within_3mv(self):
+        # 3 points sweeping towards 0 V: 40 mV, 20 mV, 1 mV.
+        # Ideal Norton source with Isc = 2.0 A, R = 10 Ohm.
+        schedule = make_schedule([0.04, 0.02, 0.001], [[0.5], [1.5], [2.5]], period=1.0)
+        times = [i * 0.25 for i in range(13)]
+        volts = [0.04] * 4 + [0.02] * 4 + [0.001] * 5
+        limits = {"isc_a": {"absolute": 0.001, "relative": 0.0}, "isc_extrapolation": True}
+        data = trace(times, volts)
+
+        result = evaluate_trace(experiment(limits), condition(), schedule, data)
+        self.assertEqual("PASS", result["status"])
+
+        isc = next(m for m in result["metrics"] if m["id"] == "isc_a")
+        self.assertEqual("PASS", isc["status"])
+        self.assertAlmostEqual(2.0, isc["measured_isc_a"], places=5)
+        self.assertAlmostEqual(2.0, isc["truth_isc_a"], places=5)
+        self.assertAlmostEqual(2.0, isc["analytic_isc_a"], places=5)
+        self.assertAlmostEqual(0.001, isc["extrapolation_distance_v"], places=5)
+        self.assertAlmostEqual(0.001, isc["final_terminal_voltage_v"], places=5)
+        self.assertAlmostEqual(0.0, isc["fit_rmse_a"], places=6)
+        self.assertAlmostEqual(0.0, isc["fit_max_residual_a"], places=6)
+        self.assertAlmostEqual(0.0, isc["uncertainty_se_a"], places=6)
+        self.assertEqual(3, isc["fit_point_count"])
+        self.assertEqual([0, 1, 2], isc["fit_point_indices"])
+
+        companion = next(m for m in result["metrics"] if m["id"] == "isc_final_voltage_v")
+        self.assertEqual("PASS", companion["status"])
+        self.assertAlmostEqual(0.001, companion["value"], places=5)
+        self.assertGreater(companion["margin"], 0.0)
+
+        # Filtering by declared voltage bound: isc_fit_voltage_max_v
+        limits_vmax = {"isc_a": {"absolute": 0.001, "relative": 0.0},
+                       "isc_fit_voltage_max_v": 0.025}
+        result_vmax = evaluate_trace(experiment(limits_vmax), condition(), schedule, data)
+        self.assertEqual("PASS", result_vmax["status"])
+        isc_vmax = next(m for m in result_vmax["metrics"] if m["id"] == "isc_a")
+        self.assertEqual("PASS", isc_vmax["status"])
+        self.assertEqual(2, isc_vmax["fit_point_count"])  # only 0.02 and 0.001 are <= 0.025 V
+        self.assertEqual([1, 2], isc_vmax["fit_point_indices"])
+
+        # Scatter test: slight residual scatter computes non-zero RMSE and uncertainty SE
+        # Norton source current: at 0.04 V -> 1.996 A; at 0.02 V -> 1.998 A; at 0.001 V -> 1.9999 A
+        noisy_reported_i = [1.9961] * 4 + [1.9979] * 4 + [1.9999] * 5
+        scatter_data = trace(times, volts, reported_current=noisy_reported_i)
+        result_scatter = evaluate_trace(experiment(limits), condition(), schedule, scatter_data)
+        self.assertEqual("PASS", result_scatter["status"])
+        isc_scatter = next(m for m in result_scatter["metrics"] if m["id"] == "isc_a")
+        self.assertGreater(isc_scatter["fit_rmse_a"], 0.0)
+        self.assertGreater(isc_scatter["uncertainty_se_a"], 0.0)
+
+    def test_isc_extrapolation_fails_on_offset_fault_and_voltage_outside_3mv(self):
+        schedule = make_schedule([0.04, 0.02, 0.001], [[0.5], [1.5], [2.5]], period=1.0)
+        times = [i * 0.25 for i in range(13)]
+        volts = [0.04] * 4 + [0.02] * 4 + [0.001] * 5
+        limits = {"isc_a": {"absolute": 0.001, "relative": 0.0}, "isc_extrapolation": True}
+
+        # Fault A: Deliberate current readout offset (+10 mA offset, exceeds 1 mA allowance)
+        # Final voltage is 1 mV, within 3 mV companion check.
+        fault_i = [2.0 - v / 10.0 + 0.010 for v in volts]
+        data_fault_a = trace(times, volts, reported_current=fault_i)
+        res_a = evaluate_trace(experiment(limits), condition(), schedule, data_fault_a)
+        self.assertEqual("FAIL", res_a["status"])
+        isc_a = next(m for m in res_a["metrics"] if m["id"] == "isc_a")
+        self.assertEqual("FAIL", isc_a["status"])
+        self.assertAlmostEqual(2.010, isc_a["measured_isc_a"], places=4)
+        self.assertLess(isc_a["margin"], 0.0)
+        companion_a = next(m for m in res_a["metrics"] if m["id"] == "isc_final_voltage_v")
+        self.assertEqual("PASS", companion_a["status"])
+
+        # Fault B: Terminal voltage exceeds +3 mV (e.g. 4.5 mV)
+        volts_high = [0.04] * 4 + [0.02] * 4 + [0.0045] * 5
+        data_fault_b = trace(times, volts_high)
+        res_b = evaluate_trace(experiment(limits), condition(), schedule, data_fault_b)
+        self.assertEqual("FAIL", res_b["status"])
+        isc_b = next(m for m in res_b["metrics"] if m["id"] == "isc_a")
+        self.assertEqual("FAIL", isc_b["status"])
+        companion_b = next(m for m in res_b["metrics"] if m["id"] == "isc_final_voltage_v")
+        self.assertEqual("FAIL", companion_b["status"])
+        self.assertAlmostEqual(0.0045, companion_b["value"], places=5)
+        self.assertLess(companion_b["margin"], 0.0)
+
+        # Fault C: Terminal voltage is negative (< 0 mV, e.g. -0.5 mV)
+        volts_neg = [0.04] * 4 + [0.02] * 4 + [-0.0005] * 5
+        data_fault_c = trace(times, volts_neg)
+        res_c = evaluate_trace(experiment(limits), condition(), schedule, data_fault_c)
+        self.assertEqual("FAIL", res_c["status"])
+        isc_c = next(m for m in res_c["metrics"] if m["id"] == "isc_a")
+        self.assertEqual("FAIL", isc_c["status"])
+        companion_c = next(m for m in res_c["metrics"] if m["id"] == "isc_final_voltage_v")
+        self.assertEqual("FAIL", companion_c["status"])
+        self.assertAlmostEqual(-0.0005, companion_c["value"], places=5)
+        self.assertLess(companion_c["margin"], 0.0)
+
+    def test_isc_extrapolation_invalid_on_too_few_points_non_monotonic_excessive_distance_or_capacitance(self):
+        limits = {"isc_a": {"absolute": 0.001, "relative": 0.0}, "isc_extrapolation": True}
+
+        # Case 1: Too short curve (1 point)
+        sched_1 = make_schedule([0.001], [[0.5]])
+        t_1 = [0, 0.25, 0.5, 0.75, 1.0]
+        res_1 = evaluate_trace(experiment(limits), condition(), sched_1, trace(t_1, [0.001] * 5))
+        self.assertEqual("INVALID", res_1["status"])
+        self.assertEqual("INVALID", next(m for m in res_1["metrics"] if m["id"] == "isc_a")["status"])
+
+        # Case 2: 2 points when 3 points requested / default k=3
+        sched_2 = make_schedule([0.02, 0.001], [[0.5], [1.5]])
+        t_2 = [i * 0.25 for i in range(9)]
+        res_2 = evaluate_trace(experiment(limits), condition(), sched_2, trace(t_2, [0.02] * 4 + [0.001] * 5))
+        self.assertEqual("INVALID", res_2["status"])
+        self.assertEqual("INVALID", next(m for m in res_2["metrics"] if m["id"] == "isc_a")["status"])
+
+        # Case 3: Non-monotonic schedule voltages (0.01 -> 0.04 -> 0.001)
+        sched_nm_v = make_schedule([0.01, 0.04, 0.001], [[0.5], [1.5], [2.5]])
+        t_3 = [i * 0.25 for i in range(13)]
+        v_nm = [0.01] * 4 + [0.04] * 4 + [0.001] * 5
+        res_3 = evaluate_trace(experiment(limits), condition(), sched_nm_v, trace(t_3, v_nm))
+        self.assertEqual("INVALID", res_3["status"])
+        self.assertEqual("INVALID", next(m for m in res_3["metrics"] if m["id"] == "isc_a")["status"])
+
+        # Case 4: Non-monotonic IV curve (current increases with voltage)
+        sched_4 = make_schedule([0.04, 0.02, 0.001], [[0.5], [1.5], [2.5]])
+        v_4 = [0.04] * 4 + [0.02] * 4 + [0.001] * 5
+        # Current at 0.02 V drops to 1.980 A then rises to 1.999 A at 0.001 V
+        i_nm = [1.996] * 4 + [1.980] * 4 + [1.999] * 5
+        res_4 = evaluate_trace(experiment(limits), condition(), sched_4, trace(t_3, v_4, reported_current=i_nm))
+        self.assertEqual("INVALID", res_4["status"])
+        self.assertEqual("INVALID", next(m for m in res_4["metrics"] if m["id"] == "isc_a")["status"])
+
+        # Case 5: Excessive extrapolation distance (nearest point is 20 mV > declared max 10 mV)
+        limits_dist = {"isc_a": {"absolute": 0.001, "relative": 0.0},
+                       "isc_extrapolation": True,
+                       "isc_extrapolation_distance_max_v": 0.010}
+        sched_dist = make_schedule([0.05, 0.03, 0.02], [[0.5], [1.5], [2.5]])
+        v_dist = [0.05] * 4 + [0.03] * 4 + [0.02] * 5
+        res_5 = evaluate_trace(experiment(limits_dist), condition(), sched_dist, trace(t_3, v_dist))
+        self.assertEqual("INVALID", res_5["status"])
+        self.assertEqual("INVALID", next(m for m in res_5["metrics"] if m["id"] == "isc_a")["status"])
+
+        # Case 6: Nonzero source capacitance
+        sched_good = make_schedule([0.04, 0.02, 0.001], [[0.5], [1.5], [2.5]])
+        res_6 = evaluate_trace(experiment(limits, capacitance=10e-9), condition(), sched_good, trace(t_3, v_4))
+        self.assertEqual("INVALID", res_6["status"])
+        self.assertEqual("INVALID", next(m for m in res_6["metrics"] if m["id"] == "isc_a")["status"])
+
 
 if __name__ == "__main__":
     unittest.main()
+
 

@@ -187,3 +187,8 @@ def main(argv: list[str] | None = None) -> int:
     except (ValueError, KeyError, OSError, TypeError) as exc:
         print(f"INVALID: {exc}", file=sys.stderr)
         return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

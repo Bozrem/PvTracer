@@ -35,6 +35,16 @@ def add_parser(subparsers: argparse._SubParsersAction) -> None:
                       help="Condition to plot (repeatable; default: all conditions)")
     plot.add_argument("--output", type=Path, help="New output directory (defaults to a fresh sibling directory)")
     plot.add_argument("--format", choices=("png", "svg", "both"), default="both")
+    matrix = commands.add_parser("matrix", help="Run standard 12-case screening matrix and generate comparison reports")
+    matrix.add_argument("--profile", choices=("perovskite", "tandem"), default="perovskite",
+                        help="Channel profile ('perovskite' or 'tandem', default: 'perovskite')")
+    matrix.add_argument("--candidate", help="Candidate channel circuit file to compare against baseline")
+    matrix.add_argument("--output", type=Path, help="Output directory for matrix comparison reports")
+    matrix.add_argument("--ngspice", help="ngspice executable path override")
+    matrix.add_argument("--timeout", type=float, help="Simulation timeout per experiment in seconds")
+    matrix.add_argument("--items", help="Comma-separated matrix item numbers to run (e.g. '1,3,4,6')")
+    matrix.add_argument("--jobs", type=int, default=1, help="Number of concurrent simulation jobs (default: 1)")
+    matrix.add_argument("--json", action="store_true", help="Print structured comparison JSON to stdout")
 
 
 def _load_json(path: Path) -> dict:
@@ -116,6 +126,38 @@ def execute(args: argparse.Namespace) -> int:
             for filename in result["files"]:
                 print(f"  {filename}")
             return 0
+        if args.screen_command == "matrix":
+            if args.timeout is not None and (not math.isfinite(args.timeout) or args.timeout <= 0):
+                raise ValueError("timeout must be positive and finite")
+            if args.jobs < 1:
+                raise ValueError("jobs must be at least 1")
+            selected_items = None
+            if args.items:
+                try:
+                    selected_items = [int(x.strip()) for x in args.items.split(",") if x.strip()]
+                except ValueError as exc:
+                    raise ValueError(f"invalid --items list: {args.items!r}") from exc
+            from .matrix import run_screening_matrix
+            res = run_screening_matrix(
+                profile=args.profile,
+                candidate_circuit=args.candidate,
+                output_dir=args.output,
+                executable=args.ngspice,
+                timeout_s=args.timeout,
+                jobs=args.jobs,
+                selected_items=selected_items,
+            )
+            if args.json:
+                print(json.dumps(res["comparison_json"], indent=2, allow_nan=False))
+            else:
+                print(f"Matrix run complete ({res['overall_status']}):")
+                print(f"  Profile:   {args.profile}")
+                print(f"  Baseline:  {res['baseline_status']}")
+                if res.get("candidate_status"):
+                    print(f"  Candidate: {res['candidate_status']}")
+                print(f"  Report MD: {res['md_path']}")
+                print(f"  Report JSON: {res['json_path']}")
+            return 0 if res["overall_status"] == "PASS" else (2 if res["overall_status"] == "INVALID" else 1)
         if args.screen_command == "list" and args.adapters:
             from .adapters import list_adapters
             adapters = list_adapters()

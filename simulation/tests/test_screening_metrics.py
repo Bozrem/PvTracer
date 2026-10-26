@@ -180,5 +180,127 @@ class ScreeningMetricsTests(unittest.TestCase):
                 self.assertEqual("INVALID", evaluate_trace(experiment(), condition(), schedule, broken)["status"])
 
 
+    def test_dyn02_settling_passes_when_cleanly_settled_within_1ms(self):
+        # 2 ms observation, DAC step from 0.379 to 0.400 V, tau = 150 us.
+        # Signal enters 0.5 mV band around 0.56 ms < 1 ms.
+        period = 0.002
+        dt = 0.00002
+        n = round(period / dt) + 1
+        times = [round(i * dt, 8) for i in range(n)]
+        tau = 0.00015
+        volts = [0.40 - 0.021 * math.exp(-t / tau) for t in times]
+        current = [0.002 - 0.0002 * math.exp(-t / tau) for t in times]
+        schedule = make_schedule([0.4], [[0.0012, 0.0013, 0.0014, 0.0015]], period=period)
+        limits = {"settling_band_v": 0.0005, "settling_limit_s": 0.001,
+                  "settling_current_band_a": 1.75e-6}
+        data = trace(times, volts, current=current, command=[0.4] * n)
+        result = evaluate_trace(experiment(limits), condition(dt), schedule, data)
+        self.assertEqual("PASS", result["status"])
+        settling = next(m for m in result["metrics"] if m["id"] == "settling_s")
+        self.assertEqual("PASS", settling["status"])
+        self.assertLess(settling["value"], 0.001)
+        self.assertGreater(settling["margin"], 0.0)
+        self.assertTrue(settling["settled"])
+        self.assertAlmostEqual(0.40, settling["voltage_settled_value_v"], places=4)
+
+    def test_dyn02_settling_fails_when_settling_is_slow_or_rings(self):
+        period = 0.0025
+        dt = 0.00002
+        n = round(period / dt) + 1
+        times = [round(i * dt, 8) for i in range(n)]
+        schedule = make_schedule([0.4], [[0.0012, 0.0013, 0.0014, 0.0015]], period=period)
+        limits = {"settling_band_v": 0.0005, "settling_limit_s": 0.001,
+                  "settling_current_band_a": 1.75e-6}
+
+        # Case A: Slow exponential (tau = 600 us -> does not settle to 0.5 mV until > 2 ms)
+        slow_volts = [0.40 - 0.021 * math.exp(-t / 0.0006) for t in times]
+        result_slow = evaluate_trace(experiment(limits), condition(dt), schedule,
+                                     trace(times, slow_volts, command=[0.4] * n))
+        settling_slow = next(m for m in result_slow["metrics"] if m["id"] == "settling_s")
+        self.assertEqual("FAIL", settling_slow["status"])
+        self.assertGreater(settling_slow["value"], 0.001)
+        self.assertLess(settling_slow["margin"], 0.0)
+
+        # Case B: Damped ringing that persists beyond 1 ms
+        ring_volts = [0.40 - 0.021 * math.exp(-t / 0.0008) * math.cos(2 * math.pi * 1500 * t) for t in times]
+        result_ring = evaluate_trace(experiment(limits), condition(dt), schedule,
+                                     trace(times, ring_volts, command=[0.4] * n))
+        settling_ring = next(m for m in result_ring["metrics"] if m["id"] == "settling_s")
+        self.assertEqual("FAIL", settling_ring["status"])
+
+    def test_dyn02_settling_passes_while_command_tracking_fails_on_offset(self):
+        # Separation of concerns test:
+        # Commanded voltage is 0.40 V, but terminal settles cleanly to 0.38 V (20 mV error).
+        # Command allowance is 5 mV, so command_v must FAIL.
+        # DYN-02 settling is measured against the settled response (0.38 V), so settling MUST PASS.
+        period = 0.002
+        dt = 0.00002
+        n = round(period / dt) + 1
+        times = [round(i * dt, 8) for i in range(n)]
+        tau = 0.0001
+        volts = [0.380 - 0.021 * math.exp(-t / tau) for t in times]
+        schedule = make_schedule([0.40], [[0.0012, 0.0013, 0.0014, 0.0015]], period=period)
+        limits = {
+            "command_v": {"absolute": 0.005, "relative": 0.0},
+            "settling_band_v": 0.0005,
+            "settling_limit_s": 0.001,
+            "settling_current_band_a": 1.75e-6,
+        }
+        data = trace(times, volts, command=[0.40] * n)
+        result = evaluate_trace(experiment(limits), condition(dt), schedule, data)
+        # Tracking must fail:
+        tracking = next(m for m in result["metrics"] if m["id"] == "command_v")
+        self.assertEqual("FAIL", tracking["status"])
+        self.assertAlmostEqual(0.02, tracking["value"], places=3)
+        self.assertLess(tracking["margin"], 0.0)
+        # Settling must pass (measured against settled response ~0.38 V):
+        settling = next(m for m in result["metrics"] if m["id"] == "settling_s")
+        self.assertEqual("PASS", settling["status"])
+        self.assertLess(settling["value"], 0.001)
+        self.assertGreater(settling["margin"], 0.0)
+        self.assertAlmostEqual(0.380, settling["voltage_settled_value_v"], places=4)
+        # Overall status is FAIL because tracking failed, while settling passed independently:
+        self.assertEqual("FAIL", result["status"])
+
+    def test_dyn02_settling_fails_when_current_readout_rings_even_if_voltage_settles(self):
+        # SIM-07 deliberate failure: voltage settles cleanly, but current readout rings slowly.
+        period = 0.0025
+        dt = 0.00002
+        n = round(period / dt) + 1
+        times = [round(i * dt, 8) for i in range(n)]
+        # Voltage settles fast (tau = 50 us, settled by 0.3 ms):
+        volts = [0.40 - 0.021 * math.exp(-t / 0.00005) for t in times]
+        # Current rings with underdamped oscillation persisting beyond 1 ms:
+        current = [0.002 + 0.0001 * math.exp(-t / 0.001) * math.sin(2 * math.pi * 2000 * t) for t in times]
+        schedule = make_schedule([0.4], [[0.0012, 0.0013, 0.0014, 0.0015]], period=period)
+        limits = {"settling_band_v": 0.0005, "settling_limit_s": 0.001,
+                  "settling_current_band_a": 1.75e-6}
+        data = trace(times, volts, current=current, command=[0.4] * n)
+        result = evaluate_trace(experiment(limits), condition(dt), schedule, data)
+        settling = next(m for m in result["metrics"] if m["id"] == "settling_s")
+        self.assertEqual("FAIL", settling["status"])
+        self.assertLess(settling["voltage_settling_s"], 0.001)
+        self.assertGreater(settling["current_settling_s"], 0.001)
+
+    def test_dyn02_settling_invalid_on_insufficient_horizon_or_nonfinite(self):
+        period = 0.002
+        dt = 0.00002
+        n = round(period / dt) + 1
+        times = [round(i * dt, 8) for i in range(n)]
+        volts = [0.40] * n
+        schedule = make_schedule([0.4], [[0.0012]], period=period)
+        limits = {"settling_band_v": 0.0005, "settling_limit_s": 0.001}
+        # Nonfinite in reported current:
+        bad_i = trace(times, volts, reported_current=[0.002] * (n - 1) + [float("nan")], command=[0.4] * n)
+        self.assertEqual("INVALID", evaluate_trace(experiment(limits), condition(dt), schedule, bad_i)["status"])
+        # Horizon shorter than limit (e.g. limit is 0.0025 s but period is 0.002 s):
+        limits_long = {"settling_band_v": 0.0005, "settling_limit_s": 0.0025}
+        good_data = trace(times, volts, command=[0.4] * n)
+        res = evaluate_trace(experiment(limits_long), condition(dt), schedule, good_data)
+        self.assertEqual("INVALID", res["status"])
+        self.assertEqual("INVALID", next(m for m in res["metrics"] if m["id"] == "settling_s")["status"])
+
+
 if __name__ == "__main__":
     unittest.main()
+

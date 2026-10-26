@@ -39,7 +39,7 @@
       "relative": 0.0015
     },
     "current_readout_a": {
-      "absolute": 3e-05,
+      "absolute": 2.55e-05,
       "relative": 0.001875
     },
     "command_v": {

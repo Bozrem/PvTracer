@@ -63,7 +63,14 @@ def _metric(record_id: str, value: float | None, unit: str, limit: Any,
 
 
 def _interpolate_safe(times: list[float], values: list[float], at: float, label: str) -> float:
+    if times:
+        tol = max(1e-12, abs(at) * 1e-9)
+        if at < times[0] and (times[0] - at) <= tol:
+            at = times[0]
+        elif at > times[-1] and (at - times[-1]) <= tol:
+            at = times[-1]
     return _finite(_interpolate(times, values, at, label), f"interpolated {label}")
+
 
 
 def _unique_zero_value(xs: list[float], ys: list[float], label: str) -> float:
@@ -100,24 +107,46 @@ def _observed_error_metric(metric_id: str, readings: list[tuple[float, float, in
                                 "acquisition_index": worst[4] if worst[4] >= 0 else None})
 
 
-def _settling(times: list[float], voltage: list[float], target: float, band: float,
-              start: float, end: float, limit: float, point_index: int) -> tuple[dict[str, Any], str | None]:
+def _late_window_settled_value(times: list[float], values: list[float],
+                               start: float, end: float, late_span: float) -> float:
+    """Compute the time-weighted average over the late window [max(start, end - late_span), end]."""
+    late_start = max(start, end - late_span)
+    if late_start >= end:
+        return _interpolate_safe(times, values, end, "late window value")
+    obs = [(late_start, _interpolate_safe(times, values, late_start, "late window start"))]
+    obs.extend((t, y) for t, y in zip(times, values) if late_start < t < end)
+    obs.append((end, _interpolate_safe(times, values, end, "late window end")))
+    area = sum((y0 + y1) * 0.5 * (t1 - t0) for (t0, y0), (t1, y1) in zip(obs, obs[1:]))
+    dt = end - late_start
+    if dt <= 0:
+        return _interpolate_safe(times, values, end, "late window value")
+    val = area / dt
+    if not math.isfinite(val):
+        raise MeasurementError("computed late-window settled value is nonfinite")
+    return val
+
+
+def _signal_settling(times: list[float], series: list[float], target: float, band: float,
+                     start: float, end: float, limit: float, label: str) -> tuple[float, bool, str | None, bool]:
+    """Evaluate settling for one series against target within band.
+
+    Returns (settling_time_s, passed_limit, failure_reason, settled_by_end).
+    """
     if band < 0 or limit < 0:
         raise MeasurementError("settling band and limit must be nonnegative")
     if end <= start or end - start <= limit:
         raise MeasurementError("settling observation horizon must extend beyond the settling limit")
-    # Include interpolated boundaries so timing does not depend on an exact solver row.
-    observations = [(start, _interpolate_safe(times, voltage, start, "settling start"))]
-    observations.extend((t, y) for t, y in zip(times, voltage) if start < t < end)
-    observations.append((end, _interpolate_safe(times, voltage, end, "settling end")))
+    observations = [(start, _interpolate_safe(times, series, start, f"{label} start"))]
+    observations.extend((t, y) for t, y in zip(times, series) if start < t < end)
+    observations.append((end, _interpolate_safe(times, series, end, f"{label} end")))
     in_band = [abs(y - target) <= band for _, y in observations]
-    # A single point at the final boundary cannot establish sustained settling.
     suffix = next((j for j in range(len(in_band) - 1) if all(in_band[j:])), None)
     if suffix is None:
         value = end - start
         margin = limit - value
-        status = "FAIL"
-        reason = f"settling_{point_index}: terminal did not remain in band through the observation horizon"
+        reason = f"{label}: did not remain in band [{target - band:g}, {target + band:g}] through observation horizon"
+        settled = False
+        passed = False
     else:
         if suffix == 0:
             settled_at = start
@@ -128,13 +157,22 @@ def _settling(times: list[float], voltage: list[float], target: float, band: flo
             settled_at = t1 if y1 == y0 else t0 + (boundary - y0) * (t1 - t0) / (y1 - y0)
         value = max(0.0, settled_at - start)
         margin = limit - value
-        status = "PASS" if margin >= 0 else "FAIL"
-        reason = None if status == "PASS" else f"settling_{point_index}: settling time {value:g}s exceeds {limit:g}s"
+        settled = True
+        passed = margin >= 0
+        reason = None if passed else f"{label}: settling time {value:g}s exceeds {limit:g}s"
     if not math.isfinite(value) or not math.isfinite(margin):
         raise MeasurementError("computed settling result is nonfinite")
-    return _metric("settling_s", value, "s", limit, margin, status,
-                   point_index=point_index,
-                   settled=(reason is None)), reason
+    return value, passed, reason, settled
+
+
+def _settling(times: list[float], voltage: list[float], target: float, band: float,
+              start: float, end: float, limit: float, point_index: int) -> tuple[dict[str, Any], str | None]:
+    value, passed, reason, settled = _signal_settling(
+        times, voltage, target, band, start, end, limit, f"settling_{point_index}"
+    )
+    margin = limit - value
+    return _metric("settling_s", value, "s", limit, margin, "PASS" if passed else "FAIL",
+                   point_index=point_index, settled=settled), reason
 
 
 def evaluate_trace(experiment: dict[str, Any], condition: dict[str, Any], schedule: dict[str, Any],
@@ -332,29 +370,116 @@ def evaluate_trace(experiment: dict[str, Any], condition: dict[str, Any], schedu
                 reasons.append(f"{metric_id}: {exc}")
                 metrics.append(_metric(metric_id, None, unit, limits[metric_id], None, "INVALID"))
 
-        if "settling_band_v" in limits or "settling_limit_s" in limits:
+        if "settling_band_v" in limits or "settling_limit_s" in limits or "dyn02_settling_limit_s" in limits:
             try:
-                if "settling_band_v" not in limits or "settling_limit_s" not in limits:
-                    raise MeasurementError("settling requires both settling_band_v and settling_limit_s")
-                band = _finite(limits["settling_band_v"], "settling_band_v")
-                settling_limit = _finite(limits["settling_limit_s"], "settling_limit_s")
+                settling_limit = _finite(limits.get("settling_limit_s", limits.get("dyn02_settling_limit_s", 0.001)), "settling_limit_s")
+                if settling_limit <= 0:
+                    raise MeasurementError("settling_limit_s must be positive")
+                voltage_band = _finite(limits.get("settling_band_v", 0.0005), "settling_band_v")
+
+                current_band: float | None = None
+                if "settling_current_band_a" in limits:
+                    if limits["settling_current_band_a"] is not None:
+                        current_band = _finite(limits["settling_current_band_a"], "settling_current_band_a")
+                elif "current_full_scale_a" in limits:
+                    current_band = _finite(limits["current_full_scale_a"], "current_full_scale_a") * 0.0005
+                elif "current_full_scale_a" in experiment:
+                    current_band = _finite(experiment["current_full_scale_a"], "current_full_scale_a") * 0.0005
+                else:
+                    adapter_name = str(experiment.get("adapter", ""))
+                    if "perovskite" in adapter_name:
+                        current_band = 0.0035 * 0.0005
+                    elif "tandem" in adapter_name:
+                        current_band = 0.020 * 0.0005
+                    elif "current_readout_a" in limits and isinstance(limits["current_readout_a"], dict) and "absolute" in limits["current_readout_a"]:
+                        abs_i = _finite(limits["current_readout_a"]["absolute"], "current_readout_a absolute")
+                        current_band = abs_i / 3.0 if abs_i > 0 else 1.75e-6
+                    elif "source" in experiment and isinstance(experiment["source"], dict) and "isc_a" in experiment["source"]:
+                        isc = _finite(experiment["source"]["isc_a"], "source isc_a")
+                        current_band = isc * 0.0005 if isc > 0 else 1.75e-6
+                    else:
+                        current_band = 1.75e-6
+
+                declared_late_span = _finite(limits["late_window_s"], "late_window_s") if "late_window_s" in limits else None
                 point_results = []
                 for point in points:
-                    result, reason = _settling(times, columns["truth_v"], _finite(point["command_v"], "command_v"),
-                                               band, _finite(point["step_at_s"], "step_at_s"),
-                                               _finite(point["observation_end_s"], "observation_end_s"),
-                                               settling_limit, point["index"])
-                    point_results.append(result)
-                    if reason:
-                        reasons.append(reason)
+                    start = _finite(point["step_at_s"], "step_at_s")
+                    end = _finite(point["observation_end_s"], "observation_end_s")
+                    horizon = end - start
+                    late_span = declared_late_span if declared_late_span is not None else max(1e-9, horizon * 0.1)
+
+                    if limits.get("settling_target") == "command":
+                        v_target = _finite(point["command_v"], "command_v")
+                        i_target = None
+                    else:
+                        v_target = _late_window_settled_value(times, columns["truth_v"], start, end, late_span)
+                        if current_band is not None:
+                            i_target = _late_window_settled_value(times, columns["reported_i"], start, end, late_span)
+                        else:
+                            i_target = None
+
+                    v_time, v_pass, v_reason, v_settled = _signal_settling(
+                        times, columns["truth_v"], v_target, voltage_band,
+                        start, end, settling_limit, f"settling_{point['index']}_terminal_v"
+                    )
+
+                    if current_band is not None and i_target is not None:
+                        i_time, i_pass, i_reason, i_settled = _signal_settling(
+                            times, columns["reported_i"], i_target, current_band,
+                            start, end, settling_limit, f"settling_{point['index']}_reported_i"
+                        )
+                        point_value = max(v_time, i_time)
+                        point_pass = v_pass and i_pass
+                        point_settled = v_settled and i_settled
+                        point_reason = (v_reason if not v_pass else i_reason) if not point_pass else None
+                    else:
+                        i_time = 0.0
+                        i_pass = True
+                        i_reason = None
+                        i_settled = True
+                        point_value = v_time
+                        point_pass = v_pass
+                        point_settled = v_settled
+                        point_reason = v_reason
+
+                    point_results.append({
+                        "id": "settling_s",
+                        "point_index": point["index"],
+                        "value": point_value,
+                        "unit": "s",
+                        "limit": settling_limit,
+                        "margin": settling_limit - point_value,
+                        "status": "PASS" if point_pass else "FAIL",
+                        "settled": point_settled,
+                        "voltage_settling_s": v_time,
+                        "voltage_settled": v_settled,
+                        "voltage_settled_value_v": v_target,
+                        "voltage_band_v": voltage_band,
+                        "current_settling_s": i_time,
+                        "current_settled": i_settled,
+                        "current_settled_value_a": i_target,
+                        "current_band_a": current_band,
+                    })
+                    if point_reason:
+                        reasons.append(point_reason)
+
                 worst = max(point_results, key=lambda row: row["value"])
                 worst_value = worst["value"]
                 worst_margin = settling_limit - worst_value
                 settled_all = all(row["settled"] for row in point_results)
+                passed_all = all(row["status"] == "PASS" for row in point_results)
+
                 metrics.append(_metric("settling_s", worst_value, "s", settling_limit,
-                                       worst_margin, "PASS" if settled_all and worst_margin >= 0 else "FAIL",
+                                       worst_margin, "PASS" if passed_all and worst_margin >= 0 else "FAIL",
                                        point_index=worst["point_index"],
                                        settled=settled_all,
+                                       voltage_settling_s=worst["voltage_settling_s"],
+                                       current_settling_s=worst["current_settling_s"],
+                                       voltage_settled_value_v=worst["voltage_settled_value_v"],
+                                       current_settled_value_a=worst["current_settled_value_a"],
+                                       voltage_band_v=voltage_band,
+                                       current_band_a=current_band,
+                                       requirement="DYN-02",
                                        point_results=point_results))
                 coverage["assessed"].append("settling_s")
             except (MeasurementError, KeyError, TypeError, OverflowError) as exc:

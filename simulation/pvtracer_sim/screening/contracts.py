@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 import re
 from collections.abc import Mapping
 from typing import Any
@@ -14,7 +15,7 @@ class ContractError(ValueError):
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
 _TOP_KEYS = {
     "schema_version", "id", "adapter", "description", "source", "protocol",
-    "conditions", "limits", "adapter_parameters",
+    "conditions", "limits", "adapter_parameters", "channel_circuit",
 }
 _SOURCE_KEYS = {"isc_a", "resistance_ohm", "capacitance_f"}
 _PROTOCOL_KEYS = {
@@ -85,6 +86,15 @@ def _path_id(value: Any, where: str) -> str:
     return value
 
 
+def _safe_relative_path(value: Any, where: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ContractError(f"{where} must be a non-empty relative path string")
+    path = Path(value)
+    if path.is_absolute() or ".." in path.parts:
+        raise ContractError(f"{where} must stay inside its root: {value!r}")
+    return path.as_posix()
+
+
 def _allowance(value: Any, where: str) -> dict[str, float]:
     obj = _mapping(value, where)
     _keys(obj, _ALLOWANCE_KEYS, _ALLOWANCE_KEYS, where)
@@ -107,10 +117,12 @@ def normalize_experiment(mapping: Mapping[str, Any]) -> dict[str, Any]:
     _keys(exp, _TOP_KEYS, {"schema_version", "id", "adapter", "source", "protocol", "conditions", "limits"}, "experiment")
     if isinstance(exp["schema_version"], bool) or exp["schema_version"] != 1:
         raise ContractError("schema_version must be 1")
+    channel_circuit = exp.get("channel_circuit", "circuits/channel.cir")
     out: dict[str, Any] = {
         "schema_version": 1,
         "id": _path_id(exp["id"], "id"),
         "adapter": _path_id(exp["adapter"], "adapter"),
+        "channel_circuit": _safe_relative_path(channel_circuit, "channel_circuit"),
         "description": exp.get("description", ""),
     }
     if not isinstance(out["description"], str):

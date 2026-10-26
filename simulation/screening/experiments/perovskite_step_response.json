@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "perovskite_step_response",
+  "adapter": "pvtracer-perovskite",
+  "description": "Perovskite channel step-response screen with 5 µs DAC update transition; scores DYN-02 settling (1 ms limit, ±0.5 mV terminal, ±0.05% full-scale current relative to settled response) and ACC-01/02/03 tracking as separate verdicts.",
+  "source": {
+    "isc_a": 0.003,
+    "resistance_ohm": 400.0,
+    "capacitance_f": 0.0
+  },
+  "protocol": {
+    "initial_voltage_v": 0.4,
+    "commands_v": [
+      0.4,
+      0.379
+    ],
+    "precondition_s": 0.01,
+    "point_period_s": 0.0025,
+    "transition_s": 0.000005,
+    "sample_offsets_s": [
+      0.0,
+      0.0001,
+      0.0002,
+      0.0003
+    ]
+  },
+  "conditions": [
+    {
+      "id": "nominal",
+      "temperature_c": 25.0,
+      "supply_v": 3.3,
+      "settle_s": 0.0012,
+      "max_timestep_s": 0.000002,
+      "parameters": {
+        "SWEEP_EN": 1,
+        "INITIALIZE_OP": 1
+      }
+    }
+  ],
+  "limits": {
+    "voltage_readout_v": {
+      "absolute": 0.00075,
+      "relative": 0.0015
+    },
+    "current_readout_a": {
+      "absolute": 5.25e-06,
+      "relative": 0.001875
+    },
+    "command_v": {
+      "absolute": 0.00375,
+      "relative": 0.0015
+    },
+    "settling_band_v": 0.0005,
+    "settling_limit_s": 0.001,
+    "terminal_min_v": 0.35,
+    "terminal_max_v": 0.42
+  }
+}

@@ -10,7 +10,15 @@ from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
+import re
 from typing import Any, Mapping
+
+
+DEFAULT_SIMULATION_ROOT = Path(__file__).resolve().parents[2]
+
+
+class CircuitNotFoundError(FileNotFoundError, ValueError):
+    """Raised when a selected channel circuit file cannot be found."""
 
 
 _TRANSFER_KEYS = {
@@ -35,12 +43,68 @@ _TANDEM_NOMINAL_RDIFF = 499000.0
 _TANDEM_NOMINAL_RFB_EFFECTIVE = 174000.0
 _TANDEM_NOMINAL_SHUNT_OHM = 0.511
 _NOMINAL_RETURN_OHM = 0.30
+_PV_HARNESS_KEYS = {"R_FORCE_LEAD", "R_CONN", "L_LEAD", "C_LEAD", "R_SENSE_LEAD", "R_SENSE_CONN"}
+_PV_CONTROL_KEYS = {"SWEEP_EN", "INITIALIZE_OP"}
+_PV_ALIAS_KEYS = {"RFB_PAR"}
+_PV_BASE_KEYS = _PV_HARNESS_KEYS | _PV_CONTROL_KEYS | _PV_ALIAS_KEYS
 _PV_KEYS = {
     "RSHUNT", "RDIFF_IN", "RFB", "RFB_PAR", "RFB_P_PAR", "RFB_N_PAR",
     "CDIFF", "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD",
     "R_FORCE_LEAD", "R_CONN", "L_LEAD",
     "C_LEAD", "R_SENSE_LEAD", "R_SENSE_CONN", "SWEEP_EN", "INITIALIZE_OP",
 }
+
+
+def resolve_channel_circuit(channel_circuit: str, simulation_root: Path | str | None = None) -> Path:
+    sim_root = Path(simulation_root).resolve() if simulation_root is not None else DEFAULT_SIMULATION_ROOT
+    candidate_path = (sim_root / channel_circuit).resolve()
+    if candidate_path.is_file() and candidate_path.is_relative_to(sim_root):
+        return candidate_path
+    if sim_root != DEFAULT_SIMULATION_ROOT:
+        default_path = (DEFAULT_SIMULATION_ROOT / channel_circuit).resolve()
+        if default_path.is_file() and default_path.is_relative_to(DEFAULT_SIMULATION_ROOT):
+            return default_path
+    raise CircuitNotFoundError(f"channel circuit file not found: {channel_circuit}")
+
+
+def get_channel_circuit_parameters(circuit_path: Path) -> set[str]:
+    try:
+        text = circuit_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise CircuitNotFoundError(f"cannot read channel circuit file {circuit_path}: {exc}") from exc
+
+    logical_lines: list[str] = []
+    for raw_line in text.splitlines():
+        stripped = raw_line.strip()
+        if stripped.startswith("+"):
+            if logical_lines:
+                logical_lines[-1] += " " + stripped[1:].strip()
+        else:
+            logical_lines.append(stripped)
+
+    params: set[str] = set()
+
+    for line in logical_lines:
+        decl_match = re.match(r"^\s*\*\s*(?:CANDIDATE_)?(?:PARAMS|PARAMETERS)\s*:\s*(.*)$", line, re.IGNORECASE)
+        if decl_match:
+            content = decl_match.group(1)
+            for item in re.split(r"[\s,]+", content.strip()):
+                if not item:
+                    continue
+                name = item.split("=")[0].strip()
+                if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+                    params.add(name)
+
+        subckt_match = re.match(r"^\.subckt\s+PVTRACER_CHANNEL\b(.*)$", line, re.IGNORECASE)
+        if subckt_match:
+            rest = subckt_match.group(1)
+            params_match = re.search(r"\bPARAMS:\s*(.*)$", rest, re.IGNORECASE)
+            if params_match:
+                params_str = params_match.group(1)
+                names = re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=", params_str)
+                params.update(names)
+
+    return params
 
 
 @dataclass(frozen=True)
@@ -110,7 +174,11 @@ def adapter_metadata(adapter: AdapterSpec | str) -> dict[str, Any]:
     return spec.to_dict()
 
 
-def validate_parameters(experiment: Mapping[str, Any], condition: Mapping[str, Any]) -> dict[str, float]:
+def validate_parameters(
+    experiment: Mapping[str, Any],
+    condition: Mapping[str, Any],
+    simulation_root: Path | str | None = None,
+) -> dict[str, float]:
     """Merge adapter defaults, experiment-level and condition-level overrides.
 
     Condition overrides take precedence. Values are validated before any SPICE
@@ -127,7 +195,13 @@ def validate_parameters(experiment: Mapping[str, Any], condition: Mapping[str, A
         merged = {}
     merged.update(experiment.get("adapter_parameters", {}))
     merged.update(condition.get("parameters", {}))
-    allowed = set(spec.parameter_keys)
+    if adapter_id in {"pvtracer-perovskite", "pvtracer-tandem"}:
+        channel_circuit = experiment.get("channel_circuit", "circuits/channel.cir")
+        circuit_path = resolve_channel_circuit(channel_circuit, simulation_root)
+        subckt_keys = get_channel_circuit_parameters(circuit_path)
+        allowed = _PV_BASE_KEYS | subckt_keys
+    else:
+        allowed = set(spec.parameter_keys)
     unknown = set(merged) - allowed
     if unknown:
         raise ValueError(f"unsupported parameters for {adapter_id}: {', '.join(sorted(unknown))}")
@@ -148,11 +222,14 @@ def validate_parameters(experiment: Mapping[str, Any], condition: Mapping[str, A
         raise ValueError("SWEEP_EN must be exactly 0 (hold) or 1 (sweep)")
     if "INITIALIZE_OP" in result and result["INITIALIZE_OP"] not in (0.0, 1.0):
         raise ValueError("INITIALIZE_OP must be exactly 0 (UIC) or 1 (no UIC)")
-    nonnegative = {"CDIFF", "CINT", "CJ", "C_LEAD", "L_LEAD", "SWEEP_EN", "INITIALIZE_OP"}
+    nonnegative = {"CDIFF", "CINT", "CJ", "C_LEAD", "L_LEAD", "SWEEP_EN", "INITIALIZE_OP", "R_SOURCE", "C_PLUS", "RZERO", "CHF"}
     for key, value in result.items():
-        if key in _PV_KEYS and ((key in nonnegative and value < 0) or (key not in nonnegative and value <= 0)):
-            expectation = "nonnegative" if key in nonnegative else "positive"
-            raise ValueError(f"{key} must be {expectation}")
+        if adapter_id in {"pvtracer-perovskite", "pvtracer-tandem"} and (key in allowed or key in _PV_KEYS):
+            is_nonneg = key in nonnegative or key.startswith(("C", "L", "R_"))
+            if is_nonneg and value < 0:
+                raise ValueError(f"{key} must be nonnegative")
+            elif not is_nonneg and value <= 0:
+                raise ValueError(f"{key} must be positive")
     return result
 
 
@@ -220,7 +297,14 @@ def _generic_adapter(spec: AdapterSpec, p: Mapping[str, float], temp_c: float) -
     return "\n".join(lines)
 
 
-def _pv_adapter(p: Mapping[str, float], simulation_root: Path, supply_v: float, *, tandem: bool = False) -> str:
+def _pv_adapter(
+    p: Mapping[str, float],
+    simulation_root: Path,
+    supply_v: float,
+    *,
+    tandem: bool = False,
+    channel_circuit: str = "circuits/channel.cir",
+) -> str:
     # Circuit defaults follow the audited stuffing configuration. Decoder and
     # command coefficients below remain frozen independently of physical values.
     profile = "tandem" if tandem else "perovskite"
@@ -234,8 +318,11 @@ def _pv_adapter(p: Mapping[str, float], simulation_root: Path, supply_v: float, 
         "R_CONN": 0.025, "L_LEAD": 50e-9, "C_LEAD": 25e-12,
         "R_SENSE_LEAD": 0.25, "R_SENSE_CONN": 0.025,
     })
-    defaults = validate_parameters({"adapter": f"pvtracer-{profile}",
-                                    "adapter_parameters": defaults}, {"parameters": {}})
+    defaults = validate_parameters(
+        {"adapter": f"pvtracer-{profile}", "channel_circuit": channel_circuit, "adapter_parameters": defaults},
+        {"parameters": {}},
+        simulation_root=simulation_root,
+    )
     actual = defaults | dict(p)
     if "RFB_PAR" in p:
         # Preserve the shared channel's alias semantics. Explicit branch values
@@ -243,13 +330,25 @@ def _pv_adapter(p: Mapping[str, float], simulation_root: Path, supply_v: float, 
         # resistor must affect both feedback branches.
         actual["RFB_P_PAR"] = p.get("RFB_P_PAR", p["RFB_PAR"])
         actual["RFB_N_PAR"] = p.get("RFB_N_PAR", p["RFB_PAR"])
+
+    channel_path = resolve_channel_circuit(channel_circuit, simulation_root)
+
     model_paths = [simulation_root / "models/OPAx333.LIB", simulation_root / "models/dmn2024.lib",
-                   simulation_root / "models/ina190a4.lib", simulation_root / "circuits/channel.cir",
+                   simulation_root / "models/ina190a4.lib", channel_path,
                    simulation_root / "subcircuits/harness.cir"]
     includes = "\n".join(f'.include "{path.resolve()}"' for path in model_paths)
-    params = " ".join(f"{key}={_num(actual[key])}" for key in (
+
+    baseline_channel_keys = (
         "RSHUNT", "RDIFF_IN", "RFB", "RFB_PAR", "RFB_P_PAR", "RFB_N_PAR", "CDIFF",
-        "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD"))
+        "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD",
+    )
+    extra_keys = [
+        k for k in sorted(actual)
+        if k not in baseline_channel_keys and k not in _PV_HARNESS_KEYS and k not in _PV_CONTROL_KEYS and k != "VAC_INJ"
+    ]
+    channel_param_keys = list(baseline_channel_keys) + extra_keys
+    params = " ".join(f"{key}={_num(actual[key])}" for key in channel_param_keys)
+
     harness_params = " ".join(f"{key}={_num(actual[key])}" for key in (
         "R_FORCE_LEAD", "R_CONN", "L_LEAD", "C_LEAD", "R_SENSE_LEAD", "R_SENSE_CONN"))
     nominal_shunt = _TANDEM_NOMINAL_SHUNT_OHM if tandem else _PV_NOMINAL_SHUNT_OHM
@@ -275,7 +374,8 @@ def render_deck(experiment: Mapping[str, Any], condition: Mapping[str, Any], sch
     """Render one complete ngspice deck without writing files or running tools."""
     adapter_id = experiment["adapter"]
     spec = get_adapter(adapter_id)
-    p = validate_parameters(experiment, condition)
+    simulation_root = Path(simulation_root)
+    p = validate_parameters(experiment, condition, simulation_root=simulation_root)
     source = experiment["source"]
     isc = source["isc_a"]
     resistance = source["resistance_ohm"]
@@ -294,10 +394,11 @@ def render_deck(experiment: Mapping[str, Any], condition: Mapping[str, Any], sch
     real_adapter = adapter_id in {"pvtracer-perovskite", "pvtracer-tandem"}
     tandem = adapter_id == "pvtracer-tandem"
     if real_adapter:
+        channel_circuit = experiment.get("channel_circuit", "circuits/channel.cir")
         supply = condition.get("supply_v")
         if isinstance(supply, bool) or not isinstance(supply, (int, float)) or not math.isfinite(supply) or supply <= 0:
             raise ValueError("condition.supply_v must be a finite positive number")
-        device = _pv_adapter(p, Path(simulation_root), float(supply), tandem=tandem)
+        device = _pv_adapter(p, simulation_root, float(supply), tandem=tandem, channel_circuit=channel_circuit)
     else:
         device = _generic_adapter(spec, p, float(temp))
     # For the real channel, the shared schedule drives VSET; for synthetic DUTs

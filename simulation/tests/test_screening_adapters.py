@@ -1,22 +1,25 @@
 """Contract checks for screening adapter composition and validation."""
-from pathlib import Path
+import hashlib
 import json
+from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from simulation.pvtracer_sim.screening.adapters import (
     adapter_metadata, get_adapter, list_adapters, render_deck,
     validate_parameters,
 )
 from simulation.pvtracer_sim.screening.contracts import normalize_experiment
+from simulation.pvtracer_sim.screening.engine import run_experiment
 from simulation.pvtracer_sim.screening.protocol import build_schedule
 
 
 SIMULATION_ROOT = Path(__file__).resolve().parents[1]
 
 
-def experiment(adapter="ideal", adapter_parameters=None, condition_parameters=None, supply_v=3.3):
-    return normalize_experiment({
+def experiment(adapter="ideal", adapter_parameters=None, condition_parameters=None, supply_v=3.3, channel_circuit=None):
+    payload = {
         "schema_version": 1,
         "id": "adapter-test",
         "adapter": adapter,
@@ -40,7 +43,10 @@ def experiment(adapter="ideal", adapter_parameters=None, condition_parameters=No
             "current_readout_a": {"absolute": 0.0001, "relative": 0.0},
             "command_v": {"absolute": 0.01, "relative": 0.0},
         },
-    })
+    }
+    if channel_circuit is not None:
+        payload["channel_circuit"] = channel_circuit
+    return normalize_experiment(payload)
 
 
 class ScreeningAdapterTests(unittest.TestCase):
@@ -201,6 +207,122 @@ class ScreeningAdapterTests(unittest.TestCase):
             exp = experiment("pvtracer-perovskite", condition_parameters={"INITIALIZE_OP": value})
             with self.assertRaisesRegex(ValueError, "INITIALIZE_OP"):
                 validate_parameters(exp, exp["conditions"][0])
+
+    def test_default_behavior_is_byte_identical_to_baseline(self):
+        exp_omitted = experiment("pvtracer-perovskite")
+        exp_explicit = experiment("pvtracer-perovskite", channel_circuit="circuits/channel.cir")
+        cond = exp_omitted["conditions"][0]
+        sched = build_schedule(exp_omitted, cond)
+        deck_omitted = render_deck(exp_omitted, cond, sched, SIMULATION_ROOT)
+        deck_explicit = render_deck(exp_explicit, cond, sched, SIMULATION_ROOT)
+        self.assertEqual(deck_omitted, deck_explicit)
+        expected_include = f'.include "{(SIMULATION_ROOT / "circuits/channel.cir").resolve()}"'
+        self.assertIn(expected_include, deck_omitted)
+        self.assertIn(
+            "X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL "
+            "RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1e+15 RFB_P_PAR=1e+15 RFB_N_PAR=1e+15 CDIFF=1e-10 "
+            "RMEAS_IN=10000 RINT=10000 CINT=1e-08 RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=0",
+            deck_omitted,
+        )
+
+    def test_candidate_circuit_selection_changes_deck_and_includes_candidate_file(self):
+        exp_base = experiment("pvtracer-perovskite")
+        cond_base = exp_base["conditions"][0]
+        deck_base = render_deck(exp_base, cond_base, build_schedule(exp_base, cond_base), SIMULATION_ROOT)
+
+        exp_cand = experiment("pvtracer-perovskite", channel_circuit="circuits/candidates/channel_type2.cir",
+                              condition_parameters={"RZERO": 12000, "CHF": 2.5e-9})
+        cond_cand = exp_cand["conditions"][0]
+        deck_cand = render_deck(exp_cand, cond_cand, build_schedule(exp_cand, cond_cand), SIMULATION_ROOT)
+
+        self.assertNotEqual(deck_base, deck_cand)
+        expected_cand_include = f'.include "{(SIMULATION_ROOT / "circuits/candidates/channel_type2.cir").resolve()}"'
+        self.assertIn(expected_cand_include, deck_cand)
+        self.assertNotIn("circuits/channel.cir", deck_cand)
+        self.assertIn("RZERO=12000", deck_cand)
+        self.assertIn("CHF=2.5e-09", deck_cand)
+        self.assertIn("(499000/698000)", deck_cand)
+        self.assertIn("(200*3.01)", deck_cand)
+
+    def test_candidate_parameter_with_explicit_declaration(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp_root = Path(temp_dir)
+            (temp_root / "config").mkdir()
+            (temp_root / "config/channels.json").write_text((SIMULATION_ROOT / "config/channels.json").read_text())
+            (temp_root / "circuits" / "candidates").mkdir(parents=True)
+            cand_cir = temp_root / "circuits" / "candidates" / "channel_explicit.cir"
+            cand_cir.write_text(
+                "* Candidate channel with explicit parameter declaration\n"
+                "* PARAMS: R_SOURCE, C_PLUS\n"
+                ".subckt PVTRACER_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN\n"
+                "+ PARAMS: RSHUNT=3.01 RDIFF_IN=499k RFB=698k RFB_PAR=1e15 RFB_P_PAR={RFB_PAR} RFB_N_PAR={RFB_PAR} CDIFF=100p "
+                "RMEAS_IN=10k RINT=10k CINT=10n RGATE=47 RGS=100k RSW_PD=100k VAC_INJ=0\n"
+                ".ends PVTRACER_CHANNEL\n"
+            )
+            exp = experiment("pvtracer-perovskite", channel_circuit="circuits/candidates/channel_explicit.cir",
+                             condition_parameters={"R_SOURCE": 30.0, "C_PLUS": 4.7e-8})
+            cond = exp["conditions"][0]
+            deck = render_deck(exp, cond, build_schedule(exp, cond), temp_root)
+            self.assertIn("R_SOURCE=30", deck)
+            self.assertIn("C_PLUS=4.7e-08", deck)
+
+    def test_missing_channel_circuit_fails_closed(self):
+        exp_missing = experiment("pvtracer-perovskite", channel_circuit="circuits/candidates/nonexistent.cir")
+        cond = exp_missing["conditions"][0]
+        with self.assertRaises((FileNotFoundError, ValueError)):
+            validate_parameters(exp_missing, cond, SIMULATION_ROOT)
+        with self.assertRaises((FileNotFoundError, ValueError)):
+            render_deck(exp_missing, cond, build_schedule(exp_missing, cond), SIMULATION_ROOT)
+
+        with tempfile.TemporaryDirectory() as run_dir:
+            result = run_experiment(exp_missing, output_root=run_dir, simulation_root=SIMULATION_ROOT)
+            self.assertEqual("INVALID", result["status"])
+            self.assertTrue(any("nonexistent.cir" in reason for reason in result["reasons"]))
+            self.assertTrue((Path(result["run_dir"]) / "screening.json").is_file())
+
+    def test_unaccepted_subcircuit_parameter_is_rejected(self):
+        exp_default = experiment("pvtracer-perovskite", condition_parameters={"RZERO": 10000})
+        with self.assertRaisesRegex(ValueError, "unsupported parameters for pvtracer-perovskite: RZERO"):
+            validate_parameters(exp_default, exp_default["conditions"][0], SIMULATION_ROOT)
+
+        exp_cand_valid = experiment("pvtracer-perovskite", channel_circuit="circuits/candidates/channel_type2.cir",
+                                    condition_parameters={"RZERO": 10000, "CHF": 1e-9})
+        params = validate_parameters(exp_cand_valid, exp_cand_valid["conditions"][0], SIMULATION_ROOT)
+        self.assertEqual(params["RZERO"], 10000.0)
+        self.assertEqual(params["CHF"], 1e-9)
+
+        exp_cand_invalid = experiment("pvtracer-perovskite", channel_circuit="circuits/candidates/channel_type2.cir",
+                                      condition_parameters={"TOTALLY_BOGUS": 123})
+        with self.assertRaisesRegex(ValueError, "unsupported parameters for pvtracer-perovskite: TOTALLY_BOGUS"):
+            validate_parameters(exp_cand_invalid, exp_cand_invalid["conditions"][0], SIMULATION_ROOT)
+
+    def test_candidate_circuit_archive_snapshot_and_sha256_metadata(self):
+        exp = experiment("pvtracer-perovskite", channel_circuit="circuits/candidates/channel_type2.cir")
+        with tempfile.TemporaryDirectory() as run_dir, patch(
+            "simulation.pvtracer_sim.screening.engine.run_case",
+            return_value={"status": "PASS", "run_dir": run_dir, "reasons": []}
+        ), patch(
+            "simulation.pvtracer_sim.screening.engine._read_wrdata",
+            return_value=({"time": [0.0, 0.01]}, "time")
+        ), patch(
+            "simulation.pvtracer_sim.screening.metrics.evaluate_trace",
+            return_value={"status": "PASS", "metrics": [], "samples": [], "reasons": []}
+        ):
+            result = run_experiment(exp, output_root=run_dir, simulation_root=SIMULATION_ROOT)
+            archive = Path(result["run_dir"])
+            cand_path = SIMULATION_ROOT / "circuits/candidates/channel_type2.cir"
+            expected_hash = hashlib.sha256(cand_path.read_bytes()).hexdigest()
+
+            self.assertIn("channel_circuit", result)
+            self.assertEqual("circuits/candidates/channel_type2.cir", result["channel_circuit"]["path"])
+            self.assertEqual(expected_hash, result["channel_circuit"]["sha256"])
+            self.assertTrue((archive / "channel_circuit.cir").is_file())
+            self.assertEqual(expected_hash, hashlib.sha256((archive / "channel_circuit.cir").read_bytes()).hexdigest())
+
+            manifest = json.loads((archive / "evidence_manifest.json").read_text())
+            manifest_files = {entry["path"]: entry["sha256"] for entry in manifest["files"]}
+            self.assertIn("channel_circuit.cir", manifest_files)
+            self.assertEqual(expected_hash, manifest_files["channel_circuit.cir"])
 
 
 if __name__ == "__main__":

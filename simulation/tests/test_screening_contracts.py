@@ -42,6 +42,7 @@ class NormalizeExperimentTests(unittest.TestCase):
         raw = experiment()
         normalized = normalize_experiment(raw)
         self.assertEqual(normalized["description"], "")
+        self.assertEqual(normalized["channel_circuit"], "circuits/channel.cir")
         self.assertEqual(normalized["source"]["capacitance_f"], 0.0)
         self.assertEqual(normalized["protocol"]["initial_voltage_v"], 0.0)
         self.assertEqual(normalized["protocol"]["sample_offsets_s"], [0.1, 0.2])
@@ -49,8 +50,20 @@ class NormalizeExperimentTests(unittest.TestCase):
         self.assertEqual(normalized["conditions"][0]["parameters"], {})
         self.assertEqual(normalize_experiment(normalized), normalized)
         self.assertEqual(set(normalized), {
-            "schema_version", "id", "adapter", "description", "source", "protocol", "conditions", "limits"
+            "schema_version", "id", "adapter", "description", "source", "protocol", "conditions", "limits", "channel_circuit"
         })
+
+    def test_channel_circuit_validation(self) -> None:
+        obj = experiment()
+        obj["channel_circuit"] = "circuits/candidates/channel_integral.cir"
+        normalized = normalize_experiment(obj)
+        self.assertEqual(normalized["channel_circuit"], "circuits/candidates/channel_integral.cir")
+
+        for bad in ("/absolute/path.cir", "../outside.cir", "nested/../../bad.cir", "", "   ", 123, None, True):
+            bad_obj = experiment()
+            bad_obj["channel_circuit"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ContractError):
+                normalize_experiment(bad_obj)
 
     def test_rejects_unknown_keys_at_contract_boundaries(self) -> None:
         cases = []

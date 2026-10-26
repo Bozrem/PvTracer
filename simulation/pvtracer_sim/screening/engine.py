@@ -211,6 +211,20 @@ def run_experiment(
         result["adapter"] = _adapter_metadata(normalized["adapter"])
         _write_json(root / "adapter.json", result["adapter"])
         simulation_root = Path(simulation_root).resolve()
+        is_channel_adapter = normalized["adapter"] in {"pvtracer-perovskite", "pvtracer-tandem"}
+        if is_channel_adapter or "channel_circuit" in experiment:
+            from .adapters import resolve_channel_circuit
+            channel_rel = normalized.get("channel_circuit", "circuits/channel.cir")
+            circuit_path = resolve_channel_circuit(channel_rel, simulation_root)
+            circuit_bytes = circuit_path.read_bytes()
+            circuit_sha256 = hashlib.sha256(circuit_bytes).hexdigest()
+            circuit_snapshot = root / "channel_circuit.cir"
+            circuit_snapshot.write_bytes(circuit_bytes)
+            result["channel_circuit"] = {
+                "path": channel_rel,
+                "sha256": circuit_sha256,
+                "snapshot": circuit_snapshot.relative_to(root).as_posix(),
+            }
         for condition in normalized["conditions"]:
             condition_dir = root / "conditions" / condition["id"]
             condition_dir.mkdir(parents=True)
@@ -290,6 +304,8 @@ def reevaluate(run_dir: str | Path, output_root: str | Path | None = None) -> di
         experiment = normalize_experiment(json.loads((source / "experiment.json").read_text()))
         report.update(experiment_id=experiment["id"], adapter=original["adapter"],
                       coverage=original["coverage"], original_evaluator_sha256=original["evaluator_sha256"])
+        if "channel_circuit" in original:
+            report["channel_circuit"] = original["channel_circuit"]
         by_id = {entry["id"]: entry for entry in original["conditions"]}
         for condition in experiment["conditions"]:
             old = by_id[condition["id"]]

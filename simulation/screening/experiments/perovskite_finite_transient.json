@@ -41,7 +41,7 @@
       "relative": 0.0015
     },
     "current_readout_a": {
-      "absolute": 5.25e-6,
+      "absolute": 4.5e-6,
       "relative": 0.001875
     },
     "command_v": {
@@ -53,7 +53,7 @@
       "relative": 0.0015
     },
     "raw_current_readout_a": {
-      "absolute": 5.25e-6,
+      "absolute": 4.5e-6,
       "relative": 0.001875
     },
     "terminal_min_v": 0.33,

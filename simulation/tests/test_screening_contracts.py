@@ -43,6 +43,7 @@ class NormalizeExperimentTests(unittest.TestCase):
         normalized = normalize_experiment(raw)
         self.assertEqual(normalized["description"], "")
         self.assertEqual(normalized["channel_circuit"], "circuits/channel.cir")
+        self.assertEqual(normalized["booster_circuit"], "ideal")
         self.assertEqual(normalized["source"]["capacitance_f"], 0.0)
         self.assertEqual(normalized["protocol"]["initial_voltage_v"], 0.0)
         self.assertEqual(normalized["protocol"]["sample_offsets_s"], [0.1, 0.2])
@@ -50,7 +51,8 @@ class NormalizeExperimentTests(unittest.TestCase):
         self.assertEqual(normalized["conditions"][0]["parameters"], {})
         self.assertEqual(normalize_experiment(normalized), normalized)
         self.assertEqual(set(normalized), {
-            "schema_version", "id", "adapter", "description", "source", "protocol", "conditions", "limits", "channel_circuit"
+            "schema_version", "id", "adapter", "description", "source", "protocol", "conditions", "limits",
+            "channel_circuit", "booster_circuit",
         })
 
     def test_channel_circuit_validation(self) -> None:
@@ -62,6 +64,26 @@ class NormalizeExperimentTests(unittest.TestCase):
         for bad in ("/absolute/path.cir", "../outside.cir", "nested/../../bad.cir", "", "   ", 123, None, True):
             bad_obj = experiment()
             bad_obj["channel_circuit"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ContractError):
+                normalize_experiment(bad_obj)
+
+    def test_booster_circuit_validation(self) -> None:
+        obj = experiment()
+        obj["booster_circuit"] = "circuits/candidates/booster_dual_feedback.cir"
+        normalized = normalize_experiment(obj)
+        self.assertEqual(normalized["booster_circuit"], "circuits/candidates/booster_dual_feedback.cir")
+
+        obj_ideal = experiment()
+        obj_ideal["booster_circuit"] = "ideal"
+        self.assertEqual(normalize_experiment(obj_ideal)["booster_circuit"], "ideal")
+
+        obj_none = experiment()
+        obj_none["booster_circuit"] = None
+        self.assertEqual(normalize_experiment(obj_none)["booster_circuit"], "ideal")
+
+        for bad in ("/absolute/path.cir", "../outside.cir", "nested/../../bad.cir", "", "   ", 123, True):
+            bad_obj = experiment()
+            bad_obj["booster_circuit"] = bad
             with self.subTest(bad=bad), self.assertRaises(ContractError):
                 normalize_experiment(bad_obj)
 

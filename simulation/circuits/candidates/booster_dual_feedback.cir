@@ -8,6 +8,8 @@
 * - OUTER_INJ: AC source in series with VCOMP remote sense (V_TEST_OUT).
 * - AMP_INJ: AC source at summing junction into op-amp inverting input (V_TEST_AMP).
 *
+.include "../../models/mmbt3904.lib"
+
 .subckt VCOMP_BOOSTER_DUAL_FB 3V3 VBIAS VCOMP
 + PARAMS: RBLEED=1k R9_VALUE=100 R2_VALUE=0.30 RFB_VALUE=10k C6_VALUE=22n
 + C3_VALUE=47u R_ESR3_VALUE=5m C7_VALUE=10u R_ESR7_VALUE=10m C8_VALUE=100n R_ESR8_VALUE=50m

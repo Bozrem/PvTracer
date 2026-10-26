@@ -431,10 +431,11 @@ def run_booster_validation(
     should agree within 0.08% (rel error <= 0.001) for |T| > 0.1.
     """
     opa_lib = simulation_root / "models/OPA2310.lib"
+    bjt_lib = simulation_root / "models/mmbt3904.lib"
     booster_cir = simulation_root / "circuits/candidates/booster_dual_feedback.cir"
-    bjt_model = ".model MMBT3904 NPN (IS=1E-14 BF=300 VAF=100 IKF=0.4 ISE=0 NE=1.5 BR=4 NR=1 VAR=20 IKR=0.12 ISC=0 NC=1.5 RB=10 RE=0.1 RC=1 CJE=4.5E-12 VJE=0.75 MJE=0.33 CJC=3.5E-12 VJC=0.75 MJC=0.33 TF=4E-10 TR=2E-8)"
 
     cand_text = booster_cir.read_text(encoding="utf-8")
+    cand_text = re.sub(r"^\.include\s+.*mmbt3904\.lib.*$", "", cand_text, flags=re.MULTILINE)
     cand_text = cand_text.replace("+ OUTER_INJ=0 AMP_INJ=0", "+ OUTER_INJ=0 AMP_INJ=0 IAMP=0")
     cand_text = cand_text.replace(".ends VCOMP_BOOSTER_DUAL_FB", "I_TEST_AMP 0 FB_SENSE DC 0 AC {IAMP}\n.ends VCOMP_BOOSTER_DUAL_FB")
 
@@ -443,8 +444,8 @@ def run_booster_validation(
         iamp = 1 if mode == "i" else 0
         return f"""* Booster Dual Injection Test
 .include "{opa_lib}"
+.include "{bjt_lib}"
 {cand_text}
-{bjt_model}
 .options method=gear reltol=1e-5 abstol=1e-12 vntol=1e-8
 V_3V3 VIN 0 DC 3.3
 V_BIAS VBIAS 0 DC 0.25

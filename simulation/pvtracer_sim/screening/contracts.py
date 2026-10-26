@@ -18,7 +18,7 @@ class ContractError(ValueError):
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
 _TOP_KEYS = {
     "schema_version", "id", "adapter", "description", "source", "protocol",
-    "conditions", "limits", "adapter_parameters", "channel_circuit",
+    "conditions", "limits", "adapter_parameters", "channel_circuit", "booster_circuit",
 }
 _NORTON_KEYS = {"kind", "isc_a", "resistance_ohm", "capacitance_f"}
 _SINGLE_DIODE_KEYS = {
@@ -126,11 +126,17 @@ def normalize_experiment(mapping: Mapping[str, Any]) -> dict[str, Any]:
     if isinstance(exp["schema_version"], bool) or exp["schema_version"] != 1:
         raise ContractError("schema_version must be 1")
     channel_circuit = exp.get("channel_circuit", "circuits/channel.cir")
+    booster_circuit_raw = exp.get("booster_circuit", "ideal")
+    if booster_circuit_raw is None or booster_circuit_raw == "ideal":
+        booster_circuit = "ideal"
+    else:
+        booster_circuit = _safe_relative_path(booster_circuit_raw, "booster_circuit")
     out: dict[str, Any] = {
         "schema_version": 1,
         "id": _path_id(exp["id"], "id"),
         "adapter": _path_id(exp["adapter"], "adapter"),
         "channel_circuit": _safe_relative_path(channel_circuit, "channel_circuit"),
+        "booster_circuit": booster_circuit,
         "description": exp.get("description", ""),
     }
     if not isinstance(out["description"], str):

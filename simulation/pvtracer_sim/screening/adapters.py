@@ -80,6 +80,41 @@ def resolve_channel_circuit(channel_circuit: str, simulation_root: Path | str | 
     raise CircuitNotFoundError(f"channel circuit file not found: {channel_circuit}")
 
 
+class BoosterCircuitNotFoundError(CircuitNotFoundError):
+    """Raised when a selected booster circuit file cannot be found."""
+
+
+def resolve_booster_circuit(booster_circuit: str, simulation_root: Path | str | None = None) -> Path:
+    sim_root = Path(simulation_root).resolve() if simulation_root is not None else DEFAULT_SIMULATION_ROOT
+    candidate_path = (sim_root / booster_circuit).resolve()
+    if candidate_path.is_file() and candidate_path.is_relative_to(sim_root):
+        return candidate_path
+    if sim_root != DEFAULT_SIMULATION_ROOT:
+        default_path = (DEFAULT_SIMULATION_ROOT / booster_circuit).resolve()
+        if default_path.is_file() and default_path.is_relative_to(DEFAULT_SIMULATION_ROOT):
+            return default_path
+    raise BoosterCircuitNotFoundError(f"booster circuit file not found: {booster_circuit}")
+
+
+def get_booster_subcircuit_name(circuit_path: Path) -> str:
+    try:
+        text = circuit_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise BoosterCircuitNotFoundError(f"cannot read booster circuit file {circuit_path}: {exc}") from exc
+
+    subckts: list[str] = []
+    for raw_line in text.splitlines():
+        match = re.match(r"^\s*\.subckt\s+([A-Za-z0-9_]+)\b", raw_line, re.IGNORECASE)
+        if match:
+            subckts.append(match.group(1))
+    if not subckts:
+        return "VCOMP_BOOSTER"
+    for s in subckts:
+        if "BOOSTER" in s.upper() or "VCOMP" in s.upper():
+            return s
+    return subckts[0]
+
+
 def get_channel_circuit_parameters(circuit_path: Path) -> set[str]:
     try:
         text = circuit_path.read_text(encoding="utf-8")
@@ -213,6 +248,10 @@ def validate_parameters(
         circuit_path = resolve_channel_circuit(channel_circuit, simulation_root)
         subckt_keys = get_channel_circuit_parameters(circuit_path)
         allowed = _PV_BASE_KEYS | subckt_keys
+
+        booster_circuit = experiment.get("booster_circuit", "ideal")
+        if booster_circuit is not None and booster_circuit != "ideal":
+            resolve_booster_circuit(booster_circuit, simulation_root)
     else:
         allowed = set(spec.parameter_keys)
     unknown = set(merged) - allowed
@@ -317,6 +356,7 @@ def _pv_adapter(
     *,
     tandem: bool = False,
     channel_circuit: str = "circuits/channel.cir",
+    booster_circuit: str = "ideal",
 ) -> str:
     # Circuit defaults follow the audited stuffing configuration. Decoder and
     # command coefficients below remain frozen independently of physical values.
@@ -332,7 +372,12 @@ def _pv_adapter(
         "R_SENSE_LEAD": 0.25, "R_SENSE_CONN": 0.025,
     })
     defaults = validate_parameters(
-        {"adapter": f"pvtracer-{profile}", "channel_circuit": channel_circuit, "adapter_parameters": defaults},
+        {
+            "adapter": f"pvtracer-{profile}",
+            "channel_circuit": channel_circuit,
+            "booster_circuit": booster_circuit,
+            "adapter_parameters": defaults,
+        },
         {"parameters": {}},
         simulation_root=simulation_root,
     )
@@ -349,6 +394,16 @@ def _pv_adapter(
     model_paths = [simulation_root / "models/OPAx333.LIB", simulation_root / "models/dmn2024.lib",
                    simulation_root / "models/ina190a4.lib", channel_path,
                    simulation_root / "subcircuits/harness.cir"]
+    booster_instance_lines = []
+    if booster_circuit is not None and booster_circuit != "ideal":
+        booster_path = resolve_booster_circuit(booster_circuit, simulation_root)
+        booster_text = booster_path.read_text(encoding="utf-8")
+        if "OPA2310.lib" not in booster_text:
+            model_paths.append(simulation_root / "models/OPA2310.lib")
+        model_paths.append(booster_path)
+        booster_subckt = get_booster_subcircuit_name(booster_path)
+        booster_instance_lines.append(f"X_BOOSTER 3V3 VBIAS VCOMP {booster_subckt}")
+
     includes = "\n".join(f'.include "{path.resolve()}"' for path in model_paths)
 
     baseline_channel_keys = (
@@ -368,7 +423,7 @@ def _pv_adapter(
     nominal_branch_current = f"(V(IMEAS)-0.250)/({_num(_PV_NOMINAL_INA_GAIN)}*{_num(nominal_shunt)})"
     nominal_feedback = _TANDEM_NOMINAL_RFB_EFFECTIVE if tandem else _PV_NOMINAL_RFB
     nominal_rdiff = _TANDEM_NOMINAL_RDIFF if tandem else _PV_NOMINAL_RDIFF
-    return "\n".join((
+    lines = [
         includes,
         f"V_BIAS VBIAS 0 DC 0.250", f"V_3V3 3V3 0 DC {_num(supply_v)}", f"V_SWEEP_EN SWEEP_EN 0 DC {_num(p.get('SWEEP_EN', 0.0) * supply_v)}",
         "V_SET VSET 0 PWL (0 0)",
@@ -376,11 +431,16 @@ def _pv_adapter(
         f"X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N force_p_cell cell_n sense_p_cell cell_n HARNESS_KELVIN {harness_params}",
         f"X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL {params} VAC_INJ=0",
         "X_INA190 FORCE_P DRAIN IMEAS VBIAS 3V3 3V3 0 INA190A4",
+    ]
+    lines.extend(booster_instance_lines)
+    lines.extend([
         # The decoder is deliberately frozen at nominal values. Return common mode
         # is estimated from VCOMP and the nominal force-return resistance.
         f"E_VREAD reported_v 0 VALUE={{(V(VMEAS)-0.250)*({_num(_TANDEM_NOMINAL_RDIFF if tandem else _PV_NOMINAL_RDIFF)}/{_num(_TANDEM_NOMINAL_RFB_EFFECTIVE if tandem else _PV_NOMINAL_RFB)})}}",
         f"E_IREAD reported_i 0 VALUE={{{nominal_branch_current}+(V(reported_v)+V(VCOMP)-({nominal_branch_current})*{_num(_NOMINAL_RETURN_OHM)}-0.250)/({_num(nominal_rdiff)}+{_num(nominal_feedback)})}}",
-        ""))
+        "",
+    ])
+    return "\n".join(lines)
 
 
 def render_deck(experiment: Mapping[str, Any], condition: Mapping[str, Any], schedule: Mapping[str, Any], simulation_root: Path) -> str:
@@ -440,12 +500,16 @@ def render_deck(experiment: Mapping[str, Any], condition: Mapping[str, Any], sch
     command = _pwl(schedule)
     real_adapter = adapter_id in {"pvtracer-perovskite", "pvtracer-tandem"}
     tandem = adapter_id == "pvtracer-tandem"
+    booster_circuit = experiment.get("booster_circuit", "ideal")
     if real_adapter:
         channel_circuit = experiment.get("channel_circuit", "circuits/channel.cir")
         supply = condition.get("supply_v")
         if isinstance(supply, bool) or not isinstance(supply, (int, float)) or not math.isfinite(supply) or supply <= 0:
             raise ValueError("condition.supply_v must be a finite positive number")
-        device = _pv_adapter(p, simulation_root, float(supply), tandem=tandem, channel_circuit=channel_circuit)
+        device = _pv_adapter(
+            p, simulation_root, float(supply),
+            tandem=tandem, channel_circuit=channel_circuit, booster_circuit=booster_circuit,
+        )
     else:
         device = _generic_adapter(spec, p, float(temp))
     # For the real channel, the shared schedule drives VSET; for synthetic DUTs
@@ -474,7 +538,8 @@ R_CELL cell_p cell_n {_num(float(resistance))}
 R_SH {int_node} cell_n {_num(float(rsh))}
 D_CELL {int_node} cell_n D_CELL_MODEL
 .model D_CELL_MODEL D (IS={_num(float(is_a))} N={_num(float(n))}){rs_line}{c_line}"""
-    vcomp = 0.250 if real_adapter else 0.0
+    use_real_booster = real_adapter and booster_circuit is not None and booster_circuit != "ideal"
+    vcomp_line = "" if use_real_booster else f"V_VCOMP VCOMP 0 DC {_num(0.250 if real_adapter else 0.0)}\n"
     initialize_op = p.get("INITIALIZE_OP", 0.0) if real_adapter else 0.0
     uic = " uic" if real_adapter and initialize_op == 0.0 else ""
     if real_adapter:
@@ -493,8 +558,7 @@ D_CELL {int_node} cell_n D_CELL_MODEL
 .temp {_num(float(temp))}
 {cell_deck}
 V_TRUTH cell_p dut_plus DC 0
-V_VCOMP VCOMP 0 DC {_num(vcomp)}
-{common_command}
+{vcomp_line}{common_command}
 {device}
 .control
 set numdgt=15

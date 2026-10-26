@@ -22,6 +22,7 @@ def add_parser(subparsers: argparse._SubParsersAction) -> None:
     run.add_argument("--experiment", type=Path, action="append", default=[], help="Additional experiment JSON file (repeatable)")
     run.add_argument("--adapter", help="Replace only the DUT adapter; keep source/protocol/limits")
     run.add_argument("--channel-circuit", help="Override the channel circuit file (relative to simulation/)")
+    run.add_argument("--booster-circuit", help="Override the booster circuit file (relative to simulation/, or 'ideal')")
     run.add_argument("--parameter", action="append", default=[], metavar="KEY=NUMBER", help="Explicit DUT parameter override (repeatable)")
     run.add_argument("--ngspice")
     run.add_argument("--timeout", type=float)
@@ -198,6 +199,8 @@ def execute(args: argparse.Namespace) -> int:
                     experiment.pop("adapter_parameters", None)
             if args.channel_circuit:
                 experiment["channel_circuit"] = args.channel_circuit
+            if args.booster_circuit:
+                experiment["booster_circuit"] = args.booster_circuit
             if overrides:
                 experiment["adapter_parameters"] = {**experiment.get("adapter_parameters", {}), **overrides}
             result = run_experiment(experiment, output_root=args.output, executable=args.ngspice,

@@ -18,7 +18,7 @@ from simulation.pvtracer_sim.screening.protocol import build_schedule
 SIMULATION_ROOT = Path(__file__).resolve().parents[1]
 
 
-def experiment(adapter="ideal", adapter_parameters=None, condition_parameters=None, supply_v=3.3, channel_circuit=None):
+def experiment(adapter="ideal", adapter_parameters=None, condition_parameters=None, supply_v=3.3, channel_circuit=None, booster_circuit=None):
     payload = {
         "schema_version": 1,
         "id": "adapter-test",
@@ -46,6 +46,8 @@ def experiment(adapter="ideal", adapter_parameters=None, condition_parameters=No
     }
     if channel_circuit is not None:
         payload["channel_circuit"] = channel_circuit
+    if booster_circuit is not None:
+        payload["booster_circuit"] = booster_circuit
     return normalize_experiment(payload)
 
 
@@ -323,6 +325,106 @@ class ScreeningAdapterTests(unittest.TestCase):
             manifest_files = {entry["path"]: entry["sha256"] for entry in manifest["files"]}
             self.assertIn("channel_circuit.cir", manifest_files)
             self.assertEqual(expected_hash, manifest_files["channel_circuit.cir"])
+
+    def test_default_booster_behavior_is_byte_identical_to_baseline(self):
+        exp_omitted = experiment("pvtracer-perovskite")
+        exp_ideal = experiment("pvtracer-perovskite", booster_circuit="ideal")
+        exp_none = experiment("pvtracer-perovskite", booster_circuit=None)
+        cond = exp_omitted["conditions"][0]
+        sched = build_schedule(exp_omitted, cond)
+        deck_omitted = render_deck(exp_omitted, cond, sched, SIMULATION_ROOT)
+        deck_ideal = render_deck(exp_ideal, cond, sched, SIMULATION_ROOT)
+        deck_none = render_deck(exp_none, cond, sched, SIMULATION_ROOT)
+        self.assertEqual(deck_omitted, deck_ideal)
+        self.assertEqual(deck_omitted, deck_none)
+        self.assertIn("V_VCOMP VCOMP 0 DC 0.25", deck_omitted)
+        self.assertNotIn("X_BOOSTER", deck_omitted)
+
+    def test_real_booster_circuit_selection_changes_deck_and_omits_ideal_source(self):
+        exp_ideal = experiment("pvtracer-perovskite")
+        cond = exp_ideal["conditions"][0]
+        sched = build_schedule(exp_ideal, cond)
+        deck_ideal = render_deck(exp_ideal, cond, sched, SIMULATION_ROOT)
+
+        exp_real = experiment("pvtracer-perovskite", booster_circuit="circuits/booster.cir")
+        deck_real = render_deck(exp_real, cond, sched, SIMULATION_ROOT)
+        self.assertNotEqual(deck_ideal, deck_real)
+        expected_booster_include = f'.include "{(SIMULATION_ROOT / "circuits/booster.cir").resolve()}"'
+        expected_opa_include = f'.include "{(SIMULATION_ROOT / "models/OPA2310.lib").resolve()}"'
+        self.assertIn(expected_booster_include, deck_real)
+        self.assertIn(expected_opa_include, deck_real)
+        self.assertIn("X_BOOSTER 3V3 VBIAS VCOMP VCOMP_BOOSTER", deck_real)
+        self.assertNotIn("V_VCOMP VCOMP 0 DC", deck_real)
+        self.assertIn("X_HARNESS FORCE_P VCOMP", deck_real)
+        self.assertIn("X_CHANNEL FORCE_P VCOMP", deck_real)
+        self.assertIn("V(VCOMP)", deck_real)
+
+        exp_cand = experiment("pvtracer-tandem", booster_circuit="circuits/candidates/booster_dual_feedback.cir")
+        cond_cand = exp_cand["conditions"][0]
+        sched_cand = build_schedule(exp_cand, cond_cand)
+        deck_cand = render_deck(exp_cand, cond_cand, sched_cand, SIMULATION_ROOT)
+        expected_cand_include = f'.include "{(SIMULATION_ROOT / "circuits/candidates/booster_dual_feedback.cir").resolve()}"'
+        self.assertIn(expected_cand_include, deck_cand)
+        self.assertIn("X_BOOSTER 3V3 VBIAS VCOMP VCOMP_BOOSTER_DUAL_FB", deck_cand)
+        self.assertNotIn("V_VCOMP VCOMP 0 DC", deck_cand)
+
+    def test_missing_booster_circuit_fails_closed(self):
+        exp_missing = experiment("pvtracer-perovskite", booster_circuit="circuits/candidates/nonexistent_booster.cir")
+        cond = exp_missing["conditions"][0]
+        with self.assertRaises((FileNotFoundError, ValueError)):
+            validate_parameters(exp_missing, cond, SIMULATION_ROOT)
+        with self.assertRaises((FileNotFoundError, ValueError)):
+            render_deck(exp_missing, cond, build_schedule(exp_missing, cond), SIMULATION_ROOT)
+
+        with tempfile.TemporaryDirectory() as run_dir:
+            result = run_experiment(exp_missing, output_root=run_dir, simulation_root=SIMULATION_ROOT)
+            self.assertEqual("INVALID", result["status"])
+            self.assertTrue(any("nonexistent_booster.cir" in reason for reason in result["reasons"]))
+            self.assertTrue((Path(result["run_dir"]) / "screening.json").is_file())
+
+    def test_booster_circuit_archive_snapshot_and_sha256_metadata(self):
+        exp_real = experiment("pvtracer-perovskite", booster_circuit="circuits/booster.cir")
+        with tempfile.TemporaryDirectory() as run_dir, patch(
+            "simulation.pvtracer_sim.screening.engine.run_case",
+            return_value={"status": "PASS", "run_dir": run_dir, "reasons": []}
+        ), patch(
+            "simulation.pvtracer_sim.screening.engine._read_wrdata",
+            return_value=({"time": [0.0, 0.01]}, "time")
+        ), patch(
+            "simulation.pvtracer_sim.screening.metrics.evaluate_trace",
+            return_value={"status": "PASS", "metrics": [], "samples": [], "reasons": []}
+        ):
+            result = run_experiment(exp_real, output_root=run_dir, simulation_root=SIMULATION_ROOT)
+            archive = Path(result["run_dir"])
+            booster_path = SIMULATION_ROOT / "circuits/booster.cir"
+            expected_hash = hashlib.sha256(booster_path.read_bytes()).hexdigest()
+
+            self.assertIn("booster_circuit", result)
+            self.assertEqual("circuits/booster.cir", result["booster_circuit"]["path"])
+            self.assertEqual(expected_hash, result["booster_circuit"]["sha256"])
+            self.assertTrue((archive / "booster_circuit.cir").is_file())
+            self.assertEqual(expected_hash, hashlib.sha256((archive / "booster_circuit.cir").read_bytes()).hexdigest())
+
+            manifest = json.loads((archive / "evidence_manifest.json").read_text())
+            manifest_files = {entry["path"]: entry["sha256"] for entry in manifest["files"]}
+            self.assertIn("booster_circuit.cir", manifest_files)
+            self.assertEqual(expected_hash, manifest_files["booster_circuit.cir"])
+
+        exp_ideal = experiment("pvtracer-perovskite", booster_circuit="ideal")
+        with tempfile.TemporaryDirectory() as run_dir, patch(
+            "simulation.pvtracer_sim.screening.engine.run_case",
+            return_value={"status": "PASS", "run_dir": run_dir, "reasons": []}
+        ), patch(
+            "simulation.pvtracer_sim.screening.engine._read_wrdata",
+            return_value=({"time": [0.0, 0.01]}, "time")
+        ), patch(
+            "simulation.pvtracer_sim.screening.metrics.evaluate_trace",
+            return_value={"status": "PASS", "metrics": [], "samples": [], "reasons": []}
+        ):
+            result_ideal = run_experiment(exp_ideal, output_root=run_dir, simulation_root=SIMULATION_ROOT)
+            archive_ideal = Path(result_ideal["run_dir"])
+            self.assertEqual({"type": "ideal", "voltage_v": 0.250}, result_ideal["booster_circuit"])
+            self.assertFalse((archive_ideal / "booster_circuit.cir").is_file())
 
 
 if __name__ == "__main__":

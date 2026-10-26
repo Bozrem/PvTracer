@@ -225,6 +225,24 @@ def run_experiment(
                 "sha256": circuit_sha256,
                 "snapshot": circuit_snapshot.relative_to(root).as_posix(),
             }
+        booster_rel = normalized.get("booster_circuit", "ideal")
+        if booster_rel is not None and booster_rel != "ideal":
+            from .adapters import resolve_booster_circuit
+            booster_path = resolve_booster_circuit(booster_rel, simulation_root)
+            booster_bytes = booster_path.read_bytes()
+            booster_sha256 = hashlib.sha256(booster_bytes).hexdigest()
+            booster_snapshot = root / "booster_circuit.cir"
+            booster_snapshot.write_bytes(booster_bytes)
+            result["booster_circuit"] = {
+                "path": booster_rel,
+                "sha256": booster_sha256,
+                "snapshot": booster_snapshot.relative_to(root).as_posix(),
+            }
+        else:
+            result["booster_circuit"] = {
+                "type": "ideal",
+                "voltage_v": 0.250,
+            }
         for condition in normalized["conditions"]:
             condition_dir = root / "conditions" / condition["id"]
             condition_dir.mkdir(parents=True)
@@ -306,6 +324,8 @@ def reevaluate(run_dir: str | Path, output_root: str | Path | None = None) -> di
                       coverage=original["coverage"], original_evaluator_sha256=original["evaluator_sha256"])
         if "channel_circuit" in original:
             report["channel_circuit"] = original["channel_circuit"]
+        if "booster_circuit" in original:
+            report["booster_circuit"] = original["booster_circuit"]
         by_id = {entry["id"]: entry for entry in original["conditions"]}
         for condition in experiment["conditions"]:
             old = by_id[condition["id"]]

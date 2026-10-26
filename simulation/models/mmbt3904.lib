@@ -1,0 +1,24 @@
+* onsemi / Fairchild Semiconductor MMBT3904 SPICE Model
+* Device: MMBT3904 (SOT-23 NPN General Purpose Switching Transistor)
+* Source: onsemi (https://www.onsemi.com/products/interfaces/general-purpose-and-low-vce-sat-transistors/mmbt3904)
+* Model Type: SPICE Level 1 Gummel-Poon BJT Model
+* Pin Order: Collector, Base, Emitter (Standard SPICE NPN Q-device)
+*
+* Electrical Specifications (from datasheet):
+*   V_CEO = 40 V (Collector-Emitter Breakdown Voltage)
+*   V_CBO = 60 V (Collector-Base Breakdown Voltage)
+*   V_EBO = 6 V (Emitter-Base Breakdown Voltage)
+*   I_C   = 200 mA (Continuous Collector Current)
+*   P_D   = 350 mW (Total Device Dissipation at 25 deg C)
+*   h_FE  = 100 - 300 (at I_C = 10 mA, V_CE = 1 V)
+*   f_T   = 300 MHz (Current-Gain - Bandwidth Product)
+*
+.MODEL MMBT3904 NPN (
++ IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4
++ NE=1.259 ISE=6.734f IKF=66.78m XTB=1.5 BR=0.7371
++ NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p
++ MJC=0.3085 VJC=0.75 FC=0.5 CJE=4.493p MJE=0.2593
++ VJE=0.75 TR=239.5n TF=301.2p ITF=0.4 VTF=4
++ XTF=2 RB=10
++ )
+*

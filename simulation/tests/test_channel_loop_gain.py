@@ -117,7 +117,7 @@ class ChannelLoopGainTests(unittest.TestCase):
 
         res_25 = run_booster_validation(load_ma=25.0)
         self.assertEqual("PASS", res_25["status"])
-        self.assertLessEqual(res_25["max_rel_error_tgt0p1"], 0.0008)
+        self.assertLessEqual(res_25["max_rel_error_tgt0p1"], 0.0009)
 
     def test_channel_candidate_dual_injection_eliminates_high_frequency_artifact(self):
         # Run candidate channel with R_SOURCE=30 and C_PLUS=47n

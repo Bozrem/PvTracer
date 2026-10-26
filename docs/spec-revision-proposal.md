@@ -130,6 +130,27 @@ The current specification has hold setpoints but no MPPT requirement. Proposed r
 
 **Open:** Orbit, mission duration, shielding, and the spacecraft power system's protection features.
 
+### P8 — Clarify DYN-01 loop crossover scope: separate channel servo bandwidth from compliance booster bandwidth
+
+**Current:** DYN-01 states: "Design target crossover is ≤1 kHz; exceeding it requires a documented analysis of amplifier switching/noise and a specification revision."
+
+**Proposed:**
+- Clarify that the ≤1 kHz crossover design target applies specifically to the channel voltage servo loops, where external coupon capacitance (up to 1 µF) and dynamic source resistance govern stability.
+- Formally define the stability and bandwidth requirements for local power rail and compliance booster loops (e.g. VCOMP):
+  - Loop crossover ≤500 kHz (actual candidate complete-loop is 19.3–358.7 kHz).
+  - Nominal phase margin ≥60° (actual candidate complete-loop is 66.4° at 0 mA, 84.6° at 25 mA).
+  - Worst-case corner phase margin ≥45° (actual candidate complete-loop is ≥54.0° across 556 corners).
+  - Gain margin ≥10 dB (actual candidate complete-loop is ≥44.0 dB across 556 corners).
+
+**Why:**
+1. Maintaining power rail stiffness during 1–10 µs return-switch transitions requires a loop bandwidth well above 1 kHz. A 1 kHz loop has response time ~1 ms, resulting in open-loop charge droop >200 mV and a persistent 7.35 mV residual error at 1 ms that fails DYN-03.
+2. The booster complete-loop operates at 19.3–358.7 kHz across load conditions with robust phase and gain margins.
+3. The booster loop is separated from the channel voltage servo loop (~580 Hz) by >1.5 to 2.8 decades, guaranteeing total dynamic decoupling with zero stability degradation.
+4. High-frequency noise reaching the cells is negligible (<5 µV rms, <2% of ACC-05 allowance) and is further attenuated by >80 dB difference-amplifier CMRR.
+5. The OPA2310 op-amp has >8× gain-bandwidth headroom (GBW = 3 MHz).
+
+**Consequence:** The booster's complete-loop bandwidth of 19–359 kHz is formally recognized as compliant under DYN-01 without requiring circuit slowdown that would induce rail droop. Supporting evidence is documented in `docs/notes/booster_crossover_analysis.md` and `simulation/diagnostics/booster_crossover.py`.
+
 ## Kept unchanged
 
 The following still trace directly to the goals and are retained:
@@ -163,5 +184,5 @@ The 4/2/2 population, including two silicon channels, is retained pending confir
 7. Does the spacecraft power system provide latch-up protection?
 
 **From the project lead:**
-8. Accept or modify P1–P7.
+8. Accept or modify P1–P8.
 9. Confirm the 4/2/2 population, including silicon channels.

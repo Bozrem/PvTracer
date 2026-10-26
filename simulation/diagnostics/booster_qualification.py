@@ -41,11 +41,57 @@ from simulation.pvtracer_sim.screening.limits import get_requirement_limit
 ROOT = Path(__file__).resolve().parents[2]
 SIM = ROOT / "simulation"
 OPA_LIB = SIM / "models/OPA2310.lib"
+BJT_LIB = SIM / "models/mmbt3904.lib"
 ORIGINAL_BOOSTER_CIR = SIM / "circuits/booster.cir"
 CANDIDATE_CIR = SIM / "circuits/candidates/booster_dual_feedback.cir"
 DEFAULT_OUTPUT_ROOT = SIM / "runs/booster_qualification"
 
 DEFAULT_NGSPICE = "/opt/homebrew/bin/ngspice" if Path("/opt/homebrew/bin/ngspice").is_file() else "ngspice"
+
+# Vendor model nominal parameters (from simulation/models/mmbt3904.lib)
+BF_VENDOR_NOMINAL: float = 416.4
+VAF_VENDOR_NOMINAL: float = 74.03
+
+# ---------------------------------------------------------------------------
+# Datasheet-based bounds for OPA2310 temperature behavior (Package C1)
+# Note: The Texas Instruments OPA2310 PSpice macro-model (Rev. B) is
+# temperature-invariant: it does not model input offset voltage (Vos) drift,
+# input bias current (Ib) drift, or open-loop gain (Aol) drift across .temp.
+# To establish physical temperature bounds, explicit datasheet values from
+# the TI OPA2310 datasheet (SBOS840B / Texas Instruments) are cataloged here.
+# ---------------------------------------------------------------------------
+OPA2310_TEMPERATURE_BOUNDS: dict[str, Any] = {
+    "model_notes": (
+        "TI OPA2310 PSpice macro-model (Rev. B) is temperature-invariant and omits "
+        "Vos drift, Ib drift, and open-loop gain drift across .temp simulation."
+    ),
+    "model_is_temperature_invariant": True,
+    "datasheet_specified_temperature_range_c": [-40.0, 125.0],
+    "precision_envelope_temperature_range_c": [-15.0, 65.0],
+    "nominal_temperature_c": 25.0,
+    "max_delta_t_from_nominal_c": 40.0,
+    # Input offset voltage drift
+    "vos_drift_typ_uv_per_c": 0.5,
+    "vos_drift_max_uv_per_c": 2.5,
+    "max_vos_shift_precision_range_uv": 100.0,
+    "max_vos_shift_precision_range_mv": 0.1,
+    # Input bias current drift
+    "ib_25c_typ_pa": 0.2,
+    "ib_max_precision_range_pa": 150.0,
+    "ib_max_error_rfb_10k_uv": 0.0015,
+    # Quiescent current drift
+    "iq_per_amp_25c_typ_ma": 1.5,
+    "iq_per_amp_max_temp_range_ma": 2.2,
+    "max_quiescent_power_increase_at_3v3_mw": 2.31,
+    # Open-loop gain variations
+    "aol_25c_typ_db": 130.0,
+    "aol_25c_min_db": 114.0,
+    "aol_min_across_temp_db": 110.0,
+    # Gain-bandwidth product variation
+    "gbw_25c_typ_mhz": 30.0,
+    "gbw_temp_variation_pct": 10.0,
+}
+
 
 # ---------------------------------------------------------------------------
 # Thresholds imported directly from simulation.pvtracer_sim.screening.limits
@@ -214,8 +260,8 @@ def _make_ac_deck(
     subckt_name: str = "VCOMP_BOOSTER_DUAL_FB",
     vin: float = VIN_NOMINAL_V,
     temp_c: float = TEMP_NOMINAL_C,
-    bf: float = 300.0,
-    vaf: float = 100.0,
+    bf: float = BF_VENDOR_NOMINAL,
+    vaf: float = VAF_VENDOR_NOMINAL,
     c3_val: float = 47e-6,
     esr3_val: float = 5e-3,
     c7_val: float = 10e-6,
@@ -275,10 +321,18 @@ wrdata loop_{ld_tag}.dat loop_real_{ld_tag} loop_imag_{ld_tag}
 
     loads_script = "".join(loads_ctrl)
 
+    altermod_lines = []
+    if bf is not None and abs(bf - BF_VENDOR_NOMINAL) > 1e-3:
+        altermod_lines.append(f"altermod @mmbt3904[bf] = {bf:.12g}")
+    if vaf is not None and abs(vaf - VAF_VENDOR_NOMINAL) > 1e-3:
+        altermod_lines.append(f"altermod @mmbt3904[vaf] = {vaf:.12g}")
+    altermod_str = ("\n".join(altermod_lines) + "\n") if altermod_lines else ""
+
+    bjt_include = f'.include "{BJT_LIB}"\n' if circuit_path != ORIGINAL_BOOSTER_CIR else ""
+
     return f"""* Booster AC stability deck ({loop_mode})
 .include "{OPA_LIB}"
-.include "{circuit_path}"
-.model MMBT3904 NPN (IS=1E-14 BF={bf:.12g} VAF={vaf:.12g} IKF=0.4 ISE=0 NE=1.5 BR=4 NR=1 VAR=20 IKR=0.12 ISC=0 NC=1.5 RB=10 RE=0.1 RC=1 CJE=4.5E-12 VJE=0.75 MJE=0.33 CJC=3.5E-12 VJC=0.75 MJC=0.33 TF=4E-10 TR=2E-8)
+{bjt_include}.include "{circuit_path}"
 
 .options method=gear reltol={reltol:g} abstol=1e-12 vntol=1e-8
 .temp {temp_c:.12g}
@@ -294,8 +348,7 @@ set noaskquit
 set wr_vecnames
 set wr_singlescale
 
-{loads_script}
-
+{altermod_str}{loads_script}
 quit
 .endc
 .end
@@ -313,8 +366,8 @@ def _make_tran_deck(
     subckt_name: str = "VCOMP_BOOSTER_DUAL_FB",
     vin: float = VIN_NOMINAL_V,
     temp_c: float = TEMP_NOMINAL_C,
-    bf: float = 300.0,
-    vaf: float = 100.0,
+    bf: float = BF_VENDOR_NOMINAL,
+    vaf: float = VAF_VENDOR_NOMINAL,
     c3_val: float = 47e-6,
     esr3_val: float = 5e-3,
     c7_val: float = 10e-6,
@@ -360,10 +413,18 @@ def _make_tran_deck(
 
     cshunt_str = f" cshunt={cshunt:g}" if cshunt > 0.0 else ""
 
+    altermod_lines = []
+    if bf is not None and abs(bf - BF_VENDOR_NOMINAL) > 1e-3:
+        altermod_lines.append(f"altermod @mmbt3904[bf] = {bf:.12g}")
+    if vaf is not None and abs(vaf - VAF_VENDOR_NOMINAL) > 1e-3:
+        altermod_lines.append(f"altermod @mmbt3904[vaf] = {vaf:.12g}")
+    altermod_str = ("\n".join(altermod_lines) + "\n") if altermod_lines else ""
+
+    bjt_include = f'.include "{BJT_LIB}"\n' if circuit_path != ORIGINAL_BOOSTER_CIR else ""
+
     return f"""* Booster transient qualification deck
 .include "{OPA_LIB}"
-.include "{circuit_path}"
-.model MMBT3904 NPN (IS=1E-14 BF={bf:.12g} VAF={vaf:.12g} IKF=0.4 ISE=0 NE=1.5 BR=4 NR=1 VAR=20 IKR=0.12 ISC=0 NC=1.5 RB=10 RE=0.1 RC=1 CJE=4.5E-12 VJE=0.75 MJE=0.33 CJC=3.5E-12 VJC=0.75 MJC=0.33 TF=4E-10 TR=2E-8)
+{bjt_include}.include "{circuit_path}"
 
 .options method=gear reltol={reltol:g} abstol=1e-12 vntol=1e-8{cshunt_str}
 .temp {temp_c:.12g}
@@ -382,7 +443,7 @@ set noaskquit
 set wr_vecnames
 set wr_singlescale
 
-tran {tmax:g} 30m 0 {tmax:g}
+{altermod_str}tran {tmax:g} 30m 0 {tmax:g}
 let p_supply = -v(VIN)*i(v_3v3)
 let i_load = v(load_cmd)
 let vce_q1 = v(vin) - v(x_boost.vcomp_fb)
@@ -414,8 +475,8 @@ def evaluate_stability(
     subckt_name: str = "VCOMP_BOOSTER_DUAL_FB",
     vin: float = VIN_NOMINAL_V,
     temp_c: float = TEMP_NOMINAL_C,
-    bf: float = 300.0,
-    vaf: float = 100.0,
+    bf: float = BF_VENDOR_NOMINAL,
+    vaf: float = VAF_VENDOR_NOMINAL,
     c3: float = 47e-6,
     esr3: float = 5e-3,
     c7: float = 10e-6,
@@ -638,8 +699,8 @@ def evaluate_transient(
     subckt_name: str = "VCOMP_BOOSTER_DUAL_FB",
     vin: float = VIN_NOMINAL_V,
     temp_c: float = TEMP_NOMINAL_C,
-    bf: float = 300.0,
-    vaf: float = 100.0,
+    bf: float = BF_VENDOR_NOMINAL,
+    vaf: float = VAF_VENDOR_NOMINAL,
     c3: float = 47e-6,
     esr3: float = 5e-3,
     c7: float = 10e-6,
@@ -843,7 +904,10 @@ def qualify_candidate(
             "transient_release_overshoot_mv": transient.get("peak_overshoot_mv"),
             "transient_1ms_step_residual_uv": transient.get("residual_1ms_step_uv"),
             "dc_regulation_error_uv": transient.get("dc_load_regulation_error_v", 0.0) * 1e6,
+            "opa2310_model_temperature_invariant": True,
+            "opa2310_max_vos_shift_precision_range_uv": OPA2310_TEMPERATURE_BOUNDS["max_vos_shift_precision_range_uv"],
         },
+        "opa2310_temperature_bounds": copy.deepcopy(OPA2310_TEMPERATURE_BOUNDS),
         "stability_details": stability,
         "transient_details": transient,
     }
@@ -918,8 +982,8 @@ def evaluate_corners(
         p = dict(base)
         c_vin = VIN_NOMINAL_V
         c_temp = TEMP_NOMINAL_C
-        c_bf = 300.0
-        c_vaf = 100.0
+        c_bf = BF_VENDOR_NOMINAL
+        c_vaf = VAF_VENDOR_NOMINAL
 
         for k, v in spec["over"].items():
             if k == "vin":
@@ -977,14 +1041,23 @@ def evaluate_corners(
         if min_gm is not None:
             all_gm.append(min_gm)
 
-        corner_results.append({
+        corner_entry: dict[str, Any] = {
             "corner_name": spec["name"],
             "pass": pass_corner,
             "phase_margin_deg": min_pm,
             "gain_margin_db": min_gm,
             "crossover_hz": res.get("max_crossover_hz"),
             "status": "PASS" if pass_corner else "FAIL",
-        })
+        }
+        if "temp" in spec["name"]:
+            corner_entry["temperature_limitations"] = (
+                "TI OPA2310 PSpice macro-model is temperature-invariant. "
+                f"Datasheet max Vos drift across delta 40C is +/-{OPA2310_TEMPERATURE_BOUNDS['max_vos_shift_precision_range_uv']:.0f} uV "
+                f"(+/-{OPA2310_TEMPERATURE_BOUNDS['max_vos_shift_precision_range_mv']:.1f} mV); "
+                f"Iq max is {OPA2310_TEMPERATURE_BOUNDS['iq_per_amp_max_temp_range_ma']} mA "
+                f"(power impact <= {OPA2310_TEMPERATURE_BOUNDS['max_quiescent_power_increase_at_3v3_mw']:.2f} mW)."
+            )
+        corner_results.append(corner_entry)
 
     report = {
         "status": "PASS" if all_pass else "FAIL",
@@ -994,6 +1067,7 @@ def evaluate_corners(
         "minimum_gain_margin_db": min(all_gm) if all_gm else None,
         "corner_pm_limit_deg": PM_MIN_CORNER_DEG,
         "corner_gm_limit_db": GM_MIN_DB,
+        "opa2310_temperature_bounds": copy.deepcopy(OPA2310_TEMPERATURE_BOUNDS),
         "details": corner_results,
     }
 
@@ -1025,6 +1099,7 @@ def main() -> int:
         "title": "VCOMP Booster Dual-Feedback Qualification Report",
         "reference": "Analog Devices: Practical Techniques to Avoid Instability Due to Capacitive Loading",
         "step_current_a": args.step_current,
+        "opa2310_temperature_bounds": copy.deepcopy(OPA2310_TEMPERATURE_BOUNDS),
         "results": [],
     }
 
@@ -1062,6 +1137,12 @@ def main() -> int:
         print(f"Corner Sweep Status: {c_rep['status']} (min PM: {c_rep['minimum_phase_margin_deg']:.2f} deg, min GM: {c_rep['minimum_gain_margin_db']:.2f} dB)")
         if c_rep["status"] != "PASS":
             all_pass = False
+
+    print("\nOPA2310 Temperature Limitations (Datasheet Analytical Bounds):")
+    print("  PSpice model: Temperature-invariant (omits Vos/Ib/.temp drift)")
+    print(f"  Operating range (-15°C to +65°C, delta 40°C): max Vos shift = ±{OPA2310_TEMPERATURE_BOUNDS['max_vos_shift_precision_range_uv']:.1f} µV")
+    print(f"  Quiescent current: typ {OPA2310_TEMPERATURE_BOUNDS['iq_per_amp_25c_typ_ma']} mA, max {OPA2310_TEMPERATURE_BOUNDS['iq_per_amp_max_temp_range_ma']} mA (power impact <= {OPA2310_TEMPERATURE_BOUNDS['max_quiescent_power_increase_at_3v3_mw']:.2f} mW)")
+    print(f"  Open-loop gain Aol: typ {OPA2310_TEMPERATURE_BOUNDS['aol_25c_typ_db']} dB, min across temp {OPA2310_TEMPERATURE_BOUNDS['aol_min_across_temp_db']} dB")
 
     report["overall_status"] = "PASS" if all_pass else "FAIL"
 

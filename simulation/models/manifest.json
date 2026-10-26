@@ -72,6 +72,24 @@
         "Do not treat the model as establishing the fabricated switch selection.",
         "Linear-mode safe operating area and self-heating are not established."
       ]
+    },
+    {
+      "name": "MMBT3904",
+      "local_file": "mmbt3904.lib",
+      "sha256": "f6d725145d85c14295df8925347b92aa44d478c9263c17dc8dd2f802654fece7",
+      "version": "onsemi / Fairchild SPICE Model Rev 1.0 (Level 1 Gummel-Poon)",
+      "source_url": "https://www.onsemi.com/products/interfaces/general-purpose-and-low-vce-sat-transistors/mmbt3904",
+      "source_archive": null,
+      "source_archive_sha256": null,
+      "source_archive_bytes": null,
+      "archive_entry": null,
+      "subcircuit": null,
+      "pin_order": "C B E",
+      "limitations": [
+        "Gummel-Poon Level 1 standard SPICE BJT primitive without SOT-23 package parasitics (lead inductance/capacitance).",
+        "Temperature-dependent parameters (EG, XTI, XTB) model intrinsic silicon carrier transport but omit thermal resistance (Rth_ja) and self-heating.",
+        "Breakdown voltages (BV_CEO=40V, BV_CBO=60V) and safe operating area (SOA) are not clamped by standard SPICE BJT model."
+      ]
     }
   ]
 }

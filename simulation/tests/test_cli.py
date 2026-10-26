@@ -1,6 +1,9 @@
 import json
 import hashlib
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -8,6 +11,26 @@ from simulation.pvtracer_sim.cli import coverage, load_cases, main, replay_input
 
 
 class CLITests(unittest.TestCase):
+    def test_analog_readout_case_loads_and_runs_through_cli(self):
+        case = next(case for case in load_cases() if case["id"] == "analog_readout_settling")
+        self.assertEqual(case["suite"], "readout")
+        self.assertEqual(set(case["parameters"]), {"MAX_STEP", "RELTOL", "ABSTOL", "VNTOL"})
+        self.assertEqual(len(case["checks"]), 2)
+        self.assertTrue(all(check["kind"] == "value" and check["limit"] == 9.765625e-6
+                            for check in case["checks"]))
+        ngspice = shutil.which("ngspice") or Path("/opt/homebrew/bin/ngspice")
+        if not Path(ngspice).is_file():
+            self.skipTest("ngspice is not installed")
+        root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as directory:
+            proc = subprocess.run(
+                [sys.executable, "-m", "simulation.pvtracer_sim", "run", "analog_readout_settling",
+                 "--output", directory, "--ngspice", str(ngspice)],
+                cwd=root, capture_output=True, text=True, timeout=60, check=False,
+            )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("PASS    analog_readout_settling", proc.stdout)
+
     def test_evidence_does_not_close_requirement(self):
         with tempfile.TemporaryDirectory() as directory:
             spec = Path(directory) / "spec.md"

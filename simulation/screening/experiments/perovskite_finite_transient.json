@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "perovskite_finite_transient",
+  "adapter": "pvtracer-perovskite",
+  "description": "Finite nominal perovskite transient diagnostic in hold mode. INITIALIZE_OP=1 requests transient startup without UIC only; it does not assert a valid DC operating point or permit AC-analysis credit. Commands are within the Norton source's attainable sink-current range. Readout checks are 75% of ACC-01/02/03 limits; the optional command-based settling check is a stricter diagnostic, not a DYN-02 settled-response claim. This does not claim the complete ACC-07 error budget.",
+  "source": {
+    "isc_a": 0.003,
+    "resistance_ohm": 400.0,
+    "capacitance_f": 1e-7
+  },
+  "protocol": {
+    "initial_voltage_v": 0.4,
+    "commands_v": [
+      0.4,
+      0.35
+    ],
+    "precondition_s": 0.01,
+    "point_period_s": 0.003,
+    "transition_s": 0.0001,
+    "sample_offsets_s": [
+      0.0,
+      0.0001
+    ]
+  },
+  "conditions": [
+    {
+      "id": "nominal_no_uic",
+      "temperature_c": 25,
+      "supply_v": 3.3,
+      "settle_s": 0.0012,
+      "max_timestep_s": 0.000001,
+      "parameters": {
+        "SWEEP_EN": 0,
+        "INITIALIZE_OP": 1
+      }
+    }
+  ],
+  "limits": {
+    "voltage_readout_v": {
+      "absolute": 0.00075,
+      "relative": 0.0015
+    },
+    "current_readout_a": {
+      "absolute": 5.25e-6,
+      "relative": 0.001875
+    },
+    "command_v": {
+      "absolute": 0.00375,
+      "relative": 0.0015
+    },
+    "raw_voltage_readout_v": {
+      "absolute": 0.00075,
+      "relative": 0.0015
+    },
+    "raw_current_readout_a": {
+      "absolute": 5.25e-6,
+      "relative": 0.001875
+    },
+    "terminal_min_v": 0.33,
+    "terminal_max_v": 0.42,
+    "settling_band_v": 0.0005,
+    "settling_limit_s": 0.001
+  }
+}

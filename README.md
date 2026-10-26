@@ -7,6 +7,8 @@ PvTracer is a solar-cell current–voltage tracer designed to measure one cell w
 - [Current requirements and release gates](docs/specification.md)
 - [Architecture and implementation status](docs/architecture.md)
 - [Verification evidence and next work](docs/verification.md)
+- [Draft specification revision proposal](docs/spec-revision-proposal.md)
+- [Current iteration plan](docs/iteration-plan-2026-10-25.md)
 - [Simulation development guide](simulation/README.md)
 - [Hardware files and schematic checks](hardware/README.md)
 - [User-stated cell limits](cell-ranges.json)

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "perovskite_nominal_hold",
+  "adapter": "pvtracer-perovskite",
+  "description": "Short attainable nominal perovskite diagnostic screen in hold mode; thresholds are 75% scaled ACC-01/02/03 and this does not assess the complete ACC-07 budget.",
+  "source": {
+    "isc_a": 0.003,
+    "resistance_ohm": 400.0,
+    "capacitance_f": 0
+  },
+  "protocol": {
+    "initial_voltage_v": 0.1,
+    "commands_v": [
+      0.1,
+      0.4
+    ],
+    "precondition_s": 0.04,
+    "point_period_s": 0.08,
+    "transition_s": 0.01,
+    "sample_offsets_s": [
+      0.02
+    ]
+  },
+  "conditions": [
+    {
+      "id": "nominal",
+      "temperature_c": 25,
+      "supply_v": 3.3,
+      "settle_s": 0.02,
+      "max_timestep_s": 0.0002,
+      "parameters": {
+        "SWEEP_EN": 0
+      }
+    }
+  ],
+  "limits": {
+    "voltage_readout_v": {
+      "absolute": 0.00075,
+      "relative": 0.0015
+    },
+    "current_readout_a": {
+      "absolute": 5.2500000000000006e-06,
+      "relative": 0.001875
+    },
+    "command_v": {
+      "absolute": 0.00375,
+      "relative": 0.0015
+    },
+    "terminal_min_v": -0.01,
+    "terminal_max_v": 0.45
+  }
+}

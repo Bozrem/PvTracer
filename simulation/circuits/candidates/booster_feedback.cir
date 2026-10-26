@@ -1,0 +1,63 @@
+* EXPERIMENTAL VCOMP booster feedback candidate. Not the physical design.
+* Split injection points measure amp-minus combined return and outer return
+* with the C6 feedback path closed, respectively.
+.include "../../models/OPA2310.lib"
+.include "../booster.cir"
+
+.options method=gear reltol=${RELTOL} abstol=${ABSTOL} vntol=${VNTOL}
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC ${VBIAS}
+I_LOAD VCOMP 0 DC 0
+X_CANDIDATE 3V3 VBIAS VCOMP BOOSTER_FEEDBACK_CANDIDATE RFB_VALUE=${RFB_VALUE} C6_VALUE=${C6_VALUE} R9_VALUE=${R9_VALUE} R2_VALUE=${R2_VALUE} RBLEED=${R_BLEED} C3_VALUE=${C3_VALUE} R_ESR3_VALUE=${R_ESR3_VALUE} C7_VALUE=${C7_VALUE} R_ESR7_VALUE=${R_ESR7_VALUE} C8_VALUE=${C8_VALUE} R_ESR8_VALUE=${R_ESR8_VALUE} OUTER_INJ=${OUTER_INJ} AMP_INJ=${AMP_INJ}
+
+.subckt BOOSTER_FEEDBACK_CANDIDATE 3V3 VBIAS VCOMP PARAMS: RFB_VALUE=10k C6_VALUE=1n R9_VALUE=100 R2_VALUE=1m RBLEED=1k C3_VALUE=47u R_ESR3_VALUE=5m C7_VALUE=10u R_ESR7_VALUE=10m C8_VALUE=100n R_ESR8_VALUE=50m OUTER_INJ=0 AMP_INJ=1
+V_TEST_OUT VCOMP_FB FB_OUTER DC 0 AC {OUTER_INJ}
+R_FB FB_OUTER FB_SUM {RFB_VALUE}
+V_TEST_AMP FB_SUM FB_SENSE DC 0 AC {AMP_INJ}
+X_U8 VBIAS FB_SENSE 3V3 0 VCOMP_DRV OPA2310
+R9 VCOMP_DRV Q1_BASE {R9_VALUE}
+C6 VCOMP_DRV FB_SUM {C6_VALUE}
+Q1 3V3 Q1_BASE VCOMP_FB MMBT3904
+R2 VCOMP_FB VCOMP {R2_VALUE}
+R12 VCOMP 0 {RBLEED}
+C3 VCOMP C3_INT {C3_VALUE}
+R_ESR3 C3_INT 0 {R_ESR3_VALUE}
+C7 VCOMP C7_INT {C7_VALUE}
+R_ESR7 C7_INT 0 {R_ESR7_VALUE}
+C8 VCOMP C8_INT {C8_VALUE}
+R_ESR8 C8_INT 0 {R_ESR8_VALUE}
+.ends BOOSTER_FEEDBACK_CANDIDATE
+
+.control
+set numdgt=15
+set wr_vecnames
+set wr_singlescale
+
+alter @i_load[dc] = 0
+op
+wrdata booster_feedback_bias_0ma.dat v(vcomp) v(x_candidate.q1_base) v(x_candidate.vcomp_drv)
+ac dec 100 1 100MEG
+let t_combined_0ma = -v(x_candidate.fb_sum)/v(x_candidate.fb_sense)
+let combined_real_0ma = real(t_combined_0ma)
+let combined_imag_0ma = imag(t_combined_0ma)
+wrdata booster_feedback_combined_0ma.dat combined_real_0ma combined_imag_0ma
+let t_outer_0ma = -v(x_candidate.vcomp_fb)/v(x_candidate.fb_outer)
+let outer_real_0ma = real(t_outer_0ma)
+let outer_imag_0ma = imag(t_outer_0ma)
+wrdata booster_feedback_outer_0ma.dat outer_real_0ma outer_imag_0ma
+
+alter @i_load[dc] = 25m
+op
+wrdata booster_feedback_bias_25ma.dat v(vcomp) v(x_candidate.q1_base) v(x_candidate.vcomp_drv)
+ac dec 100 1 100MEG
+let t_combined_25ma = -v(x_candidate.fb_sum)/v(x_candidate.fb_sense)
+let combined_real_25ma = real(t_combined_25ma)
+let combined_imag_25ma = imag(t_combined_25ma)
+wrdata booster_feedback_combined_25ma.dat combined_real_25ma combined_imag_25ma
+let t_outer_25ma = -v(x_candidate.vcomp_fb)/v(x_candidate.fb_outer)
+let outer_real_25ma = real(t_outer_25ma)
+let outer_imag_25ma = imag(t_outer_25ma)
+wrdata booster_feedback_outer_25ma.dat outer_real_25ma outer_imag_25ma
+quit
+.endc
+.end

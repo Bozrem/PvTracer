@@ -7,6 +7,7 @@ columns belong to :func:`render_deck` and are shared by every adapter.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import math
 from pathlib import Path
 from typing import Any, Mapping
@@ -30,11 +31,15 @@ _PV_NOMINAL_RDIFF = 499000.0
 _PV_NOMINAL_RFB = 698000.0
 _PV_NOMINAL_SHUNT_OHM = 3.01
 _PV_NOMINAL_INA_GAIN = 200.0
+_TANDEM_NOMINAL_RDIFF = 499000.0
+_TANDEM_NOMINAL_RFB_EFFECTIVE = 174000.0
+_TANDEM_NOMINAL_SHUNT_OHM = 0.511
+_NOMINAL_RETURN_OHM = 0.30
 _PV_KEYS = {
     "RSHUNT", "RDIFF_IN", "RFB", "RFB_PAR", "RFB_P_PAR", "RFB_N_PAR",
     "CDIFF", "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD",
     "R_FORCE_LEAD", "R_CONN", "L_LEAD",
-    "C_LEAD", "R_SENSE_LEAD", "R_SENSE_CONN",
+    "C_LEAD", "R_SENSE_LEAD", "R_SENSE_CONN", "SWEEP_EN", "INITIALIZE_OP",
 }
 
 
@@ -75,9 +80,16 @@ _SPECS = {
                                        ("temperature_c (.temp only; device model temperature effects omitted)", "supply_v (applied to the channel and INA190 supply)", "settle_s", "max_timestep_s"),
                                        ("VCOMP is fixed at 0.25 V with a fixed harness return; no ADC/DAC quantization, multiplexed coupling, full calibration, or qualified accuracy claim.",
                                         "INA190A4 temperature effects are omitted. TI's SPICE model cautions that it may not match published behavior below 5 V, while the silicon datasheet specifies 1.7 V to 5.5 V.",
-                                        "The real-channel transient starts with ngspice UIC; startup artifacts remain in the recorded trace.",
-                                        "Accessible-node bypass-current correction is a fixed nominal decoder (200 V/V INA gain, 3.01 ohm shunt, 499 kohm/698 kohm voltage ratio) and can differ from physical firmware."),
+                                        "INITIALIZE_OP=0 (default) starts the real-channel transient with ngspice UIC; INITIALIZE_OP=1 omits UIC only and does not establish a valid DC operating point or grant AC-analysis credit.",
+                                        "Accessible-node bypass-current correction is diagnostic-only: it uses a fixed nominal decoder and a modeled return common-mode estimate."),
                                        tuple(sorted(_PV_KEYS))),
+    "pvtracer-tandem": AdapterSpec("pvtracer-tandem", "PvTracer tandem channel with two 348 kohm feedback branches in parallel and INA190A4 current readout.",
+                                    ("temperature_c (.temp only; device model temperature effects omitted)", "supply_v (applied to the channel and INA190 supply)", "settle_s", "max_timestep_s"),
+                                    ("VCOMP is fixed at 0.25 V with a fixed harness return; no ADC/DAC quantization, multiplexed coupling, or qualified accuracy claim.",
+                                     "INA190A4 temperature effects are omitted. TI's SPICE model cautions that it may not match published behavior below 5 V.",
+                                     "INITIALIZE_OP=0 (default) starts the real-channel transient with ngspice UIC; INITIALIZE_OP=1 omits UIC only and does not establish a valid DC operating point or grant AC-analysis credit.",
+                                     "Accessible-node bypass-current correction is diagnostic-only and estimates cell common mode as VCOMP minus shunt current times a fixed 0.30 ohm return path."),
+                                    tuple(sorted(_PV_KEYS))),
 }
 
 
@@ -111,7 +123,7 @@ def validate_parameters(experiment: Mapping[str, Any], condition: Mapping[str, A
         merged.update(actuator_tau_s=0.0, voltage_tau_s=0.0, current_tau_s=0.0)
     if adapter_id == "compliance":
         merged.update(compliance_min_v=0.0, compliance_max_v=1.5)
-    if adapter_id == "pvtracer-perovskite":
+    if adapter_id in {"pvtracer-perovskite", "pvtracer-tandem"}:
         merged = {}
     merged.update(experiment.get("adapter_parameters", {}))
     merged.update(condition.get("parameters", {}))
@@ -132,7 +144,11 @@ def validate_parameters(experiment: Mapping[str, Any], condition: Mapping[str, A
             raise ValueError(f"{key} must be nonnegative")
     if "compliance_min_v" in result and result.get("compliance_min_v", 0) >= result.get("compliance_max_v", 1.5):
         raise ValueError("compliance_min_v must be less than compliance_max_v")
-    nonnegative = {"CDIFF", "CINT", "CJ", "C_LEAD", "L_LEAD"}
+    if "SWEEP_EN" in result and result["SWEEP_EN"] not in (0.0, 1.0):
+        raise ValueError("SWEEP_EN must be exactly 0 (hold) or 1 (sweep)")
+    if "INITIALIZE_OP" in result and result["INITIALIZE_OP"] not in (0.0, 1.0):
+        raise ValueError("INITIALIZE_OP must be exactly 0 (UIC) or 1 (no UIC)")
+    nonnegative = {"CDIFF", "CINT", "CJ", "C_LEAD", "L_LEAD", "SWEEP_EN", "INITIALIZE_OP"}
     for key, value in result.items():
         if key in _PV_KEYS and ((key in nonnegative and value < 0) or (key not in nonnegative and value <= 0)):
             expectation = "nonnegative" if key in nonnegative else "positive"
@@ -204,18 +220,22 @@ def _generic_adapter(spec: AdapterSpec, p: Mapping[str, float], temp_c: float) -
     return "\n".join(lines)
 
 
-def _pv_adapter(p: Mapping[str, float], simulation_root: Path, supply_v: float) -> str:
-    # Fixed perovskite nominal decoder values; condition/component overrides do
-    # not alter these coefficients.
-    defaults = {
-        "RSHUNT": 3.01, "RDIFF_IN": 499000.0, "RFB": 698000.0,
-        "RFB_PAR": 1e15, "RFB_P_PAR": 1e15, "RFB_N_PAR": 1e15,
-        "CDIFF": 100e-12, "RMEAS_IN": 10000.0, "RINT": 10000.0,
-        "CINT": 10e-9, "RGATE": 47.0, "RGS": 100000.0,
-        "RSW_PD": 100000.0, "R_FORCE_LEAD": 0.25,
+def _pv_adapter(p: Mapping[str, float], simulation_root: Path, supply_v: float, *, tandem: bool = False) -> str:
+    # Circuit defaults follow the audited stuffing configuration. Decoder and
+    # command coefficients below remain frozen independently of physical values.
+    profile = "tandem" if tandem else "perovskite"
+    configured = json.loads((simulation_root / "config/channels.json").read_text())["profiles"][profile]["parameters"]
+    channel_keys = (
+        "RSHUNT", "RDIFF_IN", "RFB", "RFB_PAR", "RFB_P_PAR", "RFB_N_PAR",
+        "CDIFF", "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD",
+    )
+    defaults = {key: configured[key] for key in channel_keys}
+    defaults.update({"R_FORCE_LEAD": 0.25,
         "R_CONN": 0.025, "L_LEAD": 50e-9, "C_LEAD": 25e-12,
         "R_SENSE_LEAD": 0.25, "R_SENSE_CONN": 0.025,
-    }
+    })
+    defaults = validate_parameters({"adapter": f"pvtracer-{profile}",
+                                    "adapter_parameters": defaults}, {"parameters": {}})
     actual = defaults | dict(p)
     if "RFB_PAR" in p:
         # Preserve the shared channel's alias semantics. Explicit branch values
@@ -232,18 +252,22 @@ def _pv_adapter(p: Mapping[str, float], simulation_root: Path, supply_v: float) 
         "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD"))
     harness_params = " ".join(f"{key}={_num(actual[key])}" for key in (
         "R_FORCE_LEAD", "R_CONN", "L_LEAD", "C_LEAD", "R_SENSE_LEAD", "R_SENSE_CONN"))
+    nominal_shunt = _TANDEM_NOMINAL_SHUNT_OHM if tandem else _PV_NOMINAL_SHUNT_OHM
+    nominal_branch_current = f"(V(IMEAS)-0.250)/({_num(_PV_NOMINAL_INA_GAIN)}*{_num(nominal_shunt)})"
+    nominal_feedback = _TANDEM_NOMINAL_RFB_EFFECTIVE if tandem else _PV_NOMINAL_RFB
+    nominal_rdiff = _TANDEM_NOMINAL_RDIFF if tandem else _PV_NOMINAL_RDIFF
     return "\n".join((
         includes,
-        f"V_BIAS VBIAS 0 DC 0.250", f"V_3V3 3V3 0 DC {_num(supply_v)}", "V_SWEEP_EN SWEEP_EN 0 DC 0",
+        f"V_BIAS VBIAS 0 DC 0.250", f"V_3V3 3V3 0 DC {_num(supply_v)}", f"V_SWEEP_EN SWEEP_EN 0 DC {_num(p.get('SWEEP_EN', 0.0) * supply_v)}",
         "V_SET VSET 0 PWL (0 0)",
         "V_ISHUNT dut_plus force_p_cell DC 0", "V_ISENSE dut_plus sense_p_cell DC 0",
         f"X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N force_p_cell cell_n sense_p_cell cell_n HARNESS_KELVIN {harness_params}",
         f"X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL {params} VAC_INJ=0",
         "X_INA190 FORCE_P DRAIN IMEAS VBIAS 3V3 3V3 0 INA190A4",
-        # Firmware-like fixed nominal transfer. Bypass correction uses accessible
-        # cell/sense nodes; no truth vector is referenced.
-        f"E_VREAD reported_v 0 VALUE={{(V(VMEAS)-0.250)*({_num(_PV_NOMINAL_RDIFF)}/{_num(_PV_NOMINAL_RFB)})}}",
-        f"E_IREAD reported_i 0 VALUE={{(V(IMEAS)-0.250)/({_num(_PV_NOMINAL_INA_GAIN)}*{_num(_PV_NOMINAL_SHUNT_OHM)})+(V(dut_plus)-0.250)/({_num(_PV_NOMINAL_RDIFF)}+{_num(_PV_NOMINAL_RFB)})}}",
+        # The decoder is deliberately frozen at nominal values. Return common mode
+        # is estimated from VCOMP and the nominal force-return resistance.
+        f"E_VREAD reported_v 0 VALUE={{(V(VMEAS)-0.250)*({_num(_TANDEM_NOMINAL_RDIFF if tandem else _PV_NOMINAL_RDIFF)}/{_num(_TANDEM_NOMINAL_RFB_EFFECTIVE if tandem else _PV_NOMINAL_RFB)})}}",
+        f"E_IREAD reported_i 0 VALUE={{{nominal_branch_current}+(V(reported_v)+V(VCOMP)-({nominal_branch_current})*{_num(_NOMINAL_RETURN_OHM)}-0.250)/({_num(nominal_rdiff)}+{_num(nominal_feedback)})}}",
         ""))
 
 
@@ -267,28 +291,42 @@ def render_deck(experiment: Mapping[str, Any], condition: Mapping[str, Any], sch
     if max_step <= 0 or stop <= 0:
         raise ValueError("max timestep and stop time must be positive")
     command = _pwl(schedule)
-    if adapter_id == "pvtracer-perovskite":
+    real_adapter = adapter_id in {"pvtracer-perovskite", "pvtracer-tandem"}
+    tandem = adapter_id == "pvtracer-tandem"
+    if real_adapter:
         supply = condition.get("supply_v")
         if isinstance(supply, bool) or not isinstance(supply, (int, float)) or not math.isfinite(supply) or supply <= 0:
             raise ValueError("condition.supply_v must be a finite positive number")
-        device = _pv_adapter(p, Path(simulation_root), float(supply))
+        device = _pv_adapter(p, Path(simulation_root), float(supply), tandem=tandem)
     else:
         device = _generic_adapter(spec, p, float(temp))
     # For the real channel, the shared schedule drives VSET; for synthetic DUTs
     # it drives the exposed command node.  The cell and truth probe are identical.
     common_command = f"V_COMMAND command_v 0 PWL ({command})"
-    if adapter_id == "pvtracer-perovskite":
-        nominal_ratio = _PV_NOMINAL_RFB / _PV_NOMINAL_RDIFF
+    if real_adapter:
+        nominal_feedback = _TANDEM_NOMINAL_RFB_EFFECTIVE if tandem else _PV_NOMINAL_RFB
+        nominal_ratio = nominal_feedback / _PV_NOMINAL_RDIFF
         setpoint_pwl = " ".join(
             f"{_num(time)} {_num(0.250 + nominal_ratio * voltage)}"
             for time, voltage in schedule["pwl"]
         )
         device = device.replace("V_SET VSET 0 PWL (0 0)", f"V_SET VSET 0 PWL ({setpoint_pwl})")
     c_line = f"C_CELL cell_p cell_n {_num(capacitance)}" if capacitance > 0 else ""
-    vcomp = 0.250 if adapter_id == "pvtracer-perovskite" else 0.0
-    uic = " uic" if adapter_id == "pvtracer-perovskite" else ""
+    vcomp = 0.250 if real_adapter else 0.0
+    initialize_op = p.get("INITIALIZE_OP", 0.0) if real_adapter else 0.0
+    uic = " uic" if real_adapter and initialize_op == 0.0 else ""
+    if real_adapter:
+        initialization_comment = (
+            f"* INITIALIZE_OP={int(initialize_op)}: "
+            + ("transient with UIC; operating point skipped."
+               if initialize_op == 0.0 else
+               "transient without UIC only; no DC-validity or AC-analysis credit implied.")
+        )
+    else:
+        initialization_comment = "* Synthetic adapter transient initialization."
     text = f"""* Screening adapter: {adapter_id}
 * Shared Norton cell: I(V)=I0-V/R; source and truth are common to every adapter.
+{initialization_comment}
 .options numdgt=15 method=gear reltol=1e-3
 .temp {_num(float(temp))}
 I_CELL cell_n cell_p DC {_num(float(isc))}
@@ -308,7 +346,13 @@ let truth_i = i(V_TRUTH)
 let command_v = v(command_v)
 let reported_v = v(reported_v)
 let reported_i = v(reported_i)
-wrdata trace.dat command_v truth_v truth_i reported_v reported_i
+{"let diag_vmeas = v(VMEAS)" if real_adapter else ""}
+{"let diag_servo = v(SERVO_OUT)" if real_adapter else ""}
+{"let diag_gate = v(GATE)" if real_adapter else ""}
+{"let diag_source = v(SOURCE)" if real_adapter else ""}
+{"let diag_drain = v(DRAIN)" if real_adapter else ""}
+{"let diag_force_p = v(FORCE_P)" if real_adapter else ""}
+wrdata trace.dat command_v truth_v truth_i reported_v reported_i{" diag_vmeas diag_servo diag_gate diag_source diag_drain diag_force_p" if real_adapter else ""}
 quit
 .endc
 .end

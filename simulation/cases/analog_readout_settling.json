@@ -2,37 +2,78 @@
   "schema_version": 1,
   "id": "analog_readout_settling",
   "suite": "readout",
-  "description": "Complete analog readout: TMUX1108 mux full-range step + OPA2310 buffer + 20 ohm/1 nF RC filter + ADS8866 sampling kickback error <= 0.25 LSB per ACQ-03.",
+  "description": "Measure 16-bit ADS8866 acquisition residual for both full-range mux directions after a settled operating-point precondition; report settled transfer offsets separately.",
   "deck": "cases/decks/analog_readout.cir",
-  "parameters": {},
+  "parameters": {
+    "MAX_STEP": 1e-8,
+    "RELTOL": 1e-5,
+    "ABSTOL": 1e-12,
+    "VNTOL": 1e-8
+  },
   "requirements": [
     "ACQ-03",
     "ARCH-07"
   ],
   "qualification": false,
   "limitations": [
-    "TMUX1108 switch (RON=3 ohm, CD=13 pF) full-range step from 0.1V to 2.400V.",
-    "OPA2310 buffer driving dedicated 20 ohm / 1 nF RC filter.",
-    "ADS8866 16-bit SAR 16 pF switched-capacitor sampling kickback over 7.1 us acquisition window.",
-    "Budget <= 0.25 ADC LSB (9.77 uV for 2.560V VREF) residual acquisition error at the sampling instant."
+    "TMUX1108 is represented by a behavioral 3 ohm / 13 pF switch model; OPA2310 uses the vendor macromodel.",
+    "The ADS8866 input sampling capacitance is modeled as 59 pF. The 50 ohm sampling switch resistance is a fixture assumption. The 5 nA ADC input leakage is unmodeled, so post-aperture held-sample drift from leakage is unassessed.",
+    "Sampling capacitor starts connected to the settled low channel in the operating point, then retains that conversion; subsequent history is carried by the same capacitor.",
+    "Settled DC transfer offset is reported separately from dynamic acquisition residual relative to settled ADC_IN at the target channel.",
+    "Charge injection, ADC pin leakage, reset behavior, and other omitted parasitics are unassessed."
   ],
   "required_outputs": [
     "readout_settling.dat"
   ],
   "checks": [
     {
-      "id": "residual_error_at_sampling",
+      "id": "held_sample_error_high_after_settle",
       "kind": "value",
       "file": "readout_settling.dat",
-      "vector": "v_err",
-      "at": 1.21e-05,
+      "vector": "residual_high",
+      "at": 1.8e-5,
+      "measurement_note": "The value captured at the 12.100348 us aperture remains on SAMPLE_NODE; this check compares that held value with same-path ADC_IN after settling at 18 us.",
       "unit": "V",
       "operator": "abs_le",
-      "limit": 9.77e-06,
-      "requirements": [
-        "ACQ-03"
-      ]
+      "limit": 9.765625e-6,
+      "requirements": ["ACQ-03"]
+    },
+    {
+      "id": "held_sample_error_low_after_settle",
+      "kind": "value",
+      "file": "readout_settling.dat",
+      "vector": "residual_low",
+      "at": 5.9e-5,
+      "measurement_note": "The value captured at the 57.100348 us aperture remains on SAMPLE_NODE; this check compares that held value with same-path ADC_IN after settling at 59 us.",
+      "unit": "V",
+      "operator": "abs_le",
+      "limit": 9.765625e-6,
+      "requirements": ["ACQ-03"]
     }
   ],
+  "diagnostic": {
+    "runner": "python3 -m simulation.diagnostics.readout_acquisition",
+    "adc_rc_ohm": 100,
+    "adc_rc_capacitance_f": 1e-9,
+    "mux_step_v": [0.1, 2.4],
+    "mux_switch_resistance_ohm": 3,
+    "mux_switch_capacitance_f": 13e-12,
+    "adc_sampling_capacitance_f": 59e-12,
+    "adc_sampling_switch_resistance_ohm": 50,
+    "acquisition_duration_s": 7.1003939393939e-6,
+    "reference_voltage_v": 2.56,
+    "resolution_bits": 16,
+    "maximum_residual_lsb": 0.25,
+    "timestep_comparison_max_fraction_of_budget": 0.05,
+    "tolerance_comparison_factor": 10,
+    "reference_measurement_times_s": {
+      "high_channel": 18e-6,
+      "low_channel": 45e-6
+    },
+    "residual_check_times_s": {
+      "high_channel": 18e-6,
+      "low_channel": 59e-6
+    }
+  },
   "timeout_s": 60
 }

@@ -5,14 +5,14 @@ models. Their versions, local-file hashes, upstream sources, pin order, and
 known limits are recorded in [manifest.json](manifest.json). Keep each vendor
 file unchanged; adapt circuits around its documented subcircuit pin order.
 
-The five files currently included by simulation cases are `OPA2310.lib`,
-`OPAx333.LIB`, `ina190a4.lib`, `dmn2024.lib`, and `mmbt3904.lib`. The OPA2310,
-OPAx333, and INA190A4 files came from vendor PSpice archives. The DMN2024 file
+The six files registered in the manifest are `OPA2310.lib`,
+`OPAx333.LIB`, `ina190a4.lib`, `dmn2024.lib`, `mmbt3904.lib`, and `mmbt3906.lib`. The OPA2310,
+OPA333, and INA190A4 files came from vendor PSpice archives. The DMN2024 file
 is a local text model labelled v1.0J (2018); its exact upstream archive and
 correspondence to the manufacturer's current model could not be verified. The
-MMBT3904 model (`mmbt3904.lib`) is the vendor Gummel-Poon level 1 SPICE model
-from onsemi / Fairchild Semiconductor, replacing earlier hand-written generic
-models. Treat discrete models as approximations: no MOSFET or BJT model here
+MMBT3904 and MMBT3906 models (`mmbt3904.lib`, `mmbt3906.lib`) are vendor
+Gummel-Poon level 1 SPICE models from onsemi / Fairchild Semiconductor. Treat
+discrete models as approximations: no MOSFET or BJT model here
 establishes linear safe operating area or self-heating, nor are breakdown
 voltages or package parasitics clamped.
 

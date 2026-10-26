@@ -90,6 +90,24 @@
         "Temperature-dependent parameters (EG, XTI, XTB) model intrinsic silicon carrier transport but omit thermal resistance (Rth_ja) and self-heating.",
         "Breakdown voltages (BV_CEO=40V, BV_CBO=60V) and safe operating area (SOA) are not clamped by standard SPICE BJT model."
       ]
+    },
+    {
+      "name": "MMBT3906",
+      "local_file": "mmbt3906.lib",
+      "sha256": "d7d44b1a344c8e2e0d5b3d889d272be919d8b8a7efd7e38ef9e328b14d0322e0",
+      "version": "onsemi / Fairchild SPICE Model Rev 1.0 (Level 1 Gummel-Poon)",
+      "source_url": "https://www.onsemi.com/products/interfaces/general-purpose-and-low-vce-sat-transistors/mmbt3906",
+      "source_archive": null,
+      "source_archive_sha256": null,
+      "source_archive_bytes": null,
+      "archive_entry": null,
+      "subcircuit": null,
+      "pin_order": "C B E",
+      "limitations": [
+        "Gummel-Poon Level 1 standard SPICE BJT primitive without SOT-23 package parasitics (lead inductance/capacitance).",
+        "Temperature-dependent parameters (EG, XTI, XTB) model intrinsic silicon carrier transport but omit thermal resistance (Rth_ja) and self-heating.",
+        "Breakdown voltages (BV_CEO=-40V, BV_CBO=-40V) and safe operating area (SOA) are not clamped by standard SPICE BJT model."
+      ]
     }
   ]
 }

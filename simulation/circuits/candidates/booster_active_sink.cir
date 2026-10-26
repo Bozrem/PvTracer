@@ -1,0 +1,59 @@
+* Compliance Booster Active Sink / Reduced Bleed Candidate Circuit.
+* Evaluates Option 2 of Package C2 (load-release fix).
+* Topology:
+* 1. Dual-feedback core: isolation resistor R2, fast local AC feedback C6, remote DC feedback RFB.
+* 2. NPN sourcing emitter follower (Q1, MMBT3904) from 3V3 rail.
+* 3. Configurable sink network:
+*    - Passive reduced bleed resistance (RBLEED = 100 Ohm to 500 Ohm, nominal 100 Ohm), or
+*    - Constant-current sink (ICC_SINK = 1.0 mA to 2.5 mA).
+*
+* Power analysis:
+* At VCOMP = 0.25 V:
+* - RBLEED = 100 Ohm draws 2.5 mA -> quiescent power = 3.3V * 2.5 mA + Popamp ~= 8.8 mW (< 50 mW PWR-01).
+* - RBLEED = 200 Ohm draws 1.25 mA -> quiescent power = 3.3V * 1.25 mA + Popamp ~= 4.7 mW (< 50 mW PWR-01).
+* - ICC_SINK = 2.5 mA -> quiescent power = 3.3V * 2.5 mA + Popamp ~= 8.8 mW (< 50 mW PWR-01).
+*
+* Injection points:
+* - OUTER_INJ: AC source in series with VCOMP remote sense (V_TEST_OUT).
+* - AMP_INJ: AC source at summing junction into op-amp inverting input (V_TEST_AMP).
+*
+.include "../../models/mmbt3904.lib"
+
+.subckt VCOMP_BOOSTER_ACTIVE_SINK 3V3 VBIAS VCOMP
++ PARAMS: RBLEED=100 ICC_SINK=0 R9_VALUE=100 R2_VALUE=0.30 RFB_VALUE=10k C6_VALUE=22n
++ C3_VALUE=47u R_ESR3_VALUE=5m C7_VALUE=10u R_ESR7_VALUE=10m C8_VALUE=100n R_ESR8_VALUE=50m
++ OUTER_INJ=0 AMP_INJ=0
+
+* Remote DC sensing from VCOMP
+V_TEST_OUT VCOMP FB_OUTER DC 0 AC {OUTER_INJ}
+R_FB FB_OUTER FB_SUM {RFB_VALUE}
+
+* Summing junction to op-amp inverting input
+V_TEST_AMP FB_SUM FB_SENSE DC 0 AC {AMP_INJ}
+
+* Fast local AC feedback from Q1 emitter (before isolation resistor R2)
+C6 VCOMP_FB FB_SUM {C6_VALUE}
+
+* Operational amplifier and booster transistor
+X_U8 VBIAS FB_SENSE 3V3 0 VCOMP_DRV OPA2310
+R9 VCOMP_DRV Q1_BASE {R9_VALUE}
+Q1 3V3 Q1_BASE VCOMP_FB MMBT3904
+
+* Series isolation resistance
+R2 VCOMP_FB VCOMP {R2_VALUE}
+
+* Configurable bleed resistor
+R12 VCOMP 0 {RBLEED}
+
+* Configurable constant-current sink
+I_CC VCOMP 0 DC {ICC_SINK}
+
+* Heavy capacitive load network
+C3 VCOMP C3_INT {C3_VALUE}
+R_ESR3 C3_INT 0 {R_ESR3_VALUE}
+C7 VCOMP C7_INT {C7_VALUE}
+R_ESR7 C7_INT 0 {R_ESR7_VALUE}
+C8 VCOMP C8_INT {C8_VALUE}
+R_ESR8 C8_INT 0 {R_ESR8_VALUE}
+
+.ends VCOMP_BOOSTER_ACTIVE_SINK

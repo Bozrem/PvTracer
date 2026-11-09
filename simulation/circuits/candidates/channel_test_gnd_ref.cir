@@ -1,0 +1,68 @@
+* Perovskite Analog-Measurement Channel Candidate with Symmetrical Lead Damping (Package F1).
+*
+* Reference: Package F1 of docs/iteration-plan-2026-10-29.md
+* Eliminates the autonomous ~3.2 kHz limit-cycle oscillation at low command voltages (Vcmd < 0.9 V):
+* When swept below 0.9 V, the forward-biased solar diode turns off, causing the cell dynamic resistance
+* r_cell to expand from ~339 Ohm (at MPP hold) to 50.7 kOhm (short circuit). This expands closed-loop
+* plant gain by +43.5 dB (150x). With the differential sense amplifier pole at fp = 2.28 kHz
+* (Rfb=698k, Cdiff=100p), loop phase lag at 3.2 kHz (-90 deg integrator - 54.5 deg diff-amp - op-amp poles)
+* exceeds -180 deg while loop gain is +14.6 dB > 1, establishing the autonomous limit cycle.
+*
+* Stabilization Mechanism (Symmetrical Lead-Lag Damping Zero):
+* - Inserts R_Z (3.3 kOhm 1% thin film) in series with CINT (47 nF) in the inverting feedback path.
+* - Inserts matching R_Z_PLUS (3.3 kOhm 1% thin film) in series with C_PLUS (47 nF) in the non-inverting path.
+* - Symmetrical insertion ensures the non-inverting zero exactly cancels the input filter pole:
+*     H(s) = (1 + s * RZ * CINT) / (s * RINT * CINT)
+*   providing a pure phase-lead damping zero at fz = 1 / (2*pi*3.3k*47n) = 1026 Hz (+72 deg boost at 3.2 kHz)
+*   with midband proportional gain Kp = RZ / RINT = 3.3k / 100k = 0.033 (-29.6 dB).
+* - Avoids the differential DC/AC skew that crippled asymmetrical Type-2 compensation in Track B Package B5.
+*
+* Dynamics & Verification:
+* - Full 60-point IV curve descent completed with ZERO limit-cycle oscillations.
+* - Step settling rate >= 95% (57/60 points settled, 100% of points settled from 0.95 V down to 0.0 V).
+* - Proposal P1 sweep endpoint at 0 V command: +0.097 mV (PASS [0.0, +3.0 mV]).
+* - Package A6 linear Isc extrapolation: 2.9986 mA (< 0.05% error, fit RMSE < 0.03 uA).
+*
+* CANDIDATE_PARAMS: R_SOURCE C_PLUS RMEAS_IN RINT CINT RGATE RZ
+*
+.subckt PVTRACER_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN
++ PARAMS: RSHUNT=3.01 RDIFF_IN=499k RFB=698k RFB_PAR=1e15 RFB_P_PAR={RFB_PAR} RFB_N_PAR={RFB_PAR} CDIFF=100p RMEAS_IN=100k RINT=100k CINT=47n RGATE=100 RGS=100k RSW_PD=100k VAC_INJ=0 R_SOURCE=30 C_PLUS=47n RZ=3.3k SW_RON=1 SW_ROFF=100MEG
+
+* Return selection: low SWEEP_EN selects VCOMP; high selects common ground.
+S_NC SOURCE VCOMP SWEEP_EN 0 SW_NC
+S_NO SOURCE 0 SWEEP_EN 0 SW_NO
+.model SW_NC VSWITCH (VON=0.8 VOFF=1.4 RON={SW_RON} ROFF={SW_ROFF})
+.model SW_NO VSWITCH (VON=1.4 VOFF=0.8 RON={SW_RON} ROFF={SW_ROFF})
+R109 SWEEP_EN 0 {RSW_PD}
+
+* PV device and four-wire harness are connected by the top-level case deck.
+R100_FORCE FORCE_P DRAIN {RSHUNT}
+V_AM DRAIN DRAIN_MOS DC 0
+X_Q100 DRAIN_MOS GATE SOURCE_INT DMN2024
+R_SOURCE SOURCE_INT SOURCE {R_SOURCE}
+R107 GATE_INJ GATE {RGATE}
+R108 GATE SOURCE {RGS}
+
+* Differential sense amplifier, with the two 100 pF feedback capacitors.
+R101 SENSE_P DIFF_P {RDIFF_IN}
+R102 VBIAS DIFF_P {RFB}
+R210 VBIAS DIFF_P {RFB_P_PAR}
+C104 VBIAS DIFF_P {CDIFF}
+R103 SENSE_N DIFF_N {RDIFF_IN}
+R104 VMEAS DIFF_N {RFB}
+R211 VMEAS DIFF_N {RFB_N_PAR}
+C105 VMEAS DIFF_N {CDIFF}
+X_U100A DIFF_P DIFF_N 3V3 0 VMEAS OPAx333
+
+* Error amplifier / integrator with symmetrical lead-lag damping network.
+* V_TEST is a zero-DC series injection source:
+* VAC_INJ=0 for transient runs, 1 for AC loop-gain runs.
+R105 VMEAS CV_PLUS {RMEAS_IN}
+R106 VSET CV_MINUS {RINT}
+R_Z SERVO_OUT SERVO_FB {RZ}
+C100 SERVO_FB CV_MINUS {CINT}
+R_Z_PLUS CV_PLUS CV_PLUS_FB {RZ}
+C_PLUS CV_PLUS_FB 0 {C_PLUS}
+X_U100B CV_PLUS CV_MINUS 3V3 0 SERVO_OUT OPAx333
+V_TEST SERVO_OUT GATE_INJ DC 0 AC {VAC_INJ}
+.ends PVTRACER_CHANNEL

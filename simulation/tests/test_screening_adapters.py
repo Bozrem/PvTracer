@@ -223,7 +223,8 @@ class ScreeningAdapterTests(unittest.TestCase):
         self.assertIn(
             "X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL "
             "RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1e+15 RFB_P_PAR=1e+15 RFB_N_PAR=1e+15 CDIFF=1e-10 "
-            "RMEAS_IN=10000 RINT=10000 CINT=1e-08 RGATE=47 RGS=100000 RSW_PD=100000 VAC_INJ=0",
+            "RMEAS_IN=100000 RINT=100000 CINT=4.7e-08 RGATE=100 RGS=100000 RSW_PD=100000 "
+            "R_SOURCE=30 RZ=3300 RZ_PLUS=3300 C_PLUS=4.7e-08 VAC_INJ=0",
             deck_omitted,
         )
 
@@ -425,6 +426,39 @@ class ScreeningAdapterTests(unittest.TestCase):
             archive_ideal = Path(result_ideal["run_dir"])
             self.assertEqual({"type": "ideal", "voltage_v": 0.250}, result_ideal["booster_circuit"])
             self.assertFalse((archive_ideal / "booster_circuit.cir").is_file())
+
+    def test_tandem_adapter_dynamically_binds_rz0_and_rsource(self):
+        """Verify that pvtracer-tandem adapter renders RZ=0 and R_SOURCE=2.0 from channels.json, eliminating stale defaults."""
+        exp = experiment("pvtracer-tandem")
+        condition = exp["conditions"][0]
+        deck = render_deck(exp, condition, build_schedule(exp, condition), SIMULATION_ROOT)
+        self.assertIn("R_SOURCE=2", deck)
+        self.assertIn("RZ=0", deck)
+        self.assertIn("RZ_PLUS=0", deck)
+        self.assertIn("C_PLUS=2.2e-08", deck)
+        self.assertIn("CINT=2.2e-08", deck)
+        self.assertIn("RINT=20000", deck)
+        self.assertIn("RMEAS_IN=20000", deck)
+        self.assertIn("RSHUNT=0.511", deck)
+        # Ensure stale perovskite defaults are completely eradicated from the tandem instance
+        self.assertNotIn("RZ=3300", deck)
+        self.assertNotIn("R_SOURCE=30", deck)
+
+    def test_corner_deck_render_and_validation_exports(self):
+        """Verify corner deck rendering and validation functions work directly from adapters module."""
+        from simulation.pvtracer_sim.screening.adapters import (
+            DeckParameterMismatchError,
+            render_corner_deck,
+            validate_deck_parameters,
+        )
+        p_deck = render_corner_deck("perovskite", simulation_root=SIMULATION_ROOT)
+        validate_deck_parameters(p_deck, "perovskite", simulation_root=SIMULATION_ROOT)
+
+        t_deck = render_corner_deck("tandem", simulation_root=SIMULATION_ROOT)
+        validate_deck_parameters(t_deck, "tandem", simulation_root=SIMULATION_ROOT)
+
+        with self.assertRaises(DeckParameterMismatchError):
+            validate_deck_parameters(t_deck, "perovskite", simulation_root=SIMULATION_ROOT)
 
 
 if __name__ == "__main__":

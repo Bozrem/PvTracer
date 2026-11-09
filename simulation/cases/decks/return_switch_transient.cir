@@ -4,24 +4,31 @@
 .include "../../models/dmn2024.lib"
 .include "../../subcircuits/pv_cell.cir"
 .include "../../subcircuits/harness.cir"
-.include "../../circuits/channel.cir"
-.include "../../circuits/booster.cir"
+.include "../../subcircuits/ts5a3159.cir"
+.include "../../circuits/candidates/channel_rsource.cir"
+.include "../../circuits/candidates/booster_dual_feedback.cir"
 
 .options method=gear reltol=1e-3 cmin=1e-13 rshunt=1e12
 V_3V3 3V3 0 DC 3.3
 V_BIAS VBIAS 0 DC 0.250
 V_SET VSET 0 DC ${VSET}
 
-* Compliance Booster
-X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER RBLEED=1000
+* Compliance Booster with 100-ohm bleed
+X_BOOST 3V3 VBIAS VCOMP VCOMP_BOOSTER_DUAL_FB RBLEED=100
 
 * Return switch control pulse: 0V (hold) -> 3.3V (sweep) at 2ms, returns to 0V at 6ms
 V_SWEEP_EN SWEEP_EN 0 PULSE(0 3.3 2m 50u 50u 4m 12m)
 
 X_CELL CELL_P CELL_M PV_CELL_PEROVSKITE IPH=${IPH} CJ=${CJ} RS=${RS} RSH=${RSH}
-X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN
+X_HARNESS FORCE_P VCOMP SENSE_P SENSE_N CELL_P CELL_M CELL_P CELL_M HARNESS_KELVIN R_FORCE_LEAD=${R_FORCE_LEAD} L_LEAD=${L_LEAD}
 X_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS CV_OUT GATE_INJ GATE SOURCE DRAIN PVTRACER_CHANNEL
-+ RSHUNT=${RSHUNT} RDIFF_IN=${RDIFF_IN} RFB=${RFB} RFB_PAR=${RFB_PAR} CDIFF=${CDIFF} RMEAS_IN=${RMEAS_IN} RINT=${RINT} CINT=${CINT} RGATE=${RGATE} RGS=${RGS} RSW_PD=${RSW_PD} VAC_INJ=0
++ RSHUNT=${RSHUNT} RDIFF_IN=${RDIFF_IN} RFB=${RFB} RFB_PAR=${RFB_PAR} CDIFF=${CDIFF}
++ RMEAS_IN=${RMEAS_IN} RINT=${RINT} CINT=${CINT} RGATE=${RGATE} RGS=${RGS} RSW_PD=${RSW_PD} VAC_INJ=0
++ R_SOURCE=${R_SOURCE} C_PLUS=${C_PLUS} SW_RON=1e12 SW_ROFF=1e12
+
+* Physical TS5A3159 return switch model (SIM-04)
+X_RETURN_SW SOURCE 0 VCOMP SWEEP_EN 3V3 0 TS5A3159
++ RON=${SW_RON} ROFF=${SW_ROFF} C_ON=${SW_CON} C_OFF=${SW_COFF} T_BBM=${SW_TBBM} Q_INJ=${SW_QINJ}
 
 .control
 tran 5u 10m uic

@@ -4,6 +4,7 @@
   "suite": "corners",
   "description": "Cell model capacitance envelope screening across 1 nF, 100 nF, and 10 uF corners per ENV-05 and VER-01.",
   "deck": "cases/decks/capacitance_corners.cir",
+  "profile": "perovskite",
   "requirements": [
     "ENV-05",
     "VER-01"
@@ -13,6 +14,11 @@
     "Screens 1 nF, 100 nF, and 10 uF terminal capacitance corners under step transient.",
     "Observes reverse floor compliance (>= -20 mV) and maximum voltage limits (<= 5.5 V)."
   ],
+  "parameters": {
+    "CELL_MODEL": "PV_CELL_PEROVSKITE",
+    "VSET_HI": 1.439,
+    "VSET_LO": 1.369
+  },
   "required_outputs": [
     "cap_1n.dat",
     "cap_100n.dat",

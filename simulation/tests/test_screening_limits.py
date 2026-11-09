@@ -78,7 +78,8 @@ class AcceptanceLimitsPinningTests(unittest.TestCase):
         self.assertEqual(p["current_full_scale_a"], 0.003)
         self.assertEqual(p["electronics_current_max_a"], 0.0035)  # 3.5 mA
         self.assertEqual(p["stated_max_voltage_v"], 1.20)
-        self.assertEqual(p["electronics_voltage_min_v"], -0.010)
+        self.assertEqual(p["electronics_voltage_min_v"], 0.0)  # 0.0 V per Table 2.1 (Proposal P1)
+        self.assertEqual(p["legacy_electronics_voltage_min_v"], -0.010)
         self.assertEqual(p["electronics_voltage_max_v"], 1.50)
 
         # Tandem
@@ -87,7 +88,8 @@ class AcceptanceLimitsPinningTests(unittest.TestCase):
         self.assertEqual(t["current_full_scale_a"], 0.017)
         self.assertEqual(t["electronics_current_max_a"], 0.020)  # 20.0 mA
         self.assertEqual(t["stated_max_voltage_v"], 5.20)
-        self.assertEqual(t["electronics_voltage_min_v"], -0.010)
+        self.assertEqual(t["electronics_voltage_min_v"], 0.0)  # 0.0 V per Table 2.1 (Proposal P1)
+        self.assertEqual(t["legacy_electronics_voltage_min_v"], -0.010)
         self.assertEqual(t["electronics_voltage_max_v"], 6.00)
 
         # Silicon
@@ -96,6 +98,8 @@ class AcceptanceLimitsPinningTests(unittest.TestCase):
         self.assertEqual(s["current_full_scale_a"], 0.0085)
         self.assertEqual(s["electronics_current_max_a"], 0.010)  # 10.0 mA
         self.assertEqual(s["stated_max_voltage_v"], 1.90)
+        self.assertEqual(s["electronics_voltage_min_v"], 0.0)  # 0.0 V per Table 2.1 (Proposal P1)
+        self.assertEqual(s["legacy_electronics_voltage_min_v"], -0.010)
 
     def test_acc_02_per_channel_derived_allowances(self) -> None:
         """ACC-02 absolute current allowances derived from configured full scale (channels.json):
@@ -149,18 +153,26 @@ class AcceptanceLimitsPinningTests(unittest.TestCase):
         # ACC-07 scaled absolute allowance: 0.75 * 5 mV = 3.75 mV = 0.00375 V
         self.assertAlmostEqual(acc03["scaled_absolute_allowance_v"], 0.00375, places=9)
 
-    def test_acc_04_zero_and_negative_endpoint(self) -> None:
-        """ACC-04 (Specification Section 5):
+    def test_acc_04_sweep_endpoint(self) -> None:
+        """ACC-04 (Specification Section 5 / Proposal P1):
 
-        At commands 0 and −10 mV in sweep, actual terminal voltage within ±5 mV.
-        ACC-07: 75% scaled max error: 0.75 * 5 mV = 3.75 mV = 0.00375 V.
+        Final command is 0.0 V; actual terminal voltage between 0.0 and +3.0 mV (0.003 V)
+        at stated maximum current, and within ±5 mV at electronics full scale.
+        Negative command (−10 mV) is eliminated per Proposal P1; reverse-voltage floor remains −20 mV.
         """
         acc04 = REQUIREMENT_LIMITS["ACC-04"]["parameters"]
-        self.assertEqual(acc04["commands_v"], [0.0, -0.010])
+        self.assertEqual(acc04["final_command_v"], 0.0)
+        self.assertEqual(acc04["commands_v"], [0.0])
+        self.assertEqual(acc04["legacy_commands_v"], [0.0, -0.010])
+        self.assertEqual(acc04["terminal_voltage_at_zero_min_v"], 0.0)
+        self.assertEqual(acc04["terminal_voltage_at_zero_max_v"], 0.003)
+        self.assertEqual(acc04["terminal_bounds_at_zero_v"], [0.0, 0.003])
+        self.assertAlmostEqual(acc04["scaled_terminal_voltage_at_zero_max_v"], 0.00225, places=9)
         self.assertEqual(acc04["max_terminal_error_v"], 0.005)
         self.assertAlmostEqual(acc04["scaled_max_terminal_error_v"], 0.00375, places=9)
-        self.assertEqual(acc04["terminal_bounds_at_zero_v"], [-0.005, 0.005])
-        self.assertEqual(acc04["terminal_bounds_at_minus_10mv_v"], [-0.015, -0.005])
+        self.assertEqual(acc04["reverse_voltage_floor_v"], -0.020)
+        self.assertTrue(acc04["no_negative_command_required"])
+        self.assertEqual(acc04["isc_method"], "extrapolation")
 
     def test_acc_05_and_06_noise_and_error_accounting(self) -> None:
         """ACC-05 & ACC-06 (Specification Section 5):
@@ -189,18 +201,24 @@ class AcceptanceLimitsPinningTests(unittest.TestCase):
         self.assertEqual(acc07["applies_to"], ["ACC-01", "ACC-02", "ACC-03", "ACC-04"])
 
     def test_dyn_01_stability(self) -> None:
-        """DYN-01 (Specification Section 6):
+        """DYN-01 (Specification Section 6 / Proposal P8):
 
         - Nominal phase margin: >= 60°
         - Corner phase margin: >= 45°
         - Gain margin: >= 10 dB
-        - Design target crossover: <= 1 kHz (1000 Hz)
+        - Design target crossover: <= 1 kHz (channel voltage servos)
+        - Compliance booster complete loop: <= 500 kHz, nominal PM >= 60°, corner PM >= 45°, GM >= 10 dB
         """
         dyn01 = REQUIREMENT_LIMITS["DYN-01"]["parameters"]
         self.assertEqual(dyn01["nominal_phase_margin_min_deg"], 60.0)
         self.assertEqual(dyn01["corner_phase_margin_min_deg"], 45.0)
         self.assertEqual(dyn01["gain_margin_min_db"], 10.0)
         self.assertEqual(dyn01["target_crossover_max_hz"], 1000.0)
+        self.assertEqual(dyn01["channel_servo_target_crossover_max_hz"], 1000.0)
+        self.assertEqual(dyn01["booster_complete_loop_crossover_max_hz"], 500000.0)
+        self.assertEqual(dyn01["booster_nominal_phase_margin_min_deg"], 60.0)
+        self.assertEqual(dyn01["booster_corner_phase_margin_min_deg"], 45.0)
+        self.assertEqual(dyn01["booster_gain_margin_min_db"], 10.0)
 
     def test_dyn_02_settling_definition(self) -> None:
         """DYN-02 (Specification Section 6):
@@ -310,25 +328,119 @@ class AcceptanceLimitsPinningTests(unittest.TestCase):
         self.assertEqual(params["max_photocurrent_fraction"], 1.0)
         self.assertEqual(params["informational_hold_v"], 0.100)
 
-    def test_working_assumption_proposal_p3(self) -> None:
-        """Proposal P3 (Working assumption, docs/spec-revision-proposal.md):
+    def test_reg_01_attainable_hold(self) -> None:
+        """REG-01 (Specification Section 5 / Proposal P2):
 
-        - MPPT perturbation step: placeholder ≤10 mV (0.010 V)
+        - Hold qualified from 50% of present open-circuit voltage (0.50 * Voc) to attainable voltage
+        - Photocurrent range: 1% to 100% of stated maximum
+        - Sink current: at least 1% of current full scale
+        - Lower voltages report NOT_REGULATING
+        - Legacy +100 mV point retained as informational
+        """
+        reg01 = REQUIREMENT_LIMITS["REG-01"]
+        self.assertFalse(reg01["is_proposal"])
+        params = reg01["parameters"]
+        self.assertEqual(params["min_hold_fraction_of_voc"], 0.50)
+        self.assertEqual(params["min_photocurrent_fraction"], 0.01)
+        self.assertEqual(params["max_photocurrent_fraction"], 1.0)
+        self.assertEqual(params["min_sink_current_fraction"], 0.01)
+        self.assertEqual(params["informational_hold_v"], 0.100)
+        self.assertEqual(params["below_min_hold_status"], "NOT_REGULATING")
+
+    def test_reg_02_sweep_compliance(self) -> None:
+        """REG-02 (Specification Section 5 / Proposal P1):
+
+        - Verify 0.0 V through voltage full scale at 1%, 10%, 50%, 100% IFS
+        - At least 50 mV compliance reserve
+        """
+        reg02 = REQUIREMENT_LIMITS["REG-02"]
+        self.assertFalse(reg02["is_proposal"])
+        params = reg02["parameters"]
+        self.assertEqual(params["min_sweep_command_v"], 0.0)
+        self.assertEqual(params["legacy_min_sweep_command_v"], -0.010)
+        self.assertEqual(params["compliance_reserve_min_v"], 0.050)
+
+    def test_acq_06_endpoint_interpretation(self) -> None:
+        """ACQ-06 (Specification Section 6 / Proposal P1):
+
+        - Isc by linear extrapolation to 0.0 V with uncertainty
+        - Terminal voltage at final point between 0.0 and +3.0 mV (0.003 V)
+        """
+        acq06 = REQUIREMENT_LIMITS["ACQ-06"]
+        self.assertFalse(acq06["is_proposal"])
+        params = acq06["parameters"]
+        self.assertEqual(params["isc_method"], "extrapolation")
+        self.assertEqual(params["final_terminal_voltage_min_v"], 0.0)
+        self.assertEqual(params["final_terminal_voltage_max_v"], 0.003)
+
+    def test_acq_08_mppt_specification_limits(self) -> None:
+        """ACQ-08 (Specification Section 6 / Proposal P3 / Package D4):
+
+        - Perovskite step size: 5 mV (0.005 V)
+        - Tandem step size: 20 mV (0.020 V)
         - Step settling rule: DYN-02 band
-        - Baseline adaptive interval: placeholder ≤1.0 s per cell
-        - Fast mode interval: placeholder ≤100 ms (0.100 s) per cell
-        - Fast mode trigger threshold: placeholder 5% (0.05) current change
+        - Baseline adaptive interval: 1.0 s
+        - Fast mode interval: 100 ms (0.100 s)
+        - Fast mode trigger threshold: 5% (0.05) current change
+        - Dual-Rate Adaptive P&O or Incremental Conductance
+        """
+        acq08 = REQUIREMENT_LIMITS["ACQ-08"]
+        self.assertFalse(acq08["is_proposal"])
+        params = acq08["parameters"]
+        self.assertEqual(params["perturbation_step_perovskite_v"], 0.005)
+        self.assertEqual(params["perturbation_step_tandem_v"], 0.020)
+        self.assertEqual(params["step_settling_rule"], "DYN-02")
+        self.assertEqual(params["baseline_update_interval_s"], 1.0)
+        self.assertEqual(params["fast_update_interval_s"], 0.100)
+        self.assertEqual(params["fast_mode_trigger_current_change_fraction"], 0.05)
+        self.assertEqual(params["dwell_samples_before_baseline_return"], 5)
+        self.assertIn("dual_rate_adaptive_po", params["recommended_algorithms"])
+        self.assertIn("incremental_conductance", params["recommended_algorithms"])
+
+    def test_working_assumption_proposal_p3(self) -> None:
+        """Proposal P3 (Formalized from Package D4 prototype, docs/notes/mppt_algorithm_prototype_d4.md):
+
+        - Perovskite step size: 5 mV (0.005 V)
+        - Tandem step size: 20 mV (0.020 V)
+        - Step settling rule: DYN-02 band
+        - Baseline adaptive interval: 1.0 s
+        - Fast mode interval: 100 ms (0.100 s)
+        - Fast mode trigger threshold: 5% (0.05) current change
         - Flagged with source="proposal_P3"
         """
         p3 = REQUIREMENT_LIMITS["P3"]
         self.assertTrue(p3["is_proposal"])
         self.assertEqual(p3["source"], "proposal_P3")
         params = p3["parameters"]
-        self.assertEqual(params["perturbation_step_max_v"], 0.010)
+        self.assertEqual(params["perturbation_step_perovskite_v"], 0.005)
+        self.assertEqual(params["perturbation_step_tandem_v"], 0.020)
+        self.assertEqual(params["perturbation_step_max_v"], 0.020)
         self.assertEqual(params["step_settling_rule"], "DYN-02")
+        self.assertEqual(params["baseline_update_interval_s"], 1.0)
         self.assertEqual(params["baseline_update_interval_max_s"], 1.0)
+        self.assertEqual(params["fast_update_interval_s"], 0.100)
         self.assertEqual(params["fast_update_interval_max_s"], 0.100)
         self.assertEqual(params["fast_mode_trigger_current_change_fraction"], 0.05)
+
+    def test_proposal_p8_booster_crossover_clarification(self) -> None:
+        """Proposal P8 (Clarification formalized from Package C3 analysis, docs/notes/booster_crossover_analysis.md):
+
+        - Channel servo loop crossover target: <= 1 kHz (1000 Hz)
+        - Booster complete-loop crossover: <= 500 kHz (500000 Hz)
+        - Booster nominal phase margin: >= 60°
+        - Booster corner phase margin: >= 45°
+        - Booster gain margin: >= 10 dB
+        - Flagged with source="proposal_P8"
+        """
+        p8 = REQUIREMENT_LIMITS["P8"]
+        self.assertTrue(p8["is_proposal"])
+        self.assertEqual(p8["source"], "proposal_P8")
+        params = p8["parameters"]
+        self.assertEqual(params["channel_servo_target_crossover_max_hz"], 1000.0)
+        self.assertEqual(params["booster_complete_loop_crossover_max_hz"], 500000.0)
+        self.assertEqual(params["booster_nominal_phase_margin_min_deg"], 60.0)
+        self.assertEqual(params["booster_corner_phase_margin_min_deg"], 45.0)
+        self.assertEqual(params["booster_gain_margin_min_db"], 10.0)
 
     def test_working_assumption_proposal_p5(self) -> None:
         """Proposal P5 (Working assumption, docs/spec-revision-proposal.md):
@@ -411,6 +523,18 @@ class GetRequirementLimitTests(unittest.TestCase):
                 self.assertEqual(res["id"], "P1")
                 self.assertEqual(res["source"], "proposal_P1")
 
+        for query in ("P8", "p8", "proposal_p8", "PROPOSAL_P8", "proposal-p8", "PROPOSAL-P8"):
+            with self.subTest(query=query):
+                res = get_requirement_limit(query)
+                self.assertEqual(res["id"], "P8")
+                self.assertEqual(res["source"], "proposal_P8")
+
+        for query in ("ACQ-08", "acq-08", "acq08", "mppt", "MPPT"):
+            with self.subTest(query=query):
+                res = get_requirement_limit(query)
+                self.assertEqual(res["id"], "ACQ-08")
+                self.assertEqual(res["source"], "specification")
+
     def test_channel_specialization(self) -> None:
         # ACC-02 specializes current full scale for perovskite vs tandem
         acc_p = get_requirement_limit("ACC-02", channel="perovskite")
@@ -426,6 +550,18 @@ class GetRequirementLimitTests(unittest.TestCase):
         # DYN-02 specializes current band
         dyn_p = get_requirement_limit("DYN-02", channel="perovskite")
         self.assertAlmostEqual(dyn_p["channel_parameters"]["current_band_a"], 1.5e-6, places=12)
+
+        # ACQ-08 and P3 specialize perturbation step for perovskite vs tandem
+        for req_id in ("ACQ-08", "P3"):
+            res_p = get_requirement_limit(req_id, channel="perovskite")
+            self.assertEqual(res_p["channel"], "perovskite")
+            self.assertAlmostEqual(res_p["parameters"]["perturbation_step_v"], 0.005, places=6)
+            self.assertAlmostEqual(res_p["channel_parameters"]["perturbation_step_v"], 0.005, places=6)
+
+            res_t = get_requirement_limit(req_id, channel="tandem")
+            self.assertEqual(res_t["channel"], "tandem")
+            self.assertAlmostEqual(res_t["parameters"]["perturbation_step_v"], 0.020, places=6)
+            self.assertAlmostEqual(res_t["channel_parameters"]["perturbation_step_v"], 0.020, places=6)
 
     def test_immutability_of_registry(self) -> None:
         res = get_requirement_limit("ACC-01")

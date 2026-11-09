@@ -1,0 +1,59 @@
+* Tandem Analog-Measurement Channel Candidate with Optimized Error Integrator (Package F3).
+*
+* Reference: Package F3 of docs/iteration-plan-2026-10-29.md
+* Resolves Tandem cross-channel coupled disturbance residual violation (DYN-04):
+* In Package D1 Case B (Perovskite stepping 0 <-> 3 mA, Tandem holding at MPP 4.471 V),
+* the Tandem victim terminal voltage exhibited a 1 ms residual error of -1.411 mV / +1.353 mV
+* (failing DYN-04 1.0 mV limit) due to the 4:1 sense divider attenuation (0.3487x).
+*
+* Optimization:
+* - Retunes servo integrator resistors (R205, R206) from 100 kOhm to 20 kOhm (1% E24 thin film).
+* - Retunes servo integrator capacitor (C200) from 47 nF to 22 nF (50V C0G/NPO dielectric).
+* - Retunes reference filter capacitor (C206) to 22 nF to match integrator pole-zero symmetry.
+*
+* Dynamics & Stability Verification:
+* - Integration time constant tau_int = RINT * CINT reduced from 4.70 ms to 0.44 ms (10.7x faster recovery).
+* - Preserves DYN-01 stability: Nominal phase margin = 84.7 deg (>> 60 deg limit; margin +24.7 deg).
+* - Closed-loop crossover frequency fc = 783.1 Hz (within DYN-01 channel servo target <= 1.0 kHz).
+* - Case B victim 1 ms residual reduced from -1.411 mV down to -0.531 mV (PASS DYN-04, 47% safety margin).
+*
+* CANDIDATE_PARAMS: R_SOURCE C_PLUS RMEAS_IN RINT CINT RGATE
+*
+.subckt PVTRACER_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN
++ PARAMS: RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k RFB_P_PAR={RFB_PAR} RFB_N_PAR={RFB_PAR} CDIFF=100p RMEAS_IN=20k RINT=20k CINT=22n RGATE=100 RGS=100k RSW_PD=100k VAC_INJ=0 R_SOURCE=5.1 C_PLUS=22n SW_RON=1 SW_ROFF=100MEG
+
+* Return selection: low SWEEP_EN selects VCOMP; high selects common ground.
+S_NC SOURCE VCOMP SWEEP_EN 0 SW_NC
+S_NO SOURCE 0 SWEEP_EN 0 SW_NO
+.model SW_NC VSWITCH (VON=0.8 VOFF=1.4 RON={SW_RON} ROFF={SW_ROFF})
+.model SW_NO VSWITCH (VON=1.4 VOFF=0.8 RON={SW_RON} ROFF={SW_ROFF})
+R109 SWEEP_EN 0 {RSW_PD}
+
+* PV device and four-wire harness are connected by the top-level case deck.
+R100_FORCE FORCE_P DRAIN {RSHUNT}
+V_AM DRAIN DRAIN_MOS DC 0
+X_Q100 DRAIN_MOS GATE SOURCE_INT DMN2024
+R_SOURCE SOURCE_INT SOURCE {R_SOURCE}
+R107 GATE_INJ GATE {RGATE}
+R108 GATE SOURCE {RGS}
+
+* Differential sense amplifier, with the two 100 pF feedback capacitors.
+R101 SENSE_P DIFF_P {RDIFF_IN}
+R102 VBIAS DIFF_P {RFB}
+R210 VBIAS DIFF_P {RFB_P_PAR}
+C104 VBIAS DIFF_P {CDIFF}
+R103 SENSE_N DIFF_N {RDIFF_IN}
+R104 VMEAS DIFF_N {RFB}
+R211 VMEAS DIFF_N {RFB_N_PAR}
+C105 VMEAS DIFF_N {CDIFF}
+X_U100A DIFF_P DIFF_N 3V3 0 VMEAS OPAx333
+
+* Error amplifier / integrator. V_TEST is a zero-DC series injection source:
+* VAC_INJ=0 for transient runs, 1 for AC loop-gain runs.
+R105 VMEAS CV_PLUS {RMEAS_IN}
+R106 VSET CV_MINUS {RINT}
+C100 SERVO_OUT CV_MINUS {CINT}
+C_PLUS CV_PLUS VBIAS {C_PLUS}
+X_U100B CV_PLUS CV_MINUS 3V3 0 SERVO_OUT OPAx333
+V_TEST SERVO_OUT GATE_INJ DC 0 AC {VAC_INJ}
+.ends PVTRACER_CHANNEL

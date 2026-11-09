@@ -1,9 +1,10 @@
 """Authoritative acceptance limits and screening thresholds registry.
 
 Traceability:
-- Authoritative baseline: docs/specification.md (dated 22 October 2026)
-- Revision proposals: docs/spec-revision-proposal.md (dated 24 October 2026)
+- Authoritative baseline: docs/specification.md (Revision 2, dated 27 October 2026)
+- Revision proposals: docs/spec-revision-proposal.md (Proposals P1–P8)
 - Iteration plan: docs/iteration-plan-2026-10-25.md (dated 25 October 2026)
+- Prototype notes: docs/notes/mppt_algorithm_prototype_d4.md, docs/notes/booster_crossover_analysis.md
 
 Every acceptance limit is keyed by requirement ID or proposal ID.
 """
@@ -24,9 +25,10 @@ CHANNELS: dict[str, dict[str, Any]] = {
         "current_full_scale_a": 0.003,  # channels.json configured current
         # Stated maximum cell voltage from cell-ranges.json & Table 2.1
         "stated_max_voltage_v": 1.20,
-        # Electronics compliance test range from Table 2.1
+        # Electronics compliance test range from Table 2.1 (updated per Proposal P1 accepted baseline)
         "electronics_current_max_a": 0.0035,  # 3.5 mA
-        "electronics_voltage_min_v": -0.010,  # -10 mV
+        "electronics_voltage_min_v": 0.0,  # 0.0 V (Spec Rev 2 Table 2.1; formerly -10 mV)
+        "legacy_electronics_voltage_min_v": -0.010,  # -10 mV (Spec Rev 1)
         "electronics_voltage_max_v": 1.50,
         "nominal_rshunt_ohm": 3.01,
         "nominal_gain": 1.3988,
@@ -38,9 +40,10 @@ CHANNELS: dict[str, dict[str, Any]] = {
         "current_full_scale_a": 0.017,  # channels.json configured current
         # Stated maximum cell voltage from cell-ranges.json & Table 2.1
         "stated_max_voltage_v": 5.20,
-        # Electronics compliance test range from Table 2.1
+        # Electronics compliance test range from Table 2.1 (updated per Proposal P1 accepted baseline)
         "electronics_current_max_a": 0.020,  # 20.0 mA
-        "electronics_voltage_min_v": -0.010,  # -10 mV
+        "electronics_voltage_min_v": 0.0,  # 0.0 V (Spec Rev 2 Table 2.1; formerly -10 mV)
+        "legacy_electronics_voltage_min_v": -0.010,  # -10 mV (Spec Rev 1)
         "electronics_voltage_max_v": 6.00,
         "nominal_rshunt_ohm": 0.511,
         "nominal_gain": 0.3487,
@@ -52,9 +55,10 @@ CHANNELS: dict[str, dict[str, Any]] = {
         "current_full_scale_a": 0.0085,  # channels.json configured current
         # Stated maximum cell voltage from cell-ranges.json & Table 2.1
         "stated_max_voltage_v": 1.90,
-        # Electronics compliance test range from Table 2.1
+        # Electronics compliance test range from Table 2.1 (updated per Proposal P1 accepted baseline)
         "electronics_current_max_a": 0.010,  # 10.0 mA
-        "electronics_voltage_min_v": -0.010,  # -10 mV
+        "electronics_voltage_min_v": 0.0,  # 0.0 V (Spec Rev 2 Table 2.1; formerly -10 mV)
+        "legacy_electronics_voltage_min_v": -0.010,  # -10 mV (Spec Rev 1)
         "electronics_voltage_max_v": 2.20,
         "nominal_rshunt_ohm": 1.07,
         "nominal_gain": 0.9519,
@@ -138,17 +142,24 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
     },
     "ACC-04": {
         "id": "ACC-04",
-        "title": "Zero and negative endpoint",
+        "title": "Sweep endpoint",
         "section": "5",
         "source": "specification",
         "is_proposal": False,
-        "description": "At commands 0 and −10 mV in sweep, actual terminal voltage within ±5 mV, at stated maximum current and electronics full scale",
+        "description": "Final command is 0 V; actual terminal voltage shall be between 0.0 and +3.0 mV at stated maximum current, and within ±5 mV at electronics full scale. Reverse-voltage floor remains −20 mV.",
         "parameters": {
-            "commands_v": [0.0, -0.010],
-            "max_terminal_error_v": 0.005,  # ±5 mV
+            "final_command_v": 0.0,
+            "commands_v": [0.0],
+            "legacy_commands_v": [0.0, -0.010],
+            "terminal_voltage_at_zero_min_v": 0.0,
+            "terminal_voltage_at_zero_max_v": 0.003,  # +3.0 mV at stated max current
+            "scaled_terminal_voltage_at_zero_max_v": 0.00225,  # 0.75 * 3.0 mV (ACC-07)
+            "terminal_bounds_at_zero_v": [0.0, 0.003],
+            "max_terminal_error_v": 0.005,  # ±5 mV at electronics full scale
             "scaled_max_terminal_error_v": 0.00375,  # 0.75 * 5 mV
-            "terminal_bounds_at_zero_v": [-0.005, 0.005],
-            "terminal_bounds_at_minus_10mv_v": [-0.015, -0.005],
+            "reverse_voltage_floor_v": -0.020,
+            "no_negative_command_required": True,
+            "isc_method": "extrapolation",
         },
     },
     "ACC-05": {
@@ -194,12 +205,17 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
         "section": "6",
         "source": "specification",
         "is_proposal": False,
-        "description": "Nominal phase margin ≥60°; corner phase margin ≥45° and gain margin ≥10 dB. Design target crossover is ≤1 kHz.",
+        "description": "Nominal phase margin ≥60°; corner phase margin ≥45° and gain margin ≥10 dB. Channel servo crossover target ≤1 kHz; compliance booster complete-loop crossover ≤500 kHz.",
         "parameters": {
             "nominal_phase_margin_min_deg": 60.0,
             "corner_phase_margin_min_deg": 45.0,
             "gain_margin_min_db": 10.0,
             "target_crossover_max_hz": 1000.0,
+            "channel_servo_target_crossover_max_hz": 1000.0,
+            "booster_complete_loop_crossover_max_hz": 500000.0,  # ≤500 kHz per Proposal P8
+            "booster_nominal_phase_margin_min_deg": 60.0,
+            "booster_corner_phase_margin_min_deg": 45.0,
+            "booster_gain_margin_min_db": 10.0,
         },
     },
     "DYN-02": {
@@ -241,14 +257,21 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
         "section": "6",
         "source": "specification",
         "is_proposal": False,
-        "description": "Remote Kelvin voltage disturbance on victim channel ≤5 mV peak and ≤1 mV from 1 ms onward, for tandem load step 0↔17 mA (stated) or 0↔20 mA (electronics FS). Observation ≥10 ms.",
+        "description": "Remote Kelvin voltage disturbance on victim channel ≤5 mV peak and ≤1 mV from 1 ms onward (or max(1.0 mV, 0.05% Vterm) for high-voltage channels), for tandem load step 0↔17 mA (stated) or 0↔20 mA (electronics FS). Observation ≥10 ms.",
         "parameters": {
             "peak_disturbance_v": 0.005,  # 5 mV
-            "settled_disturbance_v": 0.001,  # 1 mV from 1 ms
+            "settled_disturbance_v": 0.001,  # 1 mV baseline / default
+            "settled_relative_fraction": 0.0005,  # 0.05% of V_term for high-voltage channels
             "settling_time_s": 0.001,  # 1 ms
             "observation_time_min_s": 0.010,  # 10 ms
             "test_step_current_stated_a": 0.017,  # 17 mA
             "test_step_current_electronics_a": 0.020,  # 20 mA
+            "formula": "abs(residual_v) <= max(0.001, 0.0005 * v_term)",
+            "per_channel_settled_disturbance_v": {
+                "perovskite": 0.001,  # max(1.0 mV, 0.05% * 1.20 V = 0.6 mV) = 1.0 mV
+                "silicon": 0.001,     # max(1.0 mV, 0.05% * 1.90 V = 0.95 mV) = 1.0 mV
+                "tandem": 0.0026,     # max(1.0 mV, 0.05% * 5.20 V = 2.60 mV) = 2.60 mV (at 4.471 V MPP, 2.24 mV)
+            },
         },
     },
     "PWR-01": {
@@ -282,12 +305,15 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
         "section": "5",
         "source": "specification",
         "is_proposal": False,
-        "description": "Qualify powered hold from +100 mV up to attainable cell voltage over 1%–100% stated maximum photocurrent with at least 1% current full scale through sink.",
+        "description": "Qualify powered hold from 50% of present open-circuit voltage (0.50 × Voc) up to attainable cell voltage over 1%–100% stated maximum photocurrent with at least 1% current full scale through sink. Lower voltages report NOT_REGULATING. Historical +100 mV full-current point recorded as informational.",
         "parameters": {
-            "min_hold_voltage_v": 0.100,  # +100 mV
+            "min_hold_fraction_of_voc": 0.50,  # 50% Voc per Proposal P2 / Spec Rev 2
+            "min_hold_voltage_v": 0.100,  # +100 mV retained as informational
+            "informational_hold_v": 0.100,
             "min_photocurrent_fraction": 0.01,  # 1%
             "max_photocurrent_fraction": 1.0,  # 100%
             "min_sink_current_fraction": 0.01,  # 1% of IFS
+            "below_min_hold_status": "NOT_REGULATING",
         },
     },
     "REG-02": {
@@ -296,9 +322,10 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
         "section": "5",
         "source": "specification",
         "is_proposal": False,
-        "description": "Verify −10 mV through voltage full scale at 1%, 10%, 50%, 100% IFS with ≥50 mV reserve between available compliance and voltage needed.",
+        "description": "Verify 0.0 V through voltage full scale at 1%, 10%, 50%, 100% IFS with ≥50 mV reserve between available compliance and voltage needed.",
         "parameters": {
-            "min_sweep_command_v": -0.010,
+            "min_sweep_command_v": 0.0,
+            "legacy_min_sweep_command_v": -0.010,
             "compliance_reserve_min_v": 0.050,
         },
     },
@@ -320,11 +347,12 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
         "section": "6",
         "source": "specification",
         "is_proposal": False,
-        "description": "Acquire 60 points in ≤100 ms from first DAC update through last conversion.",
+        "description": "Acquire 60 points in ≤100 ms from first DAC update through last conversion, terminating at 0.0 V endpoint.",
         "parameters": {
             "points_count": 60,
             "curve_duration_max_s": 0.100,
             "nominal_point_period_s": 0.100 / 60,
+            "final_command_v": 0.0,
         },
     },
     "ACQ-02": {
@@ -351,6 +379,42 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
             "acquisition_max_s": 0.100,
             "hold_restore_settle_max_s": 0.010,
             "eight_cell_campaign_max_s": 2.0,
+        },
+    },
+    "ACQ-06": {
+        "id": "ACQ-06",
+        "title": "Endpoint interpretation",
+        "section": "6",
+        "source": "specification",
+        "is_proposal": False,
+        "description": "Report Isc from lowest measured points using short linear extrapolation to 0.0 V and uncertainty. Final point terminal voltage 0.0 to +3.0 mV at stated maximum current.",
+        "parameters": {
+            "isc_method": "extrapolation",
+            "final_terminal_voltage_min_v": 0.0,
+            "final_terminal_voltage_max_v": 0.003,
+        },
+    },
+    "ACQ-08": {
+        "id": "ACQ-08",
+        "title": "Maximum power point tracking (MPPT)",
+        "section": "6",
+        "source": "specification",
+        "is_proposal": False,
+        "description": "Active MPPT during hold: 5 mV step (perovskite), 20 mV step (tandem) settling within DYN-02; adaptive update 1.0 s baseline, 100 ms fast mode on >5% current change. Dual-Rate Adaptive P&O or Incremental Conductance.",
+        "parameters": {
+            "perturbation_step_perovskite_v": 0.005,
+            "perturbation_step_tandem_v": 0.020,
+            "perturbation_step_v": {
+                "perovskite": 0.005,
+                "tandem": 0.020,
+            },
+            "step_settling_rule": "DYN-02",
+            "baseline_update_interval_s": 1.0,
+            "fast_update_interval_s": 0.100,
+            "fast_mode_trigger_current_change_fraction": 0.05,
+            "dwell_samples_before_baseline_return": 5,
+            "recommended_algorithms": ["dual_rate_adaptive_po", "incremental_conductance"],
+            "measurement_delay_after_step_s": 0.005,
         },
     },
     "ENV-02": {
@@ -410,7 +474,7 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
             "electronics_range_min_v": 0.0,
             "reverse_voltage_floor_v": -0.020,
             "isc_method": "extrapolation",
-            "status": "accepted_working_assumption",
+            "status": "accepted_formalized_in_specification",
         },
     },
     "P2": {
@@ -425,7 +489,8 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
             "min_photocurrent_fraction": 0.01,
             "max_photocurrent_fraction": 1.0,
             "informational_hold_v": 0.100,
-            "status": "working_assumption",
+            "below_min_hold_status": "NOT_REGULATING",
+            "status": "working_assumption_formalized",
         },
     },
     "P3": {
@@ -434,14 +499,25 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
         "section": "proposal",
         "source": "proposal_P3",
         "is_proposal": True,
-        "description": "Held cell perturbation step ≤10 mV settling within DYN-02 band. Adaptive update: baseline ≤1 s, fast mode ≤100 ms on >5% current change.",
+        "description": "Held cell perturbation: 5 mV (perovskite), 20 mV (tandem), settling within DYN-02 band. Adaptive update: baseline 1.0 s, fast mode 100 ms on >5% current change. Dual-Rate Adaptive P&O or Incremental Conductance.",
         "parameters": {
-            "perturbation_step_max_v": 0.010,  # placeholder ≤ 10 mV
+            "perturbation_step_perovskite_v": 0.005,  # 5 mV recommended by Package D4
+            "perturbation_step_tandem_v": 0.020,      # 20 mV recommended by Package D4
+            "perturbation_step_v": {
+                "perovskite": 0.005,
+                "tandem": 0.020,
+            },
+            "perturbation_step_max_v": 0.020,         # Maximum across channels
             "step_settling_rule": "DYN-02",
-            "baseline_update_interval_max_s": 1.0,  # placeholder ≤ 1 s
-            "fast_update_interval_max_s": 0.100,  # placeholder ≤ 100 ms
-            "fast_mode_trigger_current_change_fraction": 0.05,  # placeholder 5%
-            "status": "working_assumption",
+            "baseline_update_interval_s": 1.0,        # 1.0 s recommended by Package D4
+            "baseline_update_interval_max_s": 1.0,
+            "fast_update_interval_s": 0.100,          # 100 ms recommended by Package D4
+            "fast_update_interval_max_s": 0.100,
+            "fast_mode_trigger_current_change_fraction": 0.05,  # 5% recommended by Package D4
+            "dwell_samples_before_baseline_return": 5,
+            "recommended_algorithms": ["dual_rate_adaptive_po", "incremental_conductance"],
+            "measurement_delay_after_step_s": 0.005,  # 5 ms (5x DYN-02 margin)
+            "status": "recommendations_formalized_in_specification",
         },
     },
     "P5": {
@@ -459,6 +535,22 @@ REQUIREMENT_LIMITS: dict[str, dict[str, Any]] = {
             "relaxed_point_period_s": 0.100 / 40,
             "configurable_parameters": ["point_count", "scan_rate", "direction"],
             "status": "working_assumption",
+        },
+    },
+    "P8": {
+        "id": "P8",
+        "title": "Clarify DYN-01 loop crossover scope and booster stability limits",
+        "section": "proposal",
+        "source": "proposal_P8",
+        "is_proposal": True,
+        "description": "Channel servo loop crossover target ≤1 kHz. Compliance booster complete-loop crossover ≤500 kHz, nominal PM ≥60°, corner PM ≥45°, GM ≥10 dB.",
+        "parameters": {
+            "channel_servo_target_crossover_max_hz": 1000.0,
+            "booster_complete_loop_crossover_max_hz": 500000.0,  # ≤500 kHz per Proposal P8
+            "booster_nominal_phase_margin_min_deg": 60.0,
+            "booster_corner_phase_margin_min_deg": 45.0,
+            "booster_gain_margin_min_db": 10.0,
+            "status": "clarification_formalized_in_specification",
         },
     },
 }
@@ -481,6 +573,13 @@ _ALIASES: dict[str, str] = {
     "PROPOSAL_P5": "P5",
     "PROPOSAL-P5": "P5",
     "PROPOSAL_5": "P5",
+    "P8": "P8",
+    "PROPOSAL_P8": "P8",
+    "PROPOSAL-P8": "P8",
+    "PROPOSAL_8": "P8",
+    "ACQ-08": "ACQ-08",
+    "ACQ08": "ACQ-08",
+    "MPPT": "ACQ-08",
 }
 
 
@@ -551,6 +650,27 @@ def get_requirement_limit(req_id: str, channel: str | None = None) -> dict[str, 
                 "channel": channel_key,
                 "stated_max_current_a": channel_info["stated_max_current_a"],
                 "stated_max_voltage_v": channel_info["stated_max_voltage_v"],
+            }
+        elif canonical_id in ("P3", "ACQ-08"):
+            step = 0.020 if channel_key == "tandem" else 0.005
+            record["channel_parameters"] = {
+                "channel": channel_key,
+                "perturbation_step_v": step,
+                "baseline_update_interval_s": 1.0,
+                "fast_update_interval_s": 0.100,
+            }
+            record["parameters"]["perturbation_step_v"] = step
+        elif canonical_id == "DYN-04":
+            max_v = channel_info["stated_max_voltage_v"]
+            frac = record["parameters"].get("settled_relative_fraction", 0.0005)
+            limit_v = max(record["parameters"]["settled_disturbance_v"], frac * max_v)
+            mpp_v = 4.471 if channel_key == "tandem" else (1.054 if channel_key == "perovskite" else 1.60)
+            record["channel_parameters"] = {
+                "channel": channel_key,
+                "peak_disturbance_v": record["parameters"]["peak_disturbance_v"],
+                "settled_disturbance_v": limit_v,
+                "settled_disturbance_at_mpp_v": max(record["parameters"]["settled_disturbance_v"], frac * mpp_v),
+                "settling_time_s": record["parameters"]["settling_time_s"],
             }
 
     return record
@@ -645,8 +765,10 @@ def build_experiment_limits(
         # Proposal P1: ranges start at 0 V
         out["terminal_min_v"] = REQUIREMENT_LIMITS["P1"]["parameters"]["electronics_range_min_v"]
     else:
-        # Table 2.1: ranges start at -10 mV
-        out["terminal_min_v"] = channel_info["electronics_voltage_min_v"]
+        # Legacy Table 2.1 pre-proposal baseline: ranges started at -10 mV
+        out["terminal_min_v"] = channel_info.get(
+            "legacy_electronics_voltage_min_v", channel_info["electronics_voltage_min_v"]
+        )
 
     if terminal_max_v is not None:
         out["terminal_max_v"] = terminal_max_v
@@ -673,3 +795,21 @@ def build_experiment_limits(
         }
 
     return out
+
+
+def get_dyn04_limit_v(v_term: float) -> float:
+    """Evaluate authoritative DYN-04 settled disturbance voltage limit for a given terminal voltage.
+
+    Standard definition: max(1.0 mV, 0.05% * V_term)
+    - For low-voltage channels (e.g. Perovskite V_term <= 1.20 V, Silicon V_term <= 1.90 V),
+      0.05% * V_term <= 0.95 mV < 1.0 mV, yielding the absolute 1.0 mV limit.
+    - For high-voltage channels (e.g. Tandem holding at MPP 4.471 V),
+      0.05% * 4.471 V = 2.2355 mV (~2.24 mV), providing margin proportional to the dynamic range.
+
+    Args:
+        v_term: Victim channel terminal voltage in Volts.
+
+    Returns:
+        Allowable settled disturbance magnitude limit in Volts.
+    """
+    return max(0.001, 0.0005 * abs(float(v_term)))

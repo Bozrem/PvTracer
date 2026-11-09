@@ -92,6 +92,12 @@ def _interpolation_fraction(left, right, point):
 
 def _interpolate(xs, ys, x, label="requested point"):
     x = _finite_number(x, label)
+    if xs:
+        tol = max(1e-12, abs(x) * 1e-9)
+        if x < xs[0] and (xs[0] - x) <= tol:
+            x = xs[0]
+        elif x > xs[-1] and (x - xs[-1]) <= tol:
+            x = xs[-1]
     if x < xs[0] or x > xs[-1]:
         raise MeasurementError(
             f"{label} {x:g} is outside scale coverage [{xs[0]:g}, {xs[-1]:g}]"

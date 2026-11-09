@@ -4,7 +4,14 @@
 	(generator_version "10.0")
 	(uuid c204b1c7-010b-4e4b-bc97-6c98469d18b3)
 	(paper "A3")
-  (title_block (title "PV Tracer - 2 Channel Prototype") (date "2026-10-16") (rev "A0") (company "PerovSat") (comment 1 "Two channels - 100mA perovskite / 350mA tandem") (comment 2 "CONCEPT - NOT RELEASED FOR FABRICATION"))
+	(title_block
+		(title "PV Tracer - 2 Channel Prototype")
+		(date "2026-10-16")
+		(rev "A0")
+		(company "PerovSat")
+		(comment 1 "Two channels - 100mA perovskite / 350mA tandem")
+		(comment 2 "CONCEPT - NOT RELEASED FOR FABRICATION")
+	)
 	(lib_symbols
 		(symbol "PvTracer:TMUX1108PWR"
 			(exclude_from_sim no)
@@ -1115,6 +1122,87 @@
 				)
 			)
 		)
+		(symbol "PvTracer:TestPoint"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "TP"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm_OD2.0mm"
+				(at 0 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				(hide yes)
+			)
+			(property "Datasheet" ""
+				(at 0 -7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				(hide yes)
+			)
+			(property "Description" "Test Point pad"
+				(at 0 -10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+				(hide yes)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 0)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "PvTracer:TMUX1108PWR")
@@ -1134,7 +1222,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "TMUX1108"
 			(at 86.36 40.64 0)
@@ -1143,7 +1233,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
 			(at 45.72 63.5 0)
@@ -1253,7 +1345,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "TMUX1108"
 			(at 86.36 124.46000000000001 0)
@@ -1262,7 +1356,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
 			(at 45.72 147.32 0)
@@ -1372,7 +1468,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "OPA2310D"
 			(at 143.51 107.95 0)
@@ -1381,7 +1479,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 124.46 101.6 0)
@@ -1625,7 +1725,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "1n"
 			(at 200.03 80.00999999999999 0)
@@ -1634,7 +1736,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 196.545 74.93 0)
@@ -1669,12 +1773,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 195.58 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "C0G" (at 195.58 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 195.58 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "C0G"
+			(at 195.58 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "38a275de-b45f-467c-bf53-0cd506432722")
 		)
@@ -1708,7 +1824,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "1n"
 			(at 200.03 143.51000000000002 0)
@@ -1717,7 +1835,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 196.545 138.43 0)
@@ -1752,12 +1872,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 195.58 142.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "C0G" (at 195.58 142.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 195.58 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "C0G"
+			(at 195.58 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "81146c09-b198-4c36-bb4e-ea26d9470123")
 		)
@@ -1791,7 +1923,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "ADS8866"
 			(at 279.40000000000003 45.72 0)
@@ -1800,7 +1934,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
 			(at 241.3 63.5 0)
@@ -1892,7 +2028,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "ADS8866"
 			(at 279.40000000000003 121.92 0)
@@ -1901,7 +2039,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
 			(at 241.3 139.7 0)
@@ -2151,7 +2291,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "100n"
 			(at 29.849999999999998 217.17000000000002 0)
@@ -2160,7 +2302,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 26.365 212.09 0)
@@ -2195,12 +2339,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 25.4 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "X7R" (at 25.4 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 25.4 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 25.4 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ad4e03d1-6d7d-4ea4-a0a7-e08b55f9cf00")
 		)
@@ -2234,7 +2390,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "100n"
 			(at 55.25 217.17000000000002 0)
@@ -2243,7 +2401,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 51.765 212.09 0)
@@ -2278,12 +2438,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 50.8 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "X7R" (at 50.8 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 50.8 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 50.8 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b1253f0d-2e36-47b7-94cd-7d0434af158e")
 		)
@@ -2317,7 +2489,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "100n"
 			(at 80.65 217.17000000000002 0)
@@ -2326,7 +2500,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 77.165 212.09 0)
@@ -2361,12 +2537,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 76.2 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "X7R" (at 76.2 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 76.2 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 76.2 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9b26466a-0090-466b-9bde-5f37dff4a084")
 		)
@@ -2400,7 +2588,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "1u"
 			(at 113.67 217.17000000000002 0)
@@ -2409,7 +2599,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 110.185 212.09 0)
@@ -2444,12 +2636,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 109.22 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "X7R" (at 109.22 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 109.22 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 109.22 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f90f02bb-06be-46c3-b750-c2e4a55d3eb7")
 		)
@@ -2483,7 +2687,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "1u"
 			(at 144.14999999999998 217.17000000000002 0)
@@ -2492,7 +2698,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 140.665 212.09 0)
@@ -2527,12 +2735,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 139.7 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "X7R" (at 139.7 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 139.7 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 139.7 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "64ba183b-eddc-408e-a757-e5a9077d0383")
 		)
@@ -2566,7 +2786,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "1u"
 			(at 174.63 217.17000000000002 0)
@@ -2575,7 +2797,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 171.145 212.09 0)
@@ -2610,12 +2834,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 170.18 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "X7R" (at 170.18 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 170.18 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 170.18 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "602bf4ab-fdef-4a0c-b6dc-534a3db6d8c9")
 		)
@@ -2649,7 +2885,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "1u"
 			(at 205.10999999999999 217.17000000000002 0)
@@ -2658,7 +2896,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 201.625 212.09 0)
@@ -2693,12 +2933,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 200.66 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "X7R" (at 200.66 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 200.66 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 200.66 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "56ca7355-6870-47f9-9041-20a922c47dda")
 		)
@@ -2732,7 +2984,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "22u"
 			(at 245.75 217.17000000000002 0)
@@ -2741,7 +2995,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 242.265 212.09 0)
@@ -2776,12 +3032,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 241.3 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "X7R" (at 241.3 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 241.3 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 241.3 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4cbae2fd-acd4-4ed1-8dea-7b19cf87de51")
 		)
@@ -2815,7 +3083,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "22u"
 			(at 286.39 217.17000000000002 0)
@@ -2824,7 +3094,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 282.905 212.09 0)
@@ -2859,12 +3131,24 @@
 				)
 			)
 		)
-    (property "Voltage" "10V" (at 281.94 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Dielectric" "X7R" (at 281.94 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "Voltage" "10V"
+			(at 281.94 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 281.94 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "86e9a9c8-8902-4297-95e2-d47f297cd3f3")
 		)
@@ -2898,7 +3182,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "100k"
 			(at 327.03 57.150000000000006 0)
@@ -2907,7 +3193,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 320.802 55.88 90)
@@ -2975,7 +3263,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "100k"
 			(at 349.89 57.150000000000006 0)
@@ -2984,7 +3274,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 343.662 55.88 90)
@@ -3052,7 +3344,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "100k"
 			(at 372.75 57.150000000000006 0)
@@ -3061,7 +3355,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 366.522 55.88 90)
@@ -3129,7 +3425,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "100k"
 			(at 327.03 97.78999999999999 0)
@@ -3138,7 +3436,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 320.802 96.52 90)
@@ -3206,7 +3506,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Value" "100k"
 			(at 349.89 97.78999999999999 0)
@@ -3215,7 +3517,9 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				) (justify left))
+				)
+				(justify left)
+			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 343.662 96.52 90)
@@ -4320,6 +4624,92 @@
 			(justify left bottom)
 		)
 		(uuid "f21df6b9-bb45-4a6c-a3e9-a67fe2469c3a")
+	)
+	(symbol
+		(lib_id "PvTracer:TestPoint")
+		(at 345.44 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3501f0c3-fcf1-4a24-b03e-b848afb09366")
+		(property "Reference" "TP301"
+			(at 345.44 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ADC_CONVST"
+			(at 345.44 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 345.44 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 345.44 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test Point pad"
+			(at 345.44 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "10744ba2-3d70-4f8b-87fe-579a461cd757")
+		)
+		(instances
+			(project "PvTracer_RevA"
+				(path "/cd02baf2-2ac0-4c4a-8319-4c8011f0ae5a/7d40ab36-81f9-429a-b4bc-e8e17f104752"
+					(reference "TP301")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ADC_CONVST"
+		(at 345.44 85.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "14148e01-807c-4847-890a-4377ac8f93e6")
 	)
 	(sheet_instances
 		(path "/"

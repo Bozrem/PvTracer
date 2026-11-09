@@ -11,6 +11,7 @@ import json
 import math
 from pathlib import Path
 import re
+from string import Template
 from typing import Any, Mapping
 
 from .source import (
@@ -32,6 +33,10 @@ DEFAULT_SIMULATION_ROOT = Path(__file__).resolve().parents[2]
 
 class CircuitNotFoundError(FileNotFoundError, ValueError):
     """Raised when a selected channel circuit file cannot be found."""
+
+
+class DeckParameterMismatchError(ValueError):
+    """Raised when rendered deck parameters do not match channel configuration."""
 
 
 _TRANSFER_KEYS = {
@@ -58,13 +63,14 @@ _TANDEM_NOMINAL_SHUNT_OHM = 0.511
 _NOMINAL_RETURN_OHM = 0.30
 _PV_HARNESS_KEYS = {"R_FORCE_LEAD", "R_CONN", "L_LEAD", "C_LEAD", "R_SENSE_LEAD", "R_SENSE_CONN"}
 _PV_CONTROL_KEYS = {"SWEEP_EN", "INITIALIZE_OP"}
-_PV_ALIAS_KEYS = {"RFB_PAR"}
+_PV_ALIAS_KEYS = {"RFB_PAR", "RZ"}
 _PV_BASE_KEYS = _PV_HARNESS_KEYS | _PV_CONTROL_KEYS | _PV_ALIAS_KEYS
 _PV_KEYS = {
     "RSHUNT", "RDIFF_IN", "RFB", "RFB_PAR", "RFB_P_PAR", "RFB_N_PAR",
     "CDIFF", "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD",
     "R_FORCE_LEAD", "R_CONN", "L_LEAD",
     "C_LEAD", "R_SENSE_LEAD", "R_SENSE_CONN", "SWEEP_EN", "INITIALIZE_OP",
+    "R_SOURCE", "RZ", "RZ_PLUS", "C_PLUS",
 }
 
 
@@ -144,6 +150,47 @@ def get_channel_circuit_parameters(circuit_path: Path) -> set[str]:
                     params.add(name)
 
         subckt_match = re.match(r"^\.subckt\s+PVTRACER_CHANNEL\b(.*)$", line, re.IGNORECASE)
+        if subckt_match:
+            rest = subckt_match.group(1)
+            params_match = re.search(r"\bPARAMS:\s*(.*)$", rest, re.IGNORECASE)
+            if params_match:
+                params_str = params_match.group(1)
+                names = re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=", params_str)
+                params.update(names)
+
+    return params
+
+
+def get_booster_circuit_parameters(circuit_path: Path) -> set[str]:
+    try:
+        text = circuit_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise BoosterCircuitNotFoundError(f"cannot read booster circuit file {circuit_path}: {exc}") from exc
+
+    logical_lines: list[str] = []
+    for raw_line in text.splitlines():
+        stripped = raw_line.strip()
+        if stripped.startswith("+"):
+            if logical_lines:
+                logical_lines[-1] += " " + stripped[1:].strip()
+        else:
+            logical_lines.append(stripped)
+
+    params: set[str] = set()
+    subckt_name = get_booster_subcircuit_name(circuit_path)
+
+    for line in logical_lines:
+        decl_match = re.match(r"^\s*\*\s*(?:CANDIDATE_)?(?:PARAMS|PARAMETERS)\s*:\s*(.*)$", line, re.IGNORECASE)
+        if decl_match:
+            content = decl_match.group(1)
+            for item in re.split(r"[\s,]+", content.strip()):
+                if not item:
+                    continue
+                name = item.split("=")[0].strip()
+                if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+                    params.add(name)
+
+        subckt_match = re.match(rf"^\.subckt\s+{re.escape(subckt_name)}\b(.*)$", line, re.IGNORECASE)
         if subckt_match:
             rest = subckt_match.group(1)
             params_match = re.search(r"\bPARAMS:\s*(.*)$", rest, re.IGNORECASE)
@@ -247,11 +294,12 @@ def validate_parameters(
         channel_circuit = experiment.get("channel_circuit", "circuits/channel.cir")
         circuit_path = resolve_channel_circuit(channel_circuit, simulation_root)
         subckt_keys = get_channel_circuit_parameters(circuit_path)
-        allowed = _PV_BASE_KEYS | subckt_keys
-
         booster_circuit = experiment.get("booster_circuit", "ideal")
+        booster_keys: set[str] = set()
         if booster_circuit is not None and booster_circuit != "ideal":
-            resolve_booster_circuit(booster_circuit, simulation_root)
+            booster_path = resolve_booster_circuit(booster_circuit, simulation_root)
+            booster_keys = get_booster_circuit_parameters(booster_path)
+        allowed = _PV_BASE_KEYS | subckt_keys | booster_keys
     else:
         allowed = set(spec.parameter_keys)
     unknown = set(merged) - allowed
@@ -274,7 +322,7 @@ def validate_parameters(
         raise ValueError("SWEEP_EN must be exactly 0 (hold) or 1 (sweep)")
     if "INITIALIZE_OP" in result and result["INITIALIZE_OP"] not in (0.0, 1.0):
         raise ValueError("INITIALIZE_OP must be exactly 0 (UIC) or 1 (no UIC)")
-    nonnegative = {"CDIFF", "CINT", "CJ", "C_LEAD", "L_LEAD", "SWEEP_EN", "INITIALIZE_OP", "R_SOURCE", "C_PLUS", "RZERO", "CHF"}
+    nonnegative = {"CDIFF", "CINT", "CJ", "C_LEAD", "L_LEAD", "SWEEP_EN", "INITIALIZE_OP", "R_SOURCE", "C_PLUS", "RZ", "RZ_PLUS", "RZERO", "CHF"}
     for key, value in result.items():
         if adapter_id in {"pvtracer-perovskite", "pvtracer-tandem"} and (key in allowed or key in _PV_KEYS):
             is_nonneg = key in nonnegative or key.startswith(("C", "L", "R_"))
@@ -361,12 +409,15 @@ def _pv_adapter(
     # Circuit defaults follow the audited stuffing configuration. Decoder and
     # command coefficients below remain frozen independently of physical values.
     profile = "tandem" if tandem else "perovskite"
+    channel_path = resolve_channel_circuit(channel_circuit, simulation_root)
+    subckt_keys = get_channel_circuit_parameters(channel_path)
     configured = json.loads((simulation_root / "config/channels.json").read_text())["profiles"][profile]["parameters"]
     channel_keys = (
         "RSHUNT", "RDIFF_IN", "RFB", "RFB_PAR", "RFB_P_PAR", "RFB_N_PAR",
         "CDIFF", "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD",
+        "R_SOURCE", "RZ", "RZ_PLUS", "C_PLUS",
     )
-    defaults = {key: configured[key] for key in channel_keys}
+    defaults = {key: configured[key] for key in channel_keys if key in subckt_keys}
     defaults.update({"R_FORCE_LEAD": 0.25,
         "R_CONN": 0.025, "L_LEAD": 50e-9, "C_LEAD": 25e-12,
         "R_SENSE_LEAD": 0.25, "R_SENSE_CONN": 0.025,
@@ -388,33 +439,44 @@ def _pv_adapter(
         # resistor must affect both feedback branches.
         actual["RFB_P_PAR"] = p.get("RFB_P_PAR", p["RFB_PAR"])
         actual["RFB_N_PAR"] = p.get("RFB_N_PAR", p["RFB_PAR"])
-
-    channel_path = resolve_channel_circuit(channel_circuit, simulation_root)
+    if "RZ" in p and "RZ_PLUS" not in p:
+        actual["RZ_PLUS"] = p["RZ"]
 
     model_paths = [simulation_root / "models/OPAx333.LIB", simulation_root / "models/dmn2024.lib",
-                   simulation_root / "models/ina190a4.lib", channel_path,
-                   simulation_root / "subcircuits/harness.cir"]
+                   simulation_root / "models/ina190a4.lib"]
+    channel_text = channel_path.read_text(encoding="utf-8")
+    if "2N7002" in channel_text and "2n7002.lib" not in channel_text:
+        model_paths.append(simulation_root / "models/2n7002.lib")
+    model_paths.extend([channel_path, simulation_root / "subcircuits/harness.cir"])
     booster_instance_lines = []
+    booster_keys: set[str] = set()
     if booster_circuit is not None and booster_circuit != "ideal":
         booster_path = resolve_booster_circuit(booster_circuit, simulation_root)
+        booster_keys = get_booster_circuit_parameters(booster_path)
         booster_text = booster_path.read_text(encoding="utf-8")
         if "OPA2310.lib" not in booster_text:
             model_paths.append(simulation_root / "models/OPA2310.lib")
         model_paths.append(booster_path)
         booster_subckt = get_booster_subcircuit_name(booster_path)
-        booster_instance_lines.append(f"X_BOOSTER 3V3 VBIAS VCOMP {booster_subckt}")
+        booster_param_keys = [
+            k for k in sorted(actual)
+            if k in booster_keys and k not in _PV_HARNESS_KEYS and k not in _PV_CONTROL_KEYS and k != "VAC_INJ"
+        ]
+        booster_params = (" " + " ".join(f"{key}={_num(actual[key])}" for key in booster_param_keys)) if booster_param_keys else ""
+        booster_instance_lines.append(f"X_BOOSTER 3V3 VBIAS VCOMP {booster_subckt}{booster_params}")
 
     includes = "\n".join(f'.include "{path.resolve()}"' for path in model_paths)
 
     baseline_channel_keys = (
         "RSHUNT", "RDIFF_IN", "RFB", "RFB_PAR", "RFB_P_PAR", "RFB_N_PAR", "CDIFF",
         "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD",
+        "R_SOURCE", "RZ", "RZ_PLUS", "C_PLUS",
     )
     extra_keys = [
         k for k in sorted(actual)
-        if k not in baseline_channel_keys and k not in _PV_HARNESS_KEYS and k not in _PV_CONTROL_KEYS and k != "VAC_INJ"
+        if k not in baseline_channel_keys and k not in _PV_HARNESS_KEYS and k not in _PV_CONTROL_KEYS and k != "VAC_INJ" and k not in booster_keys
     ]
-    channel_param_keys = list(baseline_channel_keys) + extra_keys
+    channel_param_keys = [k for k in baseline_channel_keys if k in subckt_keys] + extra_keys
     params = " ".join(f"{key}={_num(actual[key])}" for key in channel_param_keys)
 
     harness_params = " ".join(f"{key}={_num(actual[key])}" for key in (
@@ -582,4 +644,299 @@ quit
 .end
 """
     return text
+
+
+def parse_spice_num(val_str: str) -> float:
+    """Parse a SPICE numeric string (e.g. '499k', '4.7e-08', '0.511', '10u', '3.3k', '1e15') to float."""
+    val_str = str(val_str).strip()
+    m_embedded = re.fullmatch(r"([+-]?\d+)([RrKkMmUuNnPp])(\d+)", val_str)
+    if m_embedded:
+        a, suffix, b = m_embedded.groups()
+        val_str = f"{a}.{b}{suffix}"
+    match = re.fullmatch(r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)([A-Za-z]*)", val_str)
+    if not match:
+        raise ValueError(f"Cannot parse SPICE value: {val_str!r}")
+    num = float(match.group(1))
+    suffix = match.group(2).lower()
+    scale = {
+        "": 1.0, "r": 1.0, "ohm": 1.0,
+        "k": 1e3, "meg": 1e6, "g": 1e9, "t": 1e12,
+        "m": 1e-3, "u": 1e-6, "n": 1e-9, "p": 1e-12, "f": 1e-15,
+    }
+    if suffix.startswith("meg"):
+        return num * 1e6
+    if suffix.startswith("mil"):
+        return num * 25.4e-6
+    if suffix and suffix[0] in scale:
+        return num * scale[suffix[0]]
+    return num
+
+
+def validate_against_design_intent(
+    profile: str,
+    params: Mapping[str, float],
+    hardware_root: Path | str | None = None,
+    tolerance: float = 1e-4,
+) -> None:
+    """Verify that parameters match hardware/design-intent.json if available."""
+    hw_root = Path(hardware_root).resolve() if hardware_root is not None else DEFAULT_SIMULATION_ROOT.parent / "hardware"
+    intent_path = hw_root / "design-intent.json"
+    if not intent_path.is_file():
+        return
+    try:
+        intent = json.loads(intent_path.read_text(encoding="utf-8"))
+    except OSError:
+        return
+
+    sheet_name = "Channel_P" if profile == "perovskite" else ("Channel_T" if profile == "tandem" else None)
+    if not sheet_name or sheet_name not in intent.get("sheets", {}):
+        return
+
+    sheet_comps = intent["sheets"][sheet_name]
+    parsed_comp_vals = {}
+    for comp in sheet_comps:
+        ref = comp.get("reference")
+        val_raw = comp.get("value", "")
+        if not ref or not val_raw or val_raw.startswith("DNP"):
+            continue
+        try:
+            parsed_comp_vals[ref] = parse_spice_num(val_raw.split()[0])
+        except ValueError:
+            continue
+
+    if profile == "perovskite":
+        intent_mapping = {
+            "RSHUNT": "R100",
+            "RDIFF_IN": "R101",
+            "RFB": "R102",
+            "RMEAS_IN": "R105",
+            "RINT": "R106",
+            "CINT": "C100",
+            "RGATE": "R107",
+            "RGS": "R108",
+            "RSW_PD": "R109",
+            "CDIFF": "C104",
+            "R_SOURCE": "R112",
+            "RZ": "R113",
+            "C_PLUS": "C106",
+            "RZ_PLUS": "R114",
+        }
+    else:  # tandem
+        intent_mapping = {
+            "RSHUNT": "R200",
+            "RDIFF_IN": "R201",
+            "RFB": "R202",
+            "RFB_PAR": "R210",
+            "RMEAS_IN": "R205",
+            "RINT": "R206",
+            "CINT": "C200",
+            "RGATE": "R207",
+            "RGS": "R208",
+            "RSW_PD": "R209",
+            "CDIFF": "C204",
+            "R_SOURCE": "R212",
+            "C_PLUS": "C206",
+        }
+        if "R213" in parsed_comp_vals:
+            intent_mapping["RZ"] = "R213"
+        elif params.get("RZ", 0.0) != 0.0:
+            raise DeckParameterMismatchError(
+                f"Tandem hardware has no R213 (RZ must be 0 in design-intent), but parameter RZ={params.get('RZ')}"
+            )
+        if "R214" in parsed_comp_vals:
+            intent_mapping["RZ_PLUS"] = "R214"
+        elif params.get("RZ_PLUS", 0.0) != 0.0:
+            raise DeckParameterMismatchError(
+                f"Tandem hardware has no R214 (RZ_PLUS must be 0 in design-intent), but parameter RZ_PLUS={params.get('RZ_PLUS')}"
+            )
+
+    for param_name, ref in intent_mapping.items():
+        if ref in parsed_comp_vals and param_name in params:
+            intent_val = parsed_comp_vals[ref]
+            param_val = float(params[param_name])
+            if abs(intent_val - param_val) > max(abs(param_val) * tolerance, 1e-12):
+                raise DeckParameterMismatchError(
+                    f"Design-intent mismatch for {profile} component {ref} ({param_name}): "
+                    f"design-intent has {intent_val}, but parameters have {param_val}"
+                )
+
+
+def load_channel_parameters(
+    profile: str,
+    simulation_root: Path | str | None = None,
+    check_design_intent: bool = True,
+) -> dict[str, float]:
+    """Dynamically load and validate channel configuration parameters from channels.json and design-intent.json."""
+    sim_root = Path(simulation_root).resolve() if simulation_root is not None else DEFAULT_SIMULATION_ROOT
+    config_path = sim_root / "config" / "channels.json"
+    if not config_path.is_file():
+        raise FileNotFoundError(f"Channels configuration not found: {config_path}")
+
+    data = json.loads(config_path.read_text(encoding="utf-8"))
+    profiles = data.get("profiles", data)
+    if profile not in profiles:
+        raise ValueError(f"Unknown channel profile {profile!r} in {config_path}. Available: {list(profiles.keys())}")
+
+    raw_params = profiles[profile].get("parameters", profiles[profile])
+    params = {k: float(v) for k, v in raw_params.items()}
+
+    if check_design_intent:
+        validate_against_design_intent(profile, params, hardware_root=sim_root.parent / "hardware")
+
+    return params
+
+
+_REQUIRED_CORNER_PASSIVES = (
+    "RSHUNT", "RDIFF_IN", "RFB", "RFB_PAR", "CDIFF",
+    "RMEAS_IN", "RINT", "CINT", "RGATE", "RGS", "RSW_PD",
+    "R_SOURCE", "RZ", "RZ_PLUS", "C_PLUS",
+)
+
+
+def validate_deck_parameters(
+    deck_text: str,
+    profile: str,
+    simulation_root: Path | str | None = None,
+    expected_parameters: Mapping[str, float] | None = None,
+    tolerance: float = 1e-4,
+) -> dict[str, float]:
+    """Validate that parameters in a rendered SPICE deck match channels.json configuration.
+
+    Throws DeckParameterMismatchError immediately if:
+    1. A required channel passive parameter is missing from the subcircuit call (which would
+       conceal stability issues by falling back to subcircuit defaults).
+    2. A parameter's value differs from the channel profile configuration in channels.json
+       by more than `tolerance`.
+    3. The cell subcircuit or parameters (IPH, RS, RSH) do not match the profile.
+    """
+    profile = profile.lower()
+    if profile not in ("perovskite", "tandem", "silicon"):
+        raise ValueError(f"Unknown channel profile: {profile!r}")
+
+    if expected_parameters is None:
+        expected = load_channel_parameters(profile, simulation_root=simulation_root, check_design_intent=False)
+    else:
+        expected = dict(expected_parameters)
+
+    unresolved = re.findall(r"\$\{([A-Za-z0-9_]+)\}", deck_text)
+    if unresolved:
+        raise DeckParameterMismatchError(f"Deck contains unresolved template parameters: {sorted(set(unresolved))}")
+
+    logical_lines: list[str] = []
+    for raw_line in deck_text.splitlines():
+        stripped = raw_line.strip()
+        if stripped.startswith("+"):
+            if logical_lines:
+                logical_lines[-1] += " " + stripped[1:].strip()
+        else:
+            logical_lines.append(stripped)
+
+    chan_line = None
+    for line in logical_lines:
+        if re.search(r"\bPVTRACER_CHANNEL\b", line, re.IGNORECASE) and not line.strip().startswith((".", "*")):
+            chan_line = line
+            break
+
+    if not chan_line:
+        raise DeckParameterMismatchError("No PVTRACER_CHANNEL instance found in deck")
+
+    param_pairs = re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([^\s,]+)", chan_line)
+    deck_params: dict[str, float] = {}
+    for k, v in param_pairs:
+        try:
+            deck_params[k] = parse_spice_num(v)
+        except ValueError:
+            pass
+
+    missing = [k for k in _REQUIRED_CORNER_PASSIVES if k not in deck_params]
+    if missing:
+        raise DeckParameterMismatchError(
+            f"Missing required channel passive parameter(s) {missing} on PVTRACER_CHANNEL in {profile} deck. "
+            f"Omitting compensation/passive parameters conceals channel instability via stale subcircuit defaults."
+        )
+
+    for k in _REQUIRED_CORNER_PASSIVES:
+        if k in expected:
+            exp_val = float(expected[k])
+            act_val = deck_params[k]
+            denom = max(abs(exp_val), 1.0)
+            if abs(act_val - exp_val) / denom > tolerance:
+                raise DeckParameterMismatchError(
+                    f"Parameter mismatch for {k!r} in {profile} deck: deck has {act_val}, "
+                    f"expected {exp_val} from channels.json configuration"
+                )
+
+    cell_line = None
+    for line in logical_lines:
+        if re.search(r"^\s*X_CELL\b", line, re.IGNORECASE):
+            cell_line = line
+            break
+
+    if cell_line:
+        expected_cell = f"PV_CELL_{profile.upper()}"
+        if expected_cell not in cell_line.upper():
+            raise DeckParameterMismatchError(
+                f"Cell model mismatch for {profile}: expected {expected_cell} in X_CELL line, found {cell_line.strip()!r}"
+            )
+        cell_pairs = re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([^\s,]+)", cell_line)
+        for k, v in cell_pairs:
+            if k in expected:
+                try:
+                    c_act = parse_spice_num(v)
+                    c_exp = float(expected[k])
+                    denom = max(abs(c_exp), 1e-9)
+                    if abs(c_act - c_exp) / denom > tolerance:
+                        raise DeckParameterMismatchError(
+                            f"Cell parameter mismatch for {k!r} in {profile} deck: cell has {c_act}, expected {c_exp}"
+                        )
+                except ValueError:
+                    pass
+
+    return deck_params
+
+
+def render_corner_deck(
+    profile: str,
+    simulation_root: Path | str | None = None,
+    overrides: Mapping[str, float] | None = None,
+    validate: bool = True,
+) -> str:
+    """Render a dedicated corner test deck for the specified channel profile.
+
+    Loads passive and cell parameters dynamically from simulation/config/channels.json
+    and hardware/design-intent.json, performs template substitution on the dedicated
+    corner deck template, and validates that all parameters match.
+    """
+    profile = profile.lower()
+    if profile not in ("perovskite", "tandem"):
+        raise ValueError(f"render_corner_deck supports 'perovskite' and 'tandem', got {profile!r}")
+
+    sim_root = Path(simulation_root).resolve() if simulation_root is not None else DEFAULT_SIMULATION_ROOT
+    params = load_channel_parameters(profile, simulation_root=sim_root, check_design_intent=True)
+
+    if overrides:
+        params.update(overrides)
+
+    if "VSET_HI" not in params:
+        params["VSET_HI"] = 1.439 if profile == "perovskite" else 1.675
+    if "VSET_LO" not in params:
+        params["VSET_LO"] = 1.369 if profile == "perovskite" else 1.6448
+    if "CELL_MODEL" not in params:
+        params["CELL_MODEL"] = "PV_CELL_PEROVSKITE" if profile == "perovskite" else "PV_CELL_TANDEM"
+
+    deck_path = sim_root / "cases" / "decks" / f"capacitance_corners_{profile}.cir"
+    if not deck_path.is_file():
+        deck_path = sim_root / "cases" / "decks" / "capacitance_corners.cir"
+
+    template_text = deck_path.read_text(encoding="utf-8")
+    subst_dict = {k: _num(v) if isinstance(v, (int, float)) else str(v) for k, v in params.items()}
+    rendered = Template(template_text).substitute(subst_dict)
+
+    if validate:
+        validate_deck_parameters(
+            rendered, profile=profile, simulation_root=sim_root,
+            expected_parameters=params,
+        )
+
+    return rendered
 

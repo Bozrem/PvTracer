@@ -108,6 +108,24 @@
         "Temperature-dependent parameters (EG, XTI, XTB) model intrinsic silicon carrier transport but omit thermal resistance (Rth_ja) and self-heating.",
         "Breakdown voltages (BV_CEO=-40V, BV_CBO=-40V) and safe operating area (SOA) are not clamped by standard SPICE BJT model."
       ]
+    },
+    {
+      "name": "2N7002",
+      "local_file": "2n7002.lib",
+      "sha256": "5cd010346837cababcb5d34094aefc9b9b8bcbf8f530c82d2feda6f616bc039b",
+      "version": "Fairchild / onsemi Power Discrete MOSFET Electrical Circuit Model (TO-236AB/SOT-23)",
+      "source_url": "https://www.onsemi.com/products/discrete-power-indicators/mosfets/2n7002",
+      "source_archive": null,
+      "source_archive_sha256": null,
+      "source_archive_bytes": null,
+      "archive_entry": null,
+      "subcircuit": "2N7002",
+      "pin_order": "D G S",
+      "limitations": [
+        "Subcircuit macro-model with level 3 DMOS core and nonlinear gate-drain capacitance.",
+        "Model incorporates temperature-dependent VTO and KP, but omits package thermal resistance and self-heating.",
+        "Linear safe operating area (SOA) is not clamped by the SPICE model and must be bounded analytically."
+      ]
     }
   ]
 }

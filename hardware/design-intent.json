@@ -111,7 +111,8 @@
           "6": "VBIAS",
           "7": "VBIAS",
           "8": "3V3_A"
-        }
+        },
+        "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
       },
       {
         "reference": "R3",
@@ -295,7 +296,7 @@
         "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
         "nets": {
           "1": "VCOMP_DRV",
-          "2": "VCOMP_FB",
+          "2": "FB_SUM",
           "3": "BIAS_DIV",
           "4": "GND",
           "5": "VREF_ADC_DIV",
@@ -328,18 +329,18 @@
       {
         "reference": "C6",
         "symbol": "Device:C",
-        "value": "1n",
-        "footprint": "Capacitor_SMD:C_0603_1608Metric",
+        "value": "22n",
+        "footprint": "Capacitor_SMD:C_0805_2012Metric",
         "nets": {
-          "1": "VCOMP_DRV",
+          "1": "FB_SUM",
           "2": "VCOMP_FB"
         }
       },
       {
         "reference": "R2",
         "symbol": "Device:R",
-        "value": "0R",
-        "footprint": "Resistor_SMD:R_0603_1608Metric",
+        "value": "0.30R 1%",
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
         "nets": {
           "1": "VCOMP_FB",
           "2": "VCOMP"
@@ -348,8 +349,8 @@
       {
         "reference": "R12",
         "symbol": "Device:R",
-        "value": "1k (100R opt)",
-        "footprint": "Resistor_SMD:R_0603_1608Metric",
+        "value": "100R 1%",
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
         "nets": {
           "1": "VCOMP",
           "2": "GND"
@@ -580,6 +581,57 @@
           "2": "SWEEP_EN_T",
           "1": "J3_P20"
         }
+      },
+      {
+        "reference": "R15",
+        "symbol": "Device:R",
+        "value": "10k 0.1%",
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "position": {
+          "x": 233.68,
+          "y": 114.3
+        },
+        "rotation": 90,
+        "nets": {
+          "1": "FB_SUM",
+          "2": "VCOMP"
+        }
+      },
+      {
+        "reference": "TP5",
+        "symbol": "PvTracer:TestPoint",
+        "value": "VREF_2V5",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "VREF_RAW"
+        }
+      },
+      {
+        "reference": "TP6",
+        "symbol": "PvTracer:TestPoint",
+        "value": "3V3_D",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "3V3_IN"
+        }
+      },
+      {
+        "reference": "TP7",
+        "symbol": "PvTracer:TestPoint",
+        "value": "GND_SWEEP",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "GND_SWEEP"
+        }
+      },
+      {
+        "reference": "TP8",
+        "symbol": "PvTracer:TestPoint",
+        "value": "GND",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "GND"
+        }
       }
     ],
     "DAC_Control": [
@@ -606,7 +658,8 @@
           "15": "GND",
           "17": "DAC_RESET_N",
           "18": "VREF_RAW"
-        }
+        },
+        "footprint": "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm"
       },
       {
         "reference": "C10",
@@ -727,7 +780,8 @@
           "14": "GND",
           "15": "MUX_A2",
           "16": "MUX_A1"
-        }
+        },
+        "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
       },
       {
         "reference": "U4",
@@ -755,7 +809,8 @@
           "14": "GND",
           "15": "MUX_A2",
           "16": "MUX_A1"
-        }
+        },
+        "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
       },
       {
         "reference": "U5",
@@ -775,7 +830,8 @@
           "6": "ADC_DRV_I",
           "7": "ADC_DRV_I",
           "8": "3V3_A"
-        }
+        },
+        "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
       },
       {
         "reference": "R20",
@@ -857,7 +913,8 @@
           "8": "SCLK",
           "9": "3V3_A",
           "10": "3V3_A"
-        }
+        },
+        "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm"
       },
       {
         "reference": "U7",
@@ -879,7 +936,8 @@
           "8": "SCLK",
           "9": "3V3_A",
           "10": "3V3_A"
-        }
+        },
+        "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm"
       },
       {
         "reference": "R22",
@@ -1106,6 +1164,15 @@
           "2": "GND"
         },
         "footprint": "Resistor_SMD:R_0603_1608Metric"
+      },
+      {
+        "reference": "TP301",
+        "symbol": "PvTracer:TestPoint",
+        "value": "ADC_CONVST",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "ADC_CONVST"
+        }
       }
     ],
     "Channel_P": [
@@ -1161,7 +1228,8 @@
           "6": "CV_MINUS_P",
           "7": "CV_OUT_P",
           "8": "3V3_A"
-        }
+        },
+        "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
       },
       {
         "reference": "U101",
@@ -1180,12 +1248,13 @@
           "5": "IMEAS_P",
           "7": "SHUNT_P_P",
           "8": "SHUNT_N_P"
-        }
+        },
+        "footprint": "Package_TO_SOT_SMD:SOT-23-8"
       },
       {
         "reference": "Q100",
         "symbol": "Transistor_FET:Q_NMOS_GSD",
-        "value": "NMOS TBD",
+        "value": "DMN2024UFDF-7",
         "position": {
           "x": 231.14,
           "y": 73.66
@@ -1193,9 +1262,10 @@
         "rotation": 0,
         "nets": {
           "1": "GATE_P",
-          "2": "SOURCE_P",
+          "2": "SOURCE_INT_P",
           "3": "DRAIN_P"
-        }
+        },
+        "footprint": "PvTracer:DMN2024UFDF_UDFN2020-6"
       },
       {
         "reference": "JP101",
@@ -1275,7 +1345,7 @@
       {
         "reference": "R105",
         "symbol": "Device:R",
-        "value": "10k",
+        "value": "100k 1%",
         "position": {
           "x": 104.14,
           "y": 116.84
@@ -1290,7 +1360,7 @@
       {
         "reference": "R106",
         "symbol": "Device:R",
-        "value": "10k",
+        "value": "100k 1%",
         "position": {
           "x": 104.14,
           "y": 157.48
@@ -1305,7 +1375,7 @@
       {
         "reference": "C100",
         "symbol": "Device:C",
-        "value": "10n",
+        "value": "47n",
         "position": {
           "x": 160.02,
           "y": 157.48
@@ -1313,14 +1383,14 @@
         "rotation": 0,
         "nets": {
           "1": "CV_OUT_P",
-          "2": "CV_MINUS_P"
+          "2": "CV_INT_N_P"
         },
         "footprint": "Capacitor_SMD:C_0603_1608Metric"
       },
       {
         "reference": "R107",
         "symbol": "Device:R",
-        "value": "47R",
+        "value": "100R 1%",
         "position": {
           "x": 203.2,
           "y": 73.66
@@ -1505,6 +1575,73 @@
           "1": "VMEAS_P",
           "2": "DIFF_N_P"
         }
+      },
+      {
+        "reference": "R112",
+        "symbol": "Device:R",
+        "value": "30.0R 1%",
+        "footprint": "Resistor_SMD:R_0603_1608Metric",
+        "nets": {
+          "1": "SOURCE_INT_P",
+          "2": "SOURCE_P"
+        }
+      },
+      {
+        "reference": "R113",
+        "symbol": "Device:R",
+        "value": "3.3k 1%",
+        "footprint": "Resistor_SMD:R_0603_1608Metric",
+        "nets": {
+          "1": "CV_INT_N_P",
+          "2": "CV_MINUS_P"
+        }
+      },
+      {
+        "reference": "C106",
+        "symbol": "Device:C",
+        "value": "47n",
+        "footprint": "Capacitor_SMD:C_0603_1608Metric",
+        "nets": {
+          "1": "CV_PLUS_P",
+          "2": "CV_INT_P_P"
+        }
+      },
+      {
+        "reference": "R114",
+        "symbol": "Device:R",
+        "value": "3.3k 1%",
+        "footprint": "Resistor_SMD:R_0603_1608Metric",
+        "nets": {
+          "1": "CV_INT_P_P",
+          "2": "VBIAS"
+        }
+      },
+      {
+        "reference": "TP105",
+        "symbol": "PvTracer:TestPoint",
+        "value": "VMEAS_P",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "VMEAS_P"
+        }
+      },
+      {
+        "reference": "TP106",
+        "symbol": "PvTracer:TestPoint",
+        "value": "IMEAS_P",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "IMEAS_P"
+        }
+      },
+      {
+        "reference": "TP107",
+        "symbol": "PvTracer:TestPoint",
+        "value": "VSET_P",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "VSET_P"
+        }
       }
     ],
     "Channel_T": [
@@ -1560,7 +1697,8 @@
           "6": "CV_MINUS_T",
           "7": "CV_OUT_T",
           "8": "3V3_A"
-        }
+        },
+        "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
       },
       {
         "reference": "U201",
@@ -1579,12 +1717,13 @@
           "5": "IMEAS_T",
           "7": "SHUNT_P_T",
           "8": "SHUNT_N_T"
-        }
+        },
+        "footprint": "Package_TO_SOT_SMD:SOT-23-8"
       },
       {
         "reference": "Q200",
         "symbol": "Transistor_FET:Q_NMOS_GSD",
-        "value": "NMOS TBD",
+        "value": "DMN2024UFDF-7",
         "position": {
           "x": 231.14,
           "y": 73.66
@@ -1592,9 +1731,10 @@
         "rotation": 0,
         "nets": {
           "1": "GATE_T",
-          "2": "SOURCE_T",
+          "2": "SOURCE_INT_T",
           "3": "DRAIN_T"
-        }
+        },
+        "footprint": "PvTracer:DMN2024UFDF_UDFN2020-6"
       },
       {
         "reference": "JP201",
@@ -1674,7 +1814,7 @@
       {
         "reference": "R205",
         "symbol": "Device:R",
-        "value": "10k",
+        "value": "20.0k 1%",
         "position": {
           "x": 104.14,
           "y": 116.84
@@ -1689,7 +1829,7 @@
       {
         "reference": "R206",
         "symbol": "Device:R",
-        "value": "10k",
+        "value": "20.0k 1%",
         "position": {
           "x": 104.14,
           "y": 157.48
@@ -1704,7 +1844,7 @@
       {
         "reference": "C200",
         "symbol": "Device:C",
-        "value": "10n",
+        "value": "22n",
         "position": {
           "x": 160.02,
           "y": 157.48
@@ -1719,7 +1859,7 @@
       {
         "reference": "R207",
         "symbol": "Device:R",
-        "value": "47R",
+        "value": "100R 1%",
         "position": {
           "x": 203.2,
           "y": 73.66
@@ -1903,6 +2043,53 @@
         "nets": {
           "1": "VMEAS_T",
           "2": "DIFF_N_T"
+        }
+      },
+      {
+        "reference": "R212",
+        "symbol": "Device:R",
+        "value": "2.0R 1%",
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "nets": {
+          "1": "SOURCE_INT_T",
+          "2": "SOURCE_T"
+        }
+      },
+      {
+        "reference": "C206",
+        "symbol": "Device:C",
+        "value": "22n",
+        "footprint": "Capacitor_SMD:C_0603_1608Metric",
+        "nets": {
+          "1": "CV_PLUS_T",
+          "2": "VBIAS"
+        }
+      },
+      {
+        "reference": "TP205",
+        "symbol": "PvTracer:TestPoint",
+        "value": "VMEAS_T",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "VMEAS_T"
+        }
+      },
+      {
+        "reference": "TP206",
+        "symbol": "PvTracer:TestPoint",
+        "value": "IMEAS_T",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "IMEAS_T"
+        }
+      },
+      {
+        "reference": "TP207",
+        "symbol": "PvTracer:TestPoint",
+        "value": "VSET_T",
+        "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+        "nets": {
+          "1": "VSET_T"
         }
       }
     ]

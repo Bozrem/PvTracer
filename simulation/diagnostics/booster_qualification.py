@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SIM = ROOT / "simulation"
 OPA_LIB = SIM / "models/OPA2310.lib"
 BJT_LIB = SIM / "models/mmbt3904.lib"
-ORIGINAL_BOOSTER_CIR = SIM / "circuits/booster.cir"
+ORIGINAL_BOOSTER_CIR = SIM / "circuits/candidates/booster_original.cir"
 CANDIDATE_CIR = SIM / "circuits/candidates/booster_dual_feedback.cir"
 DEFAULT_OUTPUT_ROOT = SIM / "runs/booster_qualification"
 

@@ -1,0 +1,72 @@
+* Texas Instruments TS5A3159 1-Ohm SPDT Analog Switch Model
+*
+* Reference: SIM-04 / ARCH-03 / ARCH-04 (docs/specification.md)
+* Datasheet: https://www.ti.com/lit/ds/symlink/ts5a3159.pdf
+*
+* Pinout:
+*   COM: Common analog terminal (Pin 4 in SOT-23-6 / DBV package)
+*   NO:  Normally-Open analog terminal (Pin 1)
+*   NC:  Normally-Closed analog terminal (Pin 3)
+*   IN:  Digital control input (Pin 6)
+*   VCC: Positive power supply (Pin 5, 1.65V to 5.5V)
+*   GND: Ground reference (Pin 2)
+*
+* Parameters (with nominal and worst-case limits per SIM-04):
+*   RON   : On-state resistance (typical 1.0 ohm, max 1.5 ohm at 3.3V, 25C)
+*   ROFF  : Off-state resistance (default 1000M ohm, leakage <= 6.6 nA at 3.3V, limit <= 10 nA)
+*   C_ON  : On-state capacitance at COM terminal (typical 25 pF)
+*   C_OFF : Off-state capacitance at NC/NO terminals (typical 10 pF)
+*   T_BBM : Break-before-make transition time (typical 2.5 ns, spec range 1 to 5 ns)
+*   Q_INJ : Charge injection into switched nodes (typical 3.0 pC, spec range 2 to 6 pC)
+*   VTH   : Digital input switching threshold (typical 1.4 V for 3.3V supply)
+*
+.subckt TS5A3159 COM NO NC IN VCC GND
++ PARAMS: RON=1.0 ROFF=1000MEG C_ON=25p C_OFF=10p T_BBM=2.5n Q_INJ=3.0p VTH=1.4
+
+* Digital control input parasitics
+C_IN IN GND 3.5p
+R_IN_LEAK IN GND 100MEG
+
+* Internal continuous digital rail buffers
+* Converts input crossing around VTH to internal logic rails [GND, VCC]
+E_BUF INT_CTRL GND VALUE = { (V(VCC, GND)/2.0) * (1.0 + tanh((V(IN, GND) - {VTH}) / 0.15)) }
+E_INV INT_BAR  GND VALUE = { V(VCC, GND) - V(INT_CTRL, GND) }
+
+* Break-Before-Make (BBM) asymmetrical delay network
+* Turn-on is delayed by tau = R_BBM * C_BBM ~ T_BBM.
+* Turn-off is accelerated by the clamp diode, draining the gate in < 0.1 ns.
+.model D_FAST D (IS=1e-15 RS=0.1 CJ0=0.01p BV=50)
+
+* NO channel drive: turns on when IN is high, delayed by T_BBM
+R_NO INT_CTRL NO_GATE 1k
+D_NO NO_GATE INT_CTRL D_FAST
+C_NO_GATE NO_GATE GND {T_BBM / 1000}
+
+* NC channel drive: turns on when IN is low, delayed by T_BBM
+R_NC INT_BAR NC_GATE 1k
+D_NC NC_GATE INT_BAR D_FAST
+C_NC_GATE NC_GATE GND {T_BBM / 1000}
+
+* Voltage-controlled analog switches
+* Smooth S-curve transition between VOFF = VTH - 0.6 and VON = VTH + 0.6
+.model SW_TS5A3159 VSWITCH (VON={VTH + 0.6} VOFF={VTH - 0.6} RON={RON} ROFF={ROFF})
+S_NC COM NC NC_GATE GND SW_TS5A3159
+S_NO COM NO NO_GATE GND SW_TS5A3159
+
+* Charge injection coupling into COM terminal
+* Delta Q = C_QINJ * Delta V = (Q_INJ / 3.3) * 3.3 = Q_INJ
+C_QINJ_NO NO_GATE COM {Q_INJ / 3.3}
+C_QINJ_NC NC_GATE COM {Q_INJ / 3.3}
+
+* Parasitic terminal capacitances (SIM-04)
+* When NC or NO is closed, total COM capacitance equals C_ON (25 pF)
+C_NC  NC  GND {C_OFF}
+C_NO  NO  GND {C_OFF}
+C_COM COM GND {C_ON - C_OFF}
+
+* Off-state terminal DC leakage paths (SIM-04: <= 10 nA)
+R_LEAK_COM COM GND {ROFF}
+R_LEAK_NC  NC  GND {ROFF}
+R_LEAK_NO  NO  GND {ROFF}
+
+.ends TS5A3159

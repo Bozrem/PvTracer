@@ -198,12 +198,16 @@ def _render_condition(data: dict, entry: dict, path: Path, file_format: str) -> 
         curve_i = [single_diode_current_a(source, v, temperature_c=temp_c) for v in curve_v]
         cap_label = "equilibrium reference only" if capacitance > 0 else "single-diode source"
         curve_label = f"Analytical {cap_label}"
+        iph = _finite(source.get("iph_a", 0), "source iph_a")
+        rsh = _finite(source.get("rsh_ohm", 0), "source rsh_ohm")
+        source_desc = f"Iph={iph*1000:g} mA, Rsh={rsh:g} Ω, C={capacitance:g} F"
     else:
         i0 = _finite(source["isc_a"], "source isc_a")
         resistance = _finite(source["resistance_ohm"], "source resistance_ohm")
         curve_i = [norton_current_a(source, v) for v in curve_v]
         cap_label = "equilibrium reference only" if capacitance > 0 else "Norton source"
         curve_label = f"Analytical {cap_label}: I₀ − V/R"
+        source_desc = f"I₀={i0*1000:g} mA, R={resistance:g} Ω, C={capacitance:g} F"
     n = len(samples)
     x = [sample["point_index"] for sample in samples]
     truth_i_ma = [sample["truth_current_a"] * 1000 for sample in samples]
@@ -251,7 +255,7 @@ def _render_condition(data: dict, entry: dict, path: Path, file_format: str) -> 
     subtitle = (f"T={condition['temperature_c']:g} °C | supply={condition['supply_v']:g} V | settle={_time_label(condition['settle_s'])} | "
                 f"precondition={_time_label(protocol.get('precondition_s', 0))} | sample offsets=[{offsets}] | "
                 f"n={n} points × {samples[0]['sample_count'] if samples else 0} samples | "
-                f"dt≤{_time_label(condition['max_timestep_s'])} | I₀={i0*1000:g} mA, R={resistance:g} Ω, C={capacitance:g} F{override_text}")
+                f"dt≤{_time_label(condition['max_timestep_s'])} | {source_desc}{override_text}")
     # Wrap long source/condition annotation to keep the title within the page.
     import textwrap
     title = f"{exp['id']} — {condition['id']} — {status} — {adapter}"

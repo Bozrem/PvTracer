@@ -61,6 +61,23 @@ def _stated_cell_parameters(profile: str) -> dict[str, Any]:
     raise ValueError(f"unsupported profile for screening matrix: {profile!r}. Available: ['perovskite', 'tandem']")
 
 
+def _candidate_default_parameters(channel_circuit: str, profile: str) -> dict[str, float]:
+    """Retrieve candidate-specific parameters for known candidates (e.g. channel_rsource.cir)."""
+    p = profile.lower().strip()
+    c = str(channel_circuit).lower()
+    if "rsource" in c:
+        r_source = 30.0 if p == "perovskite" else 5.1
+        return {
+            "R_SOURCE": r_source,
+            "C_PLUS": 4.7e-08,
+            "RMEAS_IN": 100000.0,
+            "RINT": 100000.0,
+            "CINT": 4.7e-08,
+            "RGATE": 100.0,
+        }
+    return {}
+
+
 def build_screening_matrix(
     profile: str = "perovskite",
     channel_circuit: str = "circuits/channel.cir",
@@ -76,6 +93,7 @@ def build_screening_matrix(
     v_max = cell["stated_max_voltage_v"]
     iph_full = cell["iph_a"]
     limits_base = build_experiment_limits(p, use_scaled_margin=True)
+    cand_params = _candidate_default_parameters(channel_circuit, p)
 
     items: list[dict[str, Any]] = []
 
@@ -499,8 +517,8 @@ def build_screening_matrix(
     rfb_nom = channels_cfg["RFB"]
     rdiff_nom = channels_cfg["RDIFF_IN"]
     rshunt_nom = channels_cfg["RSHUNT"]
-    cint_nom = channels_cfg["CINT"]
-    rint_nom = channels_cfg["RINT"]
+    cint_nom = cand_params.get("CINT", channels_cfg["CINT"])
+    rint_nom = cand_params.get("RINT", channels_cfg["RINT"])
     cdiff_nom = channels_cfg["CDIFF"]
 
     tol_conditions = [
@@ -595,6 +613,14 @@ def build_screening_matrix(
             "limits": dict(limits_base),
         }],
     })
+
+    if cand_params:
+        for it in items:
+            for exp in it["experiments"]:
+                if "adapter_parameters" not in exp:
+                    exp["adapter_parameters"] = dict(cand_params)
+                else:
+                    exp["adapter_parameters"] = dict(cand_params) | exp["adapter_parameters"]
 
     return items
 

@@ -1,0 +1,33 @@
+(version 1)
+
+(rule "mcp_layer_constraint_F.Cu"
+  (layer "F.Cu")
+  (constraint track_width (min 0.15mm))
+  (constraint clearance (min 0.15mm))
+  (constraint via_diameter (min 0.6mm))
+  (constraint hole_size (min 0.3mm))
+)
+
+(rule "mcp_layer_constraint_In1.Cu"
+  (layer "In1.Cu")
+  (constraint track_width (min 0.15mm))
+  (constraint clearance (min 0.15mm))
+  (constraint via_diameter (min 0.6mm))
+  (constraint hole_size (min 0.3mm))
+)
+
+(rule "mcp_layer_constraint_In2.Cu"
+  (layer "In2.Cu")
+  (constraint track_width (min 0.15mm))
+  (constraint clearance (min 0.15mm))
+  (constraint via_diameter (min 0.6mm))
+  (constraint hole_size (min 0.3mm))
+)
+
+(rule "mcp_layer_constraint_B.Cu"
+  (layer "B.Cu")
+  (constraint track_width (min 0.15mm))
+  (constraint clearance (min 0.15mm))
+  (constraint via_diameter (min 0.6mm))
+  (constraint hole_size (min 0.3mm))
+)

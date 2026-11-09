@@ -1,0 +1,59 @@
+* Tandem Analog-Measurement Channel Candidate with Stabilized Multi-Parameter Control Loop (Package M3).
+*
+* Reference: Package M3 of docs/iteration-plan-2026-10-30.md
+* Resolves Issue 2.1 (negative phase margin, 5.18 V limit-cycle oscillation) while preserving
+* low-headroom compliance floor (Issue 2.2) at R_SOURCE = 2.0 Ohm down to 2.0 V in Hold mode.
+*
+* Topology & Symmetrical Compensation:
+* - Load MOSFET: DMN2024UFDF-7 (X_Q100) with source degeneration R_SOURCE = 2.0 Ohm (R212).
+* - Shunt resistor: RSHUNT = 0.511 Ohm (R100_FORCE).
+* - Differential sense amplifier: RDIFF_IN = 499 kOhm (R101, R103), RFB = 348 kOhm || 348 kOhm (174 kOhm eff, R102/R210, R104/R211), CDIFF = 100 pF (C104, C105).
+* - Symmetrical servo error integrator with matched lead-lag damping network:
+*   Inverting path: RINT (R206 = 232k), R_Z (R213 = 910) in series with CINT (C200 = 470n)
+*   Non-inverting path: RMEAS_IN (R205 = 232k), R_Z_PLUS (R214 = 910) in series with C_PLUS (C206 = 470n)
+*
+* CANDIDATE_PARAMS: R_SOURCE C_PLUS RMEAS_IN RINT CINT RGATE RZ RZ_PLUS
+*
+.subckt PVTRACER_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN
++ PARAMS: RSHUNT=0.511 RDIFF_IN=499k RFB=348k RFB_PAR=348k RFB_P_PAR={RFB_PAR} RFB_N_PAR={RFB_PAR} CDIFF=100p
++ RMEAS_IN=232k RINT=232k CINT=470n RGATE=100 RGS=100k RSW_PD=100k VAC_INJ=0
++ R_SOURCE=2.0 C_PLUS=470n RZ=910 RZ_PLUS={RZ} SW_RON=1 SW_ROFF=100MEG
+
+* Return selection: low SWEEP_EN selects VCOMP; high selects common ground.
+S_NC SOURCE VCOMP SWEEP_EN 0 SW_NC
+S_NO SOURCE 0 SWEEP_EN 0 SW_NO
+.model SW_NC VSWITCH (VON=0.8 VOFF=1.4 RON={SW_RON} ROFF={SW_ROFF})
+.model SW_NO VSWITCH (VON=1.4 VOFF=0.8 RON={SW_RON} ROFF={SW_ROFF})
+R109 SWEEP_EN 0 {RSW_PD}
+
+* PV device and four-wire harness are connected by the top-level case deck.
+R100_FORCE FORCE_P DRAIN {RSHUNT}
+V_AM DRAIN DRAIN_MOS DC 0
+X_Q100 DRAIN_MOS GATE SOURCE_INT DMN2024
+R_SOURCE SOURCE_INT SOURCE {R_SOURCE}
+R107 GATE_INJ GATE {RGATE}
+R108 GATE SOURCE {RGS}
+
+* Differential sense amplifier, with the two 100 pF feedback capacitors.
+R101 SENSE_P DIFF_P {RDIFF_IN}
+R102 VBIAS DIFF_P {RFB}
+R210 VBIAS DIFF_P {RFB_P_PAR}
+C104 VBIAS DIFF_P {CDIFF}
+R103 SENSE_N DIFF_N {RDIFF_IN}
+R104 VMEAS DIFF_N {RFB}
+R211 VMEAS DIFF_N {RFB_N_PAR}
+C105 VMEAS DIFF_N {CDIFF}
+X_U100A DIFF_P DIFF_N 3V3 0 VMEAS OPAx333
+
+* Error amplifier / integrator with symmetrical lead-lag damping network.
+* V_TEST is a zero-DC series injection source:
+* VAC_INJ=0 for transient runs, 1 for AC loop-gain runs.
+R105 VMEAS CV_PLUS {RMEAS_IN}
+R106 VSET CV_MINUS {RINT}
+R_Z SERVO_OUT SERVO_FB {RZ}
+C100 SERVO_FB CV_MINUS {CINT}
+R_Z_PLUS CV_PLUS CV_PLUS_FB {RZ_PLUS}
+C_PLUS CV_PLUS_FB VBIAS {C_PLUS}
+X_U100B CV_PLUS CV_MINUS 3V3 0 SERVO_OUT OPAx333
+V_TEST SERVO_OUT GATE_INJ DC 0 AC {VAC_INJ}
+.ends PVTRACER_CHANNEL

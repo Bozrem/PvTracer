@@ -1,0 +1,50 @@
+* Capacitance Corners — Tandem (ENV-05, VER-01)
+* Screens cell capacitance envelope across 1 nF, 100 nF, and 10 uF corners
+.include "../../models/OPAx333.LIB"
+.include "../../models/dmn2024.lib"
+.include "../../subcircuits/pv_cell.cir"
+.include "../../subcircuits/harness.cir"
+.include "../../circuits/channel.cir"
+
+.options method=gear reltol=1e-3
+V_3V3 3V3 0 DC 3.3
+V_BIAS VBIAS 0 DC 0.250
+V_COMP VCOMP 0 DC 0.250
+V_SWEEP_EN SWEEP_EN 0 DC 3.3
+V_SET VSET 0 PULSE(${VSET_HI} ${VSET_LO} 1m 20u 20u 10m 20m)
+
+X_CELL CP CM PV_CELL_TANDEM IPH=${IPH} CJ=1n RS=${RS} RSH=${RSH}
+X_HARN FP VCOMP SP SN CP CM CP CM HARNESS_KELVIN
+X_CHAN FP VCOMP SP SN VSET SWEEP_EN 3V3 VBIAS VM CV GI GATE SRC DR PVTRACER_CHANNEL
++ RSHUNT=${RSHUNT} RDIFF_IN=${RDIFF_IN} RFB=${RFB} RFB_PAR=${RFB_PAR} CDIFF=${CDIFF}
++ RMEAS_IN=${RMEAS_IN} RINT=${RINT} CINT=${CINT} RGATE=${RGATE} RGS=${RGS} RSW_PD=${RSW_PD}
++ R_SOURCE=${R_SOURCE} RZ=${RZ} RZ_PLUS=${RZ_PLUS} C_PLUS=${C_PLUS} VAC_INJ=0
+
+.control
+set wr_vecnames
+set wr_singlescale
+
+* Corner 1: 1 nF
+alter c.x_cell.c_cell = 1n
+tran 20u 3m uic
+linearize
+let vcell_1n = v(CP) - v(CM)
+wrdata cap_1n.dat vcell_1n
+
+* Corner 2: 100 nF
+alter c.x_cell.c_cell = 100n
+tran 20u 3m uic
+linearize
+let vcell_100n = v(CP) - v(CM)
+wrdata cap_100n.dat vcell_100n
+
+* Corner 3: 10 uF
+alter c.x_cell.c_cell = 10u
+tran 20u 3m uic
+linearize
+let vcell_10u = v(CP) - v(CM)
+wrdata cap_10u.dat vcell_10u
+
+quit
+.endc
+.end

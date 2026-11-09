@@ -19,6 +19,9 @@ _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
 _TOP_KEYS = {
     "schema_version", "id", "adapter", "description", "source", "protocol",
     "conditions", "limits", "adapter_parameters", "channel_circuit", "booster_circuit",
+    "isc_extrapolation", "isc_mode", "isc_fit_points_k", "isc_fit_voltage_max_v",
+    "isc_extrapolation_distance_max_v", "isc_max_extrapolation_distance_v",
+    "isc_final_voltage_min_v", "isc_final_voltage_max_v", "current_full_scale_a",
 }
 _NORTON_KEYS = {"kind", "isc_a", "resistance_ohm", "capacitance_f"}
 _SINGLE_DIODE_KEYS = {
@@ -37,6 +40,11 @@ _LIMIT_KEYS = {
     "voltage_readout_v", "current_readout_a", "command_v", "isc_a",
     "sampled_pmax_w", "raw_voltage_readout_v", "raw_current_readout_a",
     "terminal_min_v", "terminal_max_v", "settling_band_v", "settling_limit_s",
+    "settling_current_band_a", "late_window_s", "settling_target",
+    "isc_extrapolation", "isc_mode", "isc_fit_points_k", "isc_fit_voltage_max_v",
+    "isc_extrapolation_distance_max_v", "isc_max_extrapolation_distance_v",
+    "isc_final_voltage_v", "isc_final_voltage_min_v", "isc_final_voltage_max_v",
+    "current_full_scale_a",
 }
 _ALLOWANCE_KEYS = {"absolute", "relative"}
 
@@ -269,6 +277,24 @@ def normalize_experiment(mapping: Mapping[str, Any]) -> dict[str, Any]:
     for key in ("terminal_min_v", "terminal_max_v", "settling_band_v", "settling_limit_s"):
         if key in limits:
             normalized_limits[key] = _number(limits[key], f"limits.{key}", minimum=0 if key in {"settling_band_v", "settling_limit_s"} else None)
+    for key in ("settling_current_band_a", "late_window_s", "isc_fit_voltage_max_v", "isc_extrapolation_distance_max_v", "isc_max_extrapolation_distance_v", "current_full_scale_a"):
+        if key in limits:
+            normalized_limits[key] = _number(limits[key], f"limits.{key}", minimum=0)
+    for key in ("isc_final_voltage_min_v", "isc_final_voltage_max_v"):
+        if key in limits:
+            normalized_limits[key] = _number(limits[key], f"limits.{key}")
+    if "isc_fit_points_k" in limits:
+        normalized_limits["isc_fit_points_k"] = int(_number(limits["isc_fit_points_k"], "limits.isc_fit_points_k", minimum=2))
+    if "isc_extrapolation" in limits:
+        if not isinstance(limits["isc_extrapolation"], bool):
+            raise ContractError("limits.isc_extrapolation must be a boolean")
+        normalized_limits["isc_extrapolation"] = limits["isc_extrapolation"]
+    if "isc_mode" in limits:
+        normalized_limits["isc_mode"] = str(limits["isc_mode"])
+    if "settling_target" in limits:
+        normalized_limits["settling_target"] = str(limits["settling_target"])
+    if "isc_final_voltage_v" in limits:
+        normalized_limits["isc_final_voltage_v"] = limits["isc_final_voltage_v"]
     if ("settling_band_v" in normalized_limits) != ("settling_limit_s" in normalized_limits):
         raise ContractError("limits.settling_band_v and limits.settling_limit_s must be supplied together")
     if "settling_limit_s" in normalized_limits and normalized_limits["settling_limit_s"] <= 0:
@@ -278,6 +304,14 @@ def normalize_experiment(mapping: Mapping[str, Any]) -> dict[str, Any]:
     if "isc_a" in normalized_limits and out["source"]["capacitance_f"] != 0:
         raise ContractError("limits.isc_a requires zero source.capacitance_f in schema version 1")
     out["limits"] = normalized_limits
+
+    for key in (
+        "isc_extrapolation", "isc_mode", "isc_fit_points_k", "isc_fit_voltage_max_v",
+        "isc_extrapolation_distance_max_v", "isc_max_extrapolation_distance_v",
+        "isc_final_voltage_min_v", "isc_final_voltage_max_v", "current_full_scale_a",
+    ):
+        if key in exp:
+            out[key] = exp[key]
 
     if "adapter_parameters" in exp:
         params = _json_value(exp["adapter_parameters"], "adapter_parameters")

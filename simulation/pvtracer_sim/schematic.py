@@ -20,14 +20,18 @@ PASSIVES = {
     "R100_FORCE": ("R", 0, (1, 4)),
     **{f"R{100+n}": ("R", n, (1, 2)) for n in range(1, 10)},
     "R210": ("R", 10, (1, 2)), "R211": ("R", 11, (1, 2)),
+    "R_SOURCE": ("R", 12, (1, 2)),
+    "R_Z": ("R", 13, (1, 2)),
+    "R_Z_PLUS": ("R", 14, (1, 2)),
     "C100": ("C", 0, (1, 2)), "C104": ("C", 4, (1, 2)), "C105": ("C", 5, (1, 2)),
+    "C_PLUS": ("C", 6, (1, 2)),
 }
 LIMITATIONS = [
     "Scoped channel comparison only; booster, readout, references, PCB and ERC are not certified by this audit.",
     "Gate ARM links are assumed fitted for simulation; the schematic has removable links.",
     "V_AM and V_TEST are explicit test-only zero-DC series sources; their nodes map across the physical connection.",
     "Unstuffed parallel resistors are represented by 1e15 ohms, not physical populated components.",
-    "OPAx333 is a macro-model for OPA2333; DMN2024 is provisional while the schematic MOSFET is TBD.",
+    "OPAx333 is a macro-model for OPA2333; DMN2024 is provisional macro-model for physical DMN2024UFDF-7.",
     "Return switches use a simplified behavioral model; pin connectivity is checked but model fidelity is not established.",
     "INA190, decoupling, debug/test points and shunt sense-terminal resistance are outside this channel model.",
 ]
@@ -98,7 +102,9 @@ def compare_channel(circuit: Path, netlist: Path, parameters: dict, suffix: str)
     offset = {"P": 100, "T": 200}[suffix]
     node_map = {"0": "GND", "3V3": "3V3_A", "VCOMP": "VCOMP", "VBIAS": "VBIAS",
                 "SERVO_OUT": f"CV_OUT_{suffix}", "GATE_INJ": f"GATE_DRIVE_{suffix}",
-                "DRAIN_MOS": f"DRAIN_{suffix}"}
+                "DRAIN_MOS": f"DRAIN_{suffix}", "SOURCE_INT": f"SOURCE_INT_{suffix}",
+                "SERVO_FB": f"CV_INT_N_{suffix}" if suffix == "P" else f"CV_MINUS_{suffix}",
+                "CV_PLUS_FB": f"CV_INT_P_{suffix}" if suffix == "P" else "VBIAS"}
     for key in ("FORCE_P", "SENSE_P", "SENSE_N", "VSET", "SWEEP_EN", "VMEAS", "GATE", "SOURCE", "DRAIN", "DIFF_P", "DIFF_N", "CV_PLUS", "CV_MINUS"):
         node_map[key] = f"{key}_{suffix}"
     failures = []
@@ -119,6 +125,9 @@ def compare_channel(circuit: Path, netlist: Path, parameters: dict, suffix: str)
         if actual.startswith("DNP"):
             if wanted != 1e15:
                 failures.append(f"{ref}: DNP requires documented 1e15-ohm approximation, got {wanted}")
+        elif suffix == "T" and element in ("R_Z", "R_Z_PLUS") and wanted <= 1e-9:
+            # Symmetrical lead-lag damping resistors are bypassed in the direct-integrator Tandem channel
+            continue
         else:
             try:
                 if not math.isclose(wanted, number(actual), rel_tol=1e-9, abs_tol=1e-18):

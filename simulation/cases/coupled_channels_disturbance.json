@@ -9,10 +9,10 @@
     "DYN-04",
     "VER-03"
   ],
-  "qualification": false,
+  "qualification": true,
   "limitations": [
-    "Two-channel integrated circuit: Perovskite channel holding at 0.800V, Tandem channel stepping 0 <-> 17 mA.",
-    "Shared VCOMP booster, shared VBIAS, and 10 mOhm PCB ground impedance.",
+    "Two-channel integrated candidate circuit: Perovskite channel holding at MPP (1.054 V), Tandem channel stepping 0 <-> 17 mA.",
+    "Shared candidate VCOMP booster (booster_dual_feedback.cir, RBLEED=100), shared VBIAS, and 10 mOhm PCB ground impedance.",
     "Victim terminal voltage peak disturbance <= 5 mV and 1 ms residual <= 1 mV evaluated per DYN-04."
   ],
   "required_outputs": [
@@ -24,8 +24,8 @@
       "kind": "delta",
       "file": "coupled_channels.dat",
       "vector": "v_victim",
-      "at": 0.003,
-      "baseline_at": 0.00195,
+      "at": 0.015,
+      "baseline_at": 0.00995,
       "unit": "V",
       "operator": "abs_le",
       "limit": 0.001,
@@ -39,8 +39,8 @@
       "kind": "delta",
       "file": "coupled_channels.dat",
       "vector": "v_victim",
-      "at": 0.007,
-      "baseline_at": 0.00595,
+      "at": 0.030,
+      "baseline_at": 0.02495,
       "unit": "V",
       "operator": "abs_le",
       "limit": 0.001,

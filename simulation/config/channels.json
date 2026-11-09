@@ -9,17 +9,21 @@
         "RFB_PAR": 1000000000000000.0,
         "RFB_P_PAR": 1e15,
         "RFB_N_PAR": 1e15,
-        "RINT": 10000,
-        "CINT": 1e-08,
+        "RINT": 100000,
+        "CINT": 4.7e-08,
         "IPH": 0.003,
         "CJ": 1e-06,
         "RS": 0.5,
         "RSH": 100000,
         "CDIFF": 1e-10,
-        "RMEAS_IN": 10000,
-        "RGATE": 47,
+        "RMEAS_IN": 100000,
+        "RGATE": 100,
         "RGS": 100000,
-        "RSW_PD": 100000
+        "RSW_PD": 100000,
+        "R_SOURCE": 30.0,
+        "RZ": 3300,
+        "C_PLUS": 4.7e-08,
+        "RZ_PLUS": 3300
       },
       "component_refs": {
         "R100_FORCE": "RSHUNT",
@@ -36,10 +40,15 @@
         "C100": "CINT",
         "R107": "RGATE",
         "R108": "RGS",
-        "R109": "RSW_PD"
+        "R109": "RSW_PD",
+        "R112": "R_SOURCE",
+        "R113": "RZ",
+        "C106": "C_PLUS",
+        "R114": "RZ_PLUS"
       },
       "notes": [
-        "R210 and R211 are unstuffed options represented as 1e15 ohm for the P channel."
+        "R210 and R211 are unstuffed options represented as 1e15 ohm for the P channel.",
+        "R112 is source degeneration; R113 and R114 provide symmetrical lead-lag damping."
       ]
     },
     "tandem": {
@@ -50,17 +59,21 @@
         "RFB_PAR": 348000,
         "RFB_P_PAR": 348000,
         "RFB_N_PAR": 348000,
-        "RINT": 10000,
-        "CINT": 1e-08,
+        "RINT": 20000,
+        "CINT": 2.2e-08,
         "IPH": 0.017,
         "CJ": 1e-07,
         "RS": 0.5,
         "RSH": 200000,
         "CDIFF": 1e-10,
-        "RMEAS_IN": 10000,
-        "RGATE": 47,
+        "RMEAS_IN": 20000,
+        "RGATE": 100,
         "RGS": 100000,
-        "RSW_PD": 100000
+        "RSW_PD": 100000,
+        "R_SOURCE": 2.0,
+        "C_PLUS": 2.2e-08,
+        "RZ": 0,
+        "RZ_PLUS": 0
       },
       "component_refs": {
         "R100_FORCE": "RSHUNT",
@@ -77,8 +90,14 @@
         "C100": "CINT",
         "R107": "RGATE",
         "R108": "RGS",
-        "R109": "RSW_PD"
-      }
+        "R109": "RSW_PD",
+        "R112": "R_SOURCE",
+        "C106": "C_PLUS"
+      },
+      "notes": [
+        "R212 (R_SOURCE=2.0) provides headroom-compliant source degeneration.",
+        "R205=20k, R206=20k, C200=22n, C206=22n mitigate DYN-04 cross-channel disturbance."
+      ]
     },
     "silicon": {
       "parameters": {
@@ -88,17 +107,21 @@
         "RFB_PAR": 1000000000000000.0,
         "RFB_P_PAR": 1e15,
         "RFB_N_PAR": 1e15,
-        "RINT": 10000,
-        "CINT": 1e-08,
+        "RINT": 100000,
+        "CINT": 4.7e-08,
         "IPH": 0.0085,
         "CJ": 1e-07,
         "RS": 0.5,
         "RSH": 100000,
         "CDIFF": 1e-10,
-        "RMEAS_IN": 10000,
-        "RGATE": 47,
+        "RMEAS_IN": 100000,
+        "RGATE": 100,
         "RGS": 100000,
-        "RSW_PD": 100000
+        "RSW_PD": 100000,
+        "R_SOURCE": 10.0,
+        "C_PLUS": 4.7e-08,
+        "RZ": 3300,
+        "RZ_PLUS": 3300
       },
       "component_refs": {
         "R100_FORCE": "RSHUNT",
@@ -115,16 +138,21 @@
         "C100": "CINT",
         "R107": "RGATE",
         "R108": "RGS",
-        "R109": "RSW_PD"
+        "R109": "RSW_PD",
+        "R112": "R_SOURCE",
+        "R113": "RZ",
+        "C106": "C_PLUS",
+        "R114": "RZ_PLUS"
       }
     },
     "booster": {
       "parameters": {
         "VBIAS": 0.25,
-        "R_BLEED": 1000,
+        "R_BLEED": 100,
         "R9_VALUE": 100,
-        "C6_VALUE": 1e-09,
-        "R2_VALUE": 0.001,
+        "C6_VALUE": 2.2e-08,
+        "R2_VALUE": 0.30,
+        "RFB_VALUE": 10000,
         "C3_VALUE": 4.7e-05,
         "R_ESR3_VALUE": 0.005,
         "C7_VALUE": 1e-05,
@@ -137,6 +165,7 @@
         "C6": "C6_VALUE",
         "R2": "R2_VALUE",
         "R12": "R_BLEED",
+        "R15": "RFB_VALUE",
         "C3": "C3_VALUE",
         "R_ESR3": "R_ESR3_VALUE",
         "C7": "C7_VALUE",

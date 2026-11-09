@@ -1,0 +1,164 @@
+"""Small isolated ngspice runner for circuit characterization."""
+
+from __future__ import annotations
+
+import hashlib
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import time
+
+
+class SpiceError(RuntimeError):
+    """SPICE process failure or invalid numeric output."""
+
+
+_REF = re.compile(r"^(\s*\.(?:include|inc|lib)\s+)(?:\"([^\"]+)\"|'([^']+)'|([^\s]+))(.*)$", re.I)
+_SOURCE = re.compile(r"^(\s*source\s+)(?:\"([^\"]+)\"|'([^']+)'|([^\s]+))(.*)$", re.I)
+_VALID_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path, Path], stack: set[Path]) -> str:
+    """Copy include trees and rewrite references, preserving all source bytes otherwise."""
+    result: list[str] = []
+    for line in text.splitlines(keepends=True):
+        ending = "\r\n" if line.endswith("\r\n") else "\n" if line.endswith("\n") else "\r" if line.endswith("\r") else ""
+        content = line[:-len(ending)] if ending else line
+        match = _REF.match(content) or _SOURCE.match(content)
+        if not match:
+            result.append(line)
+            continue
+        groups = match.groups()
+        prefix = groups[0]
+        ref = next(g for g in groups[1:4] if g is not None)
+        suffix = groups[4]
+        candidate = Path(ref)
+        if not candidate.is_absolute():
+            candidate = source_dir / candidate
+        candidate = candidate.resolve()
+        if not candidate.is_file():
+            raise SpiceError(f"missing circuit dependency {ref!r} referenced from {source_dir}")
+        copied = cache.get(candidate)
+        if copied is None:
+            try:
+                data = candidate.read_bytes()
+            except OSError as exc:
+                raise SpiceError(f"cannot read circuit dependency {candidate}: {exc}") from exc
+            key = hashlib.sha256(str(candidate).encode()).hexdigest()[:14]
+            copied = work / "dependencies" / key / candidate.name
+            copied.parent.mkdir(parents=True, exist_ok=True)
+            cache[candidate] = copied
+            if candidate not in stack:
+                stack.add(candidate)
+                try:
+                    decoded = data.decode("utf-8")
+                    data = _rewrite_includes(decoded, candidate.parent, work, cache, stack).encode("utf-8")
+                except UnicodeDecodeError:
+                    pass
+                finally:
+                    stack.remove(candidate)
+            copied.write_bytes(data)
+        quote = '"'
+        result.append(f"{prefix}{quote}{copied.as_posix()}{quote}{suffix}{ending}")
+    return "".join(result)
+
+
+def _parse_wrdata(path: Path, names: list[str], scale_name: str | None) -> dict[str, list[float]]:
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        raise SpiceError(f"ngspice did not produce {path.name}: {exc}") from exc
+    if len(lines) < 2:
+        raise SpiceError(f"ngspice output {path.name} is empty or truncated")
+    headers = lines[0].split()
+    if len(headers) != len(names) + 1 or len(set(headers)) != len(headers):
+        raise SpiceError(f"malformed {path.name} header: {lines[0]!r}")
+    if headers[1:] != names:
+        raise SpiceError(f"unexpected {path.name} columns: {headers[1:]!r}, expected {names!r}")
+    columns: list[list[float]] = [[] for _ in headers]
+    for rowno, line in enumerate(lines[1:], start=2):
+        cells = line.split()
+        if len(cells) != len(headers):
+            raise SpiceError(f"malformed {path.name} row {rowno}: expected {len(headers)} values")
+        try:
+            values = [float(cell) for cell in cells]
+        except ValueError as exc:
+            raise SpiceError(f"non-numeric value in {path.name} row {rowno}") from exc
+        if not all(math.isfinite(v) for v in values):
+            raise SpiceError(f"non-finite value in {path.name} row {rowno}")
+        for col, value in zip(columns, values):
+            col.append(value)
+    if not columns[0]:
+        raise SpiceError(f"ngspice output {path.name} contains no data rows")
+    if len(columns[0]) > 1 and any(b <= a for a, b in zip(columns[0], columns[0][1:])):
+        raise SpiceError(f"{path.name} scale is not strictly increasing")
+    result = {name: columns[i + 1] for i, name in enumerate(names)}
+    if scale_name:
+        result[scale_name] = columns[0]
+    return result
+
+
+def run_spice(body: str, analysis: str, vectors: dict[str, str], directory: Path, *, timeout_s: float = 30) -> dict[str, list[float]]:
+    """Run a control-mode analysis and return named real-valued vectors.
+
+    ``body`` contains ordinary deck statements (including .include/.subckt as
+    needed), ``analysis`` is a ngspice control command such as ``tran ...`` or
+    ``ac ...`` and ``vectors`` maps output names to ngspice expressions.
+    The caller owns and creates ``directory``; every artifact remains there.
+    """
+    if not isinstance(body, str) or not isinstance(analysis, str) or not analysis.strip():
+        raise SpiceError("body and a non-empty analysis command are required")
+    if not vectors or any(not _VALID_NAME.fullmatch(k) or not isinstance(v, str) or not v.strip() for k, v in vectors.items()):
+        raise SpiceError("vectors must map valid output identifiers to non-empty expressions")
+    directory = Path(directory).expanduser().resolve()
+    try:
+        directory.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise SpiceError(f"cannot create run directory {directory}: {exc}") from exc
+    if not directory.is_dir():
+        raise SpiceError(f"run directory is not a directory: {directory}")
+    deck_path, out_path = directory / "run.cir", directory / "waveform.dat"
+    for artifact in (deck_path, out_path, directory / "stdout.log", directory / "stderr.log"):
+        if artifact.exists():
+            raise SpiceError(f"refusing to reuse stale run artifact: {artifact}")
+    try:
+        rewritten = _rewrite_includes(body, directory, directory, {}, set())
+    except SpiceError:
+        raise
+    statements = "\n".join(f"let {name} = real({expr})" for name, expr in vectors.items())
+    deck = ("PvTracer characterization\n" + rewritten.rstrip() + "\n.control\nset wr_vecnames\nset wr_singlescale\n"
+            "set numdgt=15\n" + analysis.strip() + "\n" + statements +
+            f"\nwrdata {out_path.name} " + " ".join(vectors) + "\nquit\n.endc\n.end\n")
+    deck_path.write_text(deck, encoding="utf-8")
+    executable = shutil.which("ngspice")
+    if not executable:
+        raise SpiceError("ngspice executable was not found on PATH")
+    started = time.monotonic()
+    try:
+        process = subprocess.run([executable, "-n", "-D", "ngbehavior=psa", "-b", deck_path.name], cwd=directory,
+                                 capture_output=True, text=True, timeout=timeout_s, check=False)
+    except subprocess.TimeoutExpired as exc:
+        stdout = exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        stderr = exc.stderr.decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+        (directory / "stdout.log").write_text(stdout, encoding="utf-8")
+        (directory / "stderr.log").write_text(stderr, encoding="utf-8")
+        raise SpiceError(f"ngspice timed out after {timeout_s:g}s") from exc
+    except OSError as exc:
+        raise SpiceError(f"could not start ngspice: {exc}") from exc
+    (directory / "stdout.log").write_text(process.stdout, encoding="utf-8")
+    (directory / "stderr.log").write_text(process.stderr, encoding="utf-8")
+    log = process.stdout + "\n" + process.stderr
+    if process.returncode != 0:
+        raise SpiceError(f"ngspice exited with status {process.returncode}; see stdout.log and stderr.log")
+    if re.search(r"(?im)(?:^\s*(?:Error:|Fatal error|doAnalyses:.*(?:failed|aborted)|run simulation\(s\) aborted)|"
+                 r"transient solution failed|timestep too small|no such vector|cannot open|can't open|failed to open)", log):
+        raise SpiceError("ngspice reported a simulation error; see logs")
+    try:
+        command = analysis.lstrip().split(None, 1)[0].casefold()
+        scale_name = "time" if command in {"tran", "transient"} else "frequency" if command in {"ac", "sp"} else None
+        return _parse_wrdata(out_path, list(vectors), scale_name)
+    except SpiceError as exc:
+        raise SpiceError(f"invalid ngspice output after {time.monotonic()-started:.2f}s: {exc}") from exc

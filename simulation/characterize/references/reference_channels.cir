@@ -1,0 +1,31 @@
+* Independently predictable reference channels for the common Norton-source fixture.
+* The behavioral sink is one-quadrant: it consumes source current but never sources current. Its 100 A/V gain yields at most 0.3 mV error at the 30 mA current limit.
+* A 0V sense source measures DUT sink current without using the fixture truth sensor.
+.subckt REF_CHANNEL force_p force_n sense_p sense_n command sweep_en supply ground readout_v readout_i
+V_CURRENT_SENSE force_p sink_node 0
+B_SINK sink_node force_n I={max(0,min(0.030,(V(sense_p,sense_n)-V(command))*100.0))}
+E_VREAD readout_v ground VALUE={V(sense_p,sense_n)}
+E_IREAD readout_i ground VALUE={I(V_CURRENT_SENSE)}
+.ends REF_CHANNEL
+
+* Independent fixed errors: +10mV in voltage readout, +0.4mA current readout,
+* and +5mV command tracking offset. These do not share a calibration/truth path.
+.subckt REF_CHANNEL_OFFSET force_p force_n sense_p sense_n command sweep_en supply ground readout_v readout_i
+V_CURRENT_SENSE force_p sink_node 0
+B_SINK sink_node force_n I={max(0,min(0.030,(V(sense_p,sense_n)-V(command)-0.005)*100.0))}
+E_VREAD readout_v ground VALUE={V(sense_p,sense_n)+0.010}
+E_IREAD readout_i ground VALUE={I(V_CURRENT_SENSE)+0.0004}
+.ends REF_CHANNEL_OFFSET
+
+* Slow second-order response with a deliberately underdamped command target.
+* The LC target filter is separate from the readout and should show ringing after steps.
+.subckt REF_CHANNEL_RINGING force_p force_n sense_p sense_n command sweep_en supply ground readout_v readout_i
+V_CURRENT_SENSE force_p sink_node 0
+R_CMD command cmd_l 100
+L_CMD cmd_l cmd_target 10
+C_CMD cmd_target ground 10n
+R_DAMP cmd_target ground 100k
+B_SINK sink_node force_n I={max(0,min(0.030,(V(sense_p,sense_n)-V(cmd_target))*100.0))}
+E_VREAD readout_v ground VALUE={V(sense_p,sense_n)}
+E_IREAD readout_i ground VALUE={I(V_CURRENT_SENSE)}
+.ends REF_CHANNEL_RINGING

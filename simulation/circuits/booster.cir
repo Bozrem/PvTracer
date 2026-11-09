@@ -1,25 +1,24 @@
 * Shared VCOMP compliance booster block with dual-feedback architecture.
 * Qualified in Wave 1: R12=100R, R2=0.30R, R15(RFB)=10k, C6=22n.
-* Ref map and values are supplied by config/channels.json profile `booster`.
+* Adopted booster values are those recorded at checkpoint edd152e.
 .include "../models/mmbt3904.lib"
 
-.subckt VCOMP_BOOSTER 3V3 VBIAS VCOMP
+.subckt VCOMP_BOOSTER_CORE 3V3 VBIAS VCOMP PROBE_FB_A PROBE_FB_B
 + PARAMS: RBLEED=100 R9_VALUE=100 R2_VALUE=0.30 RFB_VALUE=10k C6_VALUE=22n
 + C3_VALUE=47u R_ESR3_VALUE=5m C7_VALUE=10u R_ESR7_VALUE=10m C8_VALUE=100n R_ESR8_VALUE=50m
-+ OUTER_INJ=0 AMP_INJ=0 VAC_INJ=0
++
 
 * Remote DC sensing from VCOMP (R15)
-V_TEST_OUT VCOMP FB_OUTER DC 0 AC {OUTER_INJ}
-R_FB FB_OUTER FB_SUM {RFB_VALUE}
+R_FB VCOMP PROBE_FB_A {RFB_VALUE}
 
 * Summing junction to op-amp inverting input
-V_TEST_AMP FB_SUM FB_SENSE DC 0 AC {AMP_INJ + VAC_INJ}
+* The probe pair is the open split between the feedback sum and op-amp input.
+X_U8 VBIAS PROBE_FB_B 3V3 0 VCOMP_DRV OPA2310
 
 * Fast local AC feedback from Q1 emitter (before isolation resistor R2)
-C6 VCOMP_FB FB_SUM {C6_VALUE}
+C6 VCOMP_FB PROBE_FB_A {C6_VALUE}
 
 * Operational amplifier and booster transistor
-X_U8 VBIAS FB_SENSE 3V3 0 VCOMP_DRV OPA2310
 R9 VCOMP_DRV Q1_BASE {R9_VALUE}
 Q1 3V3 Q1_BASE VCOMP_FB MMBT3904
 
@@ -35,4 +34,4 @@ R_ESR7 C7_INT 0 {R_ESR7_VALUE}
 C8 VCOMP C8_INT {C8_VALUE}
 R_ESR8 C8_INT 0 {R_ESR8_VALUE}
 
-.ends VCOMP_BOOSTER
+.ends VCOMP_BOOSTER_CORE

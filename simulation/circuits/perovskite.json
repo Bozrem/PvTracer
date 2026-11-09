@@ -1,0 +1,11 @@
+{
+  "kind": "channel",
+  "subckt": "PVTRACER_PEROVSKITE",
+  "netlist": "perovskite_characterization.cir",
+  "probes": {
+    "servo": [
+      "probe_servo_a",
+      "probe_servo_b"
+    ]
+  }
+}

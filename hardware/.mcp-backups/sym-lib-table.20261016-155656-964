@@ -1,4 +1,0 @@
-(sym_lib_table
-  (version 7)
-  (lib (name "PvTracer")(type "KiCad")(uri "/Users/remybozung/PerovSat/PvTracer/hardware/PvTracer.kicad_sym")(options "")(descr "Project symbols, datasheet pin maps; engineering draft"))
-)

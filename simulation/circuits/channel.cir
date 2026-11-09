@@ -6,9 +6,12 @@
 *   Inverting path: C100/C200 (CINT) and R_Z (R113 in series with C100)
 *   Non-inverting path: C_PLUS (C106/C206) and R_Z_PLUS (R114 in series with C106)
 * - TS5A3159 return selection (S_NC to VCOMP, S_NO to ground)
-.subckt PVTRACER_CHANNEL FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS SERVO_OUT GATE_INJ GATE SOURCE DRAIN
+* Audit 2026-11-04 identity: adopted P=100k/47n/3.3k, T=20k/22n/0.
+* Stabilized M1/M2/M3 values (232k/470n with 470R or 910R RZ) remain unadopted candidates.
+* The characterization wrappers use adopted P/T profiles recorded at checkpoint edd152e.
+.subckt PVTRACER_CHANNEL_CORE FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS GATE SOURCE DRAIN PROBE_A PROBE_B
 + PARAMS: RSHUNT=3.01 RDIFF_IN=499k RFB=698k RFB_PAR=1e15 RFB_P_PAR={RFB_PAR} RFB_N_PAR={RFB_PAR} CDIFF=100p
-+ RMEAS_IN=100k RINT=100k CINT=47n RGATE=100 RGS=100k RSW_PD=100k VAC_INJ=0
++ RMEAS_IN=100k RINT=100k CINT=47n RGATE=100 RGS=100k RSW_PD=100k
 + R_SOURCE=30 C_PLUS=47n RZ=3.3k RZ_PLUS={RZ} SW_RON=1 SW_ROFF=100MEG
 
 * Return selection: low SWEEP_EN selects VCOMP; high selects common ground.
@@ -23,7 +26,7 @@ R100_FORCE FORCE_P DRAIN {RSHUNT}
 V_AM DRAIN DRAIN_MOS DC 0
 X_Q100 DRAIN_MOS GATE SOURCE_INT DMN2024
 R_SOURCE SOURCE_INT SOURCE {R_SOURCE}
-R107 GATE_INJ GATE {RGATE}
+R107 PROBE_B GATE {RGATE}
 R108 GATE SOURCE {RGS}
 
 * Differential sense amplifier, with the two 100 pF feedback capacitors.
@@ -38,14 +41,12 @@ C105 VMEAS DIFF_N {CDIFF}
 X_U100A DIFF_P DIFF_N 3V3 0 VMEAS OPAx333
 
 * Error amplifier / integrator with symmetrical lead-lag damping network.
-* V_TEST is a zero-DC series injection source:
-* VAC_INJ=0 for transient runs, 1 for AC loop-gain runs.
+* The exposed probe pair is the open series break between the servo output and gate drive.
 R105 VMEAS CV_PLUS {RMEAS_IN}
 R106 VSET CV_MINUS {RINT}
 R_Z SERVO_FB CV_MINUS {RZ}
-C100 SERVO_OUT SERVO_FB {CINT}
+C100 PROBE_A SERVO_FB {CINT}
 R_Z_PLUS CV_PLUS_FB VBIAS {RZ_PLUS}
 C_PLUS CV_PLUS CV_PLUS_FB {C_PLUS}
-X_U100B CV_PLUS CV_MINUS 3V3 0 SERVO_OUT OPAx333
-V_TEST SERVO_OUT GATE_INJ DC 0 AC {VAC_INJ}
-.ends PVTRACER_CHANNEL
+X_U100B CV_PLUS CV_MINUS 3V3 0 PROBE_A OPAx333
+.ends PVTRACER_CHANNEL_CORE

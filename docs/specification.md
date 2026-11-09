@@ -4,7 +4,7 @@
 
 **Status:** Current design and verification baseline (Revision 2, incorporating accepted Proposals P1, P2, P3, and P8); performance is not yet demonstrated.
 
-**Current prototype:** A two-channel engineering schematic with one perovskite channel and one tandem channel; implementation status and verification evidence are summarized in [architecture](architecture.md) and [verification](verification.md).
+**Current iteration:** SPICE characterization only. The current scope and evidence status are summarized in [current iteration](current-iteration.md); simulation evidence does not establish hardware compliance.
 
 **Intended final instrument:** Eight independently held cells, with one cell swept at a time.
 
@@ -14,7 +14,7 @@ PvTracer measures illuminated solar-cell current–voltage curves while keeping 
 
 The first board must demonstrate accurate measurement, stable control, reliable switching, and agreement between simulation and hardware. It is an engineering article, not a flight-qualified payload. The eight-channel board follows that correlation.
 
-This is the sole current requirements baseline. It supersedes earlier plans and review drafts; the Git history retains those source documents for historical reference. `../cell-ranges.json` records the user-stated cell maxima and zero target. Nominal modeled channel values are maintained in `../simulation/config/channels.json`; this specification remains authoritative for requirements and acceptance limits.
+This is the current requirements baseline. Earlier plans and reviews are retained in Git history. `../cell-ranges.json` records the user-stated cell maxima and zero target. The active SPICE channel values are in `../simulation/circuits/`. This specification defines requirements and acceptance limits.
 
 **“Shall” defines acceptance. “Target” describes desirable margin. “Provisional envelope” is a deliberate engineering assumption, not measured cell or spacecraft data.** Unverified requirements are OPEN, not implicitly satisfied. A failed requirement requires a circuit change or an explicit specification revision with its consequences recorded.
 
@@ -262,7 +262,7 @@ VER-04 and all applicable requirements pass on the actual eight-channel design. 
 
 ### Current evidence
 
-Current evidence and open findings are summarized in [verification](verification.md). Test execution verdicts do not automatically establish requirement compliance. No requirement is PASS solely because this specification exists.
+Current characterization status is summarized in [current iteration](current-iteration.md). Test execution verdicts do not automatically establish requirement compliance. No requirement is PASS solely because this specification exists.
 
 ## 14. Document history and revision changelog
 

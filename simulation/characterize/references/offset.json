@@ -1,0 +1,6 @@
+{
+  "kind": "channel",
+  "subckt": "REF_CHANNEL_OFFSET",
+  "netlist": "reference_channels.cir",
+  "probes": {}
+}

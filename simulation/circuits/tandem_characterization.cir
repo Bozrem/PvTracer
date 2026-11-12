@@ -1,5 +1,5 @@
-* Adopted profile only; 2026-11-04 audit kept M1/M2/M3 stabilized candidates unadopted.
-* Public characterization wrapper for adopted tandem channel; values from checkpoint edd152e.
+* Adopted tandem channel. Both servo compensation paths use 1 kOhm and 100 nF.
+* See docs/current-iteration.md for the 2026-11-12 comparison.
 .include "../models/OPAx333.LIB"
 .include "../models/dmn2024.lib"
 .include "../models/ina190a4.lib"
@@ -10,7 +10,7 @@
 .subckt PVTRACER_TANDEM force_p force_n sense_p sense_n command sweep_en supply ground readout_v readout_i probe_servo_a probe_servo_b
 V_BIAS VBIAS ground DC 0.250
 B_CMD VSET ground V={V(VBIAS)+(0.34869739479)*V(command)}
-X_CHANNEL force_p force_n sense_p sense_n VSET sweep_en supply VBIAS VMEAS GATE SOURCE DRAIN probe_servo_a probe_servo_b PVTRACER_CHANNEL_CORE RSHUNT=0.511 RDIFF_IN=499000 RFB=348000 RFB_PAR=348000 RFB_P_PAR=348000 RFB_N_PAR=348000 CDIFF=1e-10 RMEAS_IN=20000 RINT=20000 CINT=2.2e-08 RGATE=100 RGS=100000 RSW_PD=100000 R_SOURCE=2 C_PLUS=2.2e-08 RZ=0 RZ_PLUS=0
+X_CHANNEL force_p force_n sense_p sense_n VSET sweep_en supply VBIAS VMEAS GATE SOURCE DRAIN probe_servo_a probe_servo_b PVTRACER_CHANNEL_CORE RSHUNT=0.511 RDIFF_IN=499000 RFB=348000 RFB_PAR=348000 RFB_P_PAR=348000 RFB_N_PAR=348000 CDIFF=1e-10 RMEAS_IN=20000 RINT=20000 CINT=100n RGATE=100 RGS=100000 RSW_PD=100000 R_SOURCE=2 C_PLUS=100n RZ=1k RZ_PLUS=1k
 X_INA190 force_p DRAIN IMEAS VBIAS supply supply ground INA190A4
 * Fixed nominal transfer: INA190A4 A4 gain 200 V/V, adopted shunt 0.511 ohm.
 * Voltage correction uses nominal RDIFF_IN/RFB = 499000/174000; bypass-current

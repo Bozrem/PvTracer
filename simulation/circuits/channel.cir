@@ -6,9 +6,8 @@
 *   Inverting path: C100/C200 (CINT) and R_Z (R113 in series with C100)
 *   Non-inverting path: C_PLUS (C106/C206) and R_Z_PLUS (R114 in series with C106)
 * - TS5A3159 return selection (S_NC to VCOMP, S_NO to ground)
-* Audit 2026-11-04 identity: adopted P=100k/47n/3.3k, T=20k/22n/0.
-* Stabilized M1/M2/M3 values (232k/470n with 470R or 910R RZ) remain unadopted candidates.
-* The characterization wrappers use adopted P/T profiles recorded at checkpoint edd152e.
+* Adopted compensation (RINT/CINT/RZ): perovskite 100k/47n/3.3k, tandem 20k/100n/1k.
+* The characterization wrappers set the profile values for both feedback paths.
 .subckt PVTRACER_CHANNEL_CORE FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS GATE SOURCE DRAIN PROBE_A PROBE_B
 + PARAMS: RSHUNT=3.01 RDIFF_IN=499k RFB=698k RFB_PAR=1e15 RFB_P_PAR={RFB_PAR} RFB_N_PAR={RFB_PAR} CDIFF=100p
 + RMEAS_IN=100k RINT=100k CINT=47n RGATE=100 RGS=100k RSW_PD=100k

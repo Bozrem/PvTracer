@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PvTracer · Analysis workbench</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="views.js" defer></script>
+  <script src="charts.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="identity" href="#overview" id="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+          <path d="M4 6v22h24M7 11h9c5 0 5 4 7 8l4 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="20" cy="14" r="2.6" fill="#e7ab63"/>
+        </svg>
+      </span>
+      <span><strong>PvTracer</strong><small>Analysis workbench</small></span>
+    </a>
+    <input id="folder" type="file" webkitdirectory multiple hidden>
+    <button id="open-folder" class="button import-button" type="button"><span aria-hidden="true">＋</span> Open run folder</button>
+    <p id="source-name" class="source-name">Choose a folder with saved runs</p>
+    <div class="sidebar-rule"></div>
+    <div class="sidebar-label"><label for="run-filter">Saved runs</label><span id="run-count"></span></div>
+    <input id="run-filter" class="search" type="search" placeholder="Filter by label, circuit, or experiment" disabled>
+    <nav id="run-list" class="run-list" aria-label="Saved runs"></nav>
+    <div class="sidebar-foot"><span class="local-dot"></span> Local files · read only</div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <nav aria-label="Workbench views" class="main-nav">
+        <button id="overview-nav" class="nav-button active" type="button" aria-current="page">Overview</button>
+        <button id="run-nav" class="nav-button" type="button" disabled>Run detail</button>
+      </nav>
+      <span class="top-label">SPICE CHARACTERIZATION</span>
+    </header>
+    <main id="main" tabindex="-1">
+      <noscript><p>Enable JavaScript to open saved runs in this workbench.</p></noscript>
+    </main>
+    <div id="announcement" class="sr-only" aria-live="polite"></div>
+  </div>
+</body>
+</html>

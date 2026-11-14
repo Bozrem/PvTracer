@@ -4,5 +4,5 @@
 
 * Public API: supply reference output ground probe_feedback_a probe_feedback_b.
 .subckt PVTRACER_BOOSTER supply reference output ground probe_feedback_a probe_feedback_b
-X_BOOST supply reference output probe_feedback_a probe_feedback_b VCOMP_BOOSTER_CORE
+X_BOOST supply reference output ground probe_feedback_a probe_feedback_b VCOMP_BOOSTER_CORE
 .ends PVTRACER_BOOSTER

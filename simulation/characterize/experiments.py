@@ -5,9 +5,11 @@ import math
 from pathlib import Path
 
 from .circuit import Circuit
+from .fixture import harness_deck, leakage_deck
 from .loop_gain import analyze_dual, probe_decks
-from .metrics import apply_affine, error_summary, fit_affine, power_summary, sample_points, transient_summary
-from .scenarios import ROOT, Conditions, staircase, sweep_schedule
+from .metrics import (apply_affine, error_summary, fit_affine, power_summary, sample_points,
+                      sweep_settling, transient_summary)
+from .scenarios import FULL_SCALE, ROOT, Conditions, staircase, sweep_schedule
 from .spice import SpiceError, run_spice
 
 CHANNEL_NODES = {name: name for name in (
@@ -29,7 +31,7 @@ CHANNEL_VECTORS = {
 }
 
 EXPERIMENTS = {
-    "channel": ("readout", "compliance", "step", "sweep", "response", "loop"),
+    "channel": ("readout", "compliance", "range", "step", "sweep", "response", "loop", "coupling"),
     "booster": ("load-step", "response", "loop"),
 }
 
@@ -38,8 +40,8 @@ def _pwl(points):
     return "PWL(" + " ".join(f"{t:.12g} {value:.12g}" for t, value in points) + ")"
 
 
-def _short_probes(circuit, except_name=None, prefix="dut"):
-    return "\n".join(f"V_short_{prefix}{i} {a} {b} 0"
+def _short_probes(circuit, except_name=None, prefix=""):
+    return "\n".join(f"V_short_{prefix}{i} {prefix}{a} {prefix}{b} 0"
                      for i, (name, (a, b)) in enumerate(circuit.probes.items())
                      if name != except_name)
 
@@ -51,30 +53,51 @@ V_supply supply 0 DC {conditions.supply_v:.12g}
 V_reference reference 0 DC 0.250"""
 
 
-def _channel_deck(circuit, c, command, *, probe=None):
-    if c.source == "diode":
+def _channel_parts(circuit, c, command, *, prefix="", supply="supply",
+                   ground="0", return_node="force_n", sweep=None, probe=None,
+                   source_override=None):
+    cell_p, cell_n = f"{prefix}cell_p", f"{prefix}cell_n"
+    if source_override is not None:
+        source = source_override
+    elif c.source == "diode":
         model = ROOT / "simulation/subcircuits/pv_cell.cir"
         source = f""".include "{model}"
-X_cell cell_p cell_n PV_CELL_{c.cell.upper()} IPH={c.isc_a:.12g} CJ={c.capacitance_f:.12g}"""
+X_{prefix}cell {cell_p} {cell_n} PV_CELL_{c.cell.upper()} IPH={c.isc_a:.12g} CJ={c.capacitance_f:.12g}"""
     else:
-        cap = f"C_cell cell_p cell_n {c.capacitance_f:.12g}" if c.capacitance_f else ""
+        cap = f"C_{prefix}cell {cell_p} {cell_n} {c.capacitance_f:.12g}" if c.capacitance_f else ""
         source = f"""* Linear emulator I(V) = Isc - V*Isc/Voc.
-I_photo cell_n cell_p DC {c.isc_a:.12g}
-R_cell cell_p cell_n {c.voc_v / c.isc_a:.12g}
+I_{prefix}photo {cell_n} {cell_p} DC {c.isc_a:.12g}
+R_{prefix}cell {cell_p} {cell_n} {c.voc_v / c.isc_a:.12g}
 {cap}"""
+    nodes = {name: f"{prefix}{name}" for name in CHANNEL_NODES}
+    nodes.update(force_n=return_node, supply=supply, ground=ground)
+    if sweep is None:
+        sweep = f"DC {c.supply_v if c.mode == 'sweep' else 0:.12g}"
+    harness = harness_deck(c.harness, prefix=prefix, return_node=return_node)
+    leakage = leakage_deck(circuit, c.leakage, supply=supply, ground=ground, prefix=prefix)
+    body = f"""V_{prefix}command {nodes['command']} {ground} {command}
+V_{prefix}sweep {nodes['sweep_en']} {ground} {sweep}
+{source}
+{harness}
+{circuit.instance(nodes, prefix=prefix)}
+{_short_probes(circuit, probe, prefix)}
+{leakage}"""
+    vectors = {
+        f"{prefix}command_v": f"v({nodes['command']},{ground})",
+        f"{prefix}terminal_v": f"v({cell_p},{cell_n})",
+        f"{prefix}terminal_i": f"i(v_{prefix}truth)",
+        f"{prefix}readout_v": f"v({nodes['readout_v']},{ground})",
+        f"{prefix}readout_i": f"v({nodes['readout_i']},{ground})",
+    }
+    return body, vectors
+
+
+def _channel_deck(circuit, c, command, *, probe=None, source_override=None):
+    body, _ = _channel_parts(circuit, c, command, probe=probe, source_override=source_override)
     return f"""{circuit.include_line()}
 {_supply(c)}
-V_command command 0 {command}
-V_sweep sweep_en 0 DC {c.supply_v if c.mode == 'sweep' else 0:.12g}
 V_return force_n 0 DC 0.250
-{source}
-V_truth cell_p kelvin_p 0
-R_force_p kelvin_p force_p 0.30
-R_force_n cell_n force_n 0.30
-R_sense_p kelvin_p sense_p 0.275
-R_sense_n cell_n sense_n 0.275
-{circuit.instance(CHANNEL_NODES)}
-{_short_probes(circuit, probe)}"""
+{body}"""
 
 
 def _booster_deck(circuit, c, load, *, probe=None):
@@ -85,10 +108,25 @@ I_load force_n 0 {load}
 {_short_probes(circuit, probe)}"""
 
 
-def _trace(body, conditions, stop, vectors, directory):
+def _trace(body, conditions, stop, vectors, directory, *, deduplicate_includes=False):
     step = conditions.max_step_s
-    return run_spice(body, f"tran {step:.12g} {stop:.12g} 0 {step:.12g}",
-                     vectors, directory)
+    trace = run_spice(body, f"tran {step:.12g} {stop:.12g} 0 {step:.12g}",
+                      vectors, directory, deduplicate_includes=deduplicate_includes)
+    # Sampling before the end of a dwell must not conceal an incomplete run.
+    # Allow only the rounding introduced by serializing the requested stop.
+    end = trace["time"][-1]
+    if end < stop and not math.isclose(end, stop, rel_tol=1e-11, abs_tol=1e-15):
+        raise ValueError(f"transient ended at {end:.12g}s before requested stop {stop:.12g}s")
+    return trace
+
+
+def _ac_trace(body, vectors, directory):
+    trace = run_spice(body, "ac dec 80 1 10Meg", vectors, directory)
+    frequency = trace["frequency"]
+    if not (math.isclose(frequency[0], 1, rel_tol=1e-11) and
+            math.isclose(frequency[-1], 1e7, rel_tol=1e-11)):
+        raise ValueError("AC trace does not cover the requested 1 Hz to 10 MHz interval")
+    return trace
 
 
 def _corrected_points(points, calibration):
@@ -137,7 +175,7 @@ def _static(circuit, name, c, directory, calibration):
         0.8, 0.5, 0.25, 0.05, 0)
     cases = []
     for i, isc in enumerate(currents):
-        current = Conditions(**(asdict(c) | {"isc_a": isc}))
+        current = replace(c, isc_a=isc)
         commands = [f * c.voc_v for f in fractions]
         waveform, windows, _, stop = staircase(
             commands, c.precondition_s, [c.observation_s] * len(commands))
@@ -184,6 +222,9 @@ def _channel_transient(circuit, name, c, directory, command_v, from_v, calibrati
                       })
         if calibration is not None:
             output["calibrated"] = _corrected_points(points, calibration)
+        output["settling"] = sweep_settling(
+            trace, points, updates, acquisition_end,
+            current_full_scale_a=FULL_SCALE[c.cell][1])
     elif calibration is not None:
         calibrated_trace = trace | {
             "readout_v": apply_affine(trace["readout_v"], calibration["voltage"]),
@@ -231,11 +272,10 @@ def _ac(circuit, name, c, directory, probe, command_v, load_a):
                         "supply_w": "-v(supply)*i(v_supply)"}
         response = "-v(force_n)"
         unit = "ohm"
-    analysis = "ac dec 80 1 10Meg"
     if name == "response":
         bias = run_spice(body, "op", bias_vectors, directory / "bias")
-        trace = run_spice(body, analysis, {"response_re": f"real({response})",
-                                         "response_im": f"imag({response})"},
+        trace = _ac_trace(body, {"response_re": f"real({response})",
+                                "response_im": f"imag({response})"},
                           directory / "response")
         peak_index = max(range(len(trace["frequency"])),
                          key=lambda i: abs(complex(trace["response_re"][i],
@@ -253,8 +293,7 @@ def _ac(circuit, name, c, directory, probe, command_v, load_a):
         deck = body + "\n" + setup["elements"]
         op = run_spice(deck, "op", bias_vectors, directory / f"{injection}-bias")
         biases[injection] = {key: op[key][0] for key in bias_vectors}
-        traces[injection] = run_spice(deck, analysis, setup["expressions"],
-                                      directory / injection)
+        traces[injection] = _ac_trace(deck, setup["expressions"], directory / injection)
     voltage, current = traces["voltage"], traces["current"]
     if voltage["frequency"] != current["frequency"]:
         raise ValueError("injection frequency grids differ")
@@ -275,10 +314,13 @@ def _ac(circuit, name, c, directory, probe, command_v, load_a):
 
 def run_experiment(circuit: Circuit, name: str, conditions: Conditions, directory: Path,
                    *, probe: str | None = None, command_v: float | None = None,
-                   from_v: float | None = None, load_a: float = 0.0125, calibration=None):
+                   from_v: float | None = None, load_a: float = 0.0125, calibration=None,
+                   coupling=None):
     """Run one named fixture with one set of conditions and return measurements."""
     if name not in EXPERIMENTS[circuit.kind]:
         raise ValueError(f"{name!r} is unavailable for a {circuit.kind}")
+    if probe is not None and name != "loop":
+        raise ValueError("probe selection is only available for loop analysis")
     if command_v is None:
         command_v = (0.65 if name == "step" else 0.5) * conditions.voc_v
     if from_v is None:
@@ -297,6 +339,17 @@ def run_experiment(circuit: Circuit, name: str, conditions: Conditions, director
     try:
         if name in {"readout", "compliance"}:
             result.update(_static(circuit, name, conditions, directory, calibration))
+        elif name == "range":
+            from .forced import range_experiment
+
+            result.update(range_experiment(circuit, conditions, directory, calibration))
+        elif name == "coupling":
+            from .coupling import run_coupling
+
+            if coupling is None:
+                raise ValueError("coupling requires a victim channel and booster")
+            result.update(run_coupling(circuit, c=conditions, directory=directory,
+                                       load_a=load_a, **coupling))
         elif name in {"step", "sweep"}:
             result.update(_channel_transient(circuit, name, conditions, directory,
                                              command_v, from_v, calibration))

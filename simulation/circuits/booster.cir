@@ -3,7 +3,7 @@
 * Adopted booster values are those recorded at checkpoint edd152e.
 .include "../models/mmbt3904.lib"
 
-.subckt VCOMP_BOOSTER_CORE 3V3 VBIAS VCOMP PROBE_FB_A PROBE_FB_B
+.subckt VCOMP_BOOSTER_CORE 3V3 VBIAS VCOMP GND PROBE_FB_A PROBE_FB_B
 + PARAMS: RBLEED=100 R9_VALUE=100 R2_VALUE=0.30 RFB_VALUE=10k C6_VALUE=22n
 + C3_VALUE=47u R_ESR3_VALUE=5m C7_VALUE=10u R_ESR7_VALUE=10m C8_VALUE=100n R_ESR8_VALUE=50m
 +
@@ -13,7 +13,7 @@ R_FB VCOMP PROBE_FB_A {RFB_VALUE}
 
 * Summing junction to op-amp inverting input
 * The probe pair is the open split between the feedback sum and op-amp input.
-X_U8 VBIAS PROBE_FB_B 3V3 0 VCOMP_DRV OPA2310
+X_U8 VBIAS PROBE_FB_B 3V3 GND VCOMP_DRV OPA2310
 
 * Fast local AC feedback from Q1 emitter (before isolation resistor R2)
 C6 VCOMP_FB PROBE_FB_A {C6_VALUE}
@@ -26,12 +26,12 @@ Q1 3V3 Q1_BASE VCOMP_FB MMBT3904
 R2 VCOMP_FB VCOMP {R2_VALUE}
 
 * Bleed resistor and heavy capacitive load network
-R12 VCOMP 0 {RBLEED}
+R12 VCOMP GND {RBLEED}
 C3 VCOMP C3_INT {C3_VALUE}
-R_ESR3 C3_INT 0 {R_ESR3_VALUE}
+R_ESR3 C3_INT GND {R_ESR3_VALUE}
 C7 VCOMP C7_INT {C7_VALUE}
-R_ESR7 C7_INT 0 {R_ESR7_VALUE}
+R_ESR7 C7_INT GND {R_ESR7_VALUE}
 C8 VCOMP C8_INT {C8_VALUE}
-R_ESR8 C8_INT 0 {R_ESR8_VALUE}
+R_ESR8 C8_INT GND {R_ESR8_VALUE}
 
 .ends VCOMP_BOOSTER_CORE

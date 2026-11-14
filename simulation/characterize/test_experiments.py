@@ -2,17 +2,21 @@
 
 import contextlib
 import csv
+from dataclasses import replace
 import io
 import json
+import math
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from simulation.characterize.circuit import load_circuit
 from simulation.characterize.cli import main
 from simulation.characterize.experiments import calibrate, run_experiment
 from simulation.characterize.scenarios import nominal
+from simulation.characterize.spice import run_spice
 
 REFERENCES = Path(__file__).resolve().parent / "references"
 
@@ -35,6 +39,13 @@ class ReferenceExperiments(unittest.TestCase):
     def test_working_sweep_reports_independent_terminal_truth(self):
         result = self.characterize("ideal", "sweep")
         points = result["points"]
+        settling = result["settling"]
+        self.assertEqual(len(settling["points"]), 60)
+        self.assertEqual(settling["points"][0]["status"], "no_transition")
+        self.assertAlmostEqual(settling["points"][1]["update_s"],
+                               result["point_updates_s"][1])
+        self.assertAlmostEqual(settling["points"][-1]["dwell_end_s"],
+                               result["point_updates_s"][-1] + self.conditions.dwell_s)
         self.assertEqual(len(points), 60)
         self.assertTrue(all(len(p["sample_times_s"]) == 4 for p in points))
         endpoint = points[-1]
@@ -44,6 +55,19 @@ class ReferenceExperiments(unittest.TestCase):
         self.assertAlmostEqual(endpoint["terminal_i"], 0.003, delta=10e-6)
         self.assertLess(result["errors"]["voltage_error_v"]["max_abs"]["value"], 1e-8)
         self.assertLess(result["errors"]["current_error_a"]["max_abs"]["value"], 1e-8)
+
+    def test_long_dwell_sweep_measures_bounded_transition_before_dwell_cutoff(self):
+        conditions = replace(self.conditions, dwell_s=0.02, precondition_s=0.002)
+        circuit = load_circuit(REFERENCES / "ideal.json")
+        result = run_experiment(circuit, "sweep", conditions, self.root / "long-dwell")
+        self.assertNotIn("unavailable", result)
+        point = result["settling"]["points"][1]
+        self.assertEqual(point["status"], "settled")
+        self.assertGreater(point["settle_s"], 0)
+        self.assertLessEqual(point["settle_s"], conditions.dwell_s)
+        self.assertAlmostEqual(point["update_s"], result["point_updates_s"][1])
+        final = result["settling"]["points"][-1]
+        self.assertAlmostEqual(final["dwell_end_s"] - final["update_s"], conditions.dwell_s)
 
     def test_offsets_are_measured_separately_and_calibration_only_changes_readout(self):
         ideal = self.characterize("ideal", "step")
@@ -80,6 +104,106 @@ class ReferenceExperiments(unittest.TestCase):
         run = json.loads(run_path.read_text())
         cold, warm = [json.loads((run_path.parent / p).read_text()) for p in run["cases"]]
         self.assertEqual(cold["point_updates_s"], warm["point_updates_s"])
+        self.assertEqual(len(cold["settling"]["points"]), 60)
+        self.assertEqual(cold["settling"]["points"][0]["status"], "no_transition")
+        transitions = cold["settling"]["points"][1:]
+        self.assertTrue(transitions)
+        self.assertTrue(all(point["status"] == "reference_uncertain" and
+                            point["settle_s"] is None for point in transitions))
         with (run_path.parent / "delays.csv").open(newline="") as stream:
             temperatures = {float(row["temperature_c"]) for row in csv.DictReader(stream)}
         self.assertEqual(temperatures, {27, 60})
+
+    def test_sense_leakage_keeps_truth_outside_the_readout_path(self):
+        (self.root / "leak.cir").write_text("""* Sense leakage oracle
+.subckt REF force_p force_n sense_p sense_n command sweep_en supply ground readout_v readout_i exposed
+R_load force_p force_n 100
+R_input sense_p exposed 1Meg
+E_read readout_v ground exposed sense_n 1
+V_read_i readout_i ground 0
+.ends REF
+""")
+        descriptor = self.root / "leak.json"
+        descriptor.write_text(json.dumps({
+            "kind": "channel", "subckt": "REF", "netlist": "leak.cir",
+            "leakage_pins": {"input": "exposed"},
+        }))
+        fixture = self.root / "fixture.json"
+        fixture.write_text(json.dumps({
+            "harness": {"sense_r_ohm": [2, .275]},
+            "leakage": {"input": {"current_a": 1e-9, "to": "ground"}},
+        }))
+        with contextlib.redirect_stdout(io.StringIO()):
+            status = main([str(descriptor), "step", "--fixture", str(fixture),
+                           "--output", str(self.root / "runs")])
+        self.assertEqual(status, 0)
+        result_path, = (self.root / "runs").glob("*/case-001/result.json")
+        measured = json.loads(result_path.read_text())["transient"]["signals"]
+        self.assertAlmostEqual(measured["voltage_error_v"]["late_mean"], -(1e6 + 2) * 1e-9, delta=1e-9)
+        self.assertAlmostEqual(measured["terminal_i"]["end"],
+                               .003 * (1 - measured["terminal_v"]["end"] / 1.2), delta=1e-12)
+
+    def test_static_offsets_use_independent_truth_at_every_point(self):
+        for experiment in ("readout", "compliance"):
+            with self.subTest(experiment=experiment):
+                result = self.characterize("offset", experiment)
+                self.assertEqual(len(result["loads"]), 2 if experiment == "readout" else 1)
+                for load in result["loads"]:
+                    self.assertNotIn("unavailable", load)
+                    self.assertEqual(len(load["points"]), 5)
+                    for point in load["points"]:
+                        self.assertAlmostEqual(point["voltage_error_v"], .010, delta=1e-8)
+                        self.assertAlmostEqual(point["current_error_a"], .0004, delta=1e-8)
+                        # 100 A/V sink, 5 mV command offset, and fixture R=Voc/Isc.
+                        expected_v = (100 * (point["command_v"] + .005) + load["isc_a"]) / (
+                            100 + load["isc_a"] / self.conditions.voc_v)
+                        self.assertAlmostEqual(point["terminal_v"], expected_v, delta=1e-7)
+
+    def test_incomplete_static_and_calibration_traces_are_unavailable(self):
+        def shortened(*args, **kwargs):
+            trace = run_spice(*args, **kwargs)
+            # Retain every accepted sample, but remove the last 1 ms of the run.
+            count = sum(t <= trace["time"][-1] - .001 for t in trace["time"])
+            return {name: values[:count] for name, values in trace.items()}
+
+        with patch("simulation.characterize.experiments.run_spice", side_effect=shortened):
+            with contextlib.redirect_stdout(io.StringIO()):
+                status = main([str(REFERENCES / "ideal.json"), "compliance",
+                               "--output", str(self.root)])
+            self.assertEqual(status, 1)
+            result_path, = self.root.glob("*/case-001/result.json")
+            result = json.loads(result_path.read_text())
+            self.assertIn("before requested stop", result["loads"][0]["unavailable"])
+            with self.assertRaisesRegex(ValueError, "before requested stop"):
+                calibrate(load_circuit(REFERENCES / "ideal.json"), self.conditions,
+                          self.root / "calibration")
+
+    def test_booster_load_application_release_and_response_against_rc(self):
+        # Independent reference: Zout=1/(1+s*100us), 25 mA gives 25 mV droop.
+        (self.root / "rc.cir").write_text('''* RC reference
+.subckt RC supply reference output ground
+Eref internal ground reference ground 1
+Rout internal output 1
+Cout output ground 100u
+.ends RC
+''')
+        descriptor = self.root / "rc.json"
+        descriptor.write_text(json.dumps({"kind": "booster", "subckt": "RC", "netlist": "rc.cir"}))
+        circuit = load_circuit(descriptor)
+        step = run_experiment(circuit, "load-step", self.conditions, self.root / "step")
+        self.assertNotIn("unavailable", step)
+        application = step["application"]
+        release = step["release"]
+        self.assertAlmostEqual(application["signals"]["tracking_error_v"]["late_mean"], -.025, delta=1e-8)
+        self.assertAlmostEqual(release["signals"]["tracking_error_v"]["late_mean"], 0, delta=1e-8)
+        # Account for the fixture's 1 us linear load edge, not an ideal step.
+        decay = (1e-4 / 1e-6) * math.expm1(1e-6 / 1e-4) * math.exp(-.001 / 1e-4)
+        self.assertAlmostEqual(application["delay_errors"][.001]["tracking_error_v"]["signed_at_delay"],
+                               -.025 * (1 - decay), delta=1e-7)
+        self.assertAlmostEqual(release["delay_errors"][.001]["tracking_error_v"]["signed_at_delay"],
+                               -.025 * decay, delta=1e-7)
+        response = run_experiment(circuit, "response", self.conditions, self.root / "response")
+        self.assertNotIn("unavailable", response)
+        self.assertEqual(response["peak_frequency_hz"], 1)
+        self.assertAlmostEqual(response["peak_magnitude"], abs(1 / (1 + 2j * math.pi * 1e-4)), delta=1e-9)
+        self.assertAlmostEqual(response["bias"]["output_v"], .2375, delta=1e-9)

@@ -5,20 +5,20 @@
 * - Symmetrical servo integrator with lead-lag damping:
 *   Inverting path: C100/C200 (CINT) and R_Z (R113 in series with C100)
 *   Non-inverting path: C_PLUS (C106/C206) and R_Z_PLUS (R114 in series with C106)
-* - TS5A3159 return selection (S_NC to VCOMP, S_NO to ground)
-* Adopted compensation (RINT/CINT/RZ): perovskite 100k/47n/3.3k, tandem 20k/100n/1k.
-* The characterization wrappers set the profile values for both feedback paths.
+* - Behavioral return switches (S_NC to VCOMP, S_NO to ground)
+* Each characterization adapter sets the component values for both feedback paths.
 .subckt PVTRACER_CHANNEL_CORE FORCE_P VCOMP SENSE_P SENSE_N VSET SWEEP_EN 3V3 VBIAS VMEAS GATE SOURCE DRAIN PROBE_A PROBE_B
++ GND DIFF_P DIFF_N CV_PLUS CV_MINUS
 + PARAMS: RSHUNT=3.01 RDIFF_IN=499k RFB=698k RFB_PAR=1e15 RFB_P_PAR={RFB_PAR} RFB_N_PAR={RFB_PAR} CDIFF=100p
 + RMEAS_IN=100k RINT=100k CINT=47n RGATE=100 RGS=100k RSW_PD=100k
-+ R_SOURCE=30 C_PLUS=47n RZ=3.3k RZ_PLUS={RZ} SW_RON=1 SW_ROFF=100MEG
++ R_SOURCE=30 C_PLUS=47n RZ=9.1k RZ_PLUS={RZ} SW_RON=1 SW_ROFF=100MEG
 
 * Return selection: low SWEEP_EN selects VCOMP; high selects common ground.
-S_NC SOURCE VCOMP SWEEP_EN 0 SW_NC
-S_NO SOURCE 0 SWEEP_EN 0 SW_NO
+S_NC SOURCE VCOMP SWEEP_EN GND SW_NC
+S_NO SOURCE GND SWEEP_EN GND SW_NO
 .model SW_NC VSWITCH (VON=0.8 VOFF=1.4 RON={SW_RON} ROFF={SW_ROFF})
 .model SW_NO VSWITCH (VON=1.4 VOFF=0.8 RON={SW_RON} ROFF={SW_ROFF})
-R109 SWEEP_EN 0 {RSW_PD}
+R109 SWEEP_EN GND {RSW_PD}
 
 * PV device and four-wire harness are connected by the top-level case deck.
 R100_FORCE FORCE_P DRAIN {RSHUNT}
@@ -37,15 +37,24 @@ R103 SENSE_N DIFF_N {RDIFF_IN}
 R104 VMEAS DIFF_N {RFB}
 R211 VMEAS DIFF_N {RFB_N_PAR}
 C105 VMEAS DIFF_N {CDIFF}
-X_U100A DIFF_P DIFF_N 3V3 0 VMEAS OPAx333
+X_U100A DIFF_P DIFF_N 3V3 GND VMEAS OPAx333
 
 * Error amplifier / integrator with symmetrical lead-lag damping network.
 * The exposed probe pair is the open series break between the servo output and gate drive.
 R105 VMEAS CV_PLUS {RMEAS_IN}
 R106 VSET CV_MINUS {RINT}
+* Represent a zero-ohm link exactly; a clamped 1 pOhm resistor ill-conditions ngspice.
+.if (RZ == 0)
+V_Z SERVO_FB CV_MINUS 0
+.else
 R_Z SERVO_FB CV_MINUS {RZ}
+.endif
 C100 PROBE_A SERVO_FB {CINT}
+.if (RZ_PLUS == 0)
+V_Z_PLUS CV_PLUS_FB VBIAS 0
+.else
 R_Z_PLUS CV_PLUS_FB VBIAS {RZ_PLUS}
+.endif
 C_PLUS CV_PLUS CV_PLUS_FB {C_PLUS}
-X_U100B CV_PLUS CV_MINUS 3V3 0 PROBE_A OPAx333
+X_U100B CV_PLUS CV_MINUS 3V3 GND PROBE_A OPAx333
 .ends PVTRACER_CHANNEL_CORE

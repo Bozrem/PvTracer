@@ -45,6 +45,18 @@ feedback paths of interest and document the choice in the netlist. AC probe
 analysis uses a solved DC bias and has the scope of the chosen loop and
 frequency range.
 
+An optional channel `leakage_pins` object maps logical leakage names to
+subcircuit pin names. Append one pin per entry after the probe pins, in
+descriptor order. Connect each pin directly to the internal node it
+exposes. The fixture leaves these pins unloaded by default and can attach
+current or resistive leakage when requested. Use the same logical names
+across candidates when the corresponding input nodes exist.
+
+For coupling, treat `ground` as the supplied local return node throughout
+the subcircuit and its adapter. Reference commands, controls and decoded
+readouts to this pin. The fixture can move local ground relative to
+simulator node 0 through the shared return impedance.
+
 To compare a candidate, pass its descriptor path to
 `python3 -m simulation.characterize.cli` with the same experiment and options
 as the baseline. If the candidate filename differs from a standard profile,

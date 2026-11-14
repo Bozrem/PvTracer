@@ -84,6 +84,106 @@ def sample_points(trace: Mapping, windows: Sequence[Sequence[float]]) -> list[di
     return points
 
 
+def sweep_settling(trace: Mapping, points: Sequence[Mapping], updates_s: Sequence[float],
+                   acquisition_end_s: float, *, current_full_scale_a: float) -> dict:
+    """Estimate per-command settling against the observed final-dwell reference.
+
+    The final 5 ms of each nominal dwell defines its reference. This is a
+    descriptive measurement; a quiet tail is evidence, not proof, of equilibrium.
+    """
+    time, data = _trace(trace)
+    updates = [float(x) for x in updates_s]
+    end = float(acquisition_end_s)
+    fs = float(current_full_scale_a)
+    reference_window_duration_s = 0.005
+    minimum_dwell_s = 0.010
+    stability_fraction_of_half_width = 0.25
+    if (not updates or len(points) != len(updates) or
+            any(not math.isfinite(x) for x in updates + [end, fs]) or fs <= 0 or
+            any(b <= a for a, b in zip(updates, updates[1:])) or end <= updates[-1]):
+        raise ValueError("sweep points, updates, acquisition end, and current full scale are invalid")
+    required_signals = ("terminal_v", "readout_i")
+    if any(name not in data for name in required_signals):
+        raise ValueError("sweep settling requires terminal_v and readout_i in the saved trace")
+    required_data = {name: data[name] for name in required_signals}
+    bands = {"terminal_v": 0.0005, "readout_i": 0.0005 * fs}
+    rows = []
+    previous_command = None
+    for i, (point, update) in enumerate(zip(points, updates)):
+        idx = int(point["point_index"])
+        command = float(point["command_v"])
+        if not math.isfinite(command):
+            raise ValueError("sweep command values must be finite")
+        samples = [float(x) for x in point["sample_times_s"]]
+        if not samples or any(not math.isfinite(x) for x in samples):
+            raise ValueError("sweep sample times must be finite and nonempty")
+        last_sample = max(samples)
+        dwell_end = updates[i + 1] if i + 1 < len(updates) else end
+        dwell_s = dwell_end - update
+        dwell_is_long = dwell_s >= minimum_dwell_s or math.isclose(
+            dwell_s, minimum_dwell_s, rel_tol=1e-11, abs_tol=1e-15)
+        if not update < last_sample < dwell_end:
+            raise ValueError("each sweep point's last sample must fall inside its actual dwell")
+        # Validate actual raw-sample coverage even when the nominal dwell is too short
+        # to define a reference window.
+        check_grid, check_data = _window_grid(time, required_data, update, last_sample)
+        is_transition = i > 0 and command != previous_command
+        row = {"point_index": idx, "from_command_v": previous_command if i else None,
+               "command_v": command, "update_s": update, "last_sample_s": last_sample,
+               "dwell_end_s": dwell_end, "status": "no_transition", "settle_s": None,
+               "limiting_signal": None, "reference_window_s": None,
+               "signals": {}}
+        previous_command = command
+        if not is_transition:
+            for name in bands:
+                row["signals"][name] = {"status": "no_transition", "settle_s": None,
+                                        "reference": None, "tail_peak_to_peak": None}
+            rows.append(row)
+            continue
+
+        ref_start = dwell_end - reference_window_duration_s
+        ref_grid = ref_data = None
+        if dwell_is_long:
+            ref_grid, ref_data = _window_grid(time, required_data, ref_start, dwell_end)
+            row["reference_window_s"] = [ref_start, dwell_end]
+        signal_results = {}
+        for name, band in bands.items():
+            result = {"status": "reference_uncertain", "settle_s": None,
+                      "reference": None, "tail_peak_to_peak": None}
+            if dwell_is_long:
+                reference, ripple = _time_weighted_stats(ref_grid, ref_data[name])
+                result["reference"] = reference
+                result["tail_peak_to_peak"] = ripple
+                if ripple <= band * stability_fraction_of_half_width:
+                    settling = _last_band_entry(check_grid, check_data[name], reference, band, update)
+                    if settling is None:
+                        result["status"] = "not_settled"
+                    else:
+                        result.update(status="settled", settle_s=settling)
+            signal_results[name] = result
+        row["signals"] = signal_results
+        statuses = [v["status"] for v in signal_results.values()]
+        if "reference_uncertain" in statuses:
+            row["status"] = "reference_uncertain"
+        elif "not_settled" in statuses:
+            row["status"] = "not_settled"
+        else:
+            row["status"] = "settled"
+            limit = max(signal_results, key=lambda n: signal_results[n]["settle_s"])
+            row["settle_s"] = signal_results[limit]["settle_s"]
+            row["limiting_signal"] = limit
+        rows.append(row)
+    return {"method": "final_dwell_reference_and_last_in_band_crossing",
+            "reference_window_rule": "time-weighted mean over final 5 ms of nominal dwell; dwell must be at least 10 ms",
+            "reference_stability_rule": "tail peak-to-peak must be no more than one quarter of the tolerance half-width; this is not proof of equilibrium",
+            "tolerance_half_width_by_signal": bands,
+            "reference_window_duration_s": reference_window_duration_s,
+            "minimum_dwell_s": minimum_dwell_s,
+            "stability_max_peak_to_peak_fraction_of_half_width": stability_fraction_of_half_width,
+            "current_full_scale_a": fs,
+            "points": rows}
+
+
 def error_summary(points: Sequence[Mapping]) -> dict[str, dict]:
     """Summarize signed errors; max_abs includes its point index and signed value."""
     result = {}
@@ -127,6 +227,22 @@ def _time_weighted_stats(t: Sequence[float], y: Sequence[float]) -> tuple[float,
     mean = sum((b - a) * (x + z) / 2 for a, b, x, z in zip(t, t[1:], y, y[1:])) / duration
     peak_to_peak = max(y) - min(y)
     return mean, peak_to_peak
+
+
+def _last_band_entry(grid: Sequence[float], values: Sequence[float], reference: float,
+                     band: float, start: float) -> float | None:
+    """Return time from start to the final interpolated entry into the band."""
+    error = [value - reference for value in values]
+    outside = [i for i, value in enumerate(error) if abs(value) > band]
+    if not outside:
+        return 0.0
+    j = outside[-1]
+    if j == len(error) - 1:
+        return None
+    boundary = math.copysign(band, error[j])
+    fraction = (boundary - error[j]) / (error[j + 1] - error[j])
+    crossing = grid[j] + fraction * (grid[j + 1] - grid[j])
+    return max(0.0, crossing - start)
 
 
 def power_summary(trace: Mapping, start_s: float, end_s: float) -> dict:

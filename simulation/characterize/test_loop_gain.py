@@ -3,15 +3,25 @@ import math
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
-from simulation.characterize.circuit import load_circuit
+from simulation.characterize.circuit import Circuit, load_circuit
 from simulation.characterize.experiments import run_experiment
 from simulation.characterize.loop_gain import analyze_dual
 from simulation.characterize.scenarios import Conditions
+from simulation.characterize.spice import run_spice
 
 
 class LoopGainTest(unittest.TestCase):
+    def test_probe_selection_cannot_open_a_closed_loop_response(self):
+        # This invalid option must be rejected before any simulator invocation.
+        circuit = Circuit('booster', 'REFERENCE', Path('unused.cir'), {'feedback': ('a', 'b')})
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError, 'only available for loop'):
+                run_experiment(circuit, 'response',
+                               Conditions(1, .01, 0), Path(d), probe='feedback')
+
     @unittest.skipUnless(shutil.which('ngspice'), 'ngspice unavailable')
     def test_loaded_feedback_against_analytical_return_ratio(self):
         # The split is loaded on both sides. Exact T = 1000 / (1+s*Rp*Cp)
@@ -42,6 +52,19 @@ Cb b ground 1n
             self.assertAlmostEqual(result['bias']['voltage']['output_v'], .25)
             self.assertEqual(result['bias']['voltage'], result['bias']['current'])
             result = result['loop']
+            # Missing the upper frequency range can erase a unity crossing.
+            # A finite partial trace must be unavailable, not a no-crossing result.
+            def shortened(*args, **kwargs):
+                trace = run_spice(*args, **kwargs)
+                if 'frequency' in trace:
+                    count = sum(f < 1000 for f in trace['frequency'])
+                    return {name: values[:count] for name, values in trace.items()}
+                return trace
+            with patch('simulation.characterize.experiments.run_spice', side_effect=shortened):
+                for name in ('loop', 'response'):
+                    incomplete = run_experiment(circuit, name, Conditions(1, .01, 0),
+                                                root / f'incomplete-{name}')
+                    self.assertIn('does not cover', incomplete['unavailable'])
         errors = []
         for f, re, im in zip(result['frequency_hz'], result['gain_re'], result['gain_im']):
             s = 2j * math.pi * f

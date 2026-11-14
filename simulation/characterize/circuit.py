@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 from pathlib import Path
 import re
@@ -26,12 +26,13 @@ class Circuit:
     subckt: str
     netlist: Path
     probes: dict[str, tuple[str, str]]
+    leakage_pins: dict[str, str] = field(default_factory=dict)
 
     @property
     def pins(self) -> tuple[str, ...]:
         return CHANNEL_PINS if self.kind == "channel" else BOOSTER_PINS
 
-    def instance(self, nodes: Mapping[str, str]) -> str:
+    def instance(self, nodes: Mapping[str, str], *, prefix: str = "") -> str:
         unknown = set(nodes) - set(self.pins)
         missing = set(self.pins) - set(nodes)
         if unknown or missing:
@@ -48,8 +49,9 @@ class Circuit:
                 raise CircuitError(f"invalid SPICE node for {pin!r}: {node!r}")
             ordered.append(node)
         for names in self.probes.values():
-            ordered.extend(names)
-        return f"Xdut {' '.join(ordered)} {self.subckt}"
+            ordered.extend(prefix + name for name in names)
+        ordered.extend(prefix + name for name in self.leakage_pins.values())
+        return f"X{prefix}dut {' '.join(ordered)} {self.subckt}"
 
     def include_line(self) -> str:
         return f'.include "{self.netlist.as_posix()}"'
@@ -63,7 +65,7 @@ def load_circuit(path: str | Path) -> Circuit:
         raise CircuitError(f"cannot load circuit descriptor {descriptor}: {exc}") from exc
     if not isinstance(raw, dict):
         raise CircuitError("circuit descriptor must be a JSON object")
-    extra = set(raw) - {"kind", "subckt", "netlist", "probes"}
+    extra = set(raw) - {"kind", "subckt", "netlist", "probes", "leakage_pins"}
     missing = {"kind", "subckt", "netlist"} - set(raw)
     if extra or missing:
         raise CircuitError(f"descriptor keys invalid; missing={sorted(missing)}, unknown={sorted(extra)}")
@@ -82,7 +84,8 @@ def load_circuit(path: str | Path) -> Circuit:
     probe_data = raw.get("probes", {})
     if not isinstance(probe_data, dict):
         raise CircuitError("probes must be an object mapping names to two node names")
-    reserved = {name.casefold() for name in (*CHANNEL_PINS, *BOOSTER_PINS, "0")}
+    reserved = {name.casefold() for name in (*CHANNEL_PINS, *BOOSTER_PINS, "0",
+                 "cell_p", "cell_n", "kelvin_p", "force_p_lead", "force_n_lead")}
     probes: dict[str, tuple[str, str]] = {}
     used: set[str] = set()
     for name, pair in probe_data.items():
@@ -95,4 +98,15 @@ def load_circuit(path: str | Path) -> Circuit:
             raise CircuitError(f"probe {name!r} has duplicate or conflicting node names")
         used.update(normalized)
         probes[name] = (pair[0], pair[1])
-    return Circuit(kind, subckt, netlist, probes)
+    leakage_data = raw.get("leakage_pins", {})
+    if not isinstance(leakage_data, dict):
+        raise CircuitError("leakage_pins must map logical names to subcircuit pin names")
+    leakage_pins = {}
+    for name, pin in leakage_data.items():
+        if not isinstance(name, str) or not _IDENT.fullmatch(name) or not isinstance(pin, str) or not _IDENT.fullmatch(pin):
+            raise CircuitError(f"invalid leakage pin mapping: {name!r}: {pin!r}")
+        if pin.casefold() in reserved or pin.casefold() in used:
+            raise CircuitError(f"leakage pin {pin!r} conflicts with another fixture node")
+        used.add(pin.casefold())
+        leakage_pins[name] = pin
+    return Circuit(kind, subckt, netlist, probes, leakage_pins)

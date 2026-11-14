@@ -1,5 +1,4 @@
-* Adopted profile only; 2026-11-04 audit kept M1/M2/M3 stabilized candidates unadopted.
-* Public characterization wrapper for adopted perovskite channel; values from checkpoint edd152e.
+* Perovskite baseline. Both servo compensation paths use 9.1 kOhm and 47 nF.
 .include "../models/OPAx333.LIB"
 .include "../models/dmn2024.lib"
 .include "../models/ina190a4.lib"
@@ -7,14 +6,15 @@
 
 * Pin order: force_p force_n sense_p sense_n command sweep_en supply ground
 * readout_v readout_i, then probe_servo_a probe_servo_b.
-.subckt PVTRACER_PEROVSKITE force_p force_n sense_p sense_n command sweep_en supply ground readout_v readout_i probe_servo_a probe_servo_b
+.subckt PVTRACER_PEROVSKITE_LEAKAGE force_p force_n sense_p sense_n command sweep_en supply ground readout_v readout_i probe_servo_a probe_servo_b
++ leak_sense_amp_plus leak_sense_amp_minus leak_servo_plus leak_servo_minus
 V_BIAS VBIAS ground DC 0.250
-B_CMD VSET ground V={V(VBIAS)+(1.39879759519)*V(command)}
-X_CHANNEL force_p force_n sense_p sense_n VSET sweep_en supply VBIAS VMEAS GATE SOURCE DRAIN probe_servo_a probe_servo_b PVTRACER_CHANNEL_CORE RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1e+15 RFB_P_PAR=1e+15 RFB_N_PAR=1e+15 CDIFF=1e-10 RMEAS_IN=100000 RINT=100000 CINT=4.7e-08 RGATE=100 RGS=100000 RSW_PD=100000 R_SOURCE=30 C_PLUS=4.7e-08 RZ=3300 RZ_PLUS=3300
+B_CMD VSET ground V={V(VBIAS,ground)+(1.39879759519)*V(command,ground)}
+X_CHANNEL force_p force_n sense_p sense_n VSET sweep_en supply VBIAS VMEAS GATE SOURCE DRAIN probe_servo_a probe_servo_b ground leak_sense_amp_plus leak_sense_amp_minus leak_servo_plus leak_servo_minus PVTRACER_CHANNEL_CORE RSHUNT=3.01 RDIFF_IN=499000 RFB=698000 RFB_PAR=1e+15 RFB_P_PAR=1e+15 RFB_N_PAR=1e+15 CDIFF=1e-10 RMEAS_IN=100000 RINT=100000 CINT=4.7e-08 RGATE=100 RGS=100000 RSW_PD=100000 R_SOURCE=30 C_PLUS=4.7e-08 RZ=9.1k RZ_PLUS=9.1k
 X_INA190 force_p DRAIN IMEAS VBIAS supply supply ground INA190A4
 * Fixed nominal transfer: INA190A4 A4 gain 200 V/V, adopted shunt 3.01 ohm.
 * Voltage correction uses nominal RDIFF_IN/RFB = 499000/698000; bypass-current
 * estimate retains the established fixed 0.30 ohm return correction. Overrides never refit it.
-E_VREAD readout_v ground VALUE={(V(VMEAS)-0.250)*(499000/698000)}
-E_IREAD readout_i ground VALUE={(V(IMEAS)-0.250)/(200*3.01)+(V(readout_v)+V(force_n)-((V(IMEAS)-0.250)/(200*3.01))*0.30-0.250)/(499000+698000)}
-.ends PVTRACER_PEROVSKITE
+E_VREAD readout_v ground VALUE={(V(VMEAS,ground)-0.250)*(499000/698000)}
+E_IREAD readout_i ground VALUE={(V(IMEAS,ground)-0.250)/(200*3.01)+(V(readout_v,ground)+V(force_n,ground)-((V(IMEAS,ground)-0.250)/(200*3.01))*0.30-0.250)/(499000+698000)}
+.ends PVTRACER_PEROVSKITE_LEAKAGE

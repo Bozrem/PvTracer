@@ -1,12 +1,17 @@
 """Repeatable command schedules and independent source conditions."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 import math
 from pathlib import Path
 import random
 
+from .fixture import Harness
+
 ROOT = Path(__file__).resolve().parents[2]
+
+FULL_SCALE = {"perovskite": (1.5, 0.0035), "silicon": (2.2, 0.010),
+              "tandem": (6.0, 0.020)}
 
 
 @dataclass(frozen=True)
@@ -25,6 +30,8 @@ class Conditions:
     max_step_s: float = 5e-6
     source: str = "norton"
     cell: str = "perovskite"
+    harness: Harness = field(default_factory=Harness)
+    leakage: dict = field(default_factory=dict)
 
     def __post_init__(self):
         for name in ("voc_v", "isc_a", "supply_v", "dwell_s", "precondition_s",

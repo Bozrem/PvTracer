@@ -1,0 +1,19 @@
+* Provisional silicon baseline. Uses the tandem voltage scale and servo with a 1.07 Ohm shunt.
+.include "../models/OPAx333.LIB"
+.include "../models/dmn2024.lib"
+.include "../models/ina190a4.lib"
+.include "channel.cir"
+
+* Pin order: force_p force_n sense_p sense_n command sweep_en supply ground
+* readout_v readout_i, then probe_servo_a probe_servo_b and the leakage pins.
+.subckt PVTRACER_SILICON_LEAKAGE force_p force_n sense_p sense_n command sweep_en supply ground readout_v readout_i probe_servo_a probe_servo_b
++ leak_sense_amp_plus leak_sense_amp_minus leak_servo_plus leak_servo_minus
+V_BIAS VBIAS ground DC 0.250
+B_CMD VSET ground V={V(VBIAS,ground)+(0.34869739479)*V(command,ground)}
+X_CHANNEL force_p force_n sense_p sense_n VSET sweep_en supply VBIAS VMEAS GATE SOURCE DRAIN probe_servo_a probe_servo_b ground leak_sense_amp_plus leak_sense_amp_minus leak_servo_plus leak_servo_minus PVTRACER_CHANNEL_CORE RSHUNT=1.07 RDIFF_IN=499000 RFB=348000 RFB_PAR=348000 RFB_P_PAR=348000 RFB_N_PAR=348000 CDIFF=1e-10 RMEAS_IN=20000 RINT=20000 CINT=100n RGATE=100 RGS=100000 RSW_PD=100000 R_SOURCE=2 C_PLUS=100n RZ=1k RZ_PLUS=1k
+X_INA190 force_p DRAIN IMEAS VBIAS supply supply ground INA190A4
+* Voltage correction uses nominal RDIFF_IN/RFB = 499000/174000; bypass-current
+* estimate retains the established fixed 0.30 ohm return correction. Overrides never refit it.
+E_VREAD readout_v ground VALUE={(V(VMEAS,ground)-0.250)*(499000/174000)}
+E_IREAD readout_i ground VALUE={(V(IMEAS,ground)-0.250)/(200*1.07)+(V(readout_v,ground)+V(force_n,ground)-((V(IMEAS,ground)-0.250)/(200*1.07))*0.30-0.250)/(499000+174000)}
+.ends PVTRACER_SILICON_LEAKAGE

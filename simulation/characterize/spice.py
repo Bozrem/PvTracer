@@ -2,14 +2,25 @@
 
 from __future__ import annotations
 
+from contextvars import ContextVar
 import hashlib
+import json
 import math
-import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import time
+
+from .provenance import NGSPICE_ARGS, NGSPICE_TIMEOUT_S, sha256_file, simulator_identity
+
+
+# Per-invocation numerical controls; fixture/measurement definitions are unchanged.
+NUMERICS = ContextVar("spice_numerics", default={})
+
+
+def numerical_settings():
+    return {"timeout_s": NGSPICE_TIMEOUT_S, **NUMERICS.get()}
 
 
 class SpiceError(RuntimeError):
@@ -21,12 +32,20 @@ _SOURCE = re.compile(r"^(\s*source\s+)(?:\"([^\"]+)\"|'([^']+)'|([^\s]+))(.*)$",
 _VALID_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
-def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path, Path], stack: set[Path]) -> str:
+def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path, Path], stack: set[Path],
+                      inputs: dict[Path, str] | None = None,
+                      global_includes: set[Path] | None = None) -> str:
     """Copy include trees and rewrite references, preserving all source bytes otherwise."""
     result: list[str] = []
+    depth = 0
     for line in text.splitlines(keepends=True):
         ending = "\r\n" if line.endswith("\r\n") else "\n" if line.endswith("\n") else "\r" if line.endswith("\r") else ""
         content = line[:-len(ending)] if ending else line
+        directive = content.lstrip().split(maxsplit=1)[0].casefold() if content.strip() else ""
+        if directive in {".subckt", ".control"}:
+            depth += 1
+        elif directive in {".ends", ".endc"}:
+            depth = max(0, depth - 1)
         match = _REF.match(content) or _SOURCE.match(content)
         if not match:
             result.append(line)
@@ -41,12 +60,23 @@ def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path,
         candidate = candidate.resolve()
         if not candidate.is_file():
             raise SpiceError(f"missing circuit dependency {ref!r} referenced from {source_dir}")
+        if candidate in stack:
+            raise SpiceError(f"cyclic circuit dependency: {candidate}")
+        # Multiple adapters can include the same global model definitions.
+        # Local includes and .lib section selections have their own scope.
+        shared = global_includes if depth == 0 and directive in {".include", ".inc"} else None
+        if shared is not None:
+            if candidate in shared:
+                continue
+            shared.add(candidate)
         copied = cache.get(candidate)
         if copied is None:
             try:
                 data = candidate.read_bytes()
             except OSError as exc:
                 raise SpiceError(f"cannot read circuit dependency {candidate}: {exc}") from exc
+            if inputs is not None:
+                inputs[candidate] = hashlib.sha256(data).hexdigest()
             key = hashlib.sha256(str(candidate).encode()).hexdigest()[:14]
             copied = work / "dependencies" / key / candidate.name
             copied.parent.mkdir(parents=True, exist_ok=True)
@@ -55,7 +85,8 @@ def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path,
                 stack.add(candidate)
                 try:
                     decoded = data.decode("utf-8")
-                    data = _rewrite_includes(decoded, candidate.parent, work, cache, stack).encode("utf-8")
+                    data = _rewrite_includes(decoded, candidate.parent, work, cache, stack,
+                                             inputs, shared).encode("utf-8")
                 except UnicodeDecodeError:
                     pass
                 finally:
@@ -101,7 +132,9 @@ def _parse_wrdata(path: Path, names: list[str], scale_name: str | None) -> dict[
     return result
 
 
-def run_spice(body: str, analysis: str, vectors: dict[str, str], directory: Path, *, timeout_s: float = 30) -> dict[str, list[float]]:
+def run_spice(body: str, analysis: str, vectors: dict[str, str], directory: Path, *,
+              timeout_s: float | None = None,
+              deduplicate_includes: bool = False) -> dict[str, list[float]]:
     """Run a control-mode analysis and return named real-valued vectors.
 
     ``body`` contains ordinary deck statements (including .include/.subckt as
@@ -113,6 +146,12 @@ def run_spice(body: str, analysis: str, vectors: dict[str, str], directory: Path
         raise SpiceError("body and a non-empty analysis command are required")
     if not vectors or any(not _VALID_NAME.fullmatch(k) or not isinstance(v, str) or not v.strip() for k, v in vectors.items()):
         raise SpiceError("vectors must map valid output identifiers to non-empty expressions")
+    settings = numerical_settings()
+    if timeout_s is None:
+        timeout_s = settings["timeout_s"]
+    overrides = {k: settings[k] for k in ("abstol", "vntol") if k in settings}
+    if overrides:
+        body = body.rstrip() + "\n.options " + " ".join(f"{k}={v:.12g}" for k, v in overrides.items()) + "\n"
     directory = Path(directory).expanduser().resolve()
     try:
         directory.mkdir(parents=True, exist_ok=True)
@@ -121,24 +160,38 @@ def run_spice(body: str, analysis: str, vectors: dict[str, str], directory: Path
     if not directory.is_dir():
         raise SpiceError(f"run directory is not a directory: {directory}")
     deck_path, out_path = directory / "run.cir", directory / "waveform.dat"
-    for artifact in (deck_path, out_path, directory / "stdout.log", directory / "stderr.log"):
+    for artifact in (deck_path, out_path, directory / "stdout.log", directory / "stderr.log",
+                     directory / "inputs.json"):
         if artifact.exists():
             raise SpiceError(f"refusing to reuse stale run artifact: {artifact}")
-    try:
-        rewritten = _rewrite_includes(body, directory, directory, {}, set())
-    except SpiceError:
-        raise
+    dependencies: dict[Path, str] = {}
+    staged_copies: dict[Path, Path] = {}
+    shared = set() if deduplicate_includes else None
+    rewritten = _rewrite_includes(body, directory, directory, staged_copies, set(),
+                                  dependencies, shared)
     statements = "\n".join(f"let {name} = real({expr})" for name, expr in vectors.items())
     deck = ("PvTracer characterization\n" + rewritten.rstrip() + "\n.control\nset wr_vecnames\nset wr_singlescale\n"
             "set numdgt=15\n" + analysis.strip() + "\n" + statements +
             f"\nwrdata {out_path.name} " + " ".join(vectors) + "\nquit\n.endc\n.end\n")
     deck_path.write_text(deck, encoding="utf-8")
     executable = shutil.which("ngspice")
+    arguments = [*NGSPICE_ARGS, deck_path.name]
+    staged = []
+    for source, digest in sorted(dependencies.items(), key=lambda item: str(item[0])):
+        copied = staged_copies.get(source)
+        staged.append({"path": str(source), "sha256": digest,
+                       "staged_path": str(copied.relative_to(directory)) if copied else None,
+                       "staged_sha256": sha256_file(copied) if copied else None})
+    inputs_record = {"schema_version": 1, "deck": {"path": deck_path.name,
+                     "sha256": sha256_file(deck_path)}, "dependencies": staged,
+                    "simulator": simulator_identity(executable),
+                    "settings": {"arguments": arguments, "timeout_s": timeout_s, **overrides}}
+    (directory / "inputs.json").write_text(json.dumps(inputs_record, indent=2) + "\n", encoding="utf-8")
     if not executable:
         raise SpiceError("ngspice executable was not found on PATH")
     started = time.monotonic()
     try:
-        process = subprocess.run([executable, "-n", "-D", "ngbehavior=psa", "-b", deck_path.name], cwd=directory,
+        process = subprocess.run([executable, *arguments], cwd=directory,
                                  capture_output=True, text=True, timeout=timeout_s, check=False)
     except subprocess.TimeoutExpired as exc:
         stdout = exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")

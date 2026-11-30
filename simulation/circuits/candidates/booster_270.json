@@ -1,0 +1,6 @@
+{
+  "kind": "booster",
+  "subckt": "PVTRACER_BOOSTER_270",
+  "netlist": "booster_270.cir",
+  "probes": {"feedback": ["probe_feedback_a", "probe_feedback_b"]}
+}

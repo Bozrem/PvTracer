@@ -1,0 +1,17 @@
+{
+  "kind": "channel",
+  "subckt": "PVTRACER_SILICON_SHUNT_1R05",
+  "netlist": "silicon-shunt-1r05.cir",
+  "probes": {
+    "servo": [
+      "probe_servo_a",
+      "probe_servo_b"
+    ]
+  },
+  "leakage_pins": {
+    "sense_amp_plus": "leak_sense_amp_plus",
+    "sense_amp_minus": "leak_sense_amp_minus",
+    "servo_plus": "leak_servo_plus",
+    "servo_minus": "leak_servo_minus"
+  }
+}

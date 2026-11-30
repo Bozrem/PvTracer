@@ -1,0 +1,23 @@
+* Tandem sensitivity diagnostic. Halve the sense resistances and double the
+* feedback capacitances. The matched voltage gain and nominal feedback RC stay fixed.
+.include "../../models/OPAx333.LIB"
+.include "../../models/dmn2024.lib"
+.include "../channel.cir"
+
+* Same unloaded, ideal 200 V/V current monitor as the thermal diagnostics.
+.subckt INA190A4 plus minus out ref en supply ground
+E_IREAD out ref plus minus 200
+.ends INA190A4
+
+.subckt PVTRACER_TANDEM_SENSE_249K5 force_p force_n sense_p sense_n command sweep_en supply ground readout_v readout_i probe_servo_a probe_servo_b
++ leak_sense_amp_plus leak_sense_amp_minus leak_servo_plus leak_servo_minus
+V_BIAS VBIAS ground DC 0.250
+B_CMD VSET ground V={V(VBIAS,ground)+(0.34869739479)*V(command,ground)}
+X_CHANNEL force_p force_n sense_p sense_n VSET sweep_en supply VBIAS VMEAS GATE SOURCE DRAIN probe_servo_a probe_servo_b ground leak_sense_amp_plus leak_sense_amp_minus leak_servo_plus leak_servo_minus PVTRACER_CHANNEL_CORE
++ RSHUNT=0.511 RDIFF_IN=249500 RFB=174000 RFB_PAR=174000 RFB_P_PAR=174000 RFB_N_PAR=174000 CDIFF=200p
++ RMEAS_IN=20000 RINT=20000 CINT=100n RGATE=100 RGS=100000 RSW_PD=100000 R_SOURCE=2 C_PLUS=100n RZ=1k RZ_PLUS=1k
+X_INA190 force_p DRAIN IMEAS VBIAS supply supply ground INA190A4
+E_VREAD readout_v ground VALUE={(V(VMEAS,ground)-0.250)*(499000/174000)}
+* Positive sense bypass path is 249.5 kΩ plus 87 kΩ effective feedback.
+E_IREAD readout_i ground VALUE={(V(IMEAS,ground)-0.250)/(200*0.511)+(V(readout_v,ground)+V(force_n,ground)-((V(IMEAS,ground)-0.250)/(200*0.511))*0.30-0.250)/336500}
+.ends PVTRACER_TANDEM_SENSE_249K5

@@ -1,0 +1,7 @@
+* Reduced VCOMP bleed for comparison with the 100 ohm baseline.
+.include "../../models/OPA2310.lib"
+.include "../booster.cir"
+
+.subckt PVTRACER_BOOSTER_270 supply reference output ground probe_feedback_a probe_feedback_b
+X_BOOST supply reference output ground probe_feedback_a probe_feedback_b VCOMP_BOOSTER_CORE RBLEED=270
+.ends PVTRACER_BOOSTER_270

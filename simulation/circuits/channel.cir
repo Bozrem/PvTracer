@@ -11,7 +11,7 @@
 + GND DIFF_P DIFF_N CV_PLUS CV_MINUS
 + PARAMS: RSHUNT=3.01 RDIFF_IN=499k RFB=698k RFB_PAR=1e15 RFB_P_PAR={RFB_PAR} RFB_N_PAR={RFB_PAR} CDIFF=100p
 + RMEAS_IN=100k RINT=100k CINT=47n RGATE=100 RGS=100k RSW_PD=100k
-+ R_SOURCE=30 C_PLUS=47n RZ=9.1k RZ_PLUS={RZ} SW_RON=1 SW_ROFF=100MEG
++ R_SOURCE=30 C_PLUS=47n RZ=9.1k RZ_PLUS={RZ} CPLUS_TO_SOURCE=0 SW_RON=1 SW_ROFF=100MEG
 
 * Return selection: low SWEEP_EN selects VCOMP; high selects common ground.
 S_NC SOURCE VCOMP SWEEP_EN GND SW_NC
@@ -50,10 +50,20 @@ V_Z SERVO_FB CV_MINUS 0
 R_Z SERVO_FB CV_MINUS {RZ}
 .endif
 C100 PROBE_A SERVO_FB {CINT}
+* Candidate feedforward returns the existing noninverting compensation to the
+* common pin of the hold/sweep switch so that the gate follows fast return motion.
 .if (RZ_PLUS == 0)
+  .if (CPLUS_TO_SOURCE)
+V_Z_PLUS CV_PLUS_FB SOURCE 0
+  .else
 V_Z_PLUS CV_PLUS_FB VBIAS 0
+  .endif
 .else
+  .if (CPLUS_TO_SOURCE)
+R_Z_PLUS CV_PLUS_FB SOURCE {RZ_PLUS}
+  .else
 R_Z_PLUS CV_PLUS_FB VBIAS {RZ_PLUS}
+  .endif
 .endif
 C_PLUS CV_PLUS CV_PLUS_FB {C_PLUS}
 X_U100B CV_PLUS CV_MINUS 3V3 GND PROBE_A OPAx333

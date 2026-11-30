@@ -32,6 +32,30 @@ _SOURCE = re.compile(r"^(\s*source\s+)(?:\"([^\"]+)\"|'([^']+)'|([^\s]+))(.*)$",
 _VALID_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
+def initial_conditions_card(voltages):
+    """Validate and serialize explicit transient initial node voltages."""
+    if not isinstance(voltages, dict) or not voltages:
+        raise ValueError("initial conditions must be a nonempty JSON object")
+    lines = []
+    seen = set()
+    for node, voltage in voltages.items():
+        if (not isinstance(node, str) or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*", node)
+                or node.lower() in {"0", "gnd"}):
+            raise ValueError(f"invalid initial-condition node name: {node!r}")
+        key = node.lower()
+        if key in seen:
+            raise ValueError(f"duplicate initial-condition node: {node!r}")
+        seen.add(key)
+        try:
+            valid = type(voltage) in (int, float) and math.isfinite(voltage)
+        except OverflowError:
+            valid = False
+        if not valid:
+            raise ValueError(f"initial-condition voltage for {node!r} must be a finite number")
+        lines.append(f".ic v({node})={voltage:.12g}")
+    return "\n".join(lines)
+
+
 def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path, Path], stack: set[Path],
                       inputs: dict[Path, str] | None = None,
                       global_includes: set[Path] | None = None) -> str:
@@ -77,7 +101,7 @@ def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path,
                 raise SpiceError(f"cannot read circuit dependency {candidate}: {exc}") from exc
             if inputs is not None:
                 inputs[candidate] = hashlib.sha256(data).hexdigest()
-            key = hashlib.sha256(str(candidate).encode()).hexdigest()[:14]
+            key = f"{len(cache) + 1:04d}"
             copied = work / "dependencies" / key / candidate.name
             copied.parent.mkdir(parents=True, exist_ok=True)
             cache[candidate] = copied
@@ -92,8 +116,9 @@ def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path,
                 finally:
                     stack.remove(candidate)
             copied.write_bytes(data)
-        quote = '"'
-        result.append(f"{prefix}{quote}{copied.as_posix()}{quote}{suffix}{ending}")
+        # ngspice runs from the deck directory. Keep its staged inputs portable.
+        reference = copied.relative_to(work).as_posix()
+        result.append(f'{prefix}"{reference}"{suffix}{ending}')
     return "".join(result)
 
 
@@ -204,6 +229,13 @@ def run_spice(body: str, analysis: str, vectors: dict[str, str], directory: Path
     (directory / "stdout.log").write_text(process.stdout, encoding="utf-8")
     (directory / "stderr.log").write_text(process.stderr, encoding="utf-8")
     log = process.stdout + "\n" + process.stderr
+    ignored_ic_nodes = re.findall(
+        r"^\s*warning\s*:\s*IC on non-existent node\s*-\s*([^,\r\n]+),\s*ignored\b",
+        log, flags=re.I | re.M,
+    )
+    if ignored_ic_nodes:
+        raise SpiceError("ngspice ignored initial conditions for missing nodes: "
+                         + ", ".join(node.strip() for node in ignored_ic_nodes))
     if process.returncode != 0:
         raise SpiceError(f"ngspice exited with status {process.returncode}; see stdout.log and stderr.log")
     if re.search(r"(?im)(?:^\s*(?:Error:|Fatal error|doAnalyses:.*(?:failed|aborted)|run simulation\(s\) aborted)|"

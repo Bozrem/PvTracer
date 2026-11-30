@@ -1,5 +1,7 @@
 """Command line interface for comparable SPICE measurements."""
 
+from __future__ import annotations
+
 import argparse
 import csv
 from dataclasses import replace
@@ -15,7 +17,7 @@ from .fixture import Harness, leakage_deck
 from .forced import calibrate_forced
 from .provenance import file_identity, run_metadata
 from .scenarios import ROOT, nominal
-from .spice import SpiceError, NUMERICS
+from .spice import NUMERICS, SpiceError, initial_conditions_card
 
 
 def _delay_rows(result, case):
@@ -59,6 +61,20 @@ def _profile(path):
     return path.stem if path.stem in {"tandem", "silicon"} else "perovskite"
 
 
+def _initial_conditions(path):
+    def unique_pairs(pairs):
+        nodes = {}
+        for node, voltage in pairs:
+            if node in nodes:
+                raise ValueError(f"duplicate initial-condition node: {node!r}")
+            nodes[node] = voltage
+        return nodes
+
+    voltages = json.loads(path.read_text(), object_pairs_hook=unique_pairs)
+    initial_conditions_card(voltages)
+    return voltages
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("circuit", type=Path, help="path to a circuit API JSON descriptor")
@@ -89,6 +105,8 @@ def main(argv=None):
     parser.add_argument("--booster", type=Path, help="shared booster descriptor for coupling")
     parser.add_argument("--shared-supply-ohm", type=float, default=0.1)
     parser.add_argument("--shared-ground-ohm", type=float, default=0.01)
+    parser.add_argument("--initial-conditions", type=Path,
+                        help="coupling diagnostic: use transient UIC with node voltages from JSON")
     parser.add_argument("--calibrate", action="store_true",
                         help="fit once at nominal conditions, then report corrected readout")
     parser.add_argument("--calibration-protocol", choices=("cell", "forced"),
@@ -119,6 +137,8 @@ def main(argv=None):
             raise ValueError("range calibration requires the forced protocol")
         if args.probe is not None and args.experiment != "loop":
             raise ValueError("probe selection is only available for loop analysis")
+        if args.initial_conditions is not None and args.experiment != "coupling":
+            raise ValueError("--initial-conditions is only available for coupling")
         profile = args.cell or _profile(args.circuit)
         base = nominal(profile)
         base = replace(base, supply_v=args.supply_v, mode=args.mode, source=args.source,
@@ -148,6 +168,9 @@ def main(argv=None):
             extra_inputs.update(victim=args.victim, booster=booster_path)
             if args.victim_fixture is not None:
                 extra_inputs["victim_fixture"] = args.victim_fixture
+            if args.initial_conditions is not None:
+                coupling["initial_conditions"] = _initial_conditions(args.initial_conditions)
+                extra_inputs["initial_conditions"] = args.initial_conditions
         elif any(x is not None for x in (args.victim, args.victim_cell, args.victim_fixture,
                                          args.victim_command_v, args.booster)):
             raise ValueError("victim and shared booster options require coupling")
@@ -161,6 +184,8 @@ def main(argv=None):
                      args.dwell_ms or [base.dwell_s * 1000],
                      args.seed or [base.seed])]
         metadata = run_metadata(args.circuit)
+        if args.initial_conditions is not None:
+            metadata["simulator_settings"]["transient_initialization"] = "uic"
         if extra_inputs:
             metadata["additional_inputs"] = {key: file_identity(path)
                                              for key, path in extra_inputs.items()}

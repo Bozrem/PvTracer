@@ -38,19 +38,27 @@ R_out internal output 1
             b = Circuit('booster', 'REFBOOST', booster, {})
             c = Conditions(1.0, .001, 0, precondition_s=.003,
                            observation_s=.003, dwell_s=.0001, max_step_s=1e-5)
-            result = run_coupling(a, v, b, c, c, root / 'run', load_a=.017)
-            case = result['external_load']
-            self.assertNotIn('unavailable', case)
-            signals = case['application']['signals']
-            self.assertAlmostEqual(signals['booster_output_v']['at_1ms']['delta'], -.017, places=7)
-            self.assertAlmostEqual(signals['victim_readout_v']['at_1ms']['delta'], -.017, places=7)
-            self.assertAlmostEqual(case['release']['signals']['booster_output_v']['at_1ms']['delta'], .017, places=7)
-            self.assertEqual(len(result['aggressor']['victim_points']), 60)
-            run = root / 'run' / 'external_load'
-            record = json.loads((run / 'inputs.json').read_text())
-            staged = [run / entry['staged_path'] for entry in record['dependencies']
-                      if Path(entry['path']).name in {'first.cir', 'second.cir'}]
-            self.assertEqual(sum(p.read_text().count('.include') for p in staged), 1)
+            for mode, voltages in (('op', None), ('uic', {'booster_out': .25})):
+                with self.subTest(mode=mode):
+                    result = run_coupling(a, v, b, c, c, root / mode, load_a=.017,
+                                          initial_conditions=voltages)
+                    case = result['external_load']
+                    self.assertNotIn('unavailable', case)
+                    signals = case['application']['signals']
+                    self.assertAlmostEqual(signals['booster_output_v']['at_1ms']['delta'], -.017, places=7)
+                    self.assertAlmostEqual(signals['victim_readout_v']['at_1ms']['delta'], -.017, places=7)
+                    self.assertAlmostEqual(case['release']['signals']['booster_output_v']['at_1ms']['delta'],
+                                           .017, places=7)
+                    self.assertEqual(len(result['aggressor']['victim_points']), 60)
+                    run = root / mode / 'external_load'
+                    deck = (run / 'run.cir').read_text()
+                    self.assertEqual(' uic\n' in deck, mode == 'uic')
+                    self.assertEqual('.ic v(booster_out)=0.25\n' in deck, mode == 'uic')
+                    self.assertEqual('transient_initialization' in result, mode == 'uic')
+                    record = json.loads((run / 'inputs.json').read_text())
+                    staged = [run / entry['staged_path'] for entry in record['dependencies']
+                              if Path(entry['path']).name in {'first.cir', 'second.cir'}]
+                    self.assertEqual(sum(p.read_text().count('.include') for p in staged), 1)
 
 
 if __name__ == '__main__':

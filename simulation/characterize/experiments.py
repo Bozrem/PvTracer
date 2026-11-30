@@ -1,5 +1,7 @@
 """SPICE experiments. Fixtures own stimulus and truth, circuits own implementation."""
 
+from __future__ import annotations
+
 from dataclasses import asdict, replace
 import math
 from pathlib import Path
@@ -10,7 +12,7 @@ from .loop_gain import analyze_dual, probe_decks
 from .metrics import (apply_affine, error_summary, fit_affine, power_summary, sample_points,
                       sweep_settling, transient_summary)
 from .scenarios import FULL_SCALE, ROOT, Conditions, staircase, sweep_schedule
-from .spice import SpiceError, run_spice
+from .spice import SpiceError, initial_conditions_card, run_spice
 
 CHANNEL_NODES = {name: name for name in (
     "force_p", "force_n", "sense_p", "sense_n", "command", "sweep_en",
@@ -108,9 +110,14 @@ I_load force_n 0 {load}
 {_short_probes(circuit, probe)}"""
 
 
-def _trace(body, conditions, stop, vectors, directory, *, deduplicate_includes=False):
+def _trace(body, conditions, stop, vectors, directory, *, deduplicate_includes=False,
+           initial_conditions=None):
     step = conditions.max_step_s
-    trace = run_spice(body, f"tran {step:.12g} {stop:.12g} 0 {step:.12g}",
+    analysis = f"tran {step:.12g} {stop:.12g} 0 {step:.12g}"
+    if initial_conditions is not None:
+        body = body.rstrip() + "\n" + initial_conditions_card(initial_conditions)
+        analysis += " uic"
+    trace = run_spice(body, analysis,
                       vectors, directory, deduplicate_includes=deduplicate_includes)
     # Sampling before the end of a dwell must not conceal an incomplete run.
     # Allow only the rounding introduced by serializing the requested stop.

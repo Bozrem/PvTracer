@@ -3,6 +3,9 @@
 This is an electrical characterization, not a thermal or compliance-reserve
 qualification. The current source is bounded outside its operating voltage range.
 """
+
+from __future__ import annotations
+
 from dataclasses import asdict, replace
 import math
 

@@ -1,5 +1,7 @@
 """Two-channel coupling through a shared supply, ground and real booster."""
 
+from __future__ import annotations
+
 from dataclasses import asdict, replace
 import math
 
@@ -55,7 +57,7 @@ def _summarize(trace, start, end):
 
 def run_coupling(aggressor, victim, booster, c, victim_conditions, directory, *,
                  victim_command_v=None, shared_supply_ohm=0.1,
-                 shared_ground_ohm=0.01, load_a=0.017):
+                 shared_ground_ohm=0.01, load_a=0.017, initial_conditions=None):
     """Characterize two disturbances with the same quiet victim and shared rails."""
     if aggressor.kind != 'channel' or victim.kind != 'channel' or booster.kind != 'booster':
         raise ValueError('coupling requires two channels and a booster')
@@ -79,6 +81,9 @@ def run_coupling(aggressor, victim, booster, c, victim_conditions, directory, *,
               'external_load_a': load_a,
               'scope': {'vbias': 'adopted channel VBIAS is private and ideal; its shared coupling is not modeled',
                         'adc': 'ADC and firmware are not present; readouts are analog'}}
+    if initial_conditions is not None:
+        result['transient_initialization'] = {'mode': 'uic',
+                                              'node_voltages_v': initial_conditions}
     for scenario in ('aggressor', 'external_load'):
         if scenario == 'aggressor':
             sweep = _pwl([(0, 0), (start, 0), (start + edge, c.supply_v),
@@ -115,7 +120,7 @@ I_external_load booster_out shared_ground {load}
                 'source_current_a': '-i(v_supply)',
             }
             trace = _trace(body, c, stop, vectors, directory / scenario,
-                           deduplicate_includes=True)
+                           deduplicate_includes=True, initial_conditions=initial_conditions)
             result[scenario] = {'trace_directory': scenario,
                                 'application': _summarize(trace, start, release),
                                 'release': _summarize(trace, release, stop)}

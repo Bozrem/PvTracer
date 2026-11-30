@@ -11,3 +11,7 @@ framework changes and should be discussed separately from circuit tuning.
 Keep the few framework checks focused on independent known values and
 deliberately defective reference circuits. The engineering requirements in
 `docs/specification.md` are separate from characterization output.
+
+Use `node analysis/cli.cjs` (`list`, `inspect`, `compare`, `waveform`) to
+query saved runs, check comparability, and slice waveforms instead of writing
+ad-hoc parsing scripts.

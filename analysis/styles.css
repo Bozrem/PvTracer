@@ -36,6 +36,8 @@ h3 { font-size: 14px; font-weight: 680; }
 .mark { display: grid; place-items: center; width: 40px; height: 40px; color: #d9ead4; background: #2c493d; border: 1px solid #456458; border-radius: 9px; flex: none; }
 .button { border: 1px solid transparent; border-radius: 7px; background: var(--forest); color: #fffef8; padding: 9px 13px; min-height: 38px; font-weight: 630; }
 .button:hover { background: #285143; }
+.button.secondary { background: var(--surface); color: var(--forest); border-color: #bfcbbd; }
+.button.secondary:hover { background: #edf1e8; }
 .import-button { width: 100%; text-align: left; background: #e0edce; color: #1c392d; }
 .import-button:hover { background: #edf6e2; }
 .import-button span { margin-right: 3px; }
@@ -118,6 +120,7 @@ input[type="number"] { width: 132px; background: var(--surface); border: 1px sol
 .pv-chart__legend span { display: inline-block; width: 8px; height: 8px; border-radius: 3px; flex: none; }
 .toolbar + .muted { margin: 9px 0; }
 .notice { padding: 11px 13px; border: 1px solid #e8d2b8; background: #fff4e4; color: #73441f; border-radius: 7px; margin: 10px 0; overflow-wrap: anywhere; }
+.notice.ok { border-color: #c5decb; background: var(--green-bg); color: #1d4e38; }
 .notice p { font-size: 12px; margin-top: 3px; }
 .notice ul { margin: 6px 0 0; padding-left: 18px; font-size: 12px; }
 .empty { min-height: 370px; padding: clamp(22px, 5vw, 55px); display: grid; align-content: center; justify-items: start; background: radial-gradient(circle at top right, #e5edde 0%, transparent 57%), var(--surface); }

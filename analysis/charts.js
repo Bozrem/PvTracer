@@ -38,33 +38,7 @@
     return fmt(v, precision, precision - 1);
   }
   function reducePoints(points, max) {
-    if (points.filter(Boolean).length <= max) return points;
-    // Decimate each contiguous run independently so explicit missing samples stay gaps.
-    const runs = [], run = [];
-    points.forEach(p => { if (p) run.push(p); else if (run.length) { runs.push(run.splice(0)); } });
-    if (run.length) runs.push(run);
-    const budget = Math.max(4, Math.floor(max / runs.length));
-    const reduced = [];
-    runs.forEach((segment, si) => {
-      const partReduced = reduceRun(segment, budget);
-      if (si) reduced.push(null);
-      reduced.push(...partReduced);
-    });
-    return reduced;
-  }
-  function reduceRun(points, max) {
-    if (points.length <= max) return points;
-    // Keep each bucket's first/last and y extrema in source order, preserving spikes.
-    const bucket = Math.ceil(points.length / Math.max(1, Math.floor(max / 4))), out = [];
-    for (let i = 0; i < points.length; i += bucket) {
-      const part = points.slice(i, i + bucket);
-      let lo = 0, hi = 0;
-      part.forEach((p, j) => { if (p[1] < part[lo][1]) lo = j; if (p[1] > part[hi][1]) hi = j; });
-      [0, lo, hi, part.length - 1].sort((a, b) => a - b).forEach(j => {
-        if (!out.length || out[out.length - 1] !== part[j]) out.push(part[j]);
-      });
-    }
-    return out;
+    return root.PvData ? root.PvData.reducePoints(points, max) : points;
   }
 
   function render(container, spec) {

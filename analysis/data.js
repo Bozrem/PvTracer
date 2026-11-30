@@ -142,7 +142,208 @@
     }
     return { headers, columns, skipped };
   }
-  const api = { loadCatalog, issues, caseStatus, waveformFiles, parseWaveform };
+  const EXPERIMENT_NAMES = {
+    range: 'Range', readout: 'Readout', compliance: 'Compliance', step: 'Step',
+    sweep: 'Sweep', coupling: 'Coupling', 'load-step': 'Load step',
+    loop: 'Loop gain', response: 'Response'
+  };
+  const basename = p => String(p || '').replace(/\\/g, '/').split('/').pop();
+  const nice = value => String(value ?? '').replaceAll('_', ' ');
+  const title = value => nice(value).replace(/^\w/, c => c.toUpperCase());
+
+  function runCounts(run) {
+    return (run?.cases || []).reduce((out, c) => {
+      out[caseStatus(c)]++;
+      return out;
+    }, { measured: 0, partial: 0, unavailable: 0 });
+  }
+  function runStatus(run) {
+    const n = runCounts(run);
+    if (!n.measured && !n.partial) return 'unavailable';
+    return n.unavailable || n.partial || run?.calibrationError || issues(run?.calibration).length
+      ? 'partial' : 'measured';
+  }
+  function runMeta(run) {
+    const exp = run?.manifest?.experiment ||
+      (run?.cases || []).find(c => c.data?.experiment)?.data.experiment || 'unknown';
+    const circuit = run?.manifest?.circuit ||
+      (run?.cases || []).find(c => c.data?.netlist)?.data.netlist || run?.id || '';
+    const label = typeof run?.manifest?.label === 'string' ? run.manifest.label.trim() : '';
+    return {
+      experiment: exp,
+      experimentName: EXPERIMENT_NAMES[exp] || title(exp),
+      circuit,
+      circuitName: title(basename(circuit).replace(/\.(json|cir)$/i, '').replace(/-/g, ' ')),
+      label,
+      runName: basename(run?.path) || 'Selected run',
+      frameworkVersion: run?.manifest?.framework_version || 'Legacy / unversioned',
+      frameworkFingerprint: run?.manifest?.framework_fingerprint || null,
+      descriptorSha256: run?.manifest?.descriptor?.sha256 || null
+    };
+  }
+
+  function timeBound(values, target, upper = false) {
+    let lo = 0, hi = values.length;
+    while (lo < hi) {
+      const mid = lo + Math.floor((hi - lo) / 2);
+      const value = values[mid];
+      if (value < target || (upper && value === target)) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  function _reduceRun(points, max) {
+    if (points.length <= max) return points;
+    const bucket = Math.ceil(points.length / Math.max(1, Math.floor(max / 4))), out = [];
+    for (let i = 0; i < points.length; i += bucket) {
+      const part = points.slice(i, i + bucket);
+      let lo = 0, hi = 0;
+      for (let j = 0; j < part.length; j++) {
+        if (part[j][1] < part[lo][1]) lo = j;
+        if (part[j][1] > part[hi][1]) hi = j;
+      }
+      for (const j of [0, lo, hi, part.length - 1].sort((a, b) => a - b)) {
+        if (!out.length || out[out.length - 1] !== part[j]) out.push(part[j]);
+      }
+    }
+    return out;
+  }
+
+  function reducePoints(points, max) {
+    if (!Array.isArray(points) || points.filter(Boolean).length <= max) return points;
+    const runs = [], run = [];
+    for (const p of points) {
+      if (p) run.push(p);
+      else if (run.length) runs.push(run.splice(0));
+    }
+    if (run.length) runs.push(run);
+    const budget = Math.max(4, Math.floor(max / runs.length));
+    const reduced = [];
+    runs.forEach((segment, si) => {
+      if (si) reduced.push(null);
+      reduced.push(..._reduceRun(segment, budget));
+    });
+    return reduced;
+  }
+
+  function sweepPointBounds(trace, caseRecord) {
+    const times = trace?.columns?.[0];
+    if (trace?.headers?.[0] !== 'time' || !Array.isArray(times) || times.length < 2) return [];
+    const data = caseRecord?.data || {};
+    const updates = data.point_updates_s;
+    const savedPoints = data.points;
+    if (!Array.isArray(updates) || !updates.length ||
+        !updates.every(finite) || !updates.every((t, i) => !i || t > updates[i - 1])) {
+      return [];
+    }
+    const traceStart = times[0], traceEnd = times[times.length - 1];
+    const hasPointIndex = Array.isArray(savedPoints) && savedPoints.some(p => Number.isInteger(p?.point_index));
+    const candidates = updates.map((t, index) => ({ time: t, index }))
+      .filter(item => item.time >= traceStart && item.time <= traceEnd);
+    const bounds = [];
+    for (let i = 0; i < candidates.length; i++) {
+      const start = candidates[i].time;
+      const end = candidates[i + 1]?.time ?? traceEnd;
+      if (!(end > start)) continue;
+      if (timeBound(times, start) >= timeBound(times, end, true)) continue;
+      const pointIndex = candidates[i].index;
+      const point = Array.isArray(savedPoints)
+        ? (hasPointIndex ? savedPoints.find(p => p?.point_index === pointIndex) : savedPoints[pointIndex])
+        : null;
+      bounds.push({
+        pointIndex,
+        number: pointIndex + 1,
+        start,
+        end,
+        command: point?.command_v
+      });
+    }
+    return bounds;
+  }
+
+  function interpolateAt(xs, ys, at) {
+    if (!Array.isArray(xs) || !Array.isArray(ys) || xs.length !== ys.length || !xs.length || !finite(at)) return null;
+    if (at < xs[0] || at > xs[xs.length - 1]) return null;
+    const hi = timeBound(xs, at);
+    if (hi < xs.length && xs[hi] === at) return finite(ys[hi]) ? ys[hi] : null;
+    const lo = hi - 1;
+    if (lo < 0 || !finite(ys[lo]) || !finite(ys[hi])) return null;
+    const span = xs[hi] - xs[lo];
+    if (!(span > 0)) return null;
+    return ys[lo] + ((at - xs[lo]) / span) * (ys[hi] - ys[lo]);
+  }
+
+  function summarizeSeries(xs, ys, options = {}) {
+    if (!Array.isArray(xs) || !Array.isArray(ys) || xs.length !== ys.length || !xs.length) return null;
+    const startIdx = finite(options.from) ? timeBound(xs, options.from) : 0;
+    const endIdx = finite(options.to) ? timeBound(xs, options.to, true) : xs.length;
+    if (startIdx >= endIdx) return null;
+    const pairs = [];
+    let min = null, max = null, area = 0, span = 0, sum = 0, finiteCount = 0;
+    let prevX = null, prevY = null;
+    for (let i = startIdx; i < endIdx; i++) {
+      const x = xs[i], y = ys[i];
+      if (!finite(x) || !finite(y)) {
+        pairs.push(null);
+        prevX = prevY = null;
+        continue;
+      }
+      pairs.push([x, y]);
+      finiteCount++;
+      sum += y;
+      if (!min || y < min.y) min = { x, y };
+      if (!max || y > max.y) max = { x, y };
+      if (prevX !== null && x > prevX) {
+        const dt = x - prevX;
+        area += dt * (prevY + y) / 2;
+        span += dt;
+      }
+      prevX = x;
+      prevY = y;
+    }
+    if (!finiteCount) return null;
+    const first = pairs.find(Boolean);
+    let last = null;
+    for (let i = pairs.length - 1; i >= 0; i--) { if (pairs[i]) { last = pairs[i]; break; } }
+    const out = {
+      count: endIdx - startIdx,
+      finiteCount,
+      startX: xs[startIdx],
+      endX: xs[endIdx - 1],
+      start: first[1],
+      end: last[1],
+      min,
+      max,
+      peakAbs: Math.abs(min.y) >= Math.abs(max.y) ? { x: min.x, y: min.y, abs: Math.abs(min.y) }
+        : { x: max.x, y: max.y, abs: Math.abs(max.y) },
+      peakToPeak: max.y - min.y,
+      mean: span > 0 ? area / span : sum / finiteCount
+    };
+    if (finite(options.baselineAt)) {
+      const baseline = interpolateAt(xs, ys, options.baselineAt);
+      if (baseline !== null) {
+        const minD = min.y - baseline, maxD = max.y - baseline;
+        const peakD = Math.abs(minD) >= Math.abs(maxD)
+          ? { x: min.x, y: min.y, delta: minD, absDelta: Math.abs(minD) }
+          : { x: max.x, y: max.y, delta: maxD, absDelta: Math.abs(maxD) };
+        out.baselineAt = options.baselineAt;
+        out.baseline = baseline;
+        out.minDelta = { x: min.x, y: min.y, delta: minD };
+        out.maxDelta = { x: max.x, y: max.y, delta: maxD };
+        out.peakAbsDelta = peakD;
+        out.endDelta = last[1] - baseline;
+      }
+    }
+    if (options.maxSamples > 0) out.samples = reducePoints(pairs, options.maxSamples);
+    return out;
+  }
+
+  const api = {
+    EXPERIMENT_NAMES, loadCatalog, issues, caseStatus, waveformFiles, parseWaveform,
+    runCounts, runStatus, runMeta, timeBound, reducePoints, sweepPointBounds,
+    interpolateAt, summarizeSeries
+  };
   root.PvData = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(globalThis);

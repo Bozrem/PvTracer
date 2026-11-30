@@ -1,10 +1,11 @@
 /* Saved-run analysis adapters. No simulator or DOM dependency. */
 (function (root) {
   'use strict';
+  const PvData = root.PvData || (typeof require === 'function' ? require('./data.js') : null);
   const handlers = Object.create(null);
   const projections = [];
   const finite = n => typeof n === 'number' && Number.isFinite(n);
-  const fmt = (n, unit) => {
+  const fmt = (n, unit = '') => {
     if (!finite(n)) return '—';
     const scaled = {V: [1e3, 'mV'], A: [1e6, 'µA'], W: [1e3, 'mW'], s: [1e3, 'ms']}[unit];
     if (scaled && n !== 0 && Math.abs(n) < (unit === 'A' ? .001 : 1)) {
@@ -13,8 +14,16 @@
     if (unit === 'A' && Math.abs(n) < 1) return `${Number((n * 1e3).toPrecision(5))} mA`;
     return `${Number(n.toPrecision(5))} ${unit}`.trim();
   };
+  const fmtSigned = (n, unit = '') => {
+    if (!finite(n)) return '—';
+    if (n === 0) return fmt(0, unit);
+    const body = fmt(Math.abs(n), unit);
+    return (n > 0 ? '+' : '−') + body;
+  };
   const human = s => String(s).replace(/_/g, ' ');
-  const addMetric = (view, label, n, unit, detail) => { if (finite(n)) view.metrics.push({label, value: fmt(n, unit), ...(detail ? {detail} : {})}); };
+  const addMetric = (view, label, n, unit, detail, extra) => {
+    if (finite(n)) view.metrics.push({label, value: fmt(n, unit), raw: n, unit, ...(detail ? {detail} : {}), ...(extra || {})});
+  };
   const addChart = (view, title, xLabel, yLabel, series, description, log) => {
     series = series.map(s => ({...s, points: s.points.map(p =>
       p && finite(p[0]) && finite(p[1]) && (!log || p[0] > 0) ? p : null)})).filter(s => s.points.some(Boolean));
@@ -161,8 +170,14 @@
     if (biasRows.length) v.tables.unshift({title:'DC bias used for AC analysis', columns:['Injection','Quantity','Measured'], rows:biasRows});
     const crossing = loop.unity_crossings?.[0];
     if (finite(crossing?.frequency_hz)) {
-      v.metrics.push({label:'First unity crossing', value:fmt(crossing.frequency_hz,'Hz'),
+      v.metrics.push({label:'First unity crossing', value:fmt(crossing.frequency_hz,'Hz'), raw:crossing.frequency_hz, unit:'Hz',
         detail:`Probe ${d.probe || 'unrecorded'} · phase margin ${fmt(crossing.phase_margin_deg,'°')}`, summary:true});
+      addMetric(v, 'First unity phase margin', crossing.phase_margin_deg, '°', `At ${fmt(crossing.frequency_hz,'Hz')}`);
+    }
+    const phaseCrossing = loop.phase_crossings?.[0];
+    if (finite(phaseCrossing?.gain_margin_db)) {
+      addMetric(v, 'First phase crossing gain margin', phaseCrossing.gain_margin_db, 'dB',
+        `At ${fmt(phaseCrossing.frequency_hz,'Hz')} (${fmt(phaseCrossing.phase_deg,'°')})`);
     }
     return v;
   }
@@ -172,7 +187,8 @@
       const t=(d[path]||{})[event]; if (!t) continue;
       const rows=[];
       for (const [key,s] of Object.entries(t.signals||{})) {
-        if (!key.startsWith('victim_') && !key.includes('supply') && !key.includes('booster')) continue;
+        if (!key.startsWith('victim_') && !key.startsWith('shared_') && !key.includes('supply') &&
+            !key.includes('booster') && key !== 'source_current_a') continue;
         const unit=/(_i|_a)$/.test(key) ? 'A' : /_w$/.test(key) ? 'W' : 'V';
         const tail=s.tail_from_1ms || {};
         rows.push([human(key),fmt(s.pre_event,unit),fmt(s.min && s.min.delta,unit),fmt(s.min && s.min.time_s,'s'),fmt(s.max && s.max.delta,unit),fmt(s.max && s.max.time_s,'s'),fmt(tail.signed_delta,unit),fmt(tail.time_s,'s'),fmt(s.late_mean,unit),fmt(s.late_peak_to_peak,unit)]);
@@ -190,6 +206,9 @@
         const extremes = [s?.min, s?.max].filter(x => finite(x?.delta)).sort((a,b) => Math.abs(b.delta) - Math.abs(a.delta));
         if (extremes.length) addMetric(v,`${label} ${event} · victim voltage peak change`, extremes[0].delta, 'V',
           finite(extremes[0].time_s) ? `At ${fmt(extremes[0].time_s,'s')} in saved trace` : undefined);
+        const tail = s?.tail_from_1ms;
+        if (finite(tail?.signed_delta)) addMetric(v,`${label} ${event} · victim deviation ≥1 ms`, tail.signed_delta, 'V',
+          finite(tail.time_s) ? `At ${fmt(tail.time_s,'s')} in saved trace` : undefined);
       }
     }
     addMetric(v,'Victim command',d.victim_command_v,'V');
@@ -240,7 +259,191 @@
       {label:'Response phase', inputs, unit:'°', measure:(r,i) => Math.atan2(i,r) * 180 / Math.PI}
     ];
   });
-  const api={register,describe,registerWaveform,waveformFields};
+  const stableJson = value => {
+    if (Array.isArray(value)) return '[' + value.map(stableJson).join(',') + ']';
+    if (value && typeof value === 'object') {
+      return '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + stableJson(value[k])).join(',') + '}';
+    }
+    return JSON.stringify(value);
+  };
+  const simVersion = run => run?.manifest?.simulator?.version?.split('\n').find(l => /ngspice/i.test(l))
+    ?.replace(/^\*+\s*/, '').trim() || null;
+
+  function pairCases(baseRun, candRun) {
+    const baseCases = baseRun?.cases || [], candCases = candRun?.cases || [];
+    const pairs = [], usedCand = new Set();
+    const condKey = c => c?.data?.conditions ? stableJson(c.data.conditions) : null;
+    for (let bi = 0; bi < baseCases.length; bi++) {
+      const bc = baseCases[bi], key = condKey(bc);
+      let ci = -1;
+      if (key !== null) ci = candCases.findIndex((c, idx) => !usedCand.has(idx) && condKey(c) === key);
+      if (ci < 0) ci = candCases.findIndex((c, idx) => !usedCand.has(idx) && c.id === bc.id);
+      if (ci < 0 && bi < candCases.length && !usedCand.has(bi)) ci = bi;
+      if (ci >= 0) usedCand.add(ci);
+      pairs.push({ baseIndex: bi, candIndex: ci >= 0 ? ci : null, baseCase: bc, candCase: ci >= 0 ? candCases[ci] : null });
+    }
+    return pairs;
+  }
+
+  function comparabilityChecks(baseRun, candRun, baseCase, candCase) {
+    const bm = baseRun?.manifest || {}, cm = candRun?.manifest || {};
+    const bd = baseCase?.data || {}, cd = candCase?.data || {};
+    const rows = [
+      ['Experiment', bd.experiment || bm.experiment || 'unknown', cd.experiment || cm.experiment || 'unknown'],
+      ['Cell profile', bm.cell || bd.conditions?.cell || 'unrecorded', cm.cell || cd.conditions?.cell || 'unrecorded'],
+      ['Framework version', bm.framework_version || 'unrecorded', cm.framework_version || 'unrecorded'],
+      ['Framework fingerprint', bm.framework_fingerprint || 'unrecorded', cm.framework_fingerprint || 'unrecorded'],
+      ['Simulator', simVersion(baseRun) || 'unrecorded', simVersion(candRun) || 'unrecorded'],
+      ['Simulator settings', stableJson(bm.simulator_settings || {}), stableJson(cm.simulator_settings || {})],
+      ['Case conditions', stableJson(bd.conditions || {}), stableJson(cd.conditions || {})]
+    ];
+    for (const key of new Set([...Object.keys(bm.additional_inputs || {}), ...Object.keys(cm.additional_inputs || {})]).values()) {
+      if (key === 'victim') continue;
+      rows.push([`Additional input: ${key}`, bm.additional_inputs?.[key]?.sha256 || 'none', cm.additional_inputs?.[key]?.sha256 || 'none']);
+    }
+    const checks = rows.map(([field, baseline, candidate]) => ({
+      field,
+      status: baseline === candidate ? 'match' : 'differs',
+      baseline,
+      candidate
+    }));
+    const warnings = checks.filter(c => c.status === 'differs')
+      .map(c => `${c.field} differs (baseline: ${c.baseline}, candidate: ${c.candidate})`);
+    return { comparable: warnings.length === 0, warnings, checks };
+  }
+
+  function compareRuns(baseRun, candRun, options = {}) {
+    const pairs = pairCases(baseRun, candRun);
+    const hasExplicit = Number.isInteger(options.baseCaseIndex) || Number.isInteger(options.candCaseIndex);
+    const pair = hasExplicit ? null : (pairs.find(p => p.candCase) || pairs[0]);
+    const bi = Number.isInteger(options.baseCaseIndex) ? options.baseCaseIndex : (pair?.baseIndex ?? 0);
+    const ci = Number.isInteger(options.candCaseIndex) ? options.candCaseIndex : (pair?.candIndex ?? 0);
+    const baseCase = baseRun?.cases?.[bi] || null;
+    const candCase = candRun?.cases?.[ci] || null;
+    const comparability = comparabilityChecks(baseRun, candRun, baseCase, candCase);
+    const baseView = baseCase ? describe(baseRun, baseCase) : blank();
+    const candView = candCase ? describe(candRun, candCase) : blank();
+    const baseByLabel = new Map((baseView.metrics || []).map(m => [m.label, m]));
+    const candByLabel = new Map((candView.metrics || []).map(m => [m.label, m]));
+    const labels = [...new Set([...baseByLabel.keys(), ...candByLabel.keys()])];
+    const metrics = labels.map(label => {
+      const bm = baseByLabel.get(label), cm = candByLabel.get(label);
+      const hasRaw = finite(bm?.raw) && finite(cm?.raw);
+      const delta = hasRaw ? cm.raw - bm.raw : null;
+      const unit = cm?.unit ?? bm?.unit ?? '';
+      const relPct = hasRaw && bm.raw !== 0 ? (delta / Math.abs(bm.raw)) * 100 : null;
+      const relText = !finite(relPct) ? '—' : (delta === 0 ? '0%' : `${relPct >= 0 ? '+' : ''}${relPct.toFixed(2)}%`);
+      return {
+        label,
+        unit,
+        baseline: bm ? bm.value : '—',
+        candidate: cm ? cm.value : '—',
+        baseRaw: finite(bm?.raw) ? bm.raw : null,
+        candRaw: finite(cm?.raw) ? cm.raw : null,
+        delta,
+        deltaFormatted: hasRaw ? fmtSigned(delta, unit) : '—',
+        relPct,
+        relText,
+        baseDetail: bm?.detail || null,
+        candDetail: cm?.detail || null
+      };
+    });
+    const baseCharts = new Map((baseView.charts || []).map(c => [c.title, c]));
+    const candCharts = new Map((candView.charts || []).map(c => [c.title, c]));
+    const charts = [];
+    for (const titleText of new Set([...baseCharts.keys(), ...candCharts.keys()])) {
+      const bc = baseCharts.get(titleText), cc = candCharts.get(titleText);
+      const ref = bc || cc;
+      charts.push({
+        title: titleText,
+        xLabel: ref.xLabel,
+        yLabel: ref.yLabel,
+        ...(ref.xScale ? { xScale: ref.xScale } : {}),
+        ...(ref.description ? { description: ref.description } : {}),
+        series: [
+          ...(bc ? bc.series.map(s => ({ ...s, label: `Baseline · ${s.label}` })) : []),
+          ...(cc ? cc.series.map(s => ({ ...s, label: `Candidate · ${s.label}` })) : [])
+        ]
+      });
+    }
+    return {
+      baseCaseIndex: bi,
+      candCaseIndex: ci,
+      baseCaseId: baseCase?.id || null,
+      candCaseId: candCase?.id || null,
+      baseStatus: PvData ? PvData.caseStatus(baseCase) : null,
+      candStatus: PvData ? PvData.caseStatus(candCase) : null,
+      pairs,
+      comparability,
+      metrics,
+      charts
+    };
+  }
+
+  const signalUnit = key => /(_i|_a)$/.test(key) ? 'A' : /_w$/.test(key) ? 'W' : /_v$/.test(key) ? 'V' : '';
+
+  function queryWaveform(trace, caseRecord, options = {}) {
+    if (!PvData) throw new Error('PvData is required for waveform queries');
+    const headers = trace?.headers || [], columns = trace?.columns || [];
+    if (headers.length < 2 || !columns[0]?.length) throw new Error('Waveform has no readable data rows');
+    const xRawName = headers[0], xs = columns[0];
+    const isTime = xRawName === 'time', isFreq = xRawName === 'frequency';
+    const dataHeaders = headers.slice(1);
+    const projected = waveformFields(dataHeaders, caseRecord);
+    const available = [
+      ...dataHeaders.map((name, i) => ({
+        name,
+        label: name,
+        unit: signalUnit(name),
+        values: columns[i + 1]
+      })),
+      ...projected.map(field => ({
+        name: field.label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
+        label: field.label,
+        unit: field.unit || '',
+        values: xs.map((_, i) => {
+          const vals = field.inputs.map(k => columns[headers.indexOf(k)]?.[i]);
+          return vals.every(finite) ? field.measure(...vals) : null;
+        })
+      }))
+    ];
+    let selected = available;
+    if (Array.isArray(options.signals) && options.signals.length) {
+      const wants = options.signals.map(s => String(s).trim().toLowerCase());
+      selected = available.filter(s => wants.includes(s.name.toLowerCase()) || wants.includes(s.label.toLowerCase()));
+      if (!selected.length) {
+        throw new Error(`No matching signal(s) (${options.signals.join(', ')}); available: ${available.map(s => s.name).join(', ')}`);
+      }
+    }
+    let from = finite(options.from) ? options.from : (isTime && finite(options.fromMs) ? options.fromMs / 1000 : undefined);
+    let to = finite(options.to) ? options.to : (isTime && finite(options.toMs) ? options.toMs / 1000 : undefined);
+    let pointBound = null;
+    if (options.pointIndex !== undefined && options.pointIndex !== null) {
+      const bounds = PvData.sweepPointBounds(trace, caseRecord);
+      pointBound = bounds.find(b => b.pointIndex === Number(options.pointIndex));
+      if (!pointBound) throw new Error(`Sweep point ${options.pointIndex} is unavailable in this trace`);
+      from = pointBound.start;
+      to = pointBound.end;
+    }
+    const baselineAt = finite(options.baseline) ? options.baseline
+      : (isTime && finite(options.baselineMs) ? options.baselineMs / 1000 : (finite(from) ? from : undefined));
+    const signals = selected.map(sig => {
+      const stats = PvData.summarizeSeries(xs, sig.values, {
+        from, to, baselineAt, maxSamples: options.maxSamples
+      });
+      return { name: sig.name, label: sig.label, unit: sig.unit, stats };
+    });
+    return {
+      xAxis: xRawName,
+      xUnit: isTime ? 's' : isFreq ? 'Hz' : '',
+      window: [finite(from) ? from : xs[0], finite(to) ? to : xs[xs.length - 1]],
+      point: pointBound,
+      totalSamples: xs.length,
+      signals
+    };
+  }
+
+  const api={register,describe,registerWaveform,waveformFields,compareRuns,pairCases,comparabilityChecks,queryWaveform,fmt,fmtSigned};
   root.PvViews=api;
   if (typeof module !== 'undefined' && module.exports) module.exports=api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

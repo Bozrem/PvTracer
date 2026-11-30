@@ -30,11 +30,15 @@ requirement pass.
 **Waveforms** opens a saved trace on demand with time or frequency axes,
 related signal overlays, and selected quantities derived from the samples.
 Hover over a plot, or focus it and use the arrow keys, to inspect a point. For
-Sweep time traces, drag horizontally across the plot to zoom. The Start and End
-fields accept milliseconds and **Zoom** applies them; **Full sweep** restores
-the saved time span. When saved update-time metadata is available, Sweep point
-selection jumps to that recorded update and ends at the next update (or the
-saved trace end for the last point).
+any time-domain trace (`step`, `load-step`, `coupling`, `sweep`, etc.), drag
+horizontally across the plot to zoom; the Start and End fields accept
+milliseconds and **Zoom** applies them while **Full trace** / **Full sweep**
+restores the saved time span. When saved update-time metadata is available on a
+primary sweep trace, Sweep point selection jumps to that recorded update and
+ends at the next update (or the saved trace end for the last point).
+**Compare runs** puts a baseline run and candidate run side by side, checks
+whether `framework_fingerprint`, simulator settings, fixture hashes, and case
+conditions match, prints signed deltas, and overlays matching charts.
 **Run record** includes the original conditions, calibration, scope, simulator
 identity, and available hashes. Older runs can be inspected with the metadata
 they recorded.
@@ -91,6 +95,16 @@ PvViews.registerWaveform(headers => {
 });
 ```
 
-The reader and view registry can also be loaded as CommonJS modules.
-Run the standalone reader checks with `node --test analysis/test/*.test.cjs`
+The reader and view registry can also be loaded as CommonJS modules, and
+[cli.cjs](cli.cjs) exposes the same loader, view adapters, comparability checks,
+and waveform window queries directly on the command line for scripts and agents:
+
+```sh
+node analysis/cli.cjs list simulation/runs
+node analysis/cli.cjs inspect simulation/runs/coupling-diagnosis/coupling-cjcxv_nx
+node analysis/cli.cjs compare <baseline-run-dir> <candidate-run-dir> --strict
+node analysis/cli.cjs waveform <run-dir> --from-ms 20 --to-ms 21.667 --signal victim_terminal_v
+```
+
+Run the standalone reader and CLI checks with `node --test analysis/test/*.test.cjs`
 from the project directory or `node --test test/*.test.cjs` from this folder.

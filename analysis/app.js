@@ -6,30 +6,25 @@
   const folder = $('folder');
   const filter = $('run-filter');
   const state = { runs: [], diagnostics: [], selected: null, caseIndex: 0, page: 'overview',
-                  tab: 'measurements', loading: false, source: '', ticket: 0 };
-  const names = { range: 'Range', readout: 'Readout', compliance: 'Compliance', step: 'Step',
-                  sweep: 'Sweep', coupling: 'Coupling', 'load-step': 'Load step',
-                  loop: 'Loop gain', response: 'Response' };
+                  tab: 'measurements', loading: false, source: '', ticket: 0,
+                  compare: { baseRun: null, candRun: null, baseCaseIndex: 0, candCaseIndex: 0 } };
+  const names = PvData.EXPERIMENT_NAMES;
   const labels = { measured: 'Measured', partial: 'Partial', unavailable: 'Unavailable' };
-  const basename = path => String(path || '').replace(/\\/g, '/').split('/').pop();
   const nice = value => String(value ?? '').replaceAll('_', ' ');
   const title = value => nice(value).replace(/^\w/, c => c.toUpperCase());
-  const experiment = run => run.manifest?.experiment || run.cases.find(c => c.data?.experiment)?.data.experiment || 'unknown';
-  const circuit = run => run.manifest?.circuit || run.cases.find(c => c.data?.netlist)?.data.netlist || run.id;
-  const circuitName = run => title(basename(circuit(run)).replace(/\.(json|cir)$/i, '').replace(/-/g, ' '));
-  const experimentName = run => names[experiment(run)] || title(experiment(run));
-  const runName = run => basename(run.path) || 'Selected run';
-  const runLabel = run => typeof run.manifest?.label === 'string' ? run.manifest.label.trim() : '';
-  const version = run => run.manifest?.framework_version || 'Legacy / unversioned';
+  const metaOf = run => PvData.runMeta(run);
+  const experiment = run => metaOf(run).experiment;
+  const circuit = run => metaOf(run).circuit;
+  const circuitName = run => metaOf(run).circuitName;
+  const experimentName = run => metaOf(run).experimentName;
+  const runName = run => metaOf(run).runName;
+  const runLabel = run => metaOf(run).label;
+  const version = run => metaOf(run).frameworkVersion;
   const fileTime = run => run.modified ? new Date(run.modified).toLocaleString() : 'Time unavailable';
-  const counts = run => run.cases.reduce((out, c) => (out[PvData.caseStatus(c)]++, out),
-                                        { measured: 0, partial: 0, unavailable: 0 });
   const statusByRun = new WeakMap();
   const status = run => {
     if (statusByRun.has(run)) return statusByRun.get(run);
-    const n = counts(run);
-    const value = !n.measured && !n.partial ? 'unavailable' :
-      n.unavailable || n.partial || run.calibrationError || PvData.issues(run.calibration).length ? 'partial' : 'measured';
+    const value = PvData.runStatus(run);
     statusByRun.set(run, value);
     return value;
   };
@@ -345,7 +340,7 @@
 
     const apply = el('button', 'button', 'Zoom');
     apply.type = 'submit';
-    const full = button('Full sweep', 'link-button', () => resetRange());
+    const full = button('Full trace', 'link-button', () => resetRange());
     const pointsWrap = el('div', 'field waveform-points');
     const pointsLabel = el('label', '', 'Sweep point');
     const pointsSelect = el('select');
@@ -355,35 +350,26 @@
     rangeForm.append(startWrap, endWrap, apply, full, pointsWrap);
     section.append(rangeForm, meta, chart);
 
-    function timeBound(values, targetMs, upper = false) {
-      let lo = 0, hi = values.length;
-      while (lo < hi) {
-        const mid = lo + Math.floor((hi - lo) / 2);
-        const valueMs = values[mid] * 1000;
-        if (valueMs < targetMs || (upper && valueMs === targetMs)) lo = mid + 1;
-        else hi = mid;
-      }
-      return lo;
-    }
+    const timeBound = (values, targetMs, upper = false) => PvData.timeBound(values, targetMs / 1000, upper);
     function applyRange(a, b, pointIndex = null) {
       if (!zoomEnabled || !trace || trace.headers[0] !== 'time') return;
       const times = trace.columns[0];
       const lo = times[0] * 1000;
       const hi = times[times.length - 1] * 1000;
       if (a == null && (!startInput.value.trim() || !endInput.value.trim())) {
-        meta.textContent = 'Enter both time bounds, or choose Full sweep.';
+        meta.textContent = `Enter both time bounds, or choose ${full.textContent}.`;
         return;
       }
       const from = Number(a ?? startInput.value);
       const to = Number(b ?? endInput.value);
       if (!Number.isFinite(from) || !Number.isFinite(to) || from >= to) {
-        meta.textContent = 'Enter a valid positive-width time range, or choose Full sweep.';
+        meta.textContent = `Enter a valid positive-width time range, or choose ${full.textContent}.`;
         return;
       }
       const clampedA = Math.max(lo, Math.min(hi, from));
       const clampedB = Math.max(lo, Math.min(hi, to));
       if (!(clampedB > clampedA)) {
-        meta.textContent = 'That range does not overlap the saved waveform. Choose Full sweep or enter an in-range interval.';
+        meta.textContent = `That range does not overlap the saved waveform. Choose ${full.textContent} or enter an in-range interval.`;
         return;
       }
       const first = timeBound(times, clampedA);
@@ -507,39 +493,18 @@
         signals.node.value = headers.find(header => /(^|victim_)terminal_v$/.test(header)) ||
           [...projected].find(([, field]) => field.label === 'Response magnitude')?.[0] || headers[0];
         signals.node.disabled = false;
-        const data = c?.data || {};
-        const times = data.point_updates_s;
-        const savedPoints = data.points;
         const primary = /(?:^|\/)trace\/waveform\.dat$/i.test(paths[i].path) ||
           (paths.length === 1 && rawTimeTrace(trace));
-        zoomEnabled = experiment(run) === 'sweep' && rawTimeTrace(trace);
+        zoomEnabled = rawTimeTrace(trace);
         rangeForm.hidden = !zoomEnabled;
+        full.textContent = experiment(run) === 'sweep' ? 'Full sweep' : 'Full trace';
         if (zoomEnabled) {
           startInput.value = String(trace.columns[0][0] * 1000);
           endInput.value = String(trace.columns[0].at(-1) * 1000);
         }
-        const pointEnabled = zoomEnabled && primary;
-        if (pointEnabled && Array.isArray(times) && times.length &&
-            times.every(Number.isFinite) && times.every((time, index) => !index || time > times[index - 1])) {
-          const traceStart = trace.columns[0][0];
-          const traceEnd = trace.columns[0].at(-1);
-          const candidates = times.map((time, index) => ({ time, index }))
-            .filter(item => item.time >= traceStart && item.time <= traceEnd);
-          const validPoints = [];
-          for (let i = 0; i < candidates.length; i++) {
-            const start = candidates[i].time;
-            const end = candidates[i + 1]?.time ?? traceEnd;
-            if (!(end > start)) continue;
-            const first = timeBound(trace.columns[0], start * 1000);
-            const last = timeBound(trace.columns[0], end * 1000, true);
-            if (first >= last) continue;
-            const sourceIndex = candidates[i].index;
-            const indexedPoint = Array.isArray(savedPoints) ?
-              savedPoints.find(point => point?.point_index === sourceIndex) : null;
-            const positionalPoint = Array.isArray(savedPoints) &&
-              !savedPoints.some(point => Number.isInteger(point?.point_index)) ? savedPoints[sourceIndex] : null;
-            validPoints.push({ start, end, number: sourceIndex + 1, command: (indexedPoint || positionalPoint)?.command_v });
-          }
+        const pointEnabled = experiment(run) === 'sweep' && zoomEnabled && primary;
+        if (pointEnabled) {
+          const validPoints = PvData.sweepPointBounds(trace, c);
           pointBounds = validPoints.map(point => [point.start, point.end]);
           const placeholder = el('option', '', 'Choose point');
           placeholder.value = '';
@@ -592,7 +557,7 @@
     if (run.calibration) details(node, 'Calibration references and coefficients', run.calibration);
     if (c?.data) details(node, 'Raw result JSON', c.data);
     if (run.manifest) details(node, 'Raw run manifest', run.manifest);
-    const manifests = [...run.files].filter(([path]) => basename(path) === 'inputs.json');
+    const manifests = [...run.files].filter(([path]) => path.split('/').pop() === 'inputs.json');
     if (manifests.length) {
       const evidence = panel(parent, 'Simulator input manifests', 'Executed deck and dependency hashes');
       const value = el('pre', '', 'Select a manifest to read it.');
@@ -610,6 +575,139 @@
       }).wrap, value);
     }
   }
+  function caseLabel(v) {
+    const c = v.data?.conditions;
+    const context = c ? [c.mode, Number.isFinite(c.temperature_c) ? `${c.temperature_c} °C` : '',
+                          Number.isFinite(c.capacitance_f) ? `${Number((c.capacitance_f * 1e9).toPrecision(4))} nF` : '',
+                          Number.isFinite(c.dwell_s) ? `${Number((c.dwell_s * 1000).toPrecision(4))} ms dwell` : '',
+                          Number.isFinite(c.seed) ? `seed ${c.seed}` : ''].filter(Boolean).join(' · ') : '';
+    return [v.id, labels[PvData.caseStatus(v)], context].filter(Boolean).join(' · ');
+  }
+  function runDisplayLabel(run) {
+    const label = runLabel(run);
+    const context = `${circuitName(run)} · ${experimentName(run)}`;
+    return label ? `${label} (${context})` : `${context} · ${runName(run)}`;
+  }
+  function pairDefaults(baseRun, candRun) {
+    const pairs = baseRun && candRun ? PvViews.pairCases(baseRun, candRun) : [];
+    const first = pairs.find(p => p.candCase) || pairs[0];
+    state.compare.baseCaseIndex = first?.baseIndex ?? 0;
+    state.compare.candCaseIndex = first?.candIndex ?? 0;
+  }
+  function startCompare(candRun) {
+    const cand = candRun || state.selected || state.runs[0] || null;
+    const match = state.runs.find(r => r !== cand && experiment(r) === experiment(cand) &&
+      (r.manifest?.cell || '') === (cand?.manifest?.cell || '')) || state.runs.find(r => r !== cand) || cand;
+    state.compare.candRun = cand;
+    state.compare.baseRun = match;
+    pairDefaults(match, cand);
+    go('compare');
+  }
+  function compareRunsView() {
+    if (!state.runs.length) { go('overview', false); return; }
+    if (!state.compare.candRun || !state.runs.includes(state.compare.candRun)) {
+      startCompare(state.selected || state.runs[0]);
+      return;
+    }
+    if (!state.compare.baseRun || !state.runs.includes(state.compare.baseRun)) {
+      state.compare.baseRun = state.runs.find(r => r !== state.compare.candRun) || state.compare.candRun;
+    }
+    const baseRun = state.compare.baseRun;
+    const candRun = state.compare.candRun;
+    heading(main, 'Run comparison', 'Compare baseline and candidate',
+            'Verify matching framework fingerprint, fixture hashes, and resolved conditions before interpreting deltas.');
+    const runItems = state.runs.map((r, i) => ({ value: i, label: runDisplayLabel(r) }));
+    const bar = el('div', 'toolbar');
+    const baseSel = select('Baseline run', 'compare-base-run', runItems, state.runs.indexOf(baseRun), idx => {
+      state.compare.baseRun = state.runs[Number(idx)];
+      pairDefaults(state.compare.baseRun, state.compare.candRun);
+      render();
+    });
+    const candSel = select('Candidate run', 'compare-cand-run', runItems, state.runs.indexOf(candRun), idx => {
+      state.compare.candRun = state.runs[Number(idx)];
+      pairDefaults(state.compare.baseRun, state.compare.candRun);
+      render();
+    });
+    const swap = button('⇄ Swap', 'button secondary', () => {
+      state.compare.baseRun = candRun;
+      state.compare.candRun = baseRun;
+      const bi = state.compare.baseCaseIndex;
+      state.compare.baseCaseIndex = state.compare.candCaseIndex;
+      state.compare.candCaseIndex = bi;
+      render();
+    });
+    bar.append(baseSel.wrap, candSel.wrap, swap);
+    if (baseRun.cases.length) {
+      bar.append(select('Baseline case', 'compare-base-case',
+        baseRun.cases.map((v, i) => ({ value: i, label: caseLabel(v) })),
+        Math.min(state.compare.baseCaseIndex, baseRun.cases.length - 1),
+        idx => { state.compare.baseCaseIndex = Number(idx); render(); }).wrap);
+    }
+    if (candRun.cases.length) {
+      bar.append(select('Candidate case', 'compare-cand-case',
+        candRun.cases.map((v, i) => ({ value: i, label: caseLabel(v) })),
+        Math.min(state.compare.candCaseIndex, candRun.cases.length - 1),
+        idx => { state.compare.candCaseIndex = Number(idx); render(); }).wrap);
+    }
+    panel(main, 'Selection').append(bar);
+
+    const diff = PvViews.compareRuns(baseRun, candRun, {
+      baseCaseIndex: state.compare.baseCaseIndex,
+      candCaseIndex: state.compare.candCaseIndex
+    });
+    const banner = el('div', diff.comparability.comparable ? 'notice ok' : 'notice');
+    if (diff.comparability.comparable) {
+      banner.append(el('strong', '', 'Comparable runs'),
+        el('p', '', 'Framework fingerprint, experiment, cell profile, simulator settings, and resolved case conditions match.'));
+    } else {
+      banner.append(el('strong', '', `Comparability warnings (${diff.comparability.warnings.length})`));
+      const ul = el('ul');
+      for (const w of diff.comparability.warnings) ul.append(el('li', '', w));
+      banner.append(ul);
+    }
+    main.append(banner);
+
+    const deltaCards = diff.metrics.filter(m => m.delta !== null).slice(0, 6);
+    if (deltaCards.length) {
+      const grid = el('div', 'cards');
+      for (const m of deltaCards) {
+        const pct = m.relText !== '—' ? ` (${m.relText})` : '';
+        card(grid, m.label, m.deltaFormatted + pct, `Base ${m.baseline} → Cand ${m.candidate}`);
+      }
+      main.append(grid);
+    }
+    if (diff.metrics.length) {
+      table(panel(main, 'Metric comparison', 'Delta = Candidate − Baseline'),
+        ['Metric', 'Baseline', 'Candidate', 'Delta', 'Relative', 'Context'],
+        diff.metrics.map(m => [
+          m.label,
+          el('span', 'mono', m.baseline),
+          el('span', 'mono', m.candidate),
+          el('strong', 'mono', m.deltaFormatted),
+          m.relText,
+          [m.baseDetail, m.candDetail].filter(Boolean).join(' vs. ') || '—'
+        ]));
+    } else {
+      panel(main, 'Metric comparison').append(el('p', 'muted', 'No paired metrics were produced for the selected cases.'));
+    }
+    if (diff.charts.length) {
+      const grid = el('div', 'chart-grid');
+      for (const spec of diff.charts) {
+        const cPanel = el('section', 'chart-panel');
+        PvCharts.render(cPanel, spec);
+        grid.append(cPanel);
+      }
+      main.append(grid);
+    }
+    table(panel(main, 'Comparability checks'),
+      ['Check', 'Status', 'Baseline', 'Candidate'],
+      diff.comparability.checks.map(chk => [
+        chk.field,
+        el('span', `badge ${chk.status === 'match' ? 'measured' : 'partial'}`, chk.status),
+        el('span', 'mono', chk.baseline),
+        el('span', 'mono', chk.candidate)
+      ]));
+  }
   function runDetail() {
     const run = state.selected, c = run.cases[state.caseIndex];
     const label = runLabel(run);
@@ -619,14 +717,12 @@
             badge(status(run)));
     const bar = el('div', 'case-header');
     if (run.cases.length) {
-      bar.append(select('Condition / case', 'run-case', run.cases.map((v, i) => {
-        const c = v.data?.conditions;
-        const context = c ? [c.mode, Number.isFinite(c.temperature_c) ? `${c.temperature_c} °C` : '',
-                              Number.isFinite(c.capacitance_f) ? `${Number((c.capacitance_f * 1e9).toPrecision(4))} nF` : '',
-                              Number.isFinite(c.dwell_s) ? `${Number((c.dwell_s * 1000).toPrecision(4))} ms dwell` : '',
-                              Number.isFinite(c.seed) ? `seed ${c.seed}` : ''].filter(Boolean).join(' · ') : '';
-        return {value:i,label:[v.id, labels[PvData.caseStatus(v)], context].filter(Boolean).join(' · ')};
-      }), state.caseIndex, index => { state.caseIndex = Number(index); render(); $('run-case')?.focus(); }).wrap);
+      bar.append(select('Condition / case', 'run-case', run.cases.map((v, i) => ({
+        value: i, label: caseLabel(v)
+      })), state.caseIndex, index => { state.caseIndex = Number(index); render(); $('run-case')?.focus(); }).wrap);
+    }
+    if (state.runs.length >= 1) {
+      bar.append(button('Compare with…', 'button secondary', () => startCompare(run)));
     }
     main.append(bar);
     const nav = el('nav', 'detail-nav'); nav.setAttribute('aria-label', 'Run detail views');
@@ -648,13 +744,17 @@
     main.replaceChildren();
     refreshSidebar();
     const inRun = state.page === 'run' && !!state.selected;
-    for (const [id, active] of [['overview-nav', !inRun], ['run-nav', inRun]]) {
+    const inCompare = state.page === 'compare' && state.runs.length > 0;
+    for (const [id, active] of [['overview-nav', !inRun && !inCompare], ['run-nav', inRun], ['compare-nav', inCompare]]) {
       const b = $(id); b.classList.toggle('active', active);
       if (active) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     }
     $('run-nav').disabled = !state.selected;
-    if (inRun) runDetail(); else overview();
+    $('compare-nav').disabled = !state.runs.length;
+    if (inRun) runDetail();
+    else if (inCompare) compareRunsView();
+    else overview();
   }
   folder.addEventListener('change', async () => {
     const files = Array.from(folder.files);
@@ -663,6 +763,7 @@
     const ticket = ++state.ticket;
     state.source = files[0].webkitRelativePath?.split('/')[0] || 'Selected folder';
     state.runs = []; state.diagnostics = []; state.selected = null; state.loading = true;
+    state.compare = { baseRun: null, candRun: null, baseCaseIndex: 0, candCaseIndex: 0 };
     filter.value = '';
     go('overview', false);
     $('announcement').textContent = 'Reading saved runs';
@@ -685,6 +786,7 @@
   $('open-folder').addEventListener('click', () => folder.click());
   $('overview-nav').addEventListener('click', () => go('overview'));
   $('run-nav').addEventListener('click', () => go('run'));
+  $('compare-nav').addEventListener('click', () => startCompare(state.selected || state.runs[0]));
   filter.addEventListener('input', refreshSidebar);
   render();
 })();

@@ -21,9 +21,11 @@ may disagree with specifications below 5 V supply and at larger output swings.
 The OPA2310 PSpice macro-model is temperature-invariant: it does not model
 input offset voltage drift ($dV_{OS}/dT$), input bias current drift, or
 open-loop gain variations across `.temp`. For temperature qualification,
-explicit bounds from the Texas Instruments OPA2310 datasheet (e.g. $dV_{OS}/dT$
-typ ±0.5 µV/°C, max ±2.5 µV/°C, giving at most ±100 µV across the −15°C to
-+65°C precision range) must be evaluated analytically alongside simulation.
+budget offset drift, bias and other residuals alongside simulation. The
+[OPA2310 data sheet, §6.7](https://www.ti.com/lit/ds/symlink/opa2310.pdf)
+lists ±0.5 µV/°C as typical offset drift at the stated ground common-mode
+test condition. That gives a 20 µV sensitivity case from 25 °C to either
+precision endpoint. Establish an applicable bound for each circuit role.
 OPA model behavior, powered-off behavior, package-level coupling, and all model
 behavior outside the vendor's stated coverage require separate validation.
 A successful SPICE run does not remove these limitations. Earlier audits and

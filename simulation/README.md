@@ -41,6 +41,13 @@ Keep these settings identical across candidates and check numerical sensitivity
 before interpreting small differences. A longer timeout does not repair a
 `timestep too small` failure. No observation windows are shortened by these flags.
 
+For a coupling run, `--initial-conditions FILE` supplies a JSON map of SPICE
+node names to initial voltages and selects `tran ... uic`. This skips the DC
+startup solve and retains the full preconditioning interval. Check the state
+reached before the first event. Keep the file identical across comparisons
+that use the same internal nodes. The manifest records its hash and the case
+records the node voltages. [Worked coupled example](../docs/coupling-diagnosis.md)
+
 Each invocation creates a fresh directory in `simulation/runs/`. Its
 `run.json` indexes each condition. Add `--label "Baseline before damping changes"`
 to any experiment to save a short description for the whole run. The
@@ -51,6 +58,12 @@ dependency copies, logs and sampled waveform. An unavailable measurement
 has a reason. The command exits nonzero if a requested simulation or
 measurement is unavailable. An observed large error or oscillation is a
 measurement and does not cause a nonzero exit.
+
+A newly generated simulator directory can be moved with its `dependencies/`
+tree. Replay from that directory with `ngspice -n -D ngbehavior=psa -b run.cir`.
+Use a copy for replay to preserve the original waveform. Older decks can
+contain absolute include paths. To regenerate the historical comparison grid
+on a fresh checkout, see the [November 13 recipe](../docs/current-iteration.md#november-13-comparison-baseline).
 
 Time-domain runs also export `delays.csv` for plotting error against delay,
 temperature, or sweep dwell. Add `--calibrate` to a channel time-domain run

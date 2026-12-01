@@ -36,6 +36,7 @@ Use the shared analysis CLI instead of writing custom parsing scripts:
 
 ```sh
 node analysis/cli.cjs compare <baseline-run-dir> <candidate-run-dir> --all-cases --strict
+node analysis/cli.cjs matrix <study-dir> --baseline <baseline-run-dir> --strict
 node analysis/cli.cjs inspect <candidate-run-dir> --all-cases
 ```
 
@@ -47,11 +48,11 @@ Confirm `Comparability: MATCH` (matching `framework_fingerprint`, conditions, an
   node analysis/cli.cjs waveform <run-dir> --case case-001 --from-ms 20 --to-ms 21.667 \
     --signal terminal_v --signal "Tracking error"
   ```
-* To observe internal FET, sense, or gate nodes on an existing staged scenario without altering the original run:
+* To observe internal FET, sense, power, or booster Q1 nodes on an existing staged scenario without altering the original run (`--preset` supports `channel-fet`, `channel-power`, `channel-sense`, `booster-q1`, `coupling-victim`, `coupling-aggressor`):
   ```sh
   python3 -m simulation.recipes.replay_probe <run-dir>/case-001/trace /tmp/probe-out --preset channel-fet
   node analysis/cli.cjs waveform /tmp/probe-out --signal idrain --signal vgs
   ```
 
-## 6. Validate tests before finishing
-Run `make test-py` (and `node --test analysis/test/*.test.cjs` if analysis files changed).
+## 6. Validate checks before finishing
+Run `make check && make test` before finishing.

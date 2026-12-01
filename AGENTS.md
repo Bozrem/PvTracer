@@ -14,10 +14,11 @@ deliberately defective reference circuits. The engineering requirements in
 
 ## Toolchain and environment
 
-- Run tests with `make test-py`, `make test-js`, or `make test`.
+- Run static checks and tests with `make check` and `make test` (or `make test-py` / `make test-js`).
 - On macOS non-login shells, ensure `/opt/homebrew/bin` is on `PATH` so
   Python 3.10+, `ngspice`, and `node` resolve instead of `/usr/bin/python3`
-  (3.9.6).
+  (3.9.6), or use `make runs`, `make inspect RUN=...`, `make compare BASE=... CAND=...`,
+  and `make matrix DIR=...`.
 
 ## Repository and workflow conventions
 
@@ -42,6 +43,6 @@ deliberately defective reference circuits. The engineering requirements in
   and `cell-ranges.json`) and `circuit_fingerprint` (for the DUT netlist and
   its include tree). Always check matching fingerprints, resolved conditions,
   fixture hashes, and seeds before interpreting candidate deltas.
-- Use `node analysis/cli.cjs` (`list`, `inspect`, `compare`, `waveform`) to
-  query saved runs, check comparability (`--strict`), and slice waveforms
-  instead of writing ad-hoc parsing scripts.
+- Use `node analysis/cli.cjs` (`list`, `inspect`, `compare`, `matrix`, `waveform`) to
+  query saved runs, check comparability (`--strict`), build trade tables, and slice
+  waveforms instead of writing ad-hoc parsing scripts.

@@ -103,6 +103,7 @@ and waveform window queries directly on the command line for scripts and agents:
 node analysis/cli.cjs list simulation/runs
 node analysis/cli.cjs inspect simulation/runs/coupling-diagnosis/coupling-cjcxv_nx
 node analysis/cli.cjs compare <baseline-run-dir> <candidate-run-dir> --strict
+node analysis/cli.cjs matrix simulation/runs/bleed-2026-11-18 --experiment load-step --metric "supply power"
 node analysis/cli.cjs waveform <run-dir> --from-ms 20 --to-ms 21.667 --signal victim_terminal_v
 ```
 

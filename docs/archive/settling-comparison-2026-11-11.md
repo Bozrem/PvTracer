@@ -1,7 +1,7 @@
 # Longer-dwell baseline comparison — 11 November 2026
 
 **Historical record.** The local run artifacts named below were removed
-when the [November 13 baseline](current-iteration.md) replaced them.
+when the [November 13 baseline](../current-iteration.md) replaced them.
 
 The unchanged adopted circuits were rerun with 10 ms and 20 ms sweep dwell,
 using the existing sweep experiment. The comparison baseline is

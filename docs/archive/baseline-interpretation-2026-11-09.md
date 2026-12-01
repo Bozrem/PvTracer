@@ -1,7 +1,7 @@
 # Interpreting the verified baseline — 9 November 2026
 
 **Historical record.** The local run artifacts named below were removed
-when the [November 13 baseline](current-iteration.md) replaced them.
+when the [November 13 baseline](../current-iteration.md) replaced them.
 
 Evidence: `simulation/runs/verified-baseline-2026-11-09`, with the scope and
 numerical limitations in [the recovery note](simulation-recovery-2026-11-09.md).

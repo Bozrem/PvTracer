@@ -3,7 +3,10 @@
   "subckt": "PVTRACER_TANDEM_SENSE_249K5",
   "netlist": "tandem-sense-249k5.cir",
   "probes": {
-    "servo": ["probe_servo_a", "probe_servo_b"]
+    "servo": [
+      "probe_servo_a",
+      "probe_servo_b"
+    ]
   },
   "leakage_pins": {
     "sense_amp_plus": "leak_sense_amp_plus",

@@ -93,6 +93,15 @@ test('analysis CLI list, inspect, compare, and waveform work end-to-end', async 
     assert.equal(wfJson.signals[1].unit, 'mV');
     assert.ok(Math.abs(wfJson.signals[1].stats.max.y - 80) < 1e-9);
     assert.ok(wfJson.signals[0].stats.samples.length <= 3);
+
+    const directProbe = path.join(tmp, 'probe-only');
+    fs.mkdirSync(directProbe);
+    fs.copyFileSync(path.join(base, 'case-001', 'trace', 'waveform.dat'), path.join(directProbe, 'waveform.dat'));
+    const directRes = await runCli(['waveform', directProbe, '--signal', 'terminal_v', '--json']);
+    assert.equal(directRes.exitCode, 0);
+    const directJson = JSON.parse(directRes.stdout);
+    assert.equal(directJson.case, 'standalone');
+    assert.ok(Math.abs(directJson.signals[0].stats.min.y - 0.5001) < 1e-12);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

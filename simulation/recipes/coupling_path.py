@@ -8,13 +8,11 @@ from concurrent.futures import ThreadPoolExecutor
 import itertools
 import json
 from pathlib import Path
-import re
-import shutil
 import subprocess
 import sys
 
-from simulation.characterize.provenance import NGSPICE_ARGS
 from simulation.characterize.scenarios import ROOT
+from simulation.recipes.replay_probe import replay_probe
 
 DEFAULT_MODES = ("baseline", "victim", "both")
 ALL_MODES = ("baseline", "victim", "aggressor", "both")
@@ -195,46 +193,11 @@ def cmd_report(args: argparse.Namespace) -> int:
 
 def cmd_probe(args: argparse.Namespace) -> int:
     """Replay a staged coupling deck with internal FET/gate/source/drain vectors."""
-    source = args.run_dir.resolve()
-    deck_path = source / "run.cir"
-    if not deck_path.is_file():
-        raise FileNotFoundError(f"missing run.cir in {source}")
-    out = args.output.resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(source / "dependencies", out / "dependencies", dirs_exist_ok=True)
-    role = args.role
-    extra = {
-        "gate": f"v(x{role}_dut.gate,shared_ground)",
-        "source": f"v(x{role}_dut.x_channel.source_int,shared_ground)",
-        "swsrc": f"v(x{role}_dut.source,shared_ground)",
-        "vgs": f"v(x{role}_dut.gate,x{role}_dut.x_channel.source_int)",
-        "idrain": f"i(v.x{role}_dut.x_channel.v_am)",
-        "pos": f"v({role}_cell_p,shared_ground)",
-        "neg": f"v({role}_cell_n,shared_ground)",
-        "igate": f"(v({role}_probe_servo_b)-v(x{role}_dut.gate))/100",
-        "gatedrive": f"v({role}_probe_servo_b,shared_ground)",
-    }
-    deck = deck_path.read_text(encoding="utf-8")
-    extra_lets = "\n".join(f"let {k} = real({expr})" for k, expr in extra.items())
-    patched, count = re.subn(
-        r"^wrdata\s+(.*)$",
-        lambda m: f"{extra_lets}\nwrdata {m.group(1)} " + " ".join(extra),
-        deck,
-        count=1,
-        flags=re.M,
-    )
-    if count != 1:
-        raise RuntimeError("could not locate wrdata line in run.cir")
-    (out / "run.cir").write_text(patched, encoding="utf-8")
-    ngspice = shutil.which("ngspice")
-    if not ngspice:
-        raise RuntimeError("ngspice executable was not found on PATH")
-    proc = subprocess.run([ngspice, *NGSPICE_ARGS, "run.cir"], cwd=out,
-                          capture_output=True, text=True, check=False)
-    (out / "stdout.log").write_text(proc.stdout, encoding="utf-8")
-    (out / "stderr.log").write_text(proc.stderr, encoding="utf-8")
-    print(f"Probed waveform written to {out / 'waveform.dat'} (exit {proc.returncode})")
-    return proc.returncode
+    meta = replay_probe(args.run_dir, args.output, presets=[f"coupling-{args.role}"])
+    if meta.get("error"):
+        print(f"Probe error: {meta['error']}", file=sys.stderr)
+    print(f"Probed waveform written to {args.output.resolve() / 'waveform.dat'} (exit {meta['returncode']})")
+    return meta["returncode"] or (1 if meta.get("error") else 0)
 
 
 def main(argv: list[str] | None = None) -> int:

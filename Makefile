@@ -12,8 +12,9 @@ help: ## Show available targets
 
 test: test-py test-js ## Run Python characterization and Node workbench tests
 
-test-py: ## Run SPICE characterization framework tests
+test-py: ## Run SPICE characterization framework and recipe tests
 	$(PYTHON) -m unittest discover -s simulation/characterize -v
+	$(PYTHON) -m unittest discover -s simulation/recipes -v
 
 test-js: ## Run analysis workbench unit tests
 	$(NODE) --test analysis/test/*.test.cjs

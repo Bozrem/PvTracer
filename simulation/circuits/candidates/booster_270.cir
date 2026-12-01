@@ -3,5 +3,5 @@
 .include "../booster.cir"
 
 .subckt PVTRACER_BOOSTER_270 supply reference output ground probe_feedback_a probe_feedback_b
-X_BOOST supply reference output ground probe_feedback_a probe_feedback_b VCOMP_BOOSTER_CORE RBLEED=270
+X_BOOST supply reference output ground probe_feedback_a probe_feedback_b VCOMP_BOOSTER_CORE RBLEED=270 R9_VALUE=100 R2_VALUE=0.3 RFB_VALUE=10000 C6_VALUE=2.2e-08 C3_VALUE=4.7e-05 R_ESR3_VALUE=0.005 C7_VALUE=1e-05 R_ESR7_VALUE=0.01 C8_VALUE=1e-07 R_ESR8_VALUE=0.05
 .ends PVTRACER_BOOSTER_270

@@ -40,8 +40,10 @@ def main():
     parser.add_argument("--build", choices=builds, help="run just one build")
     parser.add_argument("--output", type=Path, default=ROOT / "simulation/runs/nov13-replay",
                         help="parent for the new run directories")
+    parser.add_argument("--jobs", type=int, help="parallel ngspice workers per command")
     args = parser.parse_args()
     incomplete = False
+    job_args = ["--jobs", str(args.jobs)] if args.jobs is not None else []
     for build in (args.build,) if args.build else builds:
         descriptor = ROOT / "simulation/circuits" / f"{build}.json"
         for label, experiment in commands(build):
@@ -52,7 +54,7 @@ def main():
                 str(descriptor), experiment[0], "--temperature", "27", "--supply-v", "3.3",
                 "--seed", "0", "--abstol-a", "1e-10", "--vntol-v", "1e-5",
                 "--timeout-s", timeout, "--output", str(args.output / build),
-                "--label", f"{build.capitalize()} · {label}", *experiment[1:],
+                "--label", f"{build.capitalize()} · {label}", *job_args, *experiment[1:],
             ])
             incomplete |= bool(result)
     return int(incomplete)

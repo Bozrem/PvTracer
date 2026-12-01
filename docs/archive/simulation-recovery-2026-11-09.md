@@ -1,7 +1,7 @@
 # Simulation recovery — 9 November 2026
 
 **Historical record.** The local run artifacts named below were removed
-when the [November 13 baseline](current-iteration.md) replaced them.
+when the [November 13 baseline](../current-iteration.md) replaced them.
 
 Open `analysis/index.html`, choose **Open run folder**, and select
 `simulation/runs/verified-baseline-2026-11-09`.

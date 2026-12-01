@@ -30,3 +30,4 @@ jobs:
           ngspice --version
           python3 --version
           python3 -m unittest discover -s simulation/characterize -v
+          python3 -m unittest discover -s simulation/recipes -v

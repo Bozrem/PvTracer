@@ -361,10 +361,26 @@ function numOpt(flags, key) {
 
 async function cmdWaveform(positionals, flags) {
   if (!positionals.length) throw new Error('waveform requires <run-dir>');
-  const { run } = await loadSingleRun(positionals[0]);
-  const c = run.cases[resolveCaseIndex(run, flags.case)];
-  const traceFile = selectTrace(run, c, flags.trace);
-  const parsed = PvData.parseWaveform(await traceFile.file.text());
+  const target = path.resolve(positionals[0]);
+  if (!fs.existsSync(target)) throw new Error(`Path does not exist: ${positionals[0]}`);
+  const stat = fs.statSync(target);
+  let runPath = positionals[0], caseId = 'standalone', traceLabel, text, c = null;
+  const directFile = stat.isFile() ? target :
+    (!fs.existsSync(path.join(target, 'run.json')) && !fs.existsSync(path.join(target, 'result.json')) &&
+      fs.existsSync(path.join(target, 'waveform.dat')) ? path.join(target, 'waveform.dat') : null);
+  if (directFile) {
+    traceLabel = path.basename(directFile);
+    text = await fs.promises.readFile(directFile, 'utf8');
+  } else {
+    const { run } = await loadSingleRun(positionals[0]);
+    c = run.cases[resolveCaseIndex(run, flags.case)];
+    const traceFile = selectTrace(run, c, flags.trace);
+    runPath = run.path;
+    caseId = c.id;
+    traceLabel = traceFile.path;
+    text = await traceFile.file.text();
+  }
+  const parsed = PvData.parseWaveform(text);
   const opts = {
     signals: flags.signal,
     fromMs: numOpt(flags, 'from-ms'),
@@ -380,12 +396,12 @@ async function cmdWaveform(positionals, flags) {
     throw new Error('--samples must be a positive integer');
   }
   const query = PvViews.queryWaveform(parsed, c, opts);
-  const payload = { run: run.path, case: c.id, trace: traceFile.path, skippedRows: parsed.skipped, ...query };
+  const payload = { run: runPath, case: caseId, trace: traceLabel, skippedRows: parsed.skipped, ...query };
   if (flags.json) {
     return { stdout: JSON.stringify(payload, null, 2) + '\n', exitCode: 0 };
   }
   const out = [];
-  out.push(`# Waveform: ${traceFile.path} (${c.id})`);
+  out.push(`# Waveform: ${traceLabel} (${caseId})`);
   out.push(`- **Window:** ${formatAxis(query.window[0], query.xAxis)} – ${formatAxis(query.window[1], query.xAxis)} ` +
     `(${query.totalSamples} total samples${parsed.skipped ? `, ${parsed.skipped} skipped` : ''})`);
   if (query.point) {

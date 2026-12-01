@@ -1,7 +1,7 @@
 # Characterization framework review — 8 November 2026
 
 **Historical record.** The local audit artifacts named below were removed
-when the [November 13 baseline](current-iteration.md) replaced the old runs.
+when the [November 13 baseline](../current-iteration.md) replaced the old runs.
 
 ## Assessment
 

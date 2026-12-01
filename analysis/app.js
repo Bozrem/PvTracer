@@ -285,7 +285,7 @@
       panel(parent, 'Saved measurements').append(el('p', 'muted', 'Open Waveforms or Run record to inspect the saved data for this experiment.'));
     }
   }
-  const signalGroup = key => /(_i|_a)$/.test(key) ? 'A' : /_v$/.test(key) ? 'V' : /_w$/.test(key) ? 'W' : '';
+  const signalGroup = PvViews.signalUnit;
   function waveforms(parent, run, c) {
     const paths = PvData.waveformFiles(run, c);
     const section = panel(parent, 'Saved waveform', 'Loaded on demand from the selected folder');

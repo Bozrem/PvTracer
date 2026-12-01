@@ -90,7 +90,7 @@ function resolveCaseIndex(run, spec) {
 function parseFlags(argv) {
   const positionals = [];
   const flags = Object.create(null);
-  const multi = new Set(['signal']);
+  const multi = new Set(['signal', 'metric']);
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i];
     if (!token.startsWith('--') || token === '--') {
@@ -144,35 +144,44 @@ function simLine(run) {
     ?.replace(/^\*+\s*/, '').trim() || 'Unrecorded';
 }
 
-async function cmdList(positionals, flags) {
-  const dirs = positionals.length ? positionals : ['simulation/runs'];
-  const { runs, diagnostics } = await loadRuns(dirs);
+function summarizeRunItem(run) {
+  const meta = PvData.runMeta(run);
+  const status = PvData.runStatus(run);
+  const counts = PvData.runCounts(run);
+  return {
+    path: run.path,
+    status,
+    label: meta.label || null,
+    circuit: meta.circuitName,
+    experiment: meta.experiment,
+    cell: run.manifest?.cell || null,
+    cases: run.cases.length,
+    counts,
+    framework_version: meta.frameworkVersion,
+    framework_fingerprint: meta.frameworkFingerprint,
+    modified: run.modified || null
+  };
+}
+
+function filterRuns(runs, flags) {
   const terms = String(flags.filter || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const statusFilter = flags.status ? String(flags.status).toLowerCase() : null;
-  const rows = runs.map(run => {
-    const meta = PvData.runMeta(run);
-    const status = PvData.runStatus(run);
-    const counts = PvData.runCounts(run);
-    return {
-      path: run.path,
-      status,
-      label: meta.label || null,
-      circuit: meta.circuitName,
-      experiment: meta.experiment,
-      cell: run.manifest?.cell || null,
-      cases: run.cases.length,
-      counts,
-      framework_version: meta.frameworkVersion,
-      framework_fingerprint: meta.frameworkFingerprint,
-      modified: run.modified || null
-    };
-  }).filter(item => {
+  const expFilter = flags.experiment ? String(flags.experiment).toLowerCase() : null;
+  return runs.filter(run => {
+    const item = summarizeRunItem(run);
     if (statusFilter && item.status !== statusFilter) return false;
+    if (expFilter && String(item.experiment || '').toLowerCase() !== expFilter) return false;
     if (!terms.length) return true;
     const haystack = [item.label, item.circuit, item.experiment, item.path, item.status, item.cell]
       .filter(Boolean).join(' ').toLowerCase();
     return terms.every(t => haystack.includes(t));
   });
+}
+
+async function cmdList(positionals, flags) {
+  const dirs = positionals.length ? positionals : ['simulation/runs'];
+  const { runs, diagnostics } = await loadRuns(dirs);
+  const rows = filterRuns(runs, flags).map(summarizeRunItem);
   if (flags.json) {
     return { stdout: JSON.stringify({ runs: rows, diagnostics }, null, 2) + '\n', exitCode: 0 };
   }
@@ -436,6 +445,170 @@ async function cmdWaveform(positionals, flags) {
   return { stdout: out.join('\n') + '\n', exitCode: 0 };
 }
 
+async function cmdMatrix(positionals, flags) {
+  const dirs = positionals.length ? positionals : ['simulation/runs'];
+  const { runs, diagnostics } = await loadRuns(dirs);
+  const matched = filterRuns(runs, flags);
+  const baseLoaded = flags.baseline ? await loadSingleRun(flags.baseline) : null;
+  const refRun = baseLoaded ? baseLoaded.run : (flags.strict && matched.length ? matched[0] : null);
+
+  if (!matched.length) {
+    if (flags.json) {
+      return { stdout: JSON.stringify({ baseline: refRun?.path || null, columns: [], rows: [], diagnostics }, null, 2) + '\n', exitCode: 0 };
+    }
+    return { stdout: 'No matching runs found.\n', exitCode: 0 };
+  }
+
+  const entries = [];
+  for (const run of matched) {
+    const meta = PvData.runMeta(run);
+    const item = summarizeRunItem(run);
+    if (!run.cases.length) {
+      entries.push({ run, meta, item, c: null, caseIndex: null, refCaseIndex: null });
+      continue;
+    }
+    const indices = flags['all-cases']
+      ? run.cases.map((_, idx) => idx)
+      : [resolveCaseIndex(run, flags.case)];
+    const refPairs = refRun ? PvViews.pairCases(run, refRun) : null;
+    for (const idx of indices) {
+      let refCaseIndex = null;
+      if (refRun && refRun.cases.length) {
+        if (flags['base-case'] !== undefined) {
+          refCaseIndex = resolveCaseIndex(refRun, flags['base-case']);
+        } else {
+          const paired = refPairs?.find(p => p.baseIndex === idx && p.candIndex !== null);
+          refCaseIndex = paired ? paired.candIndex : Math.min(idx, refRun.cases.length - 1);
+        }
+      }
+      entries.push({ run, meta, item, c: run.cases[idx], caseIndex: idx, refCaseIndex });
+    }
+  }
+
+  let strictFail = false;
+  const allMetricLabels = [];
+  const summaryLabels = new Set();
+  const seenLabels = new Set();
+
+  const evaluated = entries.map(entry => {
+    const { run, meta, item, c, caseIndex, refCaseIndex } = entry;
+    const view = c?.data ? PvViews.describe(run, c) : { metrics: [] };
+    const metricMap = new Map();
+    for (const m of view.metrics || []) {
+      if (!Number.isFinite(m.raw)) continue;
+      metricMap.set(m.label, m);
+      if (!seenLabels.has(m.label)) {
+        seenLabels.add(m.label);
+        allMetricLabels.push(m.label);
+      }
+      if (m.summary) summaryLabels.add(m.label);
+    }
+    let diff = null;
+    if (refRun && c && Number.isInteger(caseIndex) && Number.isInteger(refCaseIndex)) {
+      diff = PvViews.compareRuns(refRun, run, { baseCaseIndex: refCaseIndex, candCaseIndex: caseIndex });
+      if (flags.strict && !diff.comparability.comparable) strictFail = true;
+    } else if (flags.strict && refRun) {
+      strictFail = true;
+    }
+    const diffMap = new Map((diff?.metrics || []).map(m => [m.label, m]));
+    return {
+      path: run.path,
+      label: meta.label || null,
+      circuit: meta.circuitName,
+      experiment: meta.experiment,
+      status: c ? PvData.caseStatus(c) : item.status,
+      caseId: c?.id || null,
+      conditions: c?.data?.conditions || null,
+      comparable: diff ? diff.comparability.comparable : null,
+      warnings: diff ? diff.comparability.warnings : [],
+      metricMap,
+      diffMap
+    };
+  });
+
+  const wants = Array.isArray(flags.metric)
+    ? flags.metric.map(s => String(s).trim().toLowerCase()).filter(Boolean)
+    : [];
+  const matchingLabels = wants.length
+    ? allMetricLabels.filter(l => wants.some(w => l.toLowerCase().includes(w)))
+    : allMetricLabels;
+  const shownLabels = wants.length
+    ? matchingLabels
+    : [
+        ...matchingLabels.filter(l => summaryLabels.has(l)),
+        ...matchingLabels.filter(l => !summaryLabels.has(l))
+      ].slice(0, 8);
+
+  if (flags.json) {
+    const payload = {
+      baseline: refRun ? { path: refRun.path, ...PvData.runMeta(refRun) } : null,
+      columns: matchingLabels,
+      rows: evaluated.map(r => {
+        const metrics = {};
+        for (const label of matchingLabels) {
+          const m = r.metricMap.get(label);
+          const d = r.diffMap.get(label);
+          if (!m && !d) continue;
+          metrics[label] = {
+            value: m?.value ?? null,
+            raw: m?.raw ?? null,
+            unit: m?.unit ?? d?.unit ?? '',
+            ...(d ? { delta: d.delta, deltaFormatted: d.deltaFormatted, relText: d.relText } : {})
+          };
+        }
+        return {
+          path: r.path,
+          label: r.label,
+          circuit: r.circuit,
+          experiment: r.experiment,
+          status: r.status,
+          caseId: r.caseId,
+          conditions: r.conditions,
+          ...(refRun ? { comparable: r.comparable, warnings: r.warnings } : {}),
+          metrics
+        };
+      }),
+      diagnostics
+    };
+    return { stdout: JSON.stringify(payload, null, 2) + '\n', exitCode: strictFail ? 2 : 0 };
+  }
+
+  const showCase = Boolean(flags['all-cases']) || evaluated.some(r => r.caseId && r.caseId !== 'case-001');
+  const headers = [
+    'Run',
+    'Experiment',
+    ...(showCase ? ['Case'] : []),
+    'Status',
+    ...(refRun ? ['Comparable'] : []),
+    ...shownLabels
+  ];
+  const tableRows = evaluated.map(r => [
+    r.label ? `${r.label} (${r.circuit})` : `${r.circuit} (${path.basename(r.path)})`,
+    r.experiment,
+    ...(showCase ? [r.caseId || '—'] : []),
+    r.status,
+    ...(refRun ? [r.comparable === true ? 'MATCH' : r.comparable === false ? `WARN (${r.warnings.length})` : '—'] : []),
+    ...shownLabels.map(label => {
+      const m = r.metricMap.get(label);
+      const d = r.diffMap.get(label);
+      if (!m) return '—';
+      if (flags.baseline && d && d.delta !== null) return `${m.value} (${d.deltaFormatted})`;
+      return m.value;
+    })
+  ]);
+
+  const out = [`# Run matrix (${evaluated.length} row${evaluated.length === 1 ? '' : 's'})`];
+  if (refRun) {
+    const rm = PvData.runMeta(refRun);
+    out.push(`- **Reference:** ${rm.label || rm.circuitName} (\`${refRun.path}\`)`);
+  }
+  if (!wants.length && matchingLabels.length > shownLabels.length) {
+    out.push(`- Showing ${shownLabels.length} of ${matchingLabels.length} numeric metrics; pass \`--metric <substr>\` or \`--json\` for more.`);
+  }
+  out.push('', mdTable(headers, tableRows));
+  return { stdout: out.join('\n') + '\n', exitCode: strictFail ? 2 : 0 };
+}
+
 function helpText() {
   return `Usage: node analysis/cli.cjs <command> [options]
 
@@ -443,6 +616,7 @@ Commands:
   list [dir...]                 List saved runs, status, and case counts
   inspect <run-dir>             Show metrics, issues, tables, and traces for a run
   compare <base-dir> <cand-dir> Check comparability and diff metrics across two runs
+  matrix [dir...]               Build a multi-run comparison table across runs/cases
   waveform <run-dir>            Summarize/slice raw and derived signals from waveform.dat
 
 Common options:
@@ -451,8 +625,11 @@ Common options:
   --all-cases                   Inspect every case in the run
   --filter <text>               Filter runs by label, circuit, experiment, or path
   --status <status>             Filter runs by measured | partial | unavailable
-  --base-case / --cand-case     Explicit case selection in compare
-  --strict                      Exit non-zero in compare when comparability differs
+  --experiment <name>           Filter matrix runs by experiment name
+  --baseline <run-dir>          Reference run for comparability/deltas in matrix
+  --metric <text>               Filter matrix metric columns by substring (repeatable)
+  --base-case / --cand-case     Explicit case selection in compare / matrix
+  --strict                      Exit non-zero in compare/matrix when comparability differs
   --trace <path>                Select specific waveform file (exact or substring)
   --signal <name>               Select raw or derived signal (repeatable)
   --from-ms / --to-ms           Time window bounds in milliseconds
@@ -472,6 +649,7 @@ async function runCli(argv) {
   if (command === 'list') return cmdList(positionals, flags);
   if (command === 'inspect') return cmdInspect(positionals, flags);
   if (command === 'compare') return cmdCompare(positionals, flags);
+  if (command === 'matrix') return cmdMatrix(positionals, flags);
   if (command === 'waveform') return cmdWaveform(positionals, flags);
   throw new Error(`Unknown command: ${command}`);
 }

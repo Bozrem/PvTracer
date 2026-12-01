@@ -20,6 +20,21 @@ test('loads partial runs and keeps waveform lazy', async () => {
   assert.equal(read, false);
   assert.equal(catalog.diagnostics.length, 2);
 });
+
+test('ignores dependencies, __pycache__, and simulator logs during catalog indexing', async () => {
+  const catalog = await data.loadCatalog([
+    file('runs/a/run.json', JSON.stringify({ cases: ['case-1/result.json'] })),
+    file('runs/a/case-1/result.json', JSON.stringify({ experiment: 'step', transient: { signals: { terminal_v: { end: 1 } } } })),
+    file('runs/a/case-1/trace/run.cir', '* deck'),
+    file('runs/a/case-1/trace/stdout.log', 'ok'),
+    file('runs/a/case-1/trace/stderr.log', ''),
+    file('runs/a/case-1/trace/dependencies/0001/waveform.dat', 'should be skipped'),
+    file('runs/a/case-1/trace/dependencies/0001/result.json', '{bad json')
+  ]);
+  assert.equal(catalog.runs.length, 1);
+  assert.equal(catalog.diagnostics.length, 0);
+  assert.equal(data.waveformFiles(catalog.runs[0], catalog.runs[0].cases[0]).length, 0);
+});
 test('keeps gaps in finite ordered waveform samples', () => {
   assert.deepEqual(data.parseWaveform('frequency gain\n1 4\n2 NaN\n1 4\nNaN 5\n3 6\n'),
     {headers: ['frequency', 'gain'], columns: [[1, 2, 3], [4, null, 6]], skipped: 2});

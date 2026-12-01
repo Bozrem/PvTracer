@@ -78,8 +78,10 @@ on a fresh checkout, see the [November 13 recipe](../docs/current-iteration.md#n
 To generate parameterized channel or booster candidate descriptors without
 duplicating wrapper boilerplate, use `python3 -m simulation.circuits.candidate`.
 To replay a staged deck into a fresh directory with extra internal-node vectors
-or diagnostic `.options` overrides, use `python3 -m simulation.recipes.replay_probe`,
-and inspect or compare saved results with `node analysis/cli.cjs`.
+(`--preset` supports `channel-fet`, `channel-power`, `channel-sense`,
+`booster-q1`, `coupling-victim`, and `coupling-aggressor`) or diagnostic
+`.options` overrides, use `python3 -m simulation.recipes.replay_probe`, and
+inspect or compare saved results with `node analysis/cli.cjs`.
 
 Time-domain runs also export `delays.csv` for plotting error against delay,
 temperature, or sweep dwell. Add `--calibrate` to a channel time-domain run

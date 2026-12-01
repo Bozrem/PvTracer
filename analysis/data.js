@@ -18,11 +18,16 @@
     }
   }
 
+  const SKIP_SEGMENTS = new Set(['dependencies', '__pycache__', '.git', 'node_modules']);
+  const SKIP_FILES = new Set(['run.cir', 'stdout.log', 'stderr.log']);
+
   async function loadCatalog(input) {
     const all = new Map(), diagnostics = [];
     for (const file of input || []) {
       const p = clean(file.webkitRelativePath || file.name);
       if (!p) continue;
+      const parts = p.split('/');
+      if (parts.slice(0, -1).some(seg => SKIP_SEGMENTS.has(seg)) || SKIP_FILES.has(parts[parts.length - 1])) continue;
       if (all.has(p)) { diagnostics.push(`Duplicate file: ${p}`); continue; }
       all.set(p, file);
     }

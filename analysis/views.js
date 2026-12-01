@@ -7,6 +7,18 @@
   const finite = n => typeof n === 'number' && Number.isFinite(n);
   const fmt = (n, unit = '') => {
     if (!finite(n)) return '—';
+    if (unit === 'Hz' && n !== 0) {
+      const abs = Math.abs(n);
+      if (abs >= 1e9) return `${Number((n / 1e9).toPrecision(5))} GHz`;
+      if (abs >= 1e6) return `${Number((n / 1e6).toPrecision(5))} MHz`;
+      if (abs >= 1e3) return `${Number((n / 1e3).toPrecision(5))} kHz`;
+    }
+    if (unit === 'Ω' && n !== 0) {
+      const abs = Math.abs(n);
+      if (abs >= 1e6) return `${Number((n / 1e6).toPrecision(5))} MΩ`;
+      if (abs >= 1e3) return `${Number((n / 1e3).toPrecision(5))} kΩ`;
+      if (abs < 0.1) return `${Number((n * 1e3).toPrecision(5))} mΩ`;
+    }
     const scaled = {V: [1e3, 'mV'], A: [1e6, 'µA'], W: [1e3, 'mW'], s: [1e3, 'ms']}[unit];
     if (scaled && n !== 0 && Math.abs(n) < (unit === 'A' ? .001 : 1)) {
       return `${Number((n * scaled[0]).toPrecision(5))} ${scaled[1]}`;
@@ -127,6 +139,20 @@
     }
     const summary = Object.entries(counts).map(([status, count]) => `${status.replace(/_/g,' ')} ${count}`).join(' · ');
     view.metrics.push({label:'Settling observations',value:`${rows.length} sweep points`,detail:summary});
+    view.metrics.push({
+      label:'Settled sweep points',
+      value:String(counts.settled),
+      raw:counts.settled,
+      unit:'',
+      detail:`${counts.settled}/${rows.length} (${summary})`
+    });
+    const settledRows = rows.filter(p => p && p.status === 'settled' && finite(p.settle_s));
+    if (settledRows.length) {
+      const worst = settledRows.reduce((a, b) => (b.settle_s > a.settle_s ? b : a));
+      const limiting = {terminal_v:'Terminal voltage',readout_i:'Readout current'}[worst.limiting_signal] || 'combined';
+      addMetric(view, 'Worst settled sweep time', worst.settle_s, 's',
+        `Point ${worst.point_index} at ${fmt(worst.command_v, 'V')} (${limiting})`);
+    }
     addChart(view, 'Settling vs. voltage', 'Target voltage (V)', 'Time to settle (ms)', [
       {label:'Settled', points:settled, mode:'points'},
       {label:'Not settled · observation limit (lower bound)', points:limits, mode:'points'}
@@ -225,6 +251,16 @@
   function describe(run, c) {
     const d=result(c), name=d.experiment || (run && run.manifest && run.manifest.experiment);
     const view = (handlers[name] || fallback)(run || {},c || {});
+    const cal = run && run.calibration;
+    if (cal && typeof cal === 'object') {
+      for (const [key, unit] of [['voltage', 'V'], ['current', 'A'], ['command', 'V']]) {
+        const fit = cal[key];
+        if (fit && !fit.unavailable && finite(fit.gain) && finite(fit.offset)) {
+          addMetric(view, `Calibration ${key} gain`, fit.gain, '', 'Reference affine fit');
+          addMetric(view, `Calibration ${key} offset`, fit.offset, unit, 'Reference affine fit');
+        }
+      }
+    }
     if (guides[name]) view.guide = guides[name];
     return view;
   }
@@ -380,7 +416,20 @@
     };
   }
 
-  const signalUnit = key => /(_i|_a)$/.test(key) ? 'A' : /_w$/.test(key) ? 'W' : /_v$/.test(key) ? 'V' : '';
+  const PROBE_CURRENT = new Set(['idrain', 'igate', 'q1_ic', 'q1_ib']);
+  const PROBE_POWER = new Set(['fet_w', 'q1_w']);
+  const PROBE_VOLTAGE = new Set([
+    'gate', 'source', 'source_int', 'swsrc', 'sw_source', 'vgs', 'vds', 'vmeas', 'imeas',
+    'vbias', 'vset', 'gatedrive', 'pos', 'neg', 'diff_p', 'diff_n', 'servo_plus', 'servo_minus',
+    'q1_vce', 'q1_vbe', 'vcomp_fb', 'vcomp_drv'
+  ]);
+  const signalUnit = key => {
+    const k = String(key || '').toLowerCase();
+    if (/(_i|_a)$/.test(k) || PROBE_CURRENT.has(k)) return 'A';
+    if (/_w$/.test(k) || PROBE_POWER.has(k)) return 'W';
+    if (/(_v|_drop)$/.test(k) || PROBE_VOLTAGE.has(k)) return 'V';
+    return '';
+  };
 
   function queryWaveform(trace, caseRecord, options = {}) {
     if (!PvData) throw new Error('PvData is required for waveform queries');
@@ -443,7 +492,7 @@
     };
   }
 
-  const api={register,describe,registerWaveform,waveformFields,compareRuns,pairCases,comparabilityChecks,queryWaveform,fmt,fmtSigned};
+  const api={register,describe,registerWaveform,waveformFields,compareRuns,pairCases,comparabilityChecks,queryWaveform,signalUnit,fmt,fmtSigned};
   root.PvViews=api;
   if (typeof module !== 'undefined' && module.exports) module.exports=api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -102,6 +102,19 @@ test('analysis CLI list, inspect, compare, and waveform work end-to-end', async 
     const directJson = JSON.parse(directRes.stdout);
     assert.equal(directJson.case, 'standalone');
     assert.ok(Math.abs(directJson.signals[0].stats.min.y - 0.5001) < 1e-12);
+
+    const matrixRes = await runCli([
+      'matrix', base, cand, '--baseline', base,
+      '--metric', 'peak absolute', '--strict', '--json'
+    ]);
+    assert.equal(matrixRes.exitCode, 0);
+    const matrixJson = JSON.parse(matrixRes.stdout);
+    assert.equal(matrixJson.rows.length, 2);
+    assert.equal(matrixJson.rows.every(r => r.comparable === true), true);
+
+    const matrixStrictFail = await runCli(['matrix', tmp, '--filter', 'step', '--baseline', base, '--strict']);
+    assert.equal(matrixStrictFail.exitCode, 2);
+    assert.match(matrixStrictFail.stdout, /WARN/);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

@@ -195,7 +195,7 @@ def check_ngspice_logs(returncode: int, stdout: str, stderr: str) -> str | None:
     return None
 
 
-def _parse_wrdata(path: Path, names: list[str], scale_name: str | None) -> dict[str, list[float]]:
+def _parse_wrdata(path: Path, names: list[str] | None, scale_name: str | None) -> dict[str, list[float]]:
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
     except OSError as exc:
@@ -203,10 +203,13 @@ def _parse_wrdata(path: Path, names: list[str], scale_name: str | None) -> dict[
     if len(lines) < 2:
         raise SpiceError(f"ngspice output {path.name} is empty or truncated")
     headers = lines[0].split()
-    if len(headers) != len(names) + 1 or len(set(headers)) != len(headers):
+    if len(headers) < 2 or len(set(headers)) != len(headers):
         raise SpiceError(f"malformed {path.name} header: {lines[0]!r}")
-    if headers[1:] != names:
-        raise SpiceError(f"unexpected {path.name} columns: {headers[1:]!r}, expected {names!r}")
+    if names is not None:
+        if len(headers) != len(names) + 1:
+            raise SpiceError(f"malformed {path.name} header: {lines[0]!r}")
+        if headers[1:] != names:
+            raise SpiceError(f"unexpected {path.name} columns: {headers[1:]!r}, expected {names!r}")
     columns: list[list[float]] = [[] for _ in headers]
     for rowno, line in enumerate(lines[1:], start=2):
         cells = line.split()
@@ -224,10 +227,18 @@ def _parse_wrdata(path: Path, names: list[str], scale_name: str | None) -> dict[
         raise SpiceError(f"ngspice output {path.name} contains no data rows")
     if len(columns[0]) > 1 and any(b <= a for a, b in zip(columns[0], columns[0][1:])):
         raise SpiceError(f"{path.name} scale is not strictly increasing")
-    result = {name: columns[i + 1] for i, name in enumerate(names)}
+    col_names = names if names is not None else headers[1:]
+    result = {name: columns[i + 1] for i, name in enumerate(col_names)}
     if scale_name:
         result[scale_name] = columns[0]
+    elif names is None:
+        result[headers[0]] = columns[0]
     return result
+
+
+def read_wrdata(path: Path, *, scale_name: str | None = None) -> dict[str, list[float]]:
+    """Parse an arbitrary ngspice ``wrdata`` file into validated real-valued vectors."""
+    return _parse_wrdata(Path(path), None, scale_name)
 
 
 def run_spice(body: str, analysis: str, vectors: dict[str, str], directory: Path, *,

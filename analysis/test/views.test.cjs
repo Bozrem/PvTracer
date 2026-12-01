@@ -155,3 +155,38 @@ test('queryWaveform slices windows, resolves derived fields, and summarizes swee
   assert.deepEqual(qPoint.window, [0.02, 0.03]);
   assert.equal(qPoint.point.pointIndex, 1);
 });
+
+test('formats Hz and Ω with SI prefixes, infers probe signal units, and diffs settling and calibration', () => {
+  assert.equal(views.fmt(110100, 'Hz'), '110.1 kHz');
+  assert.equal(views.fmt(249500, 'Ω'), '249.5 kΩ');
+  assert.equal(views.fmt(0.025, 'Ω'), '25 mΩ');
+  assert.equal(views.signalUnit('idrain'), 'A');
+  assert.equal(views.signalUnit('q1_w'), 'W');
+  assert.equal(views.signalUnit('vgs'), 'V');
+  assert.equal(views.signalUnit('sense_p_drop'), 'V');
+
+  const mkSweep = (id, settleS, gain) => ({
+    id,
+    path: id,
+    manifest: { experiment: 'sweep', cell: 'tandem', framework_version: '1.2.0', framework_fingerprint: 'fp-1' },
+    calibration: { voltage: { gain, offset: 0.001 } },
+    cases: [{
+      id: 'case-001',
+      data: {
+        experiment: 'sweep',
+        conditions: { temperature_c: 27, capacitance_f: 1e-7, seed: 0 },
+        points: [],
+        settling: {
+          points: [
+            { point_index: 1, command_v: 4.0, update_s: 0.01, last_sample_s: 0.029, dwell_end_s: 0.03, status: 'settled', settle_s: settleS, limiting_signal: 'terminal_v' }
+          ]
+        }
+      }
+    }]
+  });
+  const diff = views.compareRuns(mkSweep('base', 0.003, 1.001), mkSweep('cand', 0.0015, 1.000));
+  const settleDiff = diff.metrics.find(m => m.label === 'Worst settled sweep time');
+  assert.ok(Math.abs(settleDiff.delta - (-0.0015)) < 1e-12);
+  const calDiff = diff.metrics.find(m => m.label === 'Calibration voltage gain');
+  assert.ok(Math.abs(calDiff.delta - (-0.001)) < 1e-12);
+});

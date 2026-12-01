@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-from bisect import bisect_left
 from concurrent.futures import ThreadPoolExecutor
 import itertools
 import json
@@ -11,7 +10,9 @@ from pathlib import Path
 import subprocess
 import sys
 
+from simulation.characterize.metrics import _window_grid, interpolate
 from simulation.characterize.scenarios import ROOT
+from simulation.characterize.spice import SpiceError, read_wrdata
 from simulation.recipes.replay_probe import replay_probe
 
 DEFAULT_MODES = ("baseline", "victim", "both")
@@ -84,41 +85,23 @@ def _peak_delta(signal: dict) -> dict:
     return max((signal["min"], signal["max"]), key=lambda item: abs(item["delta"]))
 
 
-def _read_waveform(path: Path) -> tuple[list[str], list[list[float]]]:
-    lines = path.read_text(encoding="utf-8").splitlines()
-    headers = lines[0].split()
-    rows = [[float(cell) for cell in line.split()] for line in lines[1:] if line.strip()]
-    return headers, rows
-
-
-def _interp_row(times: list[float], rows: list[list[float]], at: float) -> list[float]:
-    idx = bisect_left(times, at)
-    if idx == 0:
-        return rows[0]
-    if idx == len(times):
-        return rows[-1]
-    if times[idx] == at:
-        return rows[idx]
-    t0, t1 = times[idx - 1], times[idx]
-    frac = (at - t0) / (t1 - t0)
-    return [a + frac * (b - a) for a, b in zip(rows[idx - 1], rows[idx])]
-
-
 def _selected_entry_extrema(waveform_path: Path, event_s: float, window_end_s: float) -> tuple[float, float] | None:
     if not waveform_path.is_file():
         return None
-    headers, rows = _read_waveform(waveform_path)
-    if "time" not in headers or "aggressor_terminal_v" not in headers:
+    try:
+        trace = read_wrdata(waveform_path, scale_name="time")
+    except SpiceError:
         return None
-    times = [row[0] for row in rows]
+    if "time" not in trace or "aggressor_terminal_v" not in trace:
+        return None
+    times = trace["time"]
     if times[-1] < window_end_s - 1e-10:
         return None
-    v_col = headers.index("aggressor_terminal_v")
-    pre_v = _interp_row(times, rows, event_s)[v_col]
-    segment = [r for r in rows if event_s <= r[0] <= window_end_s]
-    segment.extend([_interp_row(times, rows, event_s), _interp_row(times, rows, window_end_s)])
-    worst = max(segment, key=lambda r: abs(r[v_col] - pre_v))
-    return (worst[v_col] - pre_v) * 1e3, (worst[0] - event_s) * 1e6
+    pre_v = interpolate(times, trace["aggressor_terminal_v"], event_s)
+    grid, vals = _window_grid(times, {"v": trace["aggressor_terminal_v"]}, event_s, window_end_s)
+    series = vals["v"]
+    worst_i = max(range(len(grid)), key=lambda i: abs(series[i] - pre_v))
+    return (series[worst_i] - pre_v) * 1e3, (grid[worst_i] - event_s) * 1e6
 
 
 def _summarize_run(run_json: Path) -> None:

@@ -12,7 +12,7 @@ import math
 from . import experiments as e
 from .metrics import apply_affine, error_summary, fit_affine, sample_points
 from .scenarios import FULL_SCALE, staircase
-from .spice import SpiceError
+from .spice import SpiceError, run_parallel
 
 def _source(current, vfs, voltage_waveform=None):
     if voltage_waveform is not None:
@@ -50,24 +50,28 @@ def _near(actual, target, scale):
     return abs(actual - target) <= scale
 
 
-def calibrate_forced(circuit, conditions, directory):
+def calibrate_forced(circuit, conditions, directory, *, jobs: int = 1):
     if circuit.kind != "channel":
         raise ValueError("calibration requires a channel")
     vfs, ifs = FULL_SCALE[conditions.cell]
     c = replace(conditions, temperature_c=25, supply_v=3.3, mode="sweep")
-    refs = {}
-    for name, command, current, forced in (
+    specs = (
         ("voltage_zero", 0, .5 * ifs, False),
         ("voltage_high", .8 * vfs, .5 * ifs, False),
         ("current_zero", .5 * vfs, 0, True),
         ("current_high", .5 * vfs, .8 * ifs, False),
-    ):
+    )
+
+    def _cal_ref(spec):
+        name, command, current, forced = spec
         try:
             p = _run(circuit, c, directory / name, [command], current, vfs, forced)[0]
-            refs[name] = {"requested_voltage_v": command, "requested_current_a": current,
+            return name, {"requested_voltage_v": command, "requested_current_a": current,
                           "externally_forced_voltage": forced, "measurement": p}
         except (SpiceError, ValueError) as exc:
-            refs[name] = {"unavailable": str(exc)}
+            return name, {"unavailable": str(exc)}
+
+    refs = dict(run_parallel(_cal_ref, specs, max_workers=jobs))
     result = {"protocol": "forced", "conditions": asdict(c), "reference_points": refs,
               "procedure": "25 C, 3.3 V, sweep return; ideal simulated references, no five-minute stabilization or uncertainty model. Positive current leaves CELL+ and is measured before the force/sense split. Zero-current reference imposes voltage externally; its measured residual current is retained.",
               "scope": "Electrical fixture only; hold return, thermal/SOA and compliance reserve are not qualified."}
@@ -97,79 +101,112 @@ def calibrate_forced(circuit, conditions, directory):
     return result
 
 
-def _range_points(circuit, c, directory, commands, fractions, current, vfs, forced_voltage):
-    points = []
-    for i, (command, fraction) in enumerate(zip(commands, fractions)):
-        path = directory / f"point-{i + 1:02d}"
-        point = {"point_index": i, "voltage_fraction": fraction,
-                 "requested_terminal_v": fraction * vfs,
-                 "requested_command_v": command + .05 * vfs if forced_voltage else command,
-                 "trace_directory": str(path.relative_to(directory.parent))}
-        try:
-            observed = _run(circuit, c, path, [command], current, vfs, forced_voltage)[0]
-            point.update(observed, point_index=i)
-            point["terminal_power_w"] = point["terminal_v"] * point["terminal_i"]
-            if not forced_voltage:
-                point["target_error_v"] = point["terminal_v"] - point["requested_terminal_v"]
-        except (SpiceError, ValueError) as exc:
-            point["unavailable"] = str(exc)
-        points.append(point)
-    return points
+def _range_point(circuit, c, directory, i, command, fraction, current, vfs, forced_voltage):
+    path = directory / f"point-{i + 1:02d}"
+    point = {"point_index": i, "voltage_fraction": fraction,
+             "requested_terminal_v": fraction * vfs,
+             "requested_command_v": command + .05 * vfs if forced_voltage else command,
+             "trace_directory": str(path.relative_to(directory.parent))}
+    try:
+        observed = _run(circuit, c, path, [command], current, vfs, forced_voltage)[0]
+        point.update(observed, point_index=i)
+        point["terminal_power_w"] = point["terminal_v"] * point["terminal_i"]
+        if not forced_voltage:
+            point["target_error_v"] = point["terminal_v"] - point["requested_terminal_v"]
+    except (SpiceError, ValueError) as exc:
+        point["unavailable"] = str(exc)
+    return point
 
 
-def range_experiment(circuit, c, directory, calibration=None):
+def _range_points(circuit, c, directory, commands, fractions, current, vfs, forced_voltage, *, jobs: int = 1):
+    items = list(enumerate(zip(commands, fractions)))
+    return run_parallel(
+        lambda item: _range_point(circuit, c, directory, item[0], item[1][0], item[1][1],
+                                  current, vfs, forced_voltage),
+        items,
+        max_workers=jobs,
+    )
+
+
+def range_experiment(circuit, c, directory, calibration=None, *, jobs: int = 1):
     if circuit.kind != "channel":
         raise ValueError("range requires a channel")
     vfs, ifs = FULL_SCALE[c.cell]
     fractions = (1, .5, .05, 0)
     commands = [f * vfs for f in fractions]
+    load_fractions = (0, .01, .1, .5, 1)
+
+    command_cal_error = None
+    corrected_commands = None
+    if calibration is not None:
+        try:
+            command_cal = calibration["command"]
+            if "unavailable" in command_cal:
+                raise ValueError(command_cal["unavailable"])
+            corrected_commands = apply_affine(commands, command_cal)
+        except (KeyError, ValueError) as exc:
+            command_cal_error = str(exc)
+
+    tasks = []
+    for load_idx, fraction in enumerate(load_fractions):
+        current = fraction * ifs
+        raw_dir = directory / f"load-{fraction:g}"
+        for i, (command, v_frac) in enumerate(zip(commands, fractions)):
+            tasks.append(("raw", load_idx, i, raw_dir, command, v_frac, current, fraction == 0))
+        if calibration is not None and fraction != 0 and corrected_commands is not None:
+            cmd_dir = directory / f"load-{fraction:g}-command-calibrated"
+            for i, (command, v_frac) in enumerate(zip(corrected_commands, fractions)):
+                tasks.append(("cmd", load_idx, i, cmd_dir, command, v_frac, current, False))
+
+    def _run_task(task):
+        kind, load_idx, i, target_dir, command, v_frac, current, forced_v = task
+        return kind, load_idx, i, _range_point(
+            circuit, c, target_dir, i, command, v_frac, current, vfs, forced_v)
+
+    raw_by_load: list[list[dict]] = [[{} for _ in fractions] for _ in load_fractions]
+    cmd_by_load: list[list[dict]] = [[{} for _ in fractions] for _ in load_fractions]
+    for kind, load_idx, i, point in run_parallel(_run_task, tasks, max_workers=jobs):
+        if kind == "raw":
+            raw_by_load[load_idx][i] = point
+        else:
+            cmd_by_load[load_idx][i] = point
+
     loads = []
-    for fraction in (0, .01, .1, .5, 1):
+    for load_idx, fraction in enumerate(load_fractions):
         current = fraction * ifs
         path = directory / f"load-{fraction:g}"
+        points = raw_by_load[load_idx]
         load = {"current_fraction": fraction, "requested_current_a": current,
-                "trace_directory": path.name, "externally_forced_voltage": fraction == 0}
-        try:
-            points = _range_points(circuit, c, path, commands, fractions, current, vfs, fraction == 0)
-            load.update(points=points, errors=error_summary(points))
-            if calibration is not None:
-                corrected = [dict(point) for point in points if "unavailable" not in point]
-                failures = {}
-                for name, signal, truth, error in (("voltage", "readout_v", "terminal_v", "voltage_error_v"),
-                                                   ("current", "readout_i", "terminal_i", "current_error_a")):
-                    try:
-                        if "unavailable" in calibration[name]:
-                            raise ValueError(calibration[name]["unavailable"])
-                        values = apply_affine([p[signal] for p in corrected], calibration[name])
-                        for point, value in zip(corrected, values):
-                            point[signal] = value
-                            point[error] = value - point[truth]
-                    except (KeyError, ValueError) as exc:
-                        failures[name] = str(exc)
-                        for point in corrected:
-                            point.pop(signal, None)
-                            point.pop(error, None)
-                by_index = {point["point_index"]: point for point in corrected}
-                corrected = [by_index.get(p["point_index"], p) for p in points]
-                load["calibrated"] = {"points": corrected, "errors": error_summary(corrected),
-                                      "unavailable": failures} if failures else {
-                                          "points": corrected, "errors": error_summary(corrected)}
+                "trace_directory": path.name, "externally_forced_voltage": fraction == 0,
+                "points": points, "errors": error_summary(points)}
+        if calibration is not None:
+            corrected = [dict(point) for point in points if "unavailable" not in point]
+            failures = {}
+            for name, signal, truth, error in (("voltage", "readout_v", "terminal_v", "voltage_error_v"),
+                                               ("current", "readout_i", "terminal_i", "current_error_a")):
                 try:
-                    if fraction == 0:
-                        load["command_calibrated"] = {"not_applicable": "external voltage forcing prevents an independent command test"}
-                        loads.append(load)
-                        continue
-                    command_cal = calibration["command"]
-                    if "unavailable" in command_cal:
-                        raise ValueError(command_cal["unavailable"])
-                    corrected_commands = apply_affine(commands, command_cal)
-                    corrected = _range_points(circuit, c, directory / f"load-{fraction:g}-command-calibrated",
-                                              corrected_commands, fractions, current, vfs, False)
-                    load["command_calibrated"] = {"points": corrected}
-                except (KeyError, ValueError, SpiceError) as exc:
-                    load["command_calibrated"] = {"unavailable": str(exc)}
-        except (SpiceError, ValueError) as exc:
-            load["unavailable"] = str(exc)
+                    if "unavailable" in calibration[name]:
+                        raise ValueError(calibration[name]["unavailable"])
+                    values = apply_affine([p[signal] for p in corrected], calibration[name])
+                    for point, value in zip(corrected, values):
+                        point[signal] = value
+                        point[error] = value - point[truth]
+                except (KeyError, ValueError) as exc:
+                    failures[name] = str(exc)
+                    for point in corrected:
+                        point.pop(signal, None)
+                        point.pop(error, None)
+            by_index = {point["point_index"]: point for point in corrected}
+            corrected = [by_index.get(p["point_index"], p) for p in points]
+            load["calibrated"] = {"points": corrected, "errors": error_summary(corrected),
+                                  "unavailable": failures} if failures else {
+                                      "points": corrected, "errors": error_summary(corrected)}
+            if fraction == 0:
+                load["command_calibrated"] = {"not_applicable": "external voltage forcing prevents an independent command test"}
+            elif command_cal_error is not None:
+                load["command_calibrated"] = {"unavailable": command_cal_error}
+            else:
+                load["command_calibrated"] = {"points": cmd_by_load[load_idx]}
         loads.append(load)
     return {"experiment": "range", "subckt": circuit.subckt, "netlist": str(circuit.netlist),
             "conditions": asdict(c), "full_scale": {"voltage_v": vfs, "current_a": ifs},

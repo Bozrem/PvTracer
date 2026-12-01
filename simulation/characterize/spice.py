@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from contextvars import ContextVar
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import ContextVar, copy_context
 import hashlib
 import json
 import math
@@ -21,6 +22,16 @@ NUMERICS = ContextVar("spice_numerics", default={})
 
 def numerical_settings():
     return {"timeout_s": NGSPICE_TIMEOUT_S, **NUMERICS.get()}
+
+
+def run_parallel(fn, items, max_workers: int = 1):
+    """Run ``fn(item)`` across up to ``max_workers`` threads, preserving context and order."""
+    batch = list(items)
+    if max_workers <= 1 or len(batch) <= 1:
+        return [fn(item) for item in batch]
+    with ThreadPoolExecutor(max_workers=min(max_workers, len(batch))) as pool:
+        futures = [pool.submit(copy_context().run, fn, item) for item in batch]
+        return [future.result() for future in futures]
 
 
 class SpiceError(RuntimeError):
@@ -56,6 +67,23 @@ def initial_conditions_card(voltages):
     return "\n".join(lines)
 
 
+def _resolve_include_ref(content: str, base_dir: Path) -> tuple[str, str, str, Path] | None:
+    match = _REF.match(content) or _SOURCE.match(content)
+    if not match:
+        return None
+    groups = match.groups()
+    prefix = groups[0]
+    ref = next(g for g in groups[1:4] if g is not None)
+    suffix = groups[4]
+    candidate = Path(ref)
+    if not candidate.is_absolute():
+        candidate = base_dir / candidate
+    candidate = candidate.resolve()
+    if not candidate.is_file():
+        raise SpiceError(f"missing circuit dependency {ref!r} referenced from {base_dir}")
+    return prefix, ref, suffix, candidate
+
+
 def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path, Path], stack: set[Path],
                       inputs: dict[Path, str] | None = None,
                       global_includes: set[Path] | None = None) -> str:
@@ -70,20 +98,11 @@ def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path,
             depth += 1
         elif directive in {".ends", ".endc"}:
             depth = max(0, depth - 1)
-        match = _REF.match(content) or _SOURCE.match(content)
-        if not match:
+        parsed = _resolve_include_ref(content, source_dir)
+        if not parsed:
             result.append(line)
             continue
-        groups = match.groups()
-        prefix = groups[0]
-        ref = next(g for g in groups[1:4] if g is not None)
-        suffix = groups[4]
-        candidate = Path(ref)
-        if not candidate.is_absolute():
-            candidate = source_dir / candidate
-        candidate = candidate.resolve()
-        if not candidate.is_file():
-            raise SpiceError(f"missing circuit dependency {ref!r} referenced from {source_dir}")
+        prefix, _, suffix, candidate = parsed
         if candidate in stack:
             raise SpiceError(f"cyclic circuit dependency: {candidate}")
         # Multiple adapters can include the same global model definitions.
@@ -120,6 +139,60 @@ def _rewrite_includes(text: str, source_dir: Path, work: Path, cache: dict[Path,
         reference = copied.relative_to(work).as_posix()
         result.append(f'{prefix}"{reference}"{suffix}{ending}')
     return "".join(result)
+
+
+def collect_dependencies(entry_file: Path) -> dict[Path, str]:
+    """Return ``{resolved_path: sha256}`` for ``entry_file`` and its transitive includes."""
+    entry = Path(entry_file).expanduser().resolve()
+    if not entry.is_file():
+        raise SpiceError(f"missing circuit file: {entry}")
+    collected: dict[Path, str] = {}
+    stack: set[Path] = set()
+
+    def walk(path: Path) -> None:
+        if path in stack:
+            raise SpiceError(f"cyclic circuit dependency: {path}")
+        if path in collected:
+            return
+        try:
+            data = path.read_bytes()
+        except OSError as exc:
+            raise SpiceError(f"cannot read circuit dependency {path}: {exc}") from exc
+        collected[path] = hashlib.sha256(data).hexdigest()
+        stack.add(path)
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            stack.remove(path)
+            return
+        try:
+            for line in text.splitlines():
+                parsed = _resolve_include_ref(line, path.parent)
+                if parsed:
+                    walk(parsed[3])
+        finally:
+            stack.remove(path)
+
+    walk(entry)
+    return collected
+
+
+def check_ngspice_logs(returncode: int, stdout: str, stderr: str) -> str | None:
+    """Return a diagnostic message if ngspice exited nonzero or logged a solver/deck error."""
+    log = stdout + "\n" + stderr
+    ignored_ic_nodes = re.findall(
+        r"^\s*warning\s*:\s*IC on non-existent node\s*-\s*([^,\r\n]+),\s*ignored\b",
+        log, flags=re.I | re.M,
+    )
+    if ignored_ic_nodes:
+        return ("ngspice ignored initial conditions for missing nodes: "
+                + ", ".join(node.strip() for node in ignored_ic_nodes))
+    if returncode != 0:
+        return f"ngspice exited with status {returncode}; see stdout.log and stderr.log"
+    if re.search(r"(?im)(?:^\s*(?:Error:|Fatal error|doAnalyses:.*(?:failed|aborted)|run simulation\(s\) aborted)|"
+                 r"transient solution failed|timestep too small|no such vector|cannot open|can't open|failed to open)", log):
+        return "ngspice reported a simulation error; see logs"
+    return None
 
 
 def _parse_wrdata(path: Path, names: list[str], scale_name: str | None) -> dict[str, list[float]]:
@@ -228,19 +301,9 @@ def run_spice(body: str, analysis: str, vectors: dict[str, str], directory: Path
         raise SpiceError(f"could not start ngspice: {exc}") from exc
     (directory / "stdout.log").write_text(process.stdout, encoding="utf-8")
     (directory / "stderr.log").write_text(process.stderr, encoding="utf-8")
-    log = process.stdout + "\n" + process.stderr
-    ignored_ic_nodes = re.findall(
-        r"^\s*warning\s*:\s*IC on non-existent node\s*-\s*([^,\r\n]+),\s*ignored\b",
-        log, flags=re.I | re.M,
-    )
-    if ignored_ic_nodes:
-        raise SpiceError("ngspice ignored initial conditions for missing nodes: "
-                         + ", ".join(node.strip() for node in ignored_ic_nodes))
-    if process.returncode != 0:
-        raise SpiceError(f"ngspice exited with status {process.returncode}; see stdout.log and stderr.log")
-    if re.search(r"(?im)(?:^\s*(?:Error:|Fatal error|doAnalyses:.*(?:failed|aborted)|run simulation\(s\) aborted)|"
-                 r"transient solution failed|timestep too small|no such vector|cannot open|can't open|failed to open)", log):
-        raise SpiceError("ngspice reported a simulation error; see logs")
+    error = check_ngspice_logs(process.returncode, process.stdout, process.stderr)
+    if error is not None:
+        raise SpiceError(error)
     try:
         command = analysis.lstrip().split(None, 1)[0].casefold()
         scale_name = "time" if command in {"tran", "transient"} else "frequency" if command in {"ac", "sp"} else None

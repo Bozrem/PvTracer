@@ -12,7 +12,7 @@ from .loop_gain import analyze_dual, probe_decks
 from .metrics import (apply_affine, error_summary, fit_affine, power_summary, sample_points,
                       sweep_settling, transient_summary)
 from .scenarios import FULL_SCALE, ROOT, Conditions, staircase, sweep_schedule
-from .spice import SpiceError, initial_conditions_card, run_spice
+from .spice import SpiceError, initial_conditions_card, run_parallel, run_spice
 
 CHANNEL_NODES = {name: name for name in (
     "force_p", "force_n", "sense_p", "sense_n", "command", "sweep_en",
@@ -147,21 +147,24 @@ def _corrected_points(points, calibration):
     return {"points": corrected, "errors": error_summary(corrected)}
 
 
-def calibrate(circuit, conditions, directory):
+def calibrate(circuit, conditions, directory, *, jobs: int = 1):
     """Fit nominal readout calibration on separate reference points."""
     if circuit.kind != "channel":
         raise ValueError("calibration requires a channel")
     c = replace(conditions, temperature_c=27, supply_v=3.3)
-    samples = []
-    for i, (voltage_fraction, current_fraction) in enumerate(((0.2, 1), (0.72, 0.5))):
+    times = [c.precondition_s + c.observation_s * fraction
+             for fraction in (0.72, 0.78, 0.84, 0.90)]
+
+    def _run_ref(item):
+        i, (voltage_fraction, current_fraction) = item
         calibration_case = replace(c, isc_a=c.isc_a * current_fraction)
         stop = c.precondition_s + c.observation_s
         command = f"DC {voltage_fraction * c.voc_v:.12g}"
         trace = _trace(_channel_deck(circuit, calibration_case, command),
                        c, stop, CHANNEL_VECTORS, directory / f"reference-{i + 1}")
-        times = [c.precondition_s + c.observation_s * fraction
-                 for fraction in (0.72, 0.78, 0.84, 0.90)]
-        samples.extend(sample_points(trace, [times]))
+        return sample_points(trace, [times])[0]
+
+    samples = run_parallel(_run_ref, enumerate(((0.2, 1), (0.72, 0.5))), max_workers=jobs)
     for signal, reference in (("readout_v", "terminal_v"), ("readout_i", "terminal_i")):
         if abs(samples[1][reference] - samples[0][reference]) < 1e-9 or (
             abs(samples[1][signal] - samples[0][signal]) < 1e-9
@@ -174,14 +177,15 @@ def calibrate(circuit, conditions, directory):
                                   [p["terminal_i"] for p in samples])}
 
 
-def _static(circuit, name, c, directory, calibration):
+def _static(circuit, name, c, directory, calibration, *, jobs: int = 1):
     # Fixed load conditions, with naturally attained terminal values. Independent
     # samples remain informative even when the design misses a command.
     currents = (c.isc_a / 10, c.isc_a) if name == "readout" else (c.isc_a,)
     fractions = (0.95, 0.8, 0.5, 0.25, 0.05) if name == "readout" else (
         0.8, 0.5, 0.25, 0.05, 0)
-    cases = []
-    for i, isc in enumerate(currents):
+
+    def _run_load(item):
+        i, isc = item
         current = replace(c, isc_a=isc)
         commands = [f * c.voc_v for f in fractions]
         waveform, windows, _, stop = staircase(
@@ -196,8 +200,9 @@ def _static(circuit, name, c, directory, calibration):
                 result["calibrated"] = _corrected_points(points, calibration)
         except (SpiceError, ValueError) as exc:
             result = {"unavailable": str(exc)}
-        cases.append({"isc_a": isc, "trace_directory": path.name, **result})
-    return {"loads": cases}
+        return {"isc_a": isc, "trace_directory": path.name, **result}
+
+    return {"loads": run_parallel(_run_load, enumerate(currents), max_workers=jobs)}
 
 
 def _channel_transient(circuit, name, c, directory, command_v, from_v, calibration):
@@ -263,7 +268,7 @@ def _booster_transient(circuit, c, directory):
                                          release + 0.75 * c.observation_s, delays)}
 
 
-def _ac(circuit, name, c, directory, probe, command_v, load_a):
+def _ac(circuit, name, c, directory, probe, command_v, load_a, *, jobs: int = 1):
     channel = circuit.kind == "channel"
     if name == "loop" and probe not in circuit.probes:
         raise ValueError(f"no loop probe named {probe!r}; available: {', '.join(circuit.probes)}")
@@ -280,10 +285,14 @@ def _ac(circuit, name, c, directory, probe, command_v, load_a):
         response = "-v(force_n)"
         unit = "ohm"
     if name == "response":
-        bias = run_spice(body, "op", bias_vectors, directory / "bias")
-        trace = _ac_trace(body, {"response_re": f"real({response})",
-                                "response_im": f"imag({response})"},
-                          directory / "response")
+        tasks = [
+            ("bias", lambda: run_spice(body, "op", bias_vectors, directory / "bias")),
+            ("response", lambda: _ac_trace(
+                body, {"response_re": f"real({response})", "response_im": f"imag({response})"},
+                directory / "response")),
+        ]
+        results = dict(run_parallel(lambda item: (item[0], item[1]()), tasks, max_workers=jobs))
+        bias, trace = results["bias"], results["response"]
         peak_index = max(range(len(trace["frequency"])),
                          key=lambda i: abs(complex(trace["response_re"][i],
                                                    trace["response_im"][i])))
@@ -294,13 +303,26 @@ def _ac(circuit, name, c, directory, probe, command_v, load_a):
 
     a, b = circuit.probes[probe]
     experiments = probe_decks(a, b)
-    traces = {}
-    biases = {}
+    tasks = []
     for injection, setup in experiments.items():
         deck = body + "\n" + setup["elements"]
-        op = run_spice(deck, "op", bias_vectors, directory / f"{injection}-bias")
-        biases[injection] = {key: op[key][0] for key in bias_vectors}
-        traces[injection] = _ac_trace(deck, setup["expressions"], directory / injection)
+        tasks.append((injection, "bias", deck, bias_vectors, directory / f"{injection}-bias"))
+        tasks.append((injection, "ac", deck, setup["expressions"], directory / injection))
+
+    def _run_probe_task(item):
+        injection, kind, deck, vecs, subdir = item
+        if kind == "bias":
+            op = run_spice(deck, "op", vecs, subdir)
+            return injection, kind, {key: op[key][0] for key in vecs}
+        return injection, kind, _ac_trace(deck, vecs, subdir)
+
+    traces = {}
+    biases = {}
+    for injection, kind, out in run_parallel(_run_probe_task, tasks, max_workers=jobs):
+        if kind == "bias":
+            biases[injection] = out
+        else:
+            traces[injection] = out
     voltage, current = traces["voltage"], traces["current"]
     if voltage["frequency"] != current["frequency"]:
         raise ValueError("injection frequency grids differ")
@@ -322,8 +344,10 @@ def _ac(circuit, name, c, directory, probe, command_v, load_a):
 def run_experiment(circuit: Circuit, name: str, conditions: Conditions, directory: Path,
                    *, probe: str | None = None, command_v: float | None = None,
                    from_v: float | None = None, load_a: float = 0.0125, calibration=None,
-                   coupling=None):
+                   coupling=None, jobs: int = 1):
     """Run one named fixture with one set of conditions and return measurements."""
+    if isinstance(jobs, bool) or not isinstance(jobs, int) or jobs < 1:
+        raise ValueError("jobs must be a positive integer")
     if name not in EXPERIMENTS[circuit.kind]:
         raise ValueError(f"{name!r} is unavailable for a {circuit.kind}")
     if probe is not None and name != "loop":
@@ -345,25 +369,25 @@ def run_experiment(circuit: Circuit, name: str, conditions: Conditions, director
         result["step_command_v"] = [from_v, command_v]
     try:
         if name in {"readout", "compliance"}:
-            result.update(_static(circuit, name, conditions, directory, calibration))
+            result.update(_static(circuit, name, conditions, directory, calibration, jobs=jobs))
         elif name == "range":
             from .forced import range_experiment
 
-            result.update(range_experiment(circuit, conditions, directory, calibration))
+            result.update(range_experiment(circuit, conditions, directory, calibration, jobs=jobs))
         elif name == "coupling":
             from .coupling import run_coupling
 
             if coupling is None:
                 raise ValueError("coupling requires a victim channel and booster")
             result.update(run_coupling(circuit, c=conditions, directory=directory,
-                                       load_a=load_a, **coupling))
+                                       load_a=load_a, jobs=jobs, **coupling))
         elif name in {"step", "sweep"}:
             result.update(_channel_transient(circuit, name, conditions, directory,
                                              command_v, from_v, calibration))
         elif name == "load-step":
             result.update(_booster_transient(circuit, conditions, directory))
         else:
-            result.update(_ac(circuit, name, conditions, directory, probe, command_v, load_a))
+            result.update(_ac(circuit, name, conditions, directory, probe, command_v, load_a, jobs=jobs))
     except (SpiceError, ValueError) as exc:
         result["unavailable"] = str(exc)
     return result

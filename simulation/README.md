@@ -33,13 +33,23 @@ python3 -m simulation.characterize.cli simulation/circuits/perovskite.json coupl
 ```
 
 Numerical execution controls are separate from circuit and measurement settings.
-`--timeout-s` sets the wall-clock limit per ngspice invocation (default 30 s).
-`--abstol-a` and `--vntol-v` optionally set ngspice absolute current and voltage
-tolerances; omitting them preserves simulator defaults. Explicit values are
-recorded in both `run.json` and each `inputs.json`, and written into the deck.
-Keep these settings identical across candidates and check numerical sensitivity
-before interpreting small differences. A longer timeout does not repair a
-`timestep too small` failure. No observation windows are shortened by these flags.
+`--jobs` limits concurrent `ngspice` invocations across parameter-grid cases,
+`range` points, calibration references, and coupling/loop sub-runs (defaulting
+to up to 4 workers). `--timeout-s` sets the wall-clock limit per ngspice
+invocation (default 30 s). `--abstol-a` and `--vntol-v` optionally set ngspice
+absolute current and voltage tolerances; omitting them preserves simulator
+defaults. Explicit values are recorded in both `run.json` and each `inputs.json`,
+and written into the deck. Keep tolerances and timesteps identical across
+candidates and check numerical sensitivity before interpreting small differences.
+A longer timeout does not repair a `timestep too small` failure. No observation
+windows are shortened by these flags.
+
+Grid options `--temperature`, `--capacitance-nf`, `--dwell-ms`, `--seed`,
+`--supply-v`, `--isc-ma`, `--voc-v`, `--mode`, `--max-step-us`, and `--fixture`
+can each be repeated to run a Cartesian grid in one command; use `--fixture none`
+to include the clean nominal fixture alongside JSON fixture files. Single-experiment
+sweepable targets (`--command-v`, `--from-v`, `--load-ma`, `--victim-command-v`)
+also repeat where supported.
 
 For a coupling run, `--initial-conditions FILE` supplies a JSON map of SPICE
 node names to initial voltages and selects `tran ... uic`. This skips the DC
@@ -64,6 +74,12 @@ tree. Replay from that directory with `ngspice -n -D ngbehavior=psa -b run.cir`.
 Use a copy for replay to preserve the original waveform. Older decks can
 contain absolute include paths. To regenerate the historical comparison grid
 on a fresh checkout, see the [November 13 recipe](../docs/current-iteration.md#november-13-comparison-baseline).
+
+To generate parameterized channel or booster candidate descriptors without
+duplicating wrapper boilerplate, use `python3 -m simulation.circuits.candidate`.
+To replay a staged deck into a fresh directory with extra internal-node vectors
+or diagnostic `.options` overrides, use `python3 -m simulation.recipes.replay_probe`,
+and inspect or compare saved results with `node analysis/cli.cjs`.
 
 Time-domain runs also export `delays.csv` for plotting error against delay,
 temperature, or sweep dwell. Add `--calibrate` to a channel time-domain run

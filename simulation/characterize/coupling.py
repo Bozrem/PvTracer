@@ -8,7 +8,7 @@ import math
 from .experiments import _channel_parts, _pwl, _short_probes, _trace
 from .metrics import _window_grid, _time_weighted_stats, interpolate, sample_points
 from .scenarios import sweep_schedule
-from .spice import SpiceError
+from .spice import SpiceError, run_parallel
 
 
 def _summarize(trace, start, end):
@@ -57,7 +57,8 @@ def _summarize(trace, start, end):
 
 def run_coupling(aggressor, victim, booster, c, victim_conditions, directory, *,
                  victim_command_v=None, shared_supply_ohm=0.1,
-                 shared_ground_ohm=0.01, load_a=0.017, initial_conditions=None):
+                 shared_ground_ohm=0.01, load_a=0.017, initial_conditions=None,
+                 jobs: int = 1):
     """Characterize two disturbances with the same quiet victim and shared rails."""
     if aggressor.kind != 'channel' or victim.kind != 'channel' or booster.kind != 'booster':
         raise ValueError('coupling requires two channels and a booster')
@@ -84,7 +85,7 @@ def run_coupling(aggressor, victim, booster, c, victim_conditions, directory, *,
     if initial_conditions is not None:
         result['transient_initialization'] = {'mode': 'uic',
                                               'node_voltages_v': initial_conditions}
-    for scenario in ('aggressor', 'external_load'):
+    def _run_scenario(scenario):
         if scenario == 'aggressor':
             sweep = _pwl([(0, 0), (start, 0), (start + edge, c.supply_v),
                           (release, c.supply_v), (release + edge, 0)])
@@ -121,19 +122,23 @@ I_external_load booster_out shared_ground {load}
             }
             trace = _trace(body, c, stop, vectors, directory / scenario,
                            deduplicate_includes=True, initial_conditions=initial_conditions)
-            result[scenario] = {'trace_directory': scenario,
-                                'application': _summarize(trace, start, release),
-                                'release': _summarize(trace, release, stop)}
+            entry = {'trace_directory': scenario,
+                     'application': _summarize(trace, start, release),
+                     'release': _summarize(trace, release, stop)}
             if scenario == 'aggressor':
                 sampled = {'time': trace['time']}
                 sampled.update({key.removeprefix('aggressor_'): value for key, value in trace.items()
                                 if key.startswith('aggressor_')})
-                result[scenario]['sweep_points'] = sample_points(sampled, windows)
+                entry['sweep_points'] = sample_points(sampled, windows)
                 victim_sampled = {'time': trace['time']}
                 victim_sampled.update({key.removeprefix('victim_'): value for key, value in trace.items()
                                        if key.startswith('victim_')})
-                result[scenario]['victim_points'] = sample_points(victim_sampled, windows)
-                result[scenario]['point_updates_s'] = updates
+                entry['victim_points'] = sample_points(victim_sampled, windows)
+                entry['point_updates_s'] = updates
+            return scenario, entry
         except (SpiceError, ValueError) as exc:
-            result[scenario] = {'trace_directory': scenario, 'unavailable': str(exc)}
+            return scenario, {'trace_directory': scenario, 'unavailable': str(exc)}
+
+    for scenario, entry in run_parallel(_run_scenario, ('aggressor', 'external_load'), max_workers=jobs):
+        result[scenario] = entry
     return result

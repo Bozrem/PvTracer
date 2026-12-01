@@ -13,8 +13,9 @@ import unittest
 from unittest.mock import patch
 
 from simulation.characterize.circuit import load_circuit
-from simulation.characterize.cli import main
+from simulation.characterize.cli import _profile, main
 from simulation.characterize.experiments import calibrate, run_experiment
+from simulation.characterize.provenance import _runtime_files, run_metadata
 from simulation.characterize.scenarios import nominal
 from simulation.characterize.spice import run_spice
 
@@ -207,3 +208,84 @@ Cout output ground 100u
         self.assertEqual(response["peak_frequency_hz"], 1)
         self.assertAlmostEqual(response["peak_magnitude"], abs(1 / (1 + 2j * math.pi * 1e-4)), delta=1e-9)
         self.assertAlmostEqual(response["bias"]["output_v"], .2375, delta=1e-9)
+
+
+class CliProfileInferenceTests(unittest.TestCase):
+    def test_profile_infers_cell_tokens_and_rejects_ambiguous_names(self):
+        self.assertEqual(_profile(Path("tandem.json")), "tandem")
+        self.assertEqual(_profile(Path("tandem-source-comp.json")), "tandem")
+        self.assertEqual(_profile(Path("silicon-shunt-1r05.json")), "silicon")
+        self.assertEqual(_profile(Path("perovskite_linear_5.json")), "perovskite")
+        with self.assertRaisesRegex(ValueError, "ambiguous cell profile"):
+            _profile(Path("tandem-perovskite-pair.json"))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(_profile(Path("custom_channel.json"), "channel"), "perovskite")
+        self.assertIn("defaulting to 'perovskite'", buf.getvalue())
+        buf_booster = io.StringIO()
+        with contextlib.redirect_stdout(buf_booster):
+            self.assertEqual(_profile(Path("booster_270.json"), "booster"), "perovskite")
+        self.assertEqual(buf_booster.getvalue(), "")
+
+
+class ProvenanceAndCliGridTests(unittest.TestCase):
+    def test_runtime_files_exclude_unit_tests_and_circuit_fingerprint_tracks_netlist(self):
+        runtime = _runtime_files()
+        self.assertFalse(any(p.name.startswith("test_") and p.suffix == ".py" for p in runtime))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            netlist = root / "dut.cir"
+            netlist.write_text(".subckt DUT a b\nR1 a b 10\n.ends DUT\n", encoding="utf-8")
+            desc = root / "dut.json"
+            desc.write_text(json.dumps({"kind": "booster", "subckt": "DUT", "netlist": "dut.cir"}), encoding="utf-8")
+            meta1 = run_metadata(desc)
+            netlist.write_text(".subckt DUT a b\nR1 a b 20\n.ends DUT\n", encoding="utf-8")
+            meta2 = run_metadata(desc)
+            self.assertEqual(meta1["framework_fingerprint"], meta2["framework_fingerprint"])
+            self.assertNotEqual(meta1["circuit_fingerprint"], meta2["circuit_fingerprint"])
+
+    @unittest.skipUnless(shutil.which("ngspice"), "ngspice unavailable")
+    def test_parallel_cli_propagates_numerics_and_sweeps_multi_condition_grid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fix_a = root / "fix_a.json"
+            fix_a.write_text(json.dumps({"harness": {"force_r_ohm": [0.1, 0.1]}}), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                status1 = main([
+                    str(REFERENCES / "ideal.json"), "step",
+                    "--supply-v", "3.135", "--supply-v", "3.465",
+                    "--mode", "hold", "--mode", "sweep",
+                    "--fixture", "none", "--fixture", str(fix_a),
+                    "--precondition-ms", "2", "--observation-ms", "2",
+                    "--abstol-a", "1e-10", "--vntol-v", "1e-5",
+                    "--jobs", "1", "--output", str(root / "seq"),
+                ])
+                status2 = main([
+                    str(REFERENCES / "ideal.json"), "step",
+                    "--supply-v", "3.135", "--supply-v", "3.465",
+                    "--mode", "hold", "--mode", "sweep",
+                    "--fixture", "none", "--fixture", str(fix_a),
+                    "--precondition-ms", "2", "--observation-ms", "2",
+                    "--abstol-a", "1e-10", "--vntol-v", "1e-5",
+                    "--jobs", "4", "--output", str(root / "par"),
+                ])
+            self.assertEqual(status1, 0)
+            self.assertEqual(status2, 0)
+            seq_manifest = json.loads(next((root / "seq").glob("*/run.json")).read_text())
+            par_manifest = json.loads(next((root / "par").glob("*/run.json")).read_text())
+            self.assertEqual(len(seq_manifest["cases"]), 8)
+            self.assertEqual(len(par_manifest["cases"]), 8)
+            self.assertIn("fixture", par_manifest["additional_inputs"])
+            seq_dir = next((root / "seq").glob("*"))
+            par_dir = next((root / "par").glob("*"))
+            for rel in par_manifest["cases"]:
+                s_res = json.loads((seq_dir / rel).read_text())
+                p_res = json.loads((par_dir / rel).read_text())
+                self.assertEqual(s_res["conditions"], p_res["conditions"])
+                self.assertEqual(
+                    s_res["transient"]["signals"]["tracking_error_v"],
+                    p_res["transient"]["signals"]["tracking_error_v"],
+                )
+                inputs = json.loads((par_dir / Path(rel).parent / "trace/inputs.json").read_text())
+                self.assertEqual(inputs["settings"]["abstol"], 1e-10)
+                self.assertEqual(inputs["settings"]["vntol"], 1e-5)

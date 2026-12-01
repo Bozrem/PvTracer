@@ -41,7 +41,7 @@ R_out internal output 1
             for mode, voltages in (('op', None), ('uic', {'booster_out': .25})):
                 with self.subTest(mode=mode):
                     result = run_coupling(a, v, b, c, c, root / mode, load_a=.017,
-                                          initial_conditions=voltages)
+                                          initial_conditions=voltages, jobs=2)
                     case = result['external_load']
                     self.assertNotIn('unavailable', case)
                     signals = case['application']['signals']

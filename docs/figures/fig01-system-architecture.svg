@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="665" viewBox="0 0 1200 665">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="600" y="28" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">PvTracer Active Hardware Architecture &amp; Current Return Paths</text>
+<text x="600" y="50" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">Independent 4-Wire Kelvin Channels (4 Perovskite / 2 Silicon / 2 Tandem) + Shared +250 mV Compliance Rail</text>
+<rect x="25" y="80" width="235" height="405" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="142" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">Solar Cell Coupons (8×)</text>
+<text x="142" y="121" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">4× Perovskite · 2× Silicon · 2× Tandem</text>
+<rect x="40" y="140" width="205" height="130" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+<text x="142" y="158" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F766E" text-anchor="middle" dominant-baseline="middle">Unselected Channels (7×)</text>
+<text x="142" y="176" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">Mode: HOLD (SWEEP_EN = 0)</text>
+<circle cx="122" cy="220" r="22" fill="#ECFDF5" stroke="#0F766E" stroke-width="2.0"/>
+<text x="122" y="220" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F766E" text-anchor="middle" dominant-baseline="middle">PV</text>
+<text x="233" y="200" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1D4ED8" text-anchor="end" dominant-baseline="middle">FORCE+</text>
+<text x="233" y="218" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#0F766E" text-anchor="end" dominant-baseline="middle">SENSE±</text>
+<text x="233" y="240" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#B45309" text-anchor="end" dominant-baseline="middle">FORCE−</text>
+<rect x="40" y="305" width="205" height="135" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.8"/>
+<text x="142" y="323" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#BE123C" text-anchor="middle" dominant-baseline="middle">Selected Channel (1×)</text>
+<text x="142" y="341" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">Mode: SWEEP (SWEEP_EN = 3.3 V)</text>
+<circle cx="122" cy="386" r="22" fill="#FFF1F2" stroke="#BE123C" stroke-width="2.0"/>
+<text x="122" y="386" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#BE123C" text-anchor="middle" dominant-baseline="middle">PV</text>
+<text x="233" y="366" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1D4ED8" text-anchor="end" dominant-baseline="middle">FORCE+</text>
+<text x="233" y="384" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#0F766E" text-anchor="end" dominant-baseline="middle">SENSE±</text>
+<text x="233" y="406" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#B45309" text-anchor="end" dominant-baseline="middle">FORCE−</text>
+<rect x="305" y="80" width="450" height="405" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="530" y="102" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">Analog Measurement &amp; Linear Sink Channels</text>
+<text x="530" y="121" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">Shared channel.cir topology — component stuffing sets voltage/current range</text>
+<rect x="325" y="140" width="410" height="138" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+<text x="340" y="158" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E" text-anchor="start" dominant-baseline="middle">Held Channel Path</text>
+<text x="340" y="176" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" dominant-baseline="middle">Shunt + INA190A4  |  OPA2333 Sense + Servo  |  DMN2024 Sink</text>
+<rect x="345" y="196" width="175" height="42" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="432" y="211" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle">Shunt + MOSFET Sink</text>
+<text x="432" y="227" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1E3A8A" text-anchor="middle" dominant-baseline="middle">+ R_SOURCE</text>
+<rect x="545" y="196" width="170" height="42" rx="6" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+<text x="630" y="211" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle" dominant-baseline="middle">Hold Switch → VCOMP</text>
+<text x="630" y="227" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#065F46" text-anchor="middle" dominant-baseline="middle">Current circulates locally</text>
+<line x1="520" y1="217" x2="545" y2="217" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="545,217 537.6952884775015,220.26208362447656 537.6952884775015,213.73791637552344" fill="#0F766E" stroke="#0F766E" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="530" y="258" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">VMEAS_k, IMEAS_k → Readout   |   VSET_k ← Setpoint</text>
+<rect x="325" y="305" width="410" height="150" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.8"/>
+<text x="340" y="323" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#BE123C" text-anchor="start" dominant-baseline="middle">Swept Channel Path (One at a Time)</text>
+<text x="340" y="341" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" dominant-baseline="middle">Active 60-pt descending sweep down to 0.0 V @ full Isc</text>
+<rect x="345" y="360" width="175" height="42" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="432" y="375" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle">Shunt + MOSFET Sink</text>
+<text x="432" y="391" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1E3A8A" text-anchor="middle" dominant-baseline="middle">+ R_SOURCE</text>
+<rect x="545" y="360" width="170" height="42" rx="6" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.5"/>
+<text x="630" y="375" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#BE123C" text-anchor="middle" dominant-baseline="middle">Sweep Switch → GND</text>
+<text x="630" y="391" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#9F1239" text-anchor="middle" dominant-baseline="middle">+250 mV headroom for 0 V</text>
+<line x1="520" y1="381" x2="545" y2="381" stroke="#BE123C" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="545,381 537.6952884775015,384.2620836244766 537.6952884775015,377.7379163755234" fill="#BE123C" stroke="#BE123C" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="530" y="426" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">VMEAS_k, IMEAS_k → Readout   |   VSET_k ← Setpoint</text>
+<line x1="245" y1="200" x2="345" y2="210" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="345,210 337.40695091896566,212.51904856106503 338.0561298237515,206.02725951320667" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.0" stroke-linejoin="round"/>
+<line x1="245" y1="368" x2="345" y2="375" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="345,375 337.48533106436753,377.74403913744686 337.94090797233025,371.235797595122" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.0" stroke-linejoin="round"/>
+<line x1="245" y1="218" x2="325" y2="218" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="245" y1="384" x2="325" y2="384" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4,3"/>
+<rect x="825" y="80" width="345" height="215" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.0"/>
+<text x="997" y="104" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="bold" fill="#92400E" text-anchor="middle" dominant-baseline="middle">Shared VCOMP Booster (+250 mV)</text>
+<text x="997" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#78350F" text-anchor="middle" dominant-baseline="middle">OPA2310 + MMBT3904 + 100 Ω Bleed</text>
+<rect x="850" y="145" width="295" height="56" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+<text x="997" y="164" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400E" text-anchor="middle" dominant-baseline="middle">3.3 V Input → +0.250 V Power Rail</text>
+<text x="997" y="183" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#78350F" text-anchor="middle" dominant-baseline="middle">Supplies ~2.5 mA idle bleed + I_sweep</text>
+<text x="997" y="224" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#065F46" text-anchor="middle" dominant-baseline="middle">Hold: Booster carries only ~2.5 mA bleed</text>
+<text x="997" y="244" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#BE123C" text-anchor="middle" dominant-baseline="middle">Sweep: Booster sources full selected I_cell</text>
+<text x="997" y="264" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B91C1C" text-anchor="middle" dominant-baseline="middle">(Coupling risk: VCOMP sag shifts victims)</text>
+<line x1="792" y1="217" x2="792" y2="520" stroke="#D97706" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="825" y1="217" x2="792" y2="217" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="792,217 799.3047115224985,213.73791637552344 799.3047115224985,220.26208362447656" fill="#D97706" stroke="#D97706" stroke-width="1.0" stroke-linejoin="round"/>
+<line x1="715" y1="217" x2="792" y2="217" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="792" cy="217" r="4.5" fill="#D97706"/>
+<line x1="792" y1="520" x2="145" y2="520" stroke="#D97706" stroke-width="3.0" stroke-linecap="round"/>
+<text x="470" y="506" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#B45309" text-anchor="middle" dominant-baseline="middle">VCOMP (+250 mV Positive Floating Return Rail)</text>
+<line x1="195" y1="520" x2="195" y2="440" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="195,440 198.26208362447656,447.30471152249845 191.73791637552344,447.30471152249845" fill="#D97706" stroke="#D97706" stroke-width="1.0" stroke-linejoin="round"/>
+<line x1="145" y1="520" x2="145" y2="270" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="145,270 148.26208362447656,277.30471152249845 141.73791637552344,277.30471152249845" fill="#0F766E" stroke="#0F766E" stroke-width="1.0" stroke-linejoin="round"/>
+<line x1="715" y1="381" x2="772" y2="381" stroke="#BE123C" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="772" y1="381" x2="772" y2="545" stroke="#BE123C" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="772" y1="545" x2="772" y2="555" stroke="#BE123C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="761" y1="555" x2="783" y2="555" stroke="#BE123C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="765" y1="560" x2="779" y2="560" stroke="#BE123C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="769" y1="565" x2="775" y2="565" stroke="#BE123C" stroke-width="1.8" stroke-linecap="round"/>
+<text x="772" y="577" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#BE123C" text-anchor="middle" dominant-baseline="middle">Sweep Return (GND)</text>
+<rect x="825" y="325" width="345" height="160" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="997" y="350" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#334155" text-anchor="middle" dominant-baseline="middle">Digital Control &amp; Acquisition (MCU TBD)</text>
+<text x="997" y="375" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">• Generates per-channel VSET (0–2.5 V)</text>
+<text x="997" y="396" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">• Samples VMEAS, IMEAS &amp; VBIAS (+0.250 V)</text>
+<text x="997" y="417" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">• Drives SWEEP_EN (one channel active)</text>
+<text x="997" y="438" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#B91C1C" text-anchor="middle" dominant-baseline="middle">• Hardware timeout / load-switch interlock TBD</text>
+<line x1="755" y1="360" x2="825" y2="360" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5,3"/>
+<polygon points="825,360 817.6952884775015,363.2620836244766 817.6952884775015,356.7379163755234" fill="#64748B" stroke="#64748B" stroke-width="1.0" stroke-linejoin="round"/>
+<line x1="825" y1="415" x2="755" y2="415" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5,3"/>
+<polygon points="755,415 762.3047115224985,411.7379163755234 762.3047115224985,418.26208362447653" fill="#64748B" stroke="#64748B" stroke-width="1.0" stroke-linejoin="round"/>
+<rect x="25" y="598" width="690" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="42" y1="620" x2="72" y2="620" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/>
+<text x="80" y="620" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F766E" text-anchor="start" dominant-baseline="middle">Hold recirculation (low power)</text>
+<line x1="255" y1="620" x2="285" y2="620" stroke="#BE123C" stroke-width="2.6" stroke-linecap="round"/>
+<text x="293" y="620" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#BE123C" text-anchor="start" dominant-baseline="middle">Sweep return to GND</text>
+<line x1="445" y1="620" x2="475" y2="620" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+<text x="483" y="620" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#B45309" text-anchor="start" dominant-baseline="middle">+250 mV VCOMP bus</text>
+<line x1="620" y1="620" x2="650" y2="620" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round"/>
+<text x="658" y="620" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1D4ED8" text-anchor="start" dominant-baseline="middle">Force</text>
+</svg>

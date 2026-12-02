@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="830" viewBox="0 0 1360 830">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="680" y="26" font-family="Helvetica Neue, Arial, sans-serif" font-size="18.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">Core Channel Measurement &amp; Voltage-Control Loop (channel.cir + INA190A4 Wrapper)</text>
+<text x="680" y="48" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">Active SPICE Topology (Perovskite, Provisional Silicon, and Tandem share this circuit with build-specific stuffing)</text>
+<rect x="20" y="72" width="290" height="585" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="165" y="92" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle" dominant-baseline="middle">1. Kelvin Cell &amp; Current Sense</text>
+<rect x="325" y="118" width="405" height="250" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+<text x="527" y="136" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F766E" text-anchor="middle" dominant-baseline="middle">2. Differential Voltage Sense</text>
+<rect x="325" y="382" width="435" height="275" rx="8" fill="#FEFCE8" stroke="#FDE68A" stroke-width="1.5"/>
+<text x="542" y="400" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle" dominant-baseline="middle">3. Symmetrical Lead-Lag Servo</text>
+<rect x="778" y="72" width="562" height="585" rx="8" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.5"/>
+<text x="1059" y="92" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9F1239" text-anchor="middle" dominant-baseline="middle">4. Linear MOSFET Sink &amp; Hold/Sweep Return</text>
+<circle cx="85" cy="265" r="30" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+<text x="85" y="257" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">PV</text>
+<text x="85" y="274" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="middle">CELL</text>
+<text x="66" y="222" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle">+</text>
+<text x="66" y="308" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#B45309" text-anchor="middle" dominant-baseline="middle">−</text>
+<line x1="85" y1="235" x2="85" y2="108" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="85" y1="108" x2="845" y2="108" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round"/>
+<text x="195" y="122" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle">FORCE_P (4-Wire Harness)</text>
+<circle cx="85" cy="225" r="3.6" fill="#0F766E"/>
+<line x1="85" y1="225" x2="355" y2="225" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="195" y="213" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F766E" text-anchor="middle" dominant-baseline="middle">SENSE_P</text>
+<line x1="85" y1="295" x2="85" y2="365" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="85" cy="332" r="3.6" fill="#0F766E"/>
+<line x1="85" y1="332" x2="355" y2="332" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<text x="195" y="320" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F766E" text-anchor="middle" dominant-baseline="middle">SENSE_N</text>
+<line x1="85" y1="365" x2="125" y2="365" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="125" y1="365" x2="125" y2="379" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="115" y1="379" x2="135" y2="379" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+<text x="125" y="392" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B45309" text-anchor="middle" dominant-baseline="middle">FORCE_N = VCOMP (+0.25 V)</text>
+<line x1="845" y1="108" x2="845" y2="138" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="845" cy="138" r="3.6" fill="#1D4ED8"/>
+<line x1="845" y1="138" x2="885.0" y2="138" stroke="#1D4ED8" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="925.0" y1="138" x2="965" y2="138" stroke="#1D4ED8" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="885.0,138 888.3333333333334,132.0 895.0,144.0 901.6666666666666,132.0 908.3333333333334,144.0 915.0,132.0 921.6666666666666,144.0 925.0,138" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="905.0" y="123" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">RSHUNT</text>
+<text x="905.0" y="155" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">(3.01 / 1.07 / 0.511 Ω)</text>
+<circle cx="965" cy="138" r="3.6" fill="#1D4ED8"/>
+<text x="995" y="124" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8" text-anchor="start" dominant-baseline="middle">DRAIN</text>
+<rect x="48" y="455" width="238" height="130" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text x="167" y="478" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle">X_INA190 (INA190A4)</text>
+<text x="167" y="497" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">Current Sense Amp (G = 200 V/V)</text>
+<text x="167" y="517" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1E40AF" text-anchor="middle" dominant-baseline="middle">IN+ ← FORCE_P  |  IN− ← DRAIN</text>
+<text x="167" y="536" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#B45309" text-anchor="middle" dominant-baseline="middle">REF ← VBIAS (+0.250 V)</text>
+<line x1="167" y1="585" x2="167" y2="620" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="167,620 163.73791637552344,612.6952884775015 170.26208362447656,612.6952884775015" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="167" y="636" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle">IMEAS = VBIAS + 200·RSHUNT·I_shunt</text>
+<line x1="845" y1="138" x2="800" y2="138" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="800" y1="138" x2="800" y2="86" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="800" y1="86" x2="294" y2="86" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="294" y1="86" x2="294" y2="488" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="294" y1="488" x2="286" y2="488" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="965" y1="138" x2="965" y2="175" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="965" y1="175" x2="790" y2="175" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="790" y1="175" x2="790" y2="95" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="790" y1="95" x2="302" y2="95" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="302" y1="95" x2="302" y2="512" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="302" y1="512" x2="286" y2="512" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,3"/>
+<text x="550" y="74" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#2563EB" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">Kelvin Shunt Sense Pair (to INA190A4 IN+ / IN−)</text>
+<polygon points="546.0,235.0 546.0,295.0 614.0,265" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="556.0" y="250.6" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F766E" text-anchor="middle" dominant-baseline="middle">+</text>
+<text x="556.0" y="279.4" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE123C" text-anchor="middle" dominant-baseline="middle">−</text>
+<text x="588" y="242" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="middle">X_U100A</text>
+<text x="588" y="290" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="middle">OPA2333</text>
+<line x1="355" y1="225" x2="392.5" y2="225" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="432.5" y1="225" x2="470" y2="225" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="392.5,225 395.8333333333333,219.0 402.5,231.0 409.1666666666667,219.0 415.8333333333333,231.0 422.5,219.0 429.1666666666667,231.0 432.5,225" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="412.5" y="209" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">R101</text>
+<text x="412.5" y="242" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">RDIFF_IN (499 kΩ)</text>
+<circle cx="485" cy="225" r="3.6" fill="#0F766E"/>
+<line x1="470" y1="225" x2="546.0" y2="225" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="546.0" y1="225" x2="546.0" y2="250.6" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="485" y1="225" x2="485" y2="178" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="485" y1="178" x2="522.5" y2="178" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="562.5" y1="178" x2="600" y2="178" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="522.5,178 525.8333333333334,172.0 532.5,184.0 539.1666666666666,172.0 545.8333333333334,184.0 552.5,172.0 559.1666666666666,184.0 562.5,178" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="542.5" y="164" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">R102||R210 || C104</text>
+<text x="542.5" y="193" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">RFB_eff || 100 pF</text>
+<line x1="655" y1="178" x2="655" y2="192" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="645" y1="192" x2="665" y2="192" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+<text x="655" y="205" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B45309" text-anchor="middle" dominant-baseline="middle">VBIAS (+0.250 V)</text>
+<line x1="600" y1="178" x2="655" y2="178" stroke="#B45309" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="355" y1="332" x2="392.5" y2="332" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="432.5" y1="332" x2="470" y2="332" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="392.5,332 395.8333333333333,326.0 402.5,338.0 409.1666666666667,326.0 415.8333333333333,338.0 422.5,326.0 429.1666666666667,338.0 432.5,332" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="412.5" y="316" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">R103</text>
+<text x="412.5" y="349" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">RDIFF_IN (499 kΩ)</text>
+<circle cx="485" cy="332" r="3.6" fill="#0F766E"/>
+<line x1="470" y1="332" x2="546.0" y2="332" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="546.0" y1="332" x2="546.0" y2="279.4" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="614.0" y1="265" x2="685" y2="265" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="685" cy="265" r="3.6" fill="#0F766E"/>
+<text x="692" y="254" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F766E" text-anchor="start" dominant-baseline="middle">VMEAS</text>
+<line x1="685" y1="265" x2="685" y2="332" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="485" y1="332" x2="565.0" y2="332" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="605.0" y1="332" x2="685" y2="332" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="565.0,332 568.3333333333334,326.0 575.0,338.0 581.6666666666666,326.0 588.3333333333334,338.0 595.0,326.0 601.6666666666666,338.0 605.0,332" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="585.0" y="317" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">R104||R211 || C105</text>
+<text x="585.0" y="348" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">RFB_eff || 100 pF</text>
+<polygon points="571.0,500.0 571.0,560.0 639.0,530" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="581.0" y="515.6" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F766E" text-anchor="middle" dominant-baseline="middle">+</text>
+<text x="581.0" y="544.4" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE123C" text-anchor="middle" dominant-baseline="middle">−</text>
+<text x="613" y="507" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="middle">X_U100B</text>
+<text x="613" y="555" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="middle">OPA2333</text>
+<line x1="685" y1="265" x2="685" y2="426" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="685" y1="426" x2="350" y2="426" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="350" y1="426" x2="350" y2="515" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="350" y1="515" x2="387.5" y2="515" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="427.5" y1="515" x2="465" y2="515" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="387.5,515 390.8333333333333,509.0 397.5,521.0 404.1666666666667,509.0 410.8333333333333,521.0 417.5,509.0 424.1666666666667,521.0 427.5,515" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="407.5" y="499" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">R105</text>
+<text x="407.5" y="532" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">RMEAS_IN</text>
+<circle cx="478" cy="515" r="3.6" fill="#0F766E"/>
+<line x1="465" y1="515" x2="571.0" y2="515" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="478" y1="515" x2="478" y2="462" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="478" y1="462" x2="504.5" y2="462" stroke="#92400E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="511.5" y1="462" x2="538" y2="462" stroke="#92400E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="504.5" y1="451.5" x2="504.5" y2="472.5" stroke="#92400E" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="511.5" y1="451.5" x2="511.5" y2="472.5" stroke="#92400E" stroke-width="2.4" stroke-linecap="round"/>
+<text x="508.0" y="448" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">C_PLUS</text>
+<line x1="538" y1="462" x2="560.0" y2="462" stroke="#92400E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="600.0" y1="462" x2="622" y2="462" stroke="#92400E" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="560.0,462 563.3333333333334,456.0 570.0,468.0 576.6666666666666,456.0 583.3333333333334,468.0 590.0,456.0 596.6666666666666,468.0 600.0,462" fill="none" stroke="#92400E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580.0" y="448" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">RZ_PLUS</text>
+<circle cx="630" cy="462" r="3.6" fill="#92400E"/>
+<line x1="622" y1="462" x2="688" y2="462" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="688" y1="462" x2="688" y2="448" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="678" y1="448" x2="698" y2="448" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+<text x="688" y="436" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B45309" text-anchor="middle" dominant-baseline="middle">VBIAS (Adopted)</text>
+<line x1="630" y1="462" x2="630" y2="425" stroke="#7C3AED" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="5,3"/>
+<line x1="630" y1="425" x2="1045" y2="425" stroke="#7C3AED" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="5,3"/>
+<text x="900" y="440" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#7C3AED" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#FFF1F2" stroke-width="4" stroke-linejoin="round">Candidate (CPLUS_TO_SOURCE=1) → SOURCE</text>
+<text x="335" y="570" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B45309" text-anchor="start" dominant-baseline="middle">VSET</text>
+<line x1="370" y1="570" x2="397.5" y2="570" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="437.5" y1="570" x2="465" y2="570" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="397.5,570 400.8333333333333,564.0 407.5,576.0 414.1666666666667,564.0 420.8333333333333,576.0 427.5,564.0 434.1666666666667,576.0 437.5,570" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="417.5" y="554" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">R106</text>
+<text x="417.5" y="587" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">RINT</text>
+<circle cx="478" cy="570" r="3.6" fill="#B45309"/>
+<line x1="465" y1="570" x2="571.0" y2="570" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="571.0" y1="570" x2="571.0" y2="544.4" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="478" y1="570" x2="478" y2="622" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="478" y1="622" x2="506.5" y2="622" stroke="#92400E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="546.5" y1="622" x2="575" y2="622" stroke="#92400E" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="506.5,622 509.8333333333333,616.0 516.5,628.0 523.1666666666666,616.0 529.8333333333334,628.0 536.5,616.0 543.1666666666666,628.0 546.5,622" fill="none" stroke="#92400E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="526.5" y="608" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">RZ</text>
+<line x1="575" y1="622" x2="621.5" y2="622" stroke="#92400E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="628.5" y1="622" x2="675" y2="622" stroke="#92400E" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="621.5" y1="611.5" x2="621.5" y2="632.5" stroke="#92400E" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="628.5" y1="611.5" x2="628.5" y2="632.5" stroke="#92400E" stroke-width="2.4" stroke-linecap="round"/>
+<text x="625.0" y="608" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">CINT</text>
+<line x1="675" y1="622" x2="712" y2="622" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="712" y1="622" x2="712" y2="530" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="712" cy="530" r="3.6" fill="#92400E"/>
+<text x="720" y="545" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="bold" fill="#92400E" text-anchor="start" dominant-baseline="middle">PROBE_A</text>
+<line x1="639.0" y1="530" x2="812" y2="530" stroke="#9F1239" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="812" y1="530" x2="812" y2="260" stroke="#9F1239" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="812" y1="260" x2="843.5" y2="260" stroke="#9F1239" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="883.5" y1="260" x2="915" y2="260" stroke="#9F1239" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="843.5,260 846.8333333333334,254.0 853.5,266.0 860.1666666666666,254.0 866.8333333333334,266.0 873.5,254.0 880.1666666666666,266.0 883.5,260" fill="none" stroke="#9F1239" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="863.5" y="244" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="middle">RGATE</text>
+<text x="863.5" y="277" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="middle" dominant-baseline="middle">100 Ω</text>
+<line x1="915" y1="260" x2="926" y2="260" stroke="#0F172A" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="926" y1="234" x2="926" y2="266" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="931" y1="232" x2="931" y2="240" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="931" y1="246" x2="931" y2="254" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="931" y1="260" x2="931" y2="268" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="931" y1="236" x2="947" y2="236" stroke="#0F172A" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="947" y1="236" x2="947" y2="220" stroke="#0F172A" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="931" y1="264" x2="947" y2="264" stroke="#0F172A" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="931" y1="250" x2="947" y2="250" stroke="#0F172A" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="947" y1="250" x2="947" y2="280" stroke="#0F172A" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="933,250 940,246.5 940,253.5" fill="#0F172A" stroke="#0F172A" stroke-width="1.0" stroke-linejoin="round"/>
+<circle cx="936" cy="250" r="27" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="969" y="242" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="middle">X_Q100</text>
+<text x="969" y="258" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="middle">DMN2024UFDF-7</text>
+<line x1="965" y1="138" x2="947" y2="138" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="947" y1="138" x2="947" y2="220" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="915" cy="260" r="3.6" fill="#9F1239"/>
+<line x1="915" y1="260" x2="915" y2="310" stroke="#9F1239" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="915" y1="310" x2="915" y2="368.5" stroke="#9F1239" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="915" y1="406.5" x2="915" y2="465" stroke="#9F1239" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="915,368.5 909.0,371.6666666666667 921.0,378.0 909.0,384.3333333333333 921.0,390.6666666666667 909.0,397.0 921.0,403.3333333333333 915,406.5" fill="none" stroke="#9F1239" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="902" y="379.5" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="end" dominant-baseline="middle" paint-order="stroke" stroke="#FFF1F2" stroke-width="4" stroke-linejoin="round">RGS</text>
+<text x="902" y="395.5" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="end" dominant-baseline="middle" paint-order="stroke" stroke="#FFF1F2" stroke-width="4" stroke-linejoin="round">100 kΩ</text>
+<line x1="915" y1="465" x2="947" y2="465" stroke="#9F1239" stroke-width="1.6" stroke-linecap="round"/>
+<text x="960" y="296" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="middle">SOURCE_INT</text>
+<line x1="947" y1="280" x2="947" y2="353.5" stroke="#1D4ED8" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="947" y1="391.5" x2="947" y2="465" stroke="#1D4ED8" stroke-width="2.0" stroke-linecap="round"/>
+<polyline points="947,353.5 941.0,356.6666666666667 953.0,363.0 941.0,369.3333333333333 953.0,375.6666666666667 941.0,382.0 953.0,388.3333333333333 947,391.5" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="960" y="364.5" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="middle" paint-order="stroke" stroke="#FFF1F2" stroke-width="4" stroke-linejoin="round">R_SOURCE</text>
+<text x="960" y="380.5" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start" dominant-baseline="middle" paint-order="stroke" stroke="#FFF1F2" stroke-width="4" stroke-linejoin="round">(30 Ω / 2 Ω)</text>
+<circle cx="947" cy="465" r="3.6" fill="#1D4ED8"/>
+<circle cx="1045" cy="465" r="3.6" fill="#7C3AED"/>
+<line x1="947" y1="465" x2="1045" y2="465" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1045" y1="425" x2="1045" y2="465" stroke="#7C3AED" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="5,3"/>
+<text x="995" y="482" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8" text-anchor="middle" dominant-baseline="middle">SOURCE</text>
+<rect x="1070" y="368" width="252" height="215" rx="8" fill="#FFFFFF" stroke="#9F1239" stroke-width="2.0"/>
+<text x="1196" y="389" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9F1239" text-anchor="middle" dominant-baseline="middle">Return Switch (TS5A3159)</text>
+<line x1="1045" y1="465" x2="1110" y2="465" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1110" cy="465" r="4.0" fill="#0F172A"/>
+<line x1="1110" y1="465" x2="1190" y2="465" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="1190" cy="465" r="4.0" fill="#0F766E"/>
+<line x1="1190" y1="465" x2="1265" y2="465" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1265" y1="465" x2="1265" y2="451" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1255" y1="451" x2="1275" y2="451" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1265" y="439" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B45309" text-anchor="middle" dominant-baseline="middle">VCOMP (Hold NC)</text>
+<circle cx="1190" cy="525" r="4.0" fill="#BE123C"/>
+<line x1="1110" y1="465" x2="1187" y2="520" stroke="#BE123C" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="1190" y1="525" x2="1265" y2="525" stroke="#BE123C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1265" y1="525" x2="1265" y2="535" stroke="#BE123C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1254" y1="535" x2="1276" y2="535" stroke="#BE123C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1258" y1="540" x2="1272" y2="540" stroke="#BE123C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1262" y1="545" x2="1268" y2="545" stroke="#BE123C" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1265" y="557" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#BE123C" text-anchor="middle" dominant-baseline="middle">GND (Sweep NO)</text>
+<line x1="1150" y1="616" x2="1150" y2="583" stroke="#9F1239" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="1150,583 1153.2620836244766,590.3047115224985 1146.7379163755234,590.3047115224985" fill="#9F1239" stroke="#9F1239" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="1150" y="632" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#9F1239" text-anchor="middle" dominant-baseline="middle">SWEEP_EN (0 V=Hold, 3.3 V=Sweep)</text>
+<rect x="20" y="672" width="1320" height="144" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="40" y="693" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="middle">Active Channel Parameters by Build (3.3 V Supply, VBIAS = 0.250 V, RDIFF_IN = 499 kΩ, CDIFF = 100 pF, RGATE = 100 Ω)</text>
+<text x="40" y="717" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="middle">Build</text>
+<text x="200" y="717" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="middle">Electronics FS</text>
+<text x="360" y="717" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="middle">RSHUNT</text>
+<text x="470" y="717" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="middle">RFB_eff (g = RFB/RDIFF)</text>
+<text x="680" y="717" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="middle">R_SOURCE</text>
+<text x="800" y="717" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="middle">RMEAS_IN / RINT</text>
+<text x="965" y="717" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="middle">CINT = C_PLUS</text>
+<text x="1125" y="717" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="middle">RZ = RZ_PLUS</text>
+<line x1="35" y1="729" x2="1320" y2="729" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+<text x="40" y="746" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">Perovskite</text>
+<text x="200" y="746" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">1.50 V / 3.5 mA</text>
+<text x="360" y="746" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">3.01 Ω</text>
+<text x="470" y="746" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">698 kΩ (g = 1.3988)</text>
+<text x="680" y="746" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">30.0 Ω</text>
+<text x="800" y="746" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">100 kΩ</text>
+<text x="965" y="746" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">47 nF</text>
+<text x="1125" y="746" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">9.1 kΩ</text>
+<text x="40" y="765" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1E40AF" text-anchor="start" dominant-baseline="middle">Silicon (prov.)</text>
+<text x="200" y="765" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1E40AF" text-anchor="start" dominant-baseline="middle">2.20 V / 10 mA</text>
+<text x="360" y="765" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1E40AF" text-anchor="start" dominant-baseline="middle">1.07 Ω (1.05 cand.)</text>
+<text x="470" y="765" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1E40AF" text-anchor="start" dominant-baseline="middle">174 kΩ* (g = 0.3487)</text>
+<text x="680" y="765" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1E40AF" text-anchor="start" dominant-baseline="middle">2.0 Ω</text>
+<text x="800" y="765" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1E40AF" text-anchor="start" dominant-baseline="middle">20 kΩ</text>
+<text x="965" y="765" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1E40AF" text-anchor="start" dominant-baseline="middle">100 nF</text>
+<text x="1125" y="765" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1E40AF" text-anchor="start" dominant-baseline="middle">1.0 kΩ</text>
+<text x="40" y="784" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">Tandem</text>
+<text x="200" y="784" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">6.00 V / 20 mA</text>
+<text x="360" y="784" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">0.511 Ω</text>
+<text x="470" y="784" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">174 kΩ* (g = 0.3487)</text>
+<text x="680" y="784" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">2.0 Ω</text>
+<text x="800" y="784" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">20 kΩ</text>
+<text x="965" y="784" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">100 nF</text>
+<text x="1125" y="784" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="middle">1.0 kΩ</text>
+<text x="1320" y="804" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="end" dominant-baseline="middle" font-style="italic">*174 kΩ formed as 348 kΩ || 348 kΩ (RFB || RFB_PAR)</text>
+</svg>

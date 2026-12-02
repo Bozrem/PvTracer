@@ -3,6 +3,7 @@
 Start with [current-iteration.md](current-iteration.md) and [project-handoff-report.md](project-handoff-report.md) for active baselines, blockers, and open design decisions, and [specification.md](specification.md) for engineering requirements.
 
 ## Core specification & baseline
+* [hardware-overview.md](hardware-overview.md) — Team-facing hardware overview with active channel/booster schematics, range-scaling formulas, error waveforms, and measured limitations.
 * [specification.md](specification.md) — Engineering requirements, operating envelopes, accuracy/stability/safety limits, and verification gates.
 * [current-iteration.md](current-iteration.md) — Active channel/booster baselines, November 18 design decisions, and November 13 comparison reproduction.
 * [project-handoff-report.md](project-handoff-report.md) — Snapshot of system architecture, part maturity, power/thermal/accuracy gaps, and prioritized blockers.
